@@ -13,7 +13,30 @@
       "b2b linkedin newsletter conversion and warm dm workflow"
     ]
   },
+  "channel_fit": {
+    "brand": "growth-desk",
+    "target_platforms": [
+      "X / Bluesky",
+      "LinkedIn",
+      "Substack Notes",
+      "Beehiiv Community"
+    ],
+    "exact_communities": [
+      "r/beehiiv",
+      "r/Substack",
+      "r/Newsletters",
+      "Newsletter Operator Slack/Groups"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "X / Bluesky, LinkedIn, Substack Notes",
+    "exact_communities": "r/beehiiv, r/Substack, r/Newsletters",
     "devto_title": "LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook — Free 2026 Guide & Workflow (GrowthDesk)",
     "devto_tags": [
       "marketing",
@@ -22,11 +45,17 @@
       "newsletter"
     ],
     "devto_markdown": "B2B LinkedIn creators and ghostwriters saw organic reach fall 40% to 60% after LinkedIn's LLM Interest Graph shift penalized comment-for-DM engagement bait and superficial listicles.\n\nBuilt specifically for **B2B LinkedIn creators, founder ghostwriters, and solo consultants whose organic reach dropped 40%-60%**, **LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Shift Content From Likes to Saves & Dwell Time** — Replace broad motivational listicles with dense ICP teardowns, step-by-step frameworks, and self-serve PDF carousels engineered for high save rates.\n2. **Move Capture to Native LinkedIn Newsletters** — Eliminate suppressed 'Comment X for my PDF' traps by routing high-intent readers from your profile landing page into a weekly LinkedIn Newsletter.\n3. **Run the 3-to-5 Touch Warm-First DM Loop** — Engage insightfully on target buyers' threads before sending context-rich DMs that convert at 20%-30% without risking automation bans.\n\n## Real Example From Inside\n> Save-Worthy PDF Carousel Prompt: 'Turn this B2B client teardown into an 8-slide vertical PDF checklist with 1 hard metric per slide and zero engagement bait.'\n\n## Try It Directly (Zero Signup)\nPreview the full kit & sample templates on **GrowthDesk**: [LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook](https://kindang01.github.io/apex50/growth-desk/linkedin-2026-interest-graph-b2b-creator-newsletter-pl.html)\n",
+    "pinterest_pin": {
+      "title": "LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook — 2026 Free Guide & Calculator",
+      "description": "B2B LinkedIn creators and ghostwriters saw organic reach fall 40% to 60% after LinkedIn's LLM Interest Graph shift penalized comment-for-DM engagement bait and superficial listicles. Built for B2B LinkedIn creators, founder ghostwriters, and solo consultants whose organic reach dropped 40%-60%. Try free at GrowthDesk.",
+      "target_board": "GrowthDesk — X / Bluesky"
+    },
+    "linkedin_post": "B2B LinkedIn creators and ghostwriters saw organic reach fall 40% to 60% after LinkedIn's LLM Interest Graph shift penalized comment-for-DM engagement bait and superficial listicles.\n\nBuilt a 2026 resource specifically for B2B LinkedIn creators, founder ghostwriters, and solo consultants whose organic reach dropped 40%-60%: LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook.\n\n3 steps inside:\n1. **Shift Content From Likes to Saves & Dwell Time** — Replace broad motivational listicles with dense ICP teardowns, step-by-step frameworks, and self-serve PDF carousels engineered for high save rates.\n2. **Move Capture to Native LinkedIn Newsletters** — Eliminate suppressed 'Comment X for my PDF' traps by routing high-intent readers from your profile landing page into a weekly LinkedIn Newsletter.\n3. **Run the 3-to-5 Touch Warm-First DM Loop** — Engage insightfully on target buyers' threads before sending context-rich DMs that convert at 20%-30% without risking automation bans.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/growth-desk/linkedin-2026-interest-graph-b2b-creator-newsletter-pl.html",
     "telegram_post": "✨ <b>LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook</b> (GrowthDesk)\n\n🎯 <b>For:</b> B2B LinkedIn creators, founder ghostwriters, and solo consultants whose organic reach dropped 40%-60%\n💡 <b>Solves:</b> B2B LinkedIn creators and ghostwriters saw organic reach fall 40% to 60% after LinkedIn's LLM Interest Graph shift penalized comment-for-DM engagement bait and superficial listicle\n\n🔗 <a href=\"https://kindang01.github.io/apex50/growth-desk/linkedin-2026-interest-graph-b2b-creator-newsletter-pl.html\">Preview the full kit & sample templates →</a>",
     "x_posts": [
       "LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook (GrowthDesk) — built for B2B LinkedIn creators, founder ghostwriters, and solo consultants whose org. Zero signup: https://kindang01.github.io/apex50/growth-desk/linkedin-2026-interest-graph-b2b-creator-newsletter-pl.html",
       "Stop guessing on Post-algorithm-drop LinkedIn B2B organic pipeline and newsletter capture. Free 2026 workflow + templates live at GrowthDesk: https://kindang01.github.io/apex50/growth-desk/linkedin-2026-interest-graph-b2b-creator-newsletter-pl.html"
     ],
-    "reddit_post": "Title: Built a 2026 LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook for B2B LinkedIn creators, founder ghostwriters, and solo consultants\n\nBody:\nB2B LinkedIn creators and ghostwriters saw organic reach fall 40% to 60% after LinkedIn's LLM Interest Graph shift penalized comment-for-DM engagement bait and superficial listicles.\n\nI put together a clean, zero-signup browser resource on GrowthDesk covering:\n1. **Shift Content From Likes to Saves & Dwell Time** — Replace broad motivational listicles with dense ICP teardowns, step-by-step frameworks, and self-serve PDF carousels engineered for high save rates.\n2. **Move Capture to Native LinkedIn Newsletters** — Eliminate suppressed 'Comment X for my PDF' traps by routing high-intent readers from your profile landing page into a weekly LinkedIn Newsletter.\n3. **Run the 3-to-5 Touch Warm-First DM Loop** — Engage insightfully on target buyers' threads before sending context-rich DMs that convert at 20%-30% without risking automation bans.\n\nLink: https://kindang01.github.io/apex50/growth-desk/linkedin-2026-interest-graph-b2b-creator-newsletter-pl.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/beehiiv, r/Substack, r/Newsletters\n\nTitle: Built a 2026 LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook for B2B LinkedIn creators, founder ghostwriters, and solo consultants\n\nBody:\nB2B LinkedIn creators and ghostwriters saw organic reach fall 40% to 60% after LinkedIn's LLM Interest Graph shift penalized comment-for-DM engagement bait and superficial listicles.\n\nI put together a clean, zero-signup browser resource on GrowthDesk covering:\n1. **Shift Content From Likes to Saves & Dwell Time** — Replace broad motivational listicles with dense ICP teardowns, step-by-step frameworks, and self-serve PDF carousels engineered for high save rates.\n2. **Move Capture to Native LinkedIn Newsletters** — Eliminate suppressed 'Comment X for my PDF' traps by routing high-intent readers from your profile landing page into a weekly LinkedIn Newsletter.\n3. **Run the 3-to-5 Touch Warm-First DM Loop** — Engage insightfully on target buyers' threads before sending context-rich DMs that convert at 20%-30% without risking automation bans.\n\nLink: https://kindang01.github.io/apex50/growth-desk/linkedin-2026-interest-graph-b2b-creator-newsletter-pl.html (runs locally in your browser; feedback welcome!)"
   }
 }

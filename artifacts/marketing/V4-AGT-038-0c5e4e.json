@@ -13,7 +13,30 @@
       "creator campaign ga4 hubspot utm naming convention tool"
     ]
   },
+  "channel_fit": {
+    "brand": "growth-desk",
+    "target_platforms": [
+      "Shopify Community",
+      "YouTube Ecom",
+      "Pinterest",
+      "Reddit Shopify/POD"
+    ],
+    "exact_communities": [
+      "r/shopify",
+      "r/printondemand",
+      "r/ecommerce",
+      "Shopify Merchant Community"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "Shopify Community, YouTube Ecom, Pinterest",
+    "exact_communities": "r/shopify, r/printondemand, r/ecommerce",
     "devto_title": "Creator Dark-Social UTM & Vanity Redirect Attribution Builder — Free 2026 Guide & Workflow (GrowthDesk)",
     "devto_tags": [
       "marketing",
@@ -22,11 +45,17 @@
       "newsletter"
     ],
     "devto_markdown": "Spoken podcast URLs, LinkedIn in-app browsers, and forwarded emails strip referral data into unattributed Direct traffic, leaving creators unable to prove sponsor ROI and secure quarterly renewals.\n\nBuilt specifically for **B2B LinkedIn creators, podcast hosts, newsletter publishers, and creator-partnership managers proving sponsor ROI**, **Creator Dark-Social UTM & Vanity Redirect Attribution Builder** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Pick Creator Channel & Placement Taxonomy** — Select podcast mid-roll, LinkedIn ghostwritten post, newsletter primary slot, or YouTube description with locked lowercase naming rules.\n2. **Pair Vanity Redirect Slug & Promo Code** — Generate a memorable spoken vanity slug (domain.com/show) mapped via 301 redirect to full UTM parameters plus an offline coupon code.\n3. **Export Sponsor Proof Sheet & Redirect Rules** — Copy Cloudflare/Netlify/WordPress 301 redirect snippets and a GA4 campaign filter table to share post-campaign sponsor results.\n\n## Real Example From Inside\n> Destination URL: https://acmecloud.io/demo | Source: podcast | Medium: host-midroll | Campaign: q2-pipeline | Content: ep-48-cto-interview\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **GrowthDesk**: [Creator Dark-Social UTM & Vanity Redirect Attribution Builder](https://kindang01.github.io/apex50/growth-desk/creator-dark-social-utm-vanity-redirect-attribution-bu.html)\n",
+    "pinterest_pin": {
+      "title": "Creator Dark-Social UTM & Vanity Redirect Attribution Builder — 2026 Free Guide & Calculator",
+      "description": "Spoken podcast URLs, LinkedIn in-app browsers, and forwarded emails strip referral data into unattributed Direct traffic, leaving creators unable to prove sponsor ROI and secure quarterly renewals. Built for B2B LinkedIn creators, podcast hosts, newsletter publishers, and creator-partnership managers proving sponsor ROI. Try free at GrowthDesk.",
+      "target_board": "GrowthDesk — Shopify Community"
+    },
+    "linkedin_post": "Spoken podcast URLs, LinkedIn in-app browsers, and forwarded emails strip referral data into unattributed Direct traffic, leaving creators unable to prove sponsor ROI and secure quarterly renewals.\n\nBuilt a 2026 resource specifically for B2B LinkedIn creators, podcast hosts, newsletter publishers, and creator-partnership managers proving sponsor ROI: Creator Dark-Social UTM & Vanity Redirect Attribution Builder.\n\n3 steps inside:\n1. **Pick Creator Channel & Placement Taxonomy** — Select podcast mid-roll, LinkedIn ghostwritten post, newsletter primary slot, or YouTube description with locked lowercase naming rules.\n2. **Pair Vanity Redirect Slug & Promo Code** — Generate a memorable spoken vanity slug (domain.com/show) mapped via 301 redirect to full UTM parameters plus an offline coupon code.\n3. **Export Sponsor Proof Sheet & Redirect Rules** — Copy Cloudflare/Netlify/WordPress 301 redirect snippets and a GA4 campaign filter table to share post-campaign sponsor results.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/growth-desk/creator-dark-social-utm-vanity-redirect-attribution-bu.html",
     "telegram_post": "✨ <b>Creator Dark-Social UTM & Vanity Redirect Attribution Builder</b> (GrowthDesk)\n\n🎯 <b>For:</b> B2B LinkedIn creators, podcast hosts, newsletter publishers, and creator-partnership managers proving sponsor ROI\n💡 <b>Solves:</b> Spoken podcast URLs, LinkedIn in-app browsers, and forwarded emails strip referral data into unattributed Direct traffic, leaving creators unable to prove sponsor ROI and secure qu\n\n🔗 <a href=\"https://kindang01.github.io/apex50/growth-desk/creator-dark-social-utm-vanity-redirect-attribution-bu.html\">Try the free browser calculator →</a>",
     "x_posts": [
       "Creator Dark-Social UTM & Vanity Redirect Attribution Builder (GrowthDesk) — built for B2B LinkedIn creators, podcast hosts, newsletter publishers, and creator-pa. Zero signup: https://kindang01.github.io/apex50/growth-desk/creator-dark-social-utm-vanity-redirect-attribution-bu.html",
       "Stop guessing on Podcast, newsletter and LinkedIn creator multi-touch attribution. Free 2026 workflow + templates live at GrowthDesk: https://kindang01.github.io/apex50/growth-desk/creator-dark-social-utm-vanity-redirect-attribution-bu.html"
     ],
-    "reddit_post": "Title: Built a 2026 Creator Dark-Social UTM & Vanity Redirect Attribution Builder for B2B LinkedIn creators, podcast hosts, newsletter publishers, and \n\nBody:\nSpoken podcast URLs, LinkedIn in-app browsers, and forwarded emails strip referral data into unattributed Direct traffic, leaving creators unable to prove sponsor ROI and secure quarterly renewals.\n\nI put together a clean, zero-signup browser resource on GrowthDesk covering:\n1. **Pick Creator Channel & Placement Taxonomy** — Select podcast mid-roll, LinkedIn ghostwritten post, newsletter primary slot, or YouTube description with locked lowercase naming rules.\n2. **Pair Vanity Redirect Slug & Promo Code** — Generate a memorable spoken vanity slug (domain.com/show) mapped via 301 redirect to full UTM parameters plus an offline coupon code.\n3. **Export Sponsor Proof Sheet & Redirect Rules** — Copy Cloudflare/Netlify/WordPress 301 redirect snippets and a GA4 campaign filter table to share post-campaign sponsor results.\n\nLink: https://kindang01.github.io/apex50/growth-desk/creator-dark-social-utm-vanity-redirect-attribution-bu.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/shopify, r/printondemand, r/ecommerce\n\nTitle: Built a 2026 Creator Dark-Social UTM & Vanity Redirect Attribution Builder for B2B LinkedIn creators, podcast hosts, newsletter publishers, and \n\nBody:\nSpoken podcast URLs, LinkedIn in-app browsers, and forwarded emails strip referral data into unattributed Direct traffic, leaving creators unable to prove sponsor ROI and secure quarterly renewals.\n\nI put together a clean, zero-signup browser resource on GrowthDesk covering:\n1. **Pick Creator Channel & Placement Taxonomy** — Select podcast mid-roll, LinkedIn ghostwritten post, newsletter primary slot, or YouTube description with locked lowercase naming rules.\n2. **Pair Vanity Redirect Slug & Promo Code** — Generate a memorable spoken vanity slug (domain.com/show) mapped via 301 redirect to full UTM parameters plus an offline coupon code.\n3. **Export Sponsor Proof Sheet & Redirect Rules** — Copy Cloudflare/Netlify/WordPress 301 redirect snippets and a GA4 campaign filter table to share post-campaign sponsor results.\n\nLink: https://kindang01.github.io/apex50/growth-desk/creator-dark-social-utm-vanity-redirect-attribution-bu.html (runs locally in your browser; feedback welcome!)"
   }
 }

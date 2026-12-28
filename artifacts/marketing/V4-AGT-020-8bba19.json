@@ -13,7 +13,37 @@
       "micro saas cloud hosting cost calculator 1k to 100k mau"
     ]
   },
+  "channel_fit": {
+    "brand": "dev-pilot",
+    "target_platforms": [
+      "GitHub Search & Repos",
+      "Dev.to",
+      "Hashnode",
+      "Hacker News (Show HN)",
+      "Hugging Face Spaces",
+      "PyPI / npm"
+    ],
+    "exact_communities": [
+      "r/LocalLLaMA",
+      "r/ClaudeAI",
+      "r/SaaS",
+      "r/SideProject",
+      "r/Python",
+      "r/devops",
+      "r/nextjs",
+      "MCP Developer Discord"
+    ],
+    "allowed_auto_apis": [
+      "devto",
+      "hashnode",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "GitHub Search & Repos, Dev.to, Hashnode",
+    "exact_communities": "r/LocalLLaMA, r/ClaudeAI, r/SaaS",
     "devto_title": "Indie Cloud Hosting & Egress Bill-Shock Estimator — Free 2026 Guide & Workflow (DevPilot)",
     "devto_tags": [
       "webdev",
@@ -22,11 +52,17 @@
       "saas"
     ],
     "devto_markdown": "A single viral Product Hunt or Reddit spike on Next.js SSR and user-uploaded media can flip a $0 hobby MVP into a surprise $400+ Vercel and Supabase egress invoice overnight.\n\nBuilt specifically for **Indie hackers and full-stack Next.js/TypeScript builders scaling past free tiers who want to predict bandwidth egress, serverless execution, and database storage overages before launch**, **Indie Cloud Hosting & Egress Bill-Shock Estimator** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Enter Traffic, SSR & Media Profile** — Input Monthly Active Users, average pageviews per user, percentage of SSR/API dynamic hits, average payload MB, and Postgres database plus user media storage in GB.\n2. **Compare 3 Real Indie Architectures** — Side-by-side modeling of Vercel Pro ($20) + Supabase Pro ($25), Cloudflare Workers Paid ($5) + R2 ($0 egress) + D1, and Hybrid Vercel + Cloudflare R2 media offloading.\n3. **Stress-Test a 10x Viral Traffic Spike** — Toggle a 5x or 10x launch-day spike to pinpoint exact overage line items (bandwidth, function duration, DB GB at $0.125/GB) and the single cheapest architectural fix.\n\n## Real Example From Inside\n> Input: Monthly Active Users (MAU), Sessions/MAU, & Dynamic SSR/API Hit Ratio % — Formula projects monthly serverless invocations and GB-hours across Vercel Pro vs Cloudflare Workers ($5 for 10M reqs).\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **DevPilot**: [Indie Cloud Hosting & Egress Bill-Shock Estimator](https://kindang01.github.io/apex50/dev-pilot/indie-cloud-hosting-egress-bill-shock-estimator.html)\n",
+    "pinterest_pin": {
+      "title": "Indie Cloud Hosting & Egress Bill-Shock Estimator — 2026 Free Guide & Calculator",
+      "description": "A single viral Product Hunt or Reddit spike on Next.js SSR and user-uploaded media can flip a $0 hobby MVP into a surprise $400+ Vercel and Supabase egress invoice overnight. Built for Indie hackers and full-stack Next.js/TypeScript builders scaling past free tiers who want to predict bandwidth egress, serverless execution, and database storage overages before launch. Try free at DevPilot.",
+      "target_board": "DevPilot — GitHub Search & Repos"
+    },
+    "linkedin_post": "A single viral Product Hunt or Reddit spike on Next.js SSR and user-uploaded media can flip a $0 hobby MVP into a surprise $400+ Vercel and Supabase egress invoice overnight.\n\nBuilt a 2026 resource specifically for Indie hackers and full-stack Next.js/TypeScript builders scaling past free tiers who want to predict bandwidth egress, serverless execution, and database storage overages before launch: Indie Cloud Hosting & Egress Bill-Shock Estimator.\n\n3 steps inside:\n1. **Enter Traffic, SSR & Media Profile** — Input Monthly Active Users, average pageviews per user, percentage of SSR/API dynamic hits, average payload MB, and Postgres database plus user media storage in GB.\n2. **Compare 3 Real Indie Architectures** — Side-by-side modeling of Vercel Pro ($20) + Supabase Pro ($25), Cloudflare Workers Paid ($5) + R2 ($0 egress) + D1, and Hybrid Vercel + Cloudflare R2 media offloading.\n3. **Stress-Test a 10x Viral Traffic Spike** — Toggle a 5x or 10x launch-day spike to pinpoint exact overage line items (bandwidth, function duration, DB GB at $0.125/GB) and the single cheapest architectural fix.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/dev-pilot/indie-cloud-hosting-egress-bill-shock-estimator.html",
     "telegram_post": "✨ <b>Indie Cloud Hosting & Egress Bill-Shock Estimator</b> (DevPilot)\n\n🎯 <b>For:</b> Indie hackers and full-stack Next.js/TypeScript builders scaling past free tiers who want to predict bandwidth egress, serverless execution,\n💡 <b>Solves:</b> A single viral Product Hunt or Reddit spike on Next.js SSR and user-uploaded media can flip a $0 hobby MVP into a surprise $400+ Vercel and Supabase egress invoice overnight.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/dev-pilot/indie-cloud-hosting-egress-bill-shock-estimator.html\">Try the free browser calculator →</a>",
     "x_posts": [
       "Indie Cloud Hosting & Egress Bill-Shock Estimator (DevPilot) — built for Indie hackers and full-stack Next.js/TypeScript builders scaling past free . Zero signup: https://kindang01.github.io/apex50/dev-pilot/indie-cloud-hosting-egress-bill-shock-estimator.html",
       "Stop guessing on Solo developers comparing Vercel + Supabase vs Cloudflare Workers/R2/D1 costs from 1k to 100k M. Free 2026 workflow + templates live at DevPilot: https://kindang01.github.io/apex50/dev-pilot/indie-cloud-hosting-egress-bill-shock-estimator.html"
     ],
-    "reddit_post": "Title: Built a 2026 Indie Cloud Hosting & Egress Bill-Shock Estimator for Indie hackers and full-stack Next.js/TypeScript builders scaling \n\nBody:\nA single viral Product Hunt or Reddit spike on Next.js SSR and user-uploaded media can flip a $0 hobby MVP into a surprise $400+ Vercel and Supabase egress invoice overnight.\n\nI put together a clean, zero-signup browser resource on DevPilot covering:\n1. **Enter Traffic, SSR & Media Profile** — Input Monthly Active Users, average pageviews per user, percentage of SSR/API dynamic hits, average payload MB, and Postgres database plus user media storage in GB.\n2. **Compare 3 Real Indie Architectures** — Side-by-side modeling of Vercel Pro ($20) + Supabase Pro ($25), Cloudflare Workers Paid ($5) + R2 ($0 egress) + D1, and Hybrid Vercel + Cloudflare R2 media offloading.\n3. **Stress-Test a 10x Viral Traffic Spike** — Toggle a 5x or 10x launch-day spike to pinpoint exact overage line items (bandwidth, function duration, DB GB at $0.125/GB) and the single cheapest architectural fix.\n\nLink: https://kindang01.github.io/apex50/dev-pilot/indie-cloud-hosting-egress-bill-shock-estimator.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/LocalLLaMA, r/ClaudeAI, r/SaaS\n\nTitle: Built a 2026 Indie Cloud Hosting & Egress Bill-Shock Estimator for Indie hackers and full-stack Next.js/TypeScript builders scaling \n\nBody:\nA single viral Product Hunt or Reddit spike on Next.js SSR and user-uploaded media can flip a $0 hobby MVP into a surprise $400+ Vercel and Supabase egress invoice overnight.\n\nI put together a clean, zero-signup browser resource on DevPilot covering:\n1. **Enter Traffic, SSR & Media Profile** — Input Monthly Active Users, average pageviews per user, percentage of SSR/API dynamic hits, average payload MB, and Postgres database plus user media storage in GB.\n2. **Compare 3 Real Indie Architectures** — Side-by-side modeling of Vercel Pro ($20) + Supabase Pro ($25), Cloudflare Workers Paid ($5) + R2 ($0 egress) + D1, and Hybrid Vercel + Cloudflare R2 media offloading.\n3. **Stress-Test a 10x Viral Traffic Spike** — Toggle a 5x or 10x launch-day spike to pinpoint exact overage line items (bandwidth, function duration, DB GB at $0.125/GB) and the single cheapest architectural fix.\n\nLink: https://kindang01.github.io/apex50/dev-pilot/indie-cloud-hosting-egress-bill-shock-estimator.html (runs locally in your browser; feedback welcome!)"
   }
 }

@@ -13,7 +13,31 @@
       "affiliate cro swipe file software review blogs 2026"
     ]
   },
+  "channel_fit": {
+    "brand": "growth-desk",
+    "target_platforms": [
+      "X / Bluesky SEO",
+      "LinkedIn",
+      "Indie Hackers",
+      "Dev.to (Tech SEO)"
+    ],
+    "exact_communities": [
+      "r/SEO",
+      "r/Blogging",
+      "r/juststart",
+      "r/TechSEO",
+      "r/Affiliatemarketing"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "X / Bluesky SEO, LinkedIn, Indie Hackers",
+    "exact_communities": "r/SEO, r/Blogging, r/juststart",
     "devto_title": "SaaS Recurring Affiliate Comparison Table & CRO Playbook Kit — Free 2026 Guide & Workflow (GrowthDesk)",
     "devto_tags": [
       "marketing",
@@ -22,11 +46,17 @@
       "newsletter"
     ],
     "devto_markdown": "Affiliate review publishers leaving shrinking retail networks waste high-intent SaaS buyer traffic on outdated feature-dump tables that convert under 1% instead of capturing 20%-40% recurring commissions.\n\nBuilt specifically for **Indie affiliate publishers and niche B2B reviewers moving from low-margin retail links to 20%-40% recurring SaaS programs**, **SaaS Recurring Affiliate Comparison Table & CRO Playbook Kit** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Score Programs by Churn-Adjusted Referral LTV** — Use the included commission math sheet to compare 20%-40% recurring rates, 12-month vs. lifetime caps, churn curves, and 60-90 day cookie windows.\n2. **Deploy Anchor-Column Comparison Layouts** — Build credible Tool A vs. Tool B matrices with center-right anchor highlights, nuanced tier indicators, G2 rating badges, and monthly/annual toggles.\n3. **Replace Generic Buttons With Intent-Driven CTAs** — Swap bland Sign Up links for migration, free-trial, and partner-discount micro-copy engineered to lift visitor-to-trial conversion toward 4%-6%.\n\n## Real Example From Inside\n> Recurring LTV Formula Input: $79/mo SaaS Plan x 30% Commission x Expected Paid Months (12-mo cap at 5% monthly churn = 9.19 mos -> $217.80/referral)\n\n## Try It Directly (Zero Signup)\nPreview the full kit & sample templates on **GrowthDesk**: [SaaS Recurring Affiliate Comparison Table & CRO Playbook Kit](https://kindang01.github.io/apex50/growth-desk/saas-recurring-affiliate-comparison-table-cro-playbook.html)\n",
+    "pinterest_pin": {
+      "title": "SaaS Recurring Affiliate Comparison Table & CRO Playbook Kit — 2026 Free Guide & Calculator",
+      "description": "Affiliate review publishers leaving shrinking retail networks waste high-intent SaaS buyer traffic on outdated feature-dump tables that convert under 1% instead of capturing 20%-40% recurring commissions. Built for Indie affiliate publishers and niche B2B reviewers moving from low-margin retail links to 20%-40% recurring SaaS programs. Try free at GrowthDesk.",
+      "target_board": "GrowthDesk — X / Bluesky SEO"
+    },
+    "linkedin_post": "Affiliate review publishers leaving shrinking retail networks waste high-intent SaaS buyer traffic on outdated feature-dump tables that convert under 1% instead of capturing 20%-40% recurring commissions.\n\nBuilt a 2026 resource specifically for Indie affiliate publishers and niche B2B reviewers moving from low-margin retail links to 20%-40% recurring SaaS programs: SaaS Recurring Affiliate Comparison Table & CRO Playbook Kit.\n\n3 steps inside:\n1. **Score Programs by Churn-Adjusted Referral LTV** — Use the included commission math sheet to compare 20%-40% recurring rates, 12-month vs. lifetime caps, churn curves, and 60-90 day cookie windows.\n2. **Deploy Anchor-Column Comparison Layouts** — Build credible Tool A vs. Tool B matrices with center-right anchor highlights, nuanced tier indicators, G2 rating badges, and monthly/annual toggles.\n3. **Replace Generic Buttons With Intent-Driven CTAs** — Swap bland Sign Up links for migration, free-trial, and partner-discount micro-copy engineered to lift visitor-to-trial conversion toward 4%-6%.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/growth-desk/saas-recurring-affiliate-comparison-table-cro-playbook.html",
     "telegram_post": "✨ <b>SaaS Recurring Affiliate Comparison Table & CRO Playbook Kit</b> (GrowthDesk)\n\n🎯 <b>For:</b> Indie affiliate publishers and niche B2B reviewers moving from low-margin retail links to 20%-40% recurring SaaS programs\n💡 <b>Solves:</b> Affiliate review publishers leaving shrinking retail networks waste high-intent SaaS buyer traffic on outdated feature-dump tables that convert under 1% instead of capturing 20%-40\n\n🔗 <a href=\"https://kindang01.github.io/apex50/growth-desk/saas-recurring-affiliate-comparison-table-cro-playbook.html\">Preview the full kit & sample templates →</a>",
     "x_posts": [
       "SaaS Recurring Affiliate Comparison Table & CRO Playbook Kit (GrowthDesk) — built for Indie affiliate publishers and niche B2B reviewers moving from low-margin r. Zero signup: https://kindang01.github.io/apex50/growth-desk/saas-recurring-affiliate-comparison-table-cro-playbook.html",
       "Stop guessing on High-ticket B2B SaaS affiliate comparison and recurring LTV optimization. Free 2026 workflow + templates live at GrowthDesk: https://kindang01.github.io/apex50/growth-desk/saas-recurring-affiliate-comparison-table-cro-playbook.html"
     ],
-    "reddit_post": "Title: Built a 2026 SaaS Recurring Affiliate Comparison Table & CRO Playbook Kit for Indie affiliate publishers and niche B2B reviewers moving from lo\n\nBody:\nAffiliate review publishers leaving shrinking retail networks waste high-intent SaaS buyer traffic on outdated feature-dump tables that convert under 1% instead of capturing 20%-40% recurring commissions.\n\nI put together a clean, zero-signup browser resource on GrowthDesk covering:\n1. **Score Programs by Churn-Adjusted Referral LTV** — Use the included commission math sheet to compare 20%-40% recurring rates, 12-month vs. lifetime caps, churn curves, and 60-90 day cookie windows.\n2. **Deploy Anchor-Column Comparison Layouts** — Build credible Tool A vs. Tool B matrices with center-right anchor highlights, nuanced tier indicators, G2 rating badges, and monthly/annual toggles.\n3. **Replace Generic Buttons With Intent-Driven CTAs** — Swap bland Sign Up links for migration, free-trial, and partner-discount micro-copy engineered to lift visitor-to-trial conversion toward 4%-6%.\n\nLink: https://kindang01.github.io/apex50/growth-desk/saas-recurring-affiliate-comparison-table-cro-playbook.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/SEO, r/Blogging, r/juststart\n\nTitle: Built a 2026 SaaS Recurring Affiliate Comparison Table & CRO Playbook Kit for Indie affiliate publishers and niche B2B reviewers moving from lo\n\nBody:\nAffiliate review publishers leaving shrinking retail networks waste high-intent SaaS buyer traffic on outdated feature-dump tables that convert under 1% instead of capturing 20%-40% recurring commissions.\n\nI put together a clean, zero-signup browser resource on GrowthDesk covering:\n1. **Score Programs by Churn-Adjusted Referral LTV** — Use the included commission math sheet to compare 20%-40% recurring rates, 12-month vs. lifetime caps, churn curves, and 60-90 day cookie windows.\n2. **Deploy Anchor-Column Comparison Layouts** — Build credible Tool A vs. Tool B matrices with center-right anchor highlights, nuanced tier indicators, G2 rating badges, and monthly/annual toggles.\n3. **Replace Generic Buttons With Intent-Driven CTAs** — Swap bland Sign Up links for migration, free-trial, and partner-discount micro-copy engineered to lift visitor-to-trial conversion toward 4%-6%.\n\nLink: https://kindang01.github.io/apex50/growth-desk/saas-recurring-affiliate-comparison-table-cro-playbook.html (runs locally in your browser; feedback welcome!)"
   }
 }

@@ -13,7 +13,30 @@
       "etsy reverse retail price target margin calculator 2026"
     ]
   },
+  "channel_fit": {
+    "brand": "maker-margin",
+    "target_platforms": [
+      "Pinterest",
+      "Etsy Community Forums",
+      "YouTube Shorts",
+      "Gumroad Discover"
+    ],
+    "exact_communities": [
+      "r/EtsySellers",
+      "r/Etsy",
+      "Etsy Seller Handbook Forums",
+      "Pinterest Etsy Tips Boards"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "Pinterest, Etsy Community Forums, YouTube Shorts",
+    "exact_communities": "r/EtsySellers, r/Etsy, Etsy Seller Handbook Forums",
     "devto_title": "Etsy True Profit & Offsite Ads Fee Calculator — Free 2026 Guide & Workflow (MakerMargin)",
     "devto_tags": [
       "ecommerce",
@@ -22,11 +45,17 @@
       "entrepreneurship"
     ],
     "devto_markdown": "Etsy sellers who price by doubling materials silently lose money once 6.5% fees on baked-in shipping, 3% plus $0.25 processing on sales-tax-inclusive totals, and mandatory 12%-15% Offsite Ads stack on top of unpaid craft labor.\n\nBuilt specifically for **Full-time and growing Etsy handmade shop owners earning $8k-$100k per year who offer free shipping and get hit by mandatory 12% Offsite Ads fees**, **Etsy True Profit & Offsite Ads Fee Calculator** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Enter SKU & Production Costs** — Input raw materials, packaging supplies, minutes of craft labor at your target hourly wage, and monthly studio overhead per unit.\n2. **Toggle 2026 Etsy Fee Rules** — Select domestic or regional processing rates, buyer sales tax estimate, free-shipping bake-in vs charged shipping, and optional 12% or 15% Offsite Ads attribution.\n3. **Lock Your Target-Margin Price** — Compare organic vs Offsite Ads net profit side by side and read the exact reverse-calculated listing price that protects your hourly wage.\n\n## Real Example From Inside\n> Input: Listing Price + Buyer Shipping + Est Sales Tax % — Formula calculates $0.20 renewal + 6.5% * (price + shipping) + (3% * (price + shipping + sales_tax) + $0.25).\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **MakerMargin**: [Etsy True Profit & Offsite Ads Fee Calculator](https://kindang01.github.io/apex50/maker-margin/etsy-true-profit-offsite-ads-fee-calculator.html)\n",
+    "pinterest_pin": {
+      "title": "Etsy True Profit & Offsite Ads Fee Calculator — 2026 Free Guide & Calculator",
+      "description": "Etsy sellers who price by doubling materials silently lose money once 6.5% fees on baked-in shipping, 3% plus $0.25 processing on sales-tax-inclusive totals, and mandatory 12%-15% Offsite Ads stack on top of unpaid craft labor. Built for Full-time and growing Etsy handmade shop owners earning $8k-$100k per year who offer free shipping and get hit by mandatory 12% Offsite Ads fees. Try free at MakerMargin.",
+      "target_board": "MakerMargin — Pinterest"
+    },
+    "linkedin_post": "Etsy sellers who price by doubling materials silently lose money once 6.5% fees on baked-in shipping, 3% plus $0.25 processing on sales-tax-inclusive totals, and mandatory 12%-15% Offsite Ads stack on top of unpaid craft labor.\n\nBuilt a 2026 resource specifically for Full-time and growing Etsy handmade shop owners earning $8k-$100k per year who offer free shipping and get hit by mandatory 12% Offsite Ads fees: Etsy True Profit & Offsite Ads Fee Calculator.\n\n3 steps inside:\n1. **Enter SKU & Production Costs** — Input raw materials, packaging supplies, minutes of craft labor at your target hourly wage, and monthly studio overhead per unit.\n2. **Toggle 2026 Etsy Fee Rules** — Select domestic or regional processing rates, buyer sales tax estimate, free-shipping bake-in vs charged shipping, and optional 12% or 15% Offsite Ads attribution.\n3. **Lock Your Target-Margin Price** — Compare organic vs Offsite Ads net profit side by side and read the exact reverse-calculated listing price that protects your hourly wage.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/maker-margin/etsy-true-profit-offsite-ads-fee-calculator.html",
     "telegram_post": "✨ <b>Etsy True Profit & Offsite Ads Fee Calculator</b> (MakerMargin)\n\n🎯 <b>For:</b> Full-time and growing Etsy handmade shop owners earning $8k-$100k per year who offer free shipping and get hit by mandatory 12% Offsite Ads \n💡 <b>Solves:</b> Etsy sellers who price by doubling materials silently lose money once 6.5% fees on baked-in shipping, 3% plus $0.25 processing on sales-tax-inclusive totals, and mandatory 12%-15% \n\n🔗 <a href=\"https://kindang01.github.io/apex50/maker-margin/etsy-true-profit-offsite-ads-fee-calculator.html\">Try the free browser calculator →</a>",
     "x_posts": [
       "Etsy True Profit & Offsite Ads Fee Calculator (MakerMargin) — built for Full-time and growing Etsy handmade shop owners earning $8k-$100k per year . Zero signup: https://kindang01.github.io/apex50/maker-margin/etsy-true-profit-offsite-ads-fee-calculator.html",
       "Stop guessing on Etsy handmade shops crossing the $10k mandatory Offsite Ads threshold. Free 2026 workflow + templates live at MakerMargin: https://kindang01.github.io/apex50/maker-margin/etsy-true-profit-offsite-ads-fee-calculator.html"
     ],
-    "reddit_post": "Title: Built a 2026 Etsy True Profit & Offsite Ads Fee Calculator for Full-time and growing Etsy handmade shop owners earning $8k-$100k\n\nBody:\nEtsy sellers who price by doubling materials silently lose money once 6.5% fees on baked-in shipping, 3% plus $0.25 processing on sales-tax-inclusive totals, and mandatory 12%-15% Offsite Ads stack on top of unpaid craft labor.\n\nI put together a clean, zero-signup browser resource on MakerMargin covering:\n1. **Enter SKU & Production Costs** — Input raw materials, packaging supplies, minutes of craft labor at your target hourly wage, and monthly studio overhead per unit.\n2. **Toggle 2026 Etsy Fee Rules** — Select domestic or regional processing rates, buyer sales tax estimate, free-shipping bake-in vs charged shipping, and optional 12% or 15% Offsite Ads attribution.\n3. **Lock Your Target-Margin Price** — Compare organic vs Offsite Ads net profit side by side and read the exact reverse-calculated listing price that protects your hourly wage.\n\nLink: https://kindang01.github.io/apex50/maker-margin/etsy-true-profit-offsite-ads-fee-calculator.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/EtsySellers, r/Etsy, Etsy Seller Handbook Forums\n\nTitle: Built a 2026 Etsy True Profit & Offsite Ads Fee Calculator for Full-time and growing Etsy handmade shop owners earning $8k-$100k\n\nBody:\nEtsy sellers who price by doubling materials silently lose money once 6.5% fees on baked-in shipping, 3% plus $0.25 processing on sales-tax-inclusive totals, and mandatory 12%-15% Offsite Ads stack on top of unpaid craft labor.\n\nI put together a clean, zero-signup browser resource on MakerMargin covering:\n1. **Enter SKU & Production Costs** — Input raw materials, packaging supplies, minutes of craft labor at your target hourly wage, and monthly studio overhead per unit.\n2. **Toggle 2026 Etsy Fee Rules** — Select domestic or regional processing rates, buyer sales tax estimate, free-shipping bake-in vs charged shipping, and optional 12% or 15% Offsite Ads attribution.\n3. **Lock Your Target-Margin Price** — Compare organic vs Offsite Ads net profit side by side and read the exact reverse-calculated listing price that protects your hourly wage.\n\nLink: https://kindang01.github.io/apex50/maker-margin/etsy-true-profit-offsite-ads-fee-calculator.html (runs locally in your browser; feedback welcome!)"
   }
 }

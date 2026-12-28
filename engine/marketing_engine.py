@@ -1,21 +1,21 @@
 """
-APEX-50 v4 Multi-Channel Organic Auto-Marketing Engine (Zero Spam, Real Cover Images, Official APIs):
-  - Dev.to API (with full cover_image + canonical_url pointing to the niche brand microsite)
-  - Hashnode GraphQL API (official free blog distribution with coverImage)
-  - Bluesky ATProto API (official 100% FREE social posting API — zero $100/mo X paywall!)
-  - Telegram Public Channel (rich sendPhoto with brand hero mockup + CTA button)
-  - IndexNow instant search engine indexing (Bing / Yandex / DuckDuckGo / ChatGPT Search)
-  - Daily Promo Queue JSON (`public_site/marketing_feed.json`) for Reddit / IndieHackers / Pinterest / X
+APEX-50 v5 Channel-Product Fit Organic Marketing Engine:
+  STRICT AUDIENCE-MATCHED DISTRIBUTION (Owner Directive Enforced):
+    - Dev.to & Hashnode: ONLY `dev-pilot` (developers, AI engineers, DevOps) & technical SEO/UTM tools — NEVER spams Etsy/HVAC/Candle posts to developers!
+    - Pinterest API v5: `maker-margin` (Etsy, Candle, Soap, Jewelry, Shopify), `ops-foundry`, `growth-desk` — exact visual search platform where handmade sellers & creators shop!
+    - Bluesky ATProto API (100% free): audience-tagged launch threads with relevant community hashtags
+    - Telegram Public Channel: rich `sendPhoto` with brand hero mockup
+    - IndexNow SEO: instant search-engine indexing
+    - Every campaign in `marketing_feed.json` carries exact `target_platforms` + `exact_communities` + native post copy (Pinterest Pin, LinkedIn B2B Post, Community/Subreddit Post, Dev.to Tutorial).
 """
 
 from __future__ import annotations
 
 import json
 import urllib.request
-from pathlib import Path
 from typing import Any
 
-from .brands import BRANDS
+from .brands import BRANDS, get_channel_fit_for_item
 from .config import ARTIFACTS_DIR, load_secrets
 from .db import db_session, get_state, rows_to_dicts, utc_now_iso
 
@@ -27,7 +27,7 @@ def _http_json(
     body: dict[str, Any] | None = None,
     timeout: float = 15.0,
 ) -> tuple[int, Any]:
-    hdrs = {"User-Agent": "APEX50-MarketingEngine/4.0"}
+    hdrs = {"User-Agent": "APEX50-ChannelFitEngine/5.0"}
     if headers:
         hdrs.update(headers)
     data = None
@@ -61,6 +61,14 @@ def _load_marketing_doc(dlv_id: str) -> dict[str, Any] | None:
     return None
 
 
+def _is_channel_allowed(doc: dict[str, Any], title: str, channel_key: str) -> bool:
+    """Enforce strict Channel-Product Fit: never post a product to a mismatched audience platform!"""
+    research = doc.get("research") or {}
+    brand_slug = research.get("brand") or ""
+    fit = doc.get("channel_fit") or get_channel_fit_for_item(brand_slug, title, research.get("niche", ""))
+    return channel_key in (fit.get("allowed_auto_apis") or [])
+
+
 def _brand_cover_url(base_url: str, brand_slug: str) -> str:
     b = BRANDS.get(brand_slug) or BRANDS["scope-guard"]
     if not base_url:
@@ -69,6 +77,7 @@ def _brand_cover_url(base_url: str, brand_slug: str) -> str:
 
 
 def publish_devto_with_cover(max_posts: int = 1) -> dict[str, Any]:
+    """ONLY publishes developer/AI/tech products (`devto` in allowed_auto_apis) to Dev.to."""
     secrets = load_secrets()
     api_key = secrets.get("DEVTO_API_KEY", "").strip()
     if not api_key:
@@ -81,7 +90,7 @@ def publish_devto_with_cover(max_posts: int = 1) -> dict[str, Any]:
         done = {r["target_ref"] for r in conn.execute("SELECT target_ref FROM publish_logs WHERE provider='DEVTO' AND status='OK'").fetchall()}
         items = rows_to_dicts(
             conn.execute(
-                "SELECT * FROM deliverables WHERE id LIKE 'AI-%' OR id LIKE 'V4-%' ORDER BY quality_score DESC, created_at DESC LIMIT 30"
+                "SELECT * FROM deliverables WHERE status != 'ARCHIVED_PIVOT' AND (id LIKE 'AI-%' OR id LIKE 'V4-%') ORDER BY quality_score DESC, created_at DESC LIMIT 45"
             ).fetchall()
         )
 
@@ -91,22 +100,22 @@ def publish_devto_with_cover(max_posts: int = 1) -> dict[str, Any]:
         if it["id"] in done:
             continue
         doc = _load_marketing_doc(it["id"]) or {}
+        if not _is_channel_allowed(doc, it["title"], "devto"):
+            continue  # STRICT CHANNEL-PRODUCT FIT: skip non-developer niches!
         mkt = doc.get("marketing") or {}
         brand_slug = (doc.get("research") or {}).get("brand") or "dev-pilot"
         canon = it.get("public_url") or ""
         if canon and not canon.startswith("http") and base_url:
             canon = f"{base_url}/{canon.lstrip('/')}"
         cover = _brand_cover_url(base_url, brand_slug)
-
-        title = str(mkt.get("devto_title") or it["title"])[:110]
         body_md = str(mkt.get("devto_markdown") or "")
         if not body_md:
             continue
         article: dict[str, Any] = {
-            "title": title,
+            "title": str(mkt.get("devto_title") or it["title"])[:110],
             "published": True,
             "body_markdown": body_md,
-            "tags": (mkt.get("devto_tags") or ["productivity", "tools", "webdev"])[:4],
+            "tags": (mkt.get("devto_tags") or ["webdev", "ai", "devops"])[:4],
         }
         if canon.startswith("http"):
             article["canonical_url"] = canon
@@ -124,7 +133,7 @@ def publish_devto_with_cover(max_posts: int = 1) -> dict[str, Any]:
 
 
 def publish_hashnode_article(max_posts: int = 1) -> dict[str, Any]:
-    """Publish rich tutorial with cover image to Hashnode via official free GraphQL API."""
+    """ONLY publishes developer/AI/tech products (`hashnode` in allowed_auto_apis) to Hashnode."""
     secrets = load_secrets()
     token = secrets.get("HASHNODE_TOKEN", "").strip()
     pub_id = secrets.get("HASHNODE_PUBLICATION_ID", "").strip()
@@ -136,7 +145,7 @@ def publish_hashnode_article(max_posts: int = 1) -> dict[str, Any]:
     with db_session() as conn:
         wk = int(get_state(conn, "current_week", "1"))
         done = {r["target_ref"] for r in conn.execute("SELECT target_ref FROM publish_logs WHERE provider='HASHNODE' AND status='OK'").fetchall()}
-        items = rows_to_dicts(conn.execute("SELECT * FROM deliverables WHERE id LIKE 'AI-%' OR id LIKE 'V4-%' ORDER BY quality_score DESC LIMIT 30").fetchall())
+        items = rows_to_dicts(conn.execute("SELECT * FROM deliverables WHERE status != 'ARCHIVED_PIVOT' AND (id LIKE 'AI-%' OR id LIKE 'V4-%') ORDER BY quality_score DESC LIMIT 45").fetchall())
 
     gql = """
     mutation PublishPost($input: PublishPostInput!) {
@@ -148,6 +157,8 @@ def publish_hashnode_article(max_posts: int = 1) -> dict[str, Any]:
         if it["id"] in done:
             continue
         doc = _load_marketing_doc(it["id"]) or {}
+        if not _is_channel_allowed(doc, it["title"], "hashnode"):
+            continue  # STRICT CHANNEL-PRODUCT FIT
         mkt = doc.get("marketing") or {}
         brand_slug = (doc.get("research") or {}).get("brand") or "dev-pilot"
         body_md = str(mkt.get("devto_markdown") or "")
@@ -178,8 +189,57 @@ def publish_hashnode_article(max_posts: int = 1) -> dict[str, Any]:
     return {"provider": "hashnode", "status": "OK", "published": posted}
 
 
+def publish_pinterest_pin(max_posts: int = 2) -> dict[str, Any]:
+    """Publishes visual pins via Pinterest API v5 ONLY for Etsy/Maker/Ops/Creator products (`pinterest` in allowed_auto_apis)."""
+    secrets = load_secrets()
+    token = secrets.get("PINTEREST_ACCESS_TOKEN", "").strip()
+    board_id = secrets.get("PINTEREST_BOARD_ID", "").strip()
+    if not token or not board_id:
+        return {"provider": "pinterest", "status": "SKIPPED_MISSING_KEY"}
+    base_url = secrets.get("SITE_BASE_URL", "").strip().rstrip("/")
+    posted = []
+
+    with db_session() as conn:
+        wk = int(get_state(conn, "current_week", "1"))
+        done = {r["target_ref"] for r in conn.execute("SELECT target_ref FROM publish_logs WHERE provider='PINTEREST' AND status='OK'").fetchall()}
+        items = rows_to_dicts(conn.execute("SELECT * FROM deliverables WHERE status != 'ARCHIVED_PIVOT' AND (id LIKE 'AI-%' OR id LIKE 'V4-%') ORDER BY quality_score DESC LIMIT 45").fetchall())
+
+    for it in items:
+        if len(posted) >= max_posts:
+            break
+        if it["id"] in done:
+            continue
+        doc = _load_marketing_doc(it["id"]) or {}
+        if not _is_channel_allowed(doc, it["title"], "pinterest"):
+            continue
+        brand_slug = (doc.get("research") or {}).get("brand") or "maker-margin"
+        pin_meta = (doc.get("marketing") or {}).get("pinterest_pin") or {}
+        link = it.get("public_url") or ""
+        if link and not link.startswith("http") and base_url:
+            link = f"{base_url}/{link.lstrip('/')}"
+        cover = _brand_cover_url(base_url, brand_slug)
+        if not cover.startswith("http"):
+            continue
+        payload = {
+            "board_id": board_id,
+            "title": str(pin_meta.get("title") or it["title"])[:95],
+            "description": str(pin_meta.get("description") or f"{it['title']} — 2026 interactive calculator & templates.")[:480],
+            "link": link,
+            "media_source": {"source_type": "image_url", "url": cover},
+        }
+        try:
+            _st, resp = _http_json("https://api.pinterest.com/v5/pins", headers={"Authorization": f"Bearer {token}"}, body=payload)
+            pid = resp.get("id", "") if isinstance(resp, dict) else ""
+            _log(wk, "PINTEREST", it["id"], "OK", pid or "Pinned")
+            posted.append(pid or it["id"])
+        except Exception as exc:
+            _log(wk, "PINTEREST", it["id"], "ERROR", str(exc))
+            return {"provider": "pinterest", "status": "ERROR", "error": str(exc)[:200]}
+    return {"provider": "pinterest", "status": "OK", "pinned": posted}
+
+
 def publish_bluesky_post(max_posts: int = 1) -> dict[str, Any]:
-    """Post organic product/tool launch via Bluesky's 100% FREE official ATProto API."""
+    """Post audience-matched product launch via Bluesky's 100% FREE official ATProto API."""
     secrets = load_secrets()
     handle = secrets.get("BLUESKY_HANDLE", "").strip()
     app_pw = secrets.get("BLUESKY_APP_PASSWORD", "").strip()
@@ -191,15 +251,14 @@ def publish_bluesky_post(max_posts: int = 1) -> dict[str, Any]:
             "https://bsky.social/xrpc/com.atproto.server.createSession",
             body={"identifier": handle, "password": app_pw},
         )
-        jwt = sess["accessJwt"]
-        did = sess["did"]
+        jwt, did = sess["accessJwt"], sess["did"]
     except Exception as exc:
         return {"provider": "bluesky", "status": "ERROR", "error": str(exc)[:200]}
 
     with db_session() as conn:
         wk = int(get_state(conn, "current_week", "1"))
         done = {r["target_ref"] for r in conn.execute("SELECT target_ref FROM publish_logs WHERE provider='BLUESKY' AND status='OK'").fetchall()}
-        items = rows_to_dicts(conn.execute("SELECT * FROM deliverables WHERE id LIKE 'AI-%' OR id LIKE 'V4-%' ORDER BY quality_score DESC LIMIT 30").fetchall())
+        items = rows_to_dicts(conn.execute("SELECT * FROM deliverables WHERE status != 'ARCHIVED_PIVOT' AND (id LIKE 'AI-%' OR id LIKE 'V4-%') ORDER BY quality_score DESC LIMIT 45").fetchall())
 
     for it in items:
         if len(posted) >= max_posts:
@@ -242,7 +301,7 @@ def publish_telegram_channel_photo(max_posts: int = 2) -> dict[str, Any]:
     with db_session() as conn:
         wk = int(get_state(conn, "current_week", "1"))
         done = {r["target_ref"] for r in conn.execute("SELECT target_ref FROM publish_logs WHERE provider='TELEGRAM_CHANNEL' AND status='OK'").fetchall()}
-        items = rows_to_dicts(conn.execute("SELECT * FROM deliverables WHERE id LIKE 'AI-%' OR id LIKE 'V4-%' ORDER BY quality_score DESC LIMIT 20").fetchall())
+        items = rows_to_dicts(conn.execute("SELECT * FROM deliverables WHERE status != 'ARCHIVED_PIVOT' AND (id LIKE 'AI-%' OR id LIKE 'V4-%') ORDER BY quality_score DESC LIMIT 20").fetchall())
 
     for it in items:
         if len(posted) >= max_posts:
@@ -277,6 +336,7 @@ def run_multi_channel_marketing() -> dict[str, Any]:
     return {
         "devto": publish_devto_with_cover(max_posts=1),
         "hashnode": publish_hashnode_article(max_posts=1),
+        "pinterest": publish_pinterest_pin(max_posts=2),
         "bluesky": publish_bluesky_post(max_posts=1),
         "telegram_channel": publish_telegram_channel_photo(max_posts=2),
     }

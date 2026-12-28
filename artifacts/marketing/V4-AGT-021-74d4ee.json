@@ -13,7 +13,34 @@
       "how to predict and save churning agency retainer clients"
     ]
   },
+  "channel_fit": {
+    "brand": "ops-foundry",
+    "target_platforms": [
+      "LinkedIn",
+      "Notion Marketplace",
+      "Gumroad Discover",
+      "Facebook Trade/Agency Groups",
+      "Pinterest Business"
+    ],
+    "exact_communities": [
+      "r/agency",
+      "r/smallbusiness",
+      "r/sweatystartup",
+      "r/HVAC",
+      "r/Plumbing",
+      "r/Entrepreneur",
+      "ServiceTitan & Jobber Owner Groups"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "LinkedIn, Notion Marketplace, Gumroad Discover",
+    "exact_communities": "r/agency, r/smallbusiness, r/sweatystartup",
     "devto_title": "Retainer Churn Risk & Revenue-at-Risk Scorer — Free 2026 Guide & Workflow (OpsFoundry)",
     "devto_tags": [
       "operations",
@@ -22,11 +49,17 @@
       "productivity"
     ],
     "devto_markdown": "Retainer cancellations look sudden only because agencies fail to score silent warning signs like executive sponsor drift and slow approval velocity 45 days before notice arrives.\n\nBuilt specifically for **Fractional COOs, agency founders, and client success leads overseeing $15,000 to $150,000/month in recurring client retainers**, **Retainer Churn Risk & Revenue-at-Risk Scorer** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Score Each Account Across 5 Leading Signals** — Rate Executive Engagement, Approval Velocity, ROI Perception, Support Friction, and Stakeholder Stability from 1 (Red) to 3 (Green).\n2. **Quantify Annualized Revenue-at-Risk** — Input monthly retainer fee and remaining contract months to calculate total MRR and 12-month LTV exposed across your portfolio.\n3. **Trigger the Matched COO Rescue Protocol** — Accounts scoring under 12 receive a specific intervention checklist—executive alignment call, quick-win scope pivot, or step-down maintenance tier.\n\n## Real Example From Inside\n> Input: 5 Leading Dimension Scores (1=Red, 2=Yellow, 3=Green) for Engagement, Velocity, ROI Perception, Friction, and Champion Stability | Formula: Health_Score = Sum(S1..S5) on a 5-15 scale; Risk_Band = 'Critical' (<10), 'Watch/Intervene' (10-11), 'Healthy' (12-15).\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **OpsFoundry**: [Retainer Churn Risk & Revenue-at-Risk Scorer](https://kindang01.github.io/apex50/ops-foundry/retainer-churn-risk-revenue-at-risk-scorer.html)\n",
+    "pinterest_pin": {
+      "title": "Retainer Churn Risk & Revenue-at-Risk Scorer — 2026 Free Guide & Calculator",
+      "description": "Retainer cancellations look sudden only because agencies fail to score silent warning signs like executive sponsor drift and slow approval velocity 45 days before notice arrives. Built for Fractional COOs, agency founders, and client success leads overseeing $15,000 to $150,000/month in recurring client retainers. Try free at OpsFoundry.",
+      "target_board": "OpsFoundry — LinkedIn"
+    },
+    "linkedin_post": "Retainer cancellations look sudden only because agencies fail to score silent warning signs like executive sponsor drift and slow approval velocity 45 days before notice arrives.\n\nBuilt a 2026 resource specifically for Fractional COOs, agency founders, and client success leads overseeing $15,000 to $150,000/month in recurring client retainers: Retainer Churn Risk & Revenue-at-Risk Scorer.\n\n3 steps inside:\n1. **Score Each Account Across 5 Leading Signals** — Rate Executive Engagement, Approval Velocity, ROI Perception, Support Friction, and Stakeholder Stability from 1 (Red) to 3 (Green).\n2. **Quantify Annualized Revenue-at-Risk** — Input monthly retainer fee and remaining contract months to calculate total MRR and 12-month LTV exposed across your portfolio.\n3. **Trigger the Matched COO Rescue Protocol** — Accounts scoring under 12 receive a specific intervention checklist—executive alignment call, quick-win scope pivot, or step-down maintenance tier.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/ops-foundry/retainer-churn-risk-revenue-at-risk-scorer.html",
     "telegram_post": "✨ <b>Retainer Churn Risk & Revenue-at-Risk Scorer</b> (OpsFoundry)\n\n🎯 <b>For:</b> Fractional COOs, agency founders, and client success leads overseeing $15,000 to $150,000/month in recurring client retainers\n💡 <b>Solves:</b> Retainer cancellations look sudden only because agencies fail to score silent warning signs like executive sponsor drift and slow approval velocity 45 days before notice arrives.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/ops-foundry/retainer-churn-risk-revenue-at-risk-scorer.html\">Try the free browser calculator →</a>",
     "x_posts": [
       "Retainer Churn Risk & Revenue-at-Risk Scorer (OpsFoundry) — built for Fractional COOs, agency founders, and client success leads overseeing $15,0. Zero signup: https://kindang01.github.io/apex50/ops-foundry/retainer-churn-risk-revenue-at-risk-scorer.html",
       "Stop guessing on Monthly client health scorecards, early-warning churn diagnostics, and retainer rescue play cal. Free 2026 workflow + templates live at OpsFoundry: https://kindang01.github.io/apex50/ops-foundry/retainer-churn-risk-revenue-at-risk-scorer.html"
     ],
-    "reddit_post": "Title: Built a 2026 Retainer Churn Risk & Revenue-at-Risk Scorer for Fractional COOs, agency founders, and client success leads overse\n\nBody:\nRetainer cancellations look sudden only because agencies fail to score silent warning signs like executive sponsor drift and slow approval velocity 45 days before notice arrives.\n\nI put together a clean, zero-signup browser resource on OpsFoundry covering:\n1. **Score Each Account Across 5 Leading Signals** — Rate Executive Engagement, Approval Velocity, ROI Perception, Support Friction, and Stakeholder Stability from 1 (Red) to 3 (Green).\n2. **Quantify Annualized Revenue-at-Risk** — Input monthly retainer fee and remaining contract months to calculate total MRR and 12-month LTV exposed across your portfolio.\n3. **Trigger the Matched COO Rescue Protocol** — Accounts scoring under 12 receive a specific intervention checklist—executive alignment call, quick-win scope pivot, or step-down maintenance tier.\n\nLink: https://kindang01.github.io/apex50/ops-foundry/retainer-churn-risk-revenue-at-risk-scorer.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/agency, r/smallbusiness, r/sweatystartup\n\nTitle: Built a 2026 Retainer Churn Risk & Revenue-at-Risk Scorer for Fractional COOs, agency founders, and client success leads overse\n\nBody:\nRetainer cancellations look sudden only because agencies fail to score silent warning signs like executive sponsor drift and slow approval velocity 45 days before notice arrives.\n\nI put together a clean, zero-signup browser resource on OpsFoundry covering:\n1. **Score Each Account Across 5 Leading Signals** — Rate Executive Engagement, Approval Velocity, ROI Perception, Support Friction, and Stakeholder Stability from 1 (Red) to 3 (Green).\n2. **Quantify Annualized Revenue-at-Risk** — Input monthly retainer fee and remaining contract months to calculate total MRR and 12-month LTV exposed across your portfolio.\n3. **Trigger the Matched COO Rescue Protocol** — Accounts scoring under 12 receive a specific intervention checklist—executive alignment call, quick-win scope pivot, or step-down maintenance tier.\n\nLink: https://kindang01.github.io/apex50/ops-foundry/retainer-churn-risk-revenue-at-risk-scorer.html (runs locally in your browser; feedback welcome!)"
   }
 }

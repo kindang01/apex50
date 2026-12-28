@@ -13,7 +13,32 @@
       "pass through management fee pricing calculator"
     ]
   },
+  "channel_fit": {
+    "brand": "scope-guard",
+    "target_platforms": [
+      "LinkedIn",
+      "Gumroad Discover",
+      "Indie Hackers",
+      "Bluesky / X",
+      "Product Hunt"
+    ],
+    "exact_communities": [
+      "r/freelance",
+      "r/freelanceWriters",
+      "r/web_design",
+      "r/consulting",
+      "r/tax",
+      "Indie Hackers Freelance Group"
+    ],
+    "allowed_auto_apis": [
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "LinkedIn, Gumroad Discover, Indie Hackers",
+    "exact_communities": "r/freelance, r/freelanceWriters, r/web_design",
     "devto_title": "Subcontractor Markup vs. Margin & Bid Estimator — Free 2026 Guide & Workflow (ScopeGuard Studio)",
     "devto_tags": [
       "freelance",
@@ -22,11 +47,17 @@
       "pricing"
     ],
     "devto_markdown": "Confusing a 20% subcontractor markup with a 20% gross margin—while ignoring internal PM oversight hours—causes high-revenue bids to close at breakeven or a net loss.\n\nBuilt specifically for **Independent prime contractors, boutique agency founders, and technical consultants subcontracting white-label specialists on fixed bids**, **Subcontractor Markup vs. Margin & Bid Estimator** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Enter Subcontractor Quotes & Internal Hours** — Add external specialist bids, your internal PM/QA oversight hours, and overhead allocation percentage for the engagement.\n2. **Set True Net Margin Target (Not Arbitrary Markup)** — Use the exact margin-to-markup conversion formula so your final client bid preserves true gross profit after overhead and risk buffer.\n3. **Compare White-Label Bundle vs. Transparent Fee** — Preview side-by-side client quote breakdowns, margin dilution alerts, and safe max-subcontractor-overrun limits before sending your bid.\n\n## Real Example From Inside\n> Input: Subcontractor Base Quote ($), Internal PM/QA Oversight Hours, & Internal Loaded Hourly Cost ($) | Formula: Direct_Job_Cost = Sub_Quote + (PM_Hours * Internal_Cost_Hr).\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **ScopeGuard Studio**: [Subcontractor Markup vs. Margin & Bid Estimator](https://kindang01.github.io/apex50/scope-guard/subcontractor-markup-vs-margin-bid-estimator.html)\n",
+    "pinterest_pin": {
+      "title": "Subcontractor Markup vs. Margin & Bid Estimator — 2026 Free Guide & Calculator",
+      "description": "Confusing a 20% subcontractor markup with a 20% gross margin—while ignoring internal PM oversight hours—causes high-revenue bids to close at breakeven or a net loss. Built for Independent prime contractors, boutique agency founders, and technical consultants subcontracting white-label specialists on fixed bids. Try free at ScopeGuard Studio.",
+      "target_board": "ScopeGuard Studio — LinkedIn"
+    },
+    "linkedin_post": "Confusing a 20% subcontractor markup with a 20% gross margin—while ignoring internal PM oversight hours—causes high-revenue bids to close at breakeven or a net loss.\n\nBuilt a 2026 resource specifically for Independent prime contractors, boutique agency founders, and technical consultants subcontracting white-label specialists on fixed bids: Subcontractor Markup vs. Margin & Bid Estimator.\n\n3 steps inside:\n1. **Enter Subcontractor Quotes & Internal Hours** — Add external specialist bids, your internal PM/QA oversight hours, and overhead allocation percentage for the engagement.\n2. **Set True Net Margin Target (Not Arbitrary Markup)** — Use the exact margin-to-markup conversion formula so your final client bid preserves true gross profit after overhead and risk buffer.\n3. **Compare White-Label Bundle vs. Transparent Fee** — Preview side-by-side client quote breakdowns, margin dilution alerts, and safe max-subcontractor-overrun limits before sending your bid.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/scope-guard/subcontractor-markup-vs-margin-bid-estimator.html",
     "telegram_post": "✨ <b>Subcontractor Markup vs. Margin & Bid Estimator</b> (ScopeGuard Studio)\n\n🎯 <b>For:</b> Independent prime contractors, boutique agency founders, and technical consultants subcontracting white-label specialists on fixed bids\n💡 <b>Solves:</b> Confusing a 20% subcontractor markup with a 20% gross margin—while ignoring internal PM oversight hours—causes high-revenue bids to close at breakeven or a net loss.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/scope-guard/subcontractor-markup-vs-margin-bid-estimator.html\">Try the free browser calculator →</a>",
     "x_posts": [
       "Subcontractor Markup vs. Margin & Bid Estimator (ScopeGuard Studio) — built for Independent prime contractors, boutique agency founders, and technical cons. Zero signup: https://kindang01.github.io/apex50/scope-guard/subcontractor-markup-vs-margin-bid-estimator.html",
       "Stop guessing on Pass-through subcontractor markup, PM oversight burden, and blended team margin calculators for. Free 2026 workflow + templates live at ScopeGuard Studio: https://kindang01.github.io/apex50/scope-guard/subcontractor-markup-vs-margin-bid-estimator.html"
     ],
-    "reddit_post": "Title: Built a 2026 Subcontractor Markup vs. Margin & Bid Estimator for Independent prime contractors, boutique agency founders, and tech\n\nBody:\nConfusing a 20% subcontractor markup with a 20% gross margin—while ignoring internal PM oversight hours—causes high-revenue bids to close at breakeven or a net loss.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Enter Subcontractor Quotes & Internal Hours** — Add external specialist bids, your internal PM/QA oversight hours, and overhead allocation percentage for the engagement.\n2. **Set True Net Margin Target (Not Arbitrary Markup)** — Use the exact margin-to-markup conversion formula so your final client bid preserves true gross profit after overhead and risk buffer.\n3. **Compare White-Label Bundle vs. Transparent Fee** — Preview side-by-side client quote breakdowns, margin dilution alerts, and safe max-subcontractor-overrun limits before sending your bid.\n\nLink: https://kindang01.github.io/apex50/scope-guard/subcontractor-markup-vs-margin-bid-estimator.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/freelance, r/freelanceWriters, r/web_design\n\nTitle: Built a 2026 Subcontractor Markup vs. Margin & Bid Estimator for Independent prime contractors, boutique agency founders, and tech\n\nBody:\nConfusing a 20% subcontractor markup with a 20% gross margin—while ignoring internal PM oversight hours—causes high-revenue bids to close at breakeven or a net loss.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Enter Subcontractor Quotes & Internal Hours** — Add external specialist bids, your internal PM/QA oversight hours, and overhead allocation percentage for the engagement.\n2. **Set True Net Margin Target (Not Arbitrary Markup)** — Use the exact margin-to-markup conversion formula so your final client bid preserves true gross profit after overhead and risk buffer.\n3. **Compare White-Label Bundle vs. Transparent Fee** — Preview side-by-side client quote breakdowns, margin dilution alerts, and safe max-subcontractor-overrun limits before sending your bid.\n\nLink: https://kindang01.github.io/apex50/scope-guard/subcontractor-markup-vs-margin-bid-estimator.html (runs locally in your browser; feedback welcome!)"
   }
 }

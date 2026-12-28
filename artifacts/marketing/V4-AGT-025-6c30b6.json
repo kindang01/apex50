@@ -13,7 +13,30 @@
       "maker wholesale line sheet and case pack moq template 2026"
     ]
   },
+  "channel_fit": {
+    "brand": "maker-margin",
+    "target_platforms": [
+      "Pinterest",
+      "YouTube Tutorials",
+      "Facebook Candle/Soap Maker Groups",
+      "Gumroad Discover"
+    ],
+    "exact_communities": [
+      "r/candlemaking",
+      "r/soapmaking",
+      "CraftServer Forum",
+      "Pinterest DIY Candle Making"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "Pinterest, YouTube Tutorials, Facebook Candle/Soap Maker Groups",
+    "exact_communities": "r/candlemaking, r/soapmaking, CraftServer Forum",
     "devto_title": "Jewelry & Handmade Faire Wholesale Pricing Kit — Free 2026 Guide & Workflow (MakerMargin)",
     "devto_tags": [
       "ecommerce",
@@ -22,11 +45,17 @@
       "entrepreneurship"
     ],
     "devto_markdown": "Makers launching on Faire routinely underprice wholesale lines because they omit 5%-15% precious-metal casting loss, bench labor, Faire's 15% plus $10 opening order fee, and next-day vs 60-day payout deductions.\n\nBuilt specifically for **Independent sterling silver, gold-fill jewelry makers, candle studios, and artisan skincare founders transitioning from Etsy DTC into B2B boutique wholesale on Faire and Faire Direct**, **Jewelry & Handmade Faire Wholesale Pricing Kit** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Calculate True Precious-Metal & Batch COGS** — Use the modular Google Sheets and Excel pricing workbooks to compute purity-adjusted gold/silver weight with 5%-15% casting loss, or batch candle/soap COGS plus bench labor.\n2. **Build a Fee-Proof Wholesale & MSRP Ladder** — Price SKUs at a sustainable 2.2x-2.5x COGS wholesale floor and 2x retail MSRP while modeling Faire Marketplace (15% + $10), Reorders (15%), Faire Direct (0%), and payout speed fees (1.9%-3.5%).\n3. **Launch Line Sheets & Faire Direct Outreach** — Customize the boutique line sheet, case-pack MOQ table, and 12 cold-pitch and reorder email templates to steer stockists through your 0%-commission Faire Direct link.\n\n## Real Example From Inside\n> Deliverable 1 — Jewelry Spot-Metal & Casting Loss Workbook: Auto-computes purity-adjusted 925 silver, 14K (58.3%), and 18K (75%) gold gram costs with configurable 5%-15% fabrication waste, findings, gemstones, and bench labor.\n\n## Try It Directly (Zero Signup)\nPreview the full kit & sample templates on **MakerMargin**: [Jewelry & Handmade Faire Wholesale Pricing Kit](https://kindang01.github.io/apex50/maker-margin/jewelry-handmade-faire-wholesale-pricing-kit.html)\n",
+    "pinterest_pin": {
+      "title": "Jewelry & Handmade Faire Wholesale Pricing Kit — 2026 Free Guide & Calculator",
+      "description": "Makers launching on Faire routinely underprice wholesale lines because they omit 5%-15% precious-metal casting loss, bench labor, Faire's 15% plus $10 opening order fee, and next-day vs 60-day payout deductions. Built for Independent sterling silver, gold-fill jewelry makers, candle studios, and artisan skincare founders transitioning from Etsy DTC into B2B boutique wholesale on Faire and Faire Direct. Try free at MakerMargin.",
+      "target_board": "MakerMargin — Pinterest"
+    },
+    "linkedin_post": "Makers launching on Faire routinely underprice wholesale lines because they omit 5%-15% precious-metal casting loss, bench labor, Faire's 15% plus $10 opening order fee, and next-day vs 60-day payout deductions.\n\nBuilt a 2026 resource specifically for Independent sterling silver, gold-fill jewelry makers, candle studios, and artisan skincare founders transitioning from Etsy DTC into B2B boutique wholesale on Faire and Faire Direct: Jewelry & Handmade Faire Wholesale Pricing Kit.\n\n3 steps inside:\n1. **Calculate True Precious-Metal & Batch COGS** — Use the modular Google Sheets and Excel pricing workbooks to compute purity-adjusted gold/silver weight with 5%-15% casting loss, or batch candle/soap COGS plus bench labor.\n2. **Build a Fee-Proof Wholesale & MSRP Ladder** — Price SKUs at a sustainable 2.2x-2.5x COGS wholesale floor and 2x retail MSRP while modeling Faire Marketplace (15% + $10), Reorders (15%), Faire Direct (0%), and payout speed fees (1.9%-3.5%).\n3. **Launch Line Sheets & Faire Direct Outreach** — Customize the boutique line sheet, case-pack MOQ table, and 12 cold-pitch and reorder email templates to steer stockists through your 0%-commission Faire Direct link.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/maker-margin/jewelry-handmade-faire-wholesale-pricing-kit.html",
     "telegram_post": "✨ <b>Jewelry & Handmade Faire Wholesale Pricing Kit</b> (MakerMargin)\n\n🎯 <b>For:</b> Independent sterling silver, gold-fill jewelry makers, candle studios, and artisan skincare founders transitioning from Etsy DTC into B2B bo\n💡 <b>Solves:</b> Makers launching on Faire routinely underprice wholesale lines because they omit 5%-15% precious-metal casting loss, bench labor, Faire's 15% plus $10 opening order fee, and next-d\n\n🔗 <a href=\"https://kindang01.github.io/apex50/maker-margin/jewelry-handmade-faire-wholesale-pricing-kit.html\">Preview the full kit & sample templates →</a>",
     "x_posts": [
       "Jewelry & Handmade Faire Wholesale Pricing Kit (MakerMargin) — built for Independent sterling silver, gold-fill jewelry makers, candle studios, and . Zero signup: https://kindang01.github.io/apex50/maker-margin/jewelry-handmade-faire-wholesale-pricing-kit.html",
       "Stop guessing on Handmade jewelry, candle, and soap micro-brands launching boutique wholesale on Faire. Free 2026 workflow + templates live at MakerMargin: https://kindang01.github.io/apex50/maker-margin/jewelry-handmade-faire-wholesale-pricing-kit.html"
     ],
-    "reddit_post": "Title: Built a 2026 Jewelry & Handmade Faire Wholesale Pricing Kit for Independent sterling silver, gold-fill jewelry makers, candle stu\n\nBody:\nMakers launching on Faire routinely underprice wholesale lines because they omit 5%-15% precious-metal casting loss, bench labor, Faire's 15% plus $10 opening order fee, and next-day vs 60-day payout deductions.\n\nI put together a clean, zero-signup browser resource on MakerMargin covering:\n1. **Calculate True Precious-Metal & Batch COGS** — Use the modular Google Sheets and Excel pricing workbooks to compute purity-adjusted gold/silver weight with 5%-15% casting loss, or batch candle/soap COGS plus bench labor.\n2. **Build a Fee-Proof Wholesale & MSRP Ladder** — Price SKUs at a sustainable 2.2x-2.5x COGS wholesale floor and 2x retail MSRP while modeling Faire Marketplace (15% + $10), Reorders (15%), Faire Direct (0%), and payout speed fees (1.9%-3.5%).\n3. **Launch Line Sheets & Faire Direct Outreach** — Customize the boutique line sheet, case-pack MOQ table, and 12 cold-pitch and reorder email templates to steer stockists through your 0%-commission Faire Direct link.\n\nLink: https://kindang01.github.io/apex50/maker-margin/jewelry-handmade-faire-wholesale-pricing-kit.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/candlemaking, r/soapmaking, CraftServer Forum\n\nTitle: Built a 2026 Jewelry & Handmade Faire Wholesale Pricing Kit for Independent sterling silver, gold-fill jewelry makers, candle stu\n\nBody:\nMakers launching on Faire routinely underprice wholesale lines because they omit 5%-15% precious-metal casting loss, bench labor, Faire's 15% plus $10 opening order fee, and next-day vs 60-day payout deductions.\n\nI put together a clean, zero-signup browser resource on MakerMargin covering:\n1. **Calculate True Precious-Metal & Batch COGS** — Use the modular Google Sheets and Excel pricing workbooks to compute purity-adjusted gold/silver weight with 5%-15% casting loss, or batch candle/soap COGS plus bench labor.\n2. **Build a Fee-Proof Wholesale & MSRP Ladder** — Price SKUs at a sustainable 2.2x-2.5x COGS wholesale floor and 2x retail MSRP while modeling Faire Marketplace (15% + $10), Reorders (15%), Faire Direct (0%), and payout speed fees (1.9%-3.5%).\n3. **Launch Line Sheets & Faire Direct Outreach** — Customize the boutique line sheet, case-pack MOQ table, and 12 cold-pitch and reorder email templates to steer stockists through your 0%-commission Faire Direct link.\n\nLink: https://kindang01.github.io/apex50/maker-margin/jewelry-handmade-faire-wholesale-pricing-kit.html (runs locally in your browser; feedback welcome!)"
   }
 }

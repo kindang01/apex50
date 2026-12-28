@@ -13,7 +13,32 @@
       "how to collect unpaid B2B contractor invoice without burning bridges"
     ]
   },
+  "channel_fit": {
+    "brand": "scope-guard",
+    "target_platforms": [
+      "LinkedIn",
+      "Gumroad Discover",
+      "Indie Hackers",
+      "Bluesky / X",
+      "Product Hunt"
+    ],
+    "exact_communities": [
+      "r/freelance",
+      "r/freelanceWriters",
+      "r/web_design",
+      "r/consulting",
+      "r/tax",
+      "Indie Hackers Freelance Group"
+    ],
+    "allowed_auto_apis": [
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "LinkedIn, Gumroad Discover, Indie Hackers",
+    "exact_communities": "r/freelance, r/freelanceWriters, r/web_design",
     "devto_title": "Overdue Invoice Escalation & Late-Fee Recovery Kit — Free 2026 Guide & Workflow (ScopeGuard Studio)",
     "devto_tags": [
       "freelance",
@@ -22,11 +47,17 @@
       "pricing"
     ],
     "devto_markdown": "Polite ad-hoc reminder emails sit ignored in corporate accounts payable queues for 45+ days because freelancers lack structured work-pause triggers and enforceable late-fee follow-ups.\n\nBuilt specifically for **Independent B2B contractors, freelance designers, and solo technical consultants dealing with slow Net-30 and Net-60 corporate payers**, **Overdue Invoice Escalation & Late-Fee Recovery Kit** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Run the Pre-Invoice AP Clearance Check** — Confirm PO numbers, W-9 receipt, and the direct Accounts Payable contact before issuing Invoice #1 so bills never stall in intake.\n2. **Deploy the 4-Stage Escalation Cadence** — Send calibrated, relationship-safe messages at Day -3 (pre-due nudge), Day +1 (queue check), Day +7 (milestone pause), and Day +14 (late-fee applied).\n3. **Escalate Chronic Non-Payers Cleanly** — Use the Day +30 formal demand notice, IP-transfer hold reminder, and installment settlement agreement to recover cash without attorney retainers.\n\n## Real Example From Inside\n> Write a Day +7 overdue invoice escalation email to [CLIENT_CONTACT] (CC [AP_EMAIL]) for Invoice #[INV_NUM] ($[AMOUNT], due [DUE_DATE]) that remains professional while clearly stating active deliverables on [PROJECT_NAME] are paused until payment clears.\n\n## Try It Directly (Zero Signup)\nPreview the full kit & sample templates on **ScopeGuard Studio**: [Overdue Invoice Escalation & Late-Fee Recovery Kit](https://kindang01.github.io/apex50/scope-guard/overdue-invoice-escalation-late-fee-recovery-kit.html)\n",
+    "pinterest_pin": {
+      "title": "Overdue Invoice Escalation & Late-Fee Recovery Kit — 2026 Free Guide & Calculator",
+      "description": "Polite ad-hoc reminder emails sit ignored in corporate accounts payable queues for 45+ days because freelancers lack structured work-pause triggers and enforceable late-fee follow-ups. Built for Independent B2B contractors, freelance designers, and solo technical consultants dealing with slow Net-30 and Net-60 corporate payers. Try free at ScopeGuard Studio.",
+      "target_board": "ScopeGuard Studio — LinkedIn"
+    },
+    "linkedin_post": "Polite ad-hoc reminder emails sit ignored in corporate accounts payable queues for 45+ days because freelancers lack structured work-pause triggers and enforceable late-fee follow-ups.\n\nBuilt a 2026 resource specifically for Independent B2B contractors, freelance designers, and solo technical consultants dealing with slow Net-30 and Net-60 corporate payers: Overdue Invoice Escalation & Late-Fee Recovery Kit.\n\n3 steps inside:\n1. **Run the Pre-Invoice AP Clearance Check** — Confirm PO numbers, W-9 receipt, and the direct Accounts Payable contact before issuing Invoice #1 so bills never stall in intake.\n2. **Deploy the 4-Stage Escalation Cadence** — Send calibrated, relationship-safe messages at Day -3 (pre-due nudge), Day +1 (queue check), Day +7 (milestone pause), and Day +14 (late-fee applied).\n3. **Escalate Chronic Non-Payers Cleanly** — Use the Day +30 formal demand notice, IP-transfer hold reminder, and installment settlement agreement to recover cash without attorney retainers.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/scope-guard/overdue-invoice-escalation-late-fee-recovery-kit.html",
     "telegram_post": "✨ <b>Overdue Invoice Escalation & Late-Fee Recovery Kit</b> (ScopeGuard Studio)\n\n🎯 <b>For:</b> Independent B2B contractors, freelance designers, and solo technical consultants dealing with slow Net-30 and Net-60 corporate payers\n💡 <b>Solves:</b> Polite ad-hoc reminder emails sit ignored in corporate accounts payable queues for 45+ days because freelancers lack structured work-pause triggers and enforceable late-fee follow-\n\n🔗 <a href=\"https://kindang01.github.io/apex50/scope-guard/overdue-invoice-escalation-late-fee-recovery-kit.html\">Preview the full kit & sample templates →</a>",
     "x_posts": [
       "Overdue Invoice Escalation & Late-Fee Recovery Kit (ScopeGuard Studio) — built for Independent B2B contractors, freelance designers, and solo technical consul. Zero signup: https://kindang01.github.io/apex50/scope-guard/overdue-invoice-escalation-late-fee-recovery-kit.html",
       "Stop guessing on Accounts-payable verification checklists, 4-stage overdue invoice email sequences, and work-pau. Free 2026 workflow + templates live at ScopeGuard Studio: https://kindang01.github.io/apex50/scope-guard/overdue-invoice-escalation-late-fee-recovery-kit.html"
     ],
-    "reddit_post": "Title: Built a 2026 Overdue Invoice Escalation & Late-Fee Recovery Kit for Independent B2B contractors, freelance designers, and solo techni\n\nBody:\nPolite ad-hoc reminder emails sit ignored in corporate accounts payable queues for 45+ days because freelancers lack structured work-pause triggers and enforceable late-fee follow-ups.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Run the Pre-Invoice AP Clearance Check** — Confirm PO numbers, W-9 receipt, and the direct Accounts Payable contact before issuing Invoice #1 so bills never stall in intake.\n2. **Deploy the 4-Stage Escalation Cadence** — Send calibrated, relationship-safe messages at Day -3 (pre-due nudge), Day +1 (queue check), Day +7 (milestone pause), and Day +14 (late-fee applied).\n3. **Escalate Chronic Non-Payers Cleanly** — Use the Day +30 formal demand notice, IP-transfer hold reminder, and installment settlement agreement to recover cash without attorney retainers.\n\nLink: https://kindang01.github.io/apex50/scope-guard/overdue-invoice-escalation-late-fee-recovery-kit.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/freelance, r/freelanceWriters, r/web_design\n\nTitle: Built a 2026 Overdue Invoice Escalation & Late-Fee Recovery Kit for Independent B2B contractors, freelance designers, and solo techni\n\nBody:\nPolite ad-hoc reminder emails sit ignored in corporate accounts payable queues for 45+ days because freelancers lack structured work-pause triggers and enforceable late-fee follow-ups.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Run the Pre-Invoice AP Clearance Check** — Confirm PO numbers, W-9 receipt, and the direct Accounts Payable contact before issuing Invoice #1 so bills never stall in intake.\n2. **Deploy the 4-Stage Escalation Cadence** — Send calibrated, relationship-safe messages at Day -3 (pre-due nudge), Day +1 (queue check), Day +7 (milestone pause), and Day +14 (late-fee applied).\n3. **Escalate Chronic Non-Payers Cleanly** — Use the Day +30 formal demand notice, IP-transfer hold reminder, and installment settlement agreement to recover cash without attorney retainers.\n\nLink: https://kindang01.github.io/apex50/scope-guard/overdue-invoice-escalation-late-fee-recovery-kit.html (runs locally in your browser; feedback welcome!)"
   }
 }

@@ -13,7 +13,32 @@
       "fixed price contract cancellation fee generator"
     ]
   },
+  "channel_fit": {
+    "brand": "scope-guard",
+    "target_platforms": [
+      "LinkedIn",
+      "Gumroad Discover",
+      "Indie Hackers",
+      "Bluesky / X",
+      "Product Hunt"
+    ],
+    "exact_communities": [
+      "r/freelance",
+      "r/freelanceWriters",
+      "r/web_design",
+      "r/consulting",
+      "r/tax",
+      "Indie Hackers Freelance Group"
+    ],
+    "allowed_auto_apis": [
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "LinkedIn, Gumroad Discover, Indie Hackers",
+    "exact_communities": "r/freelance, r/freelanceWriters, r/web_design",
     "devto_title": "Freelance Kill Fee, Pause & Rush Surcharge Calculator — Free 2026 Guide & Workflow (ScopeGuard Studio)",
     "devto_tags": [
       "freelance",
@@ -22,11 +47,17 @@
       "pricing"
     ],
     "devto_markdown": "Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.\n\nBuilt specifically for **Independent web developers, brand designers, and B2B copywriters quoting $2,500 to $25,000 fixed-price projects**, **Freelance Kill Fee, Pause & Rush Surcharge Calculator** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Enter Project Fee & Completion Stage** — Input your total fixed contract value, deposit collected, current completion milestone, and standard turnaround days.\n2. **Select Disruption Scenario** — Toggle between mid-project cancellation (kill fee), 14+ day client stall (pause/restart fee), or compressed deadline (rush surcharge).\n3. **Export Numbers & Ready-to-Paste Clause** — Get exact dollar payouts, displaced-capacity math, and a matching contract clause or client email notice in one click.\n\n## Real Example From Inside\n> Input: Total Fixed Project Value ($) & Percent Completed (%) | Formula: Kill_Fee = (Project_Value * Completed_Pct) + (Remaining_Balance * Phase_Multiplier), where Phase_Multiplier defaults to 0.25 at kickoff, 0.40 at draft, and 0.50 at revision stage.\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **ScopeGuard Studio**: [Freelance Kill Fee, Pause & Rush Surcharge Calculator](https://kindang01.github.io/apex50/scope-guard/freelance-kill-fee-pause-rush-surcharge-calculator.html)\n",
+    "pinterest_pin": {
+      "title": "Freelance Kill Fee, Pause & Rush Surcharge Calculator — 2026 Free Guide & Calculator",
+      "description": "Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost. Built for Independent web developers, brand designers, and B2B copywriters quoting $2,500 to $25,000 fixed-price projects. Try free at ScopeGuard Studio.",
+      "target_board": "ScopeGuard Studio — LinkedIn"
+    },
+    "linkedin_post": "Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.\n\nBuilt a 2026 resource specifically for Independent web developers, brand designers, and B2B copywriters quoting $2,500 to $25,000 fixed-price projects: Freelance Kill Fee, Pause & Rush Surcharge Calculator.\n\n3 steps inside:\n1. **Enter Project Fee & Completion Stage** — Input your total fixed contract value, deposit collected, current completion milestone, and standard turnaround days.\n2. **Select Disruption Scenario** — Toggle between mid-project cancellation (kill fee), 14+ day client stall (pause/restart fee), or compressed deadline (rush surcharge).\n3. **Export Numbers & Ready-to-Paste Clause** — Get exact dollar payouts, displaced-capacity math, and a matching contract clause or client email notice in one click.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/scope-guard/freelance-kill-fee-pause-rush-surcharge-calculator.html",
     "telegram_post": "✨ <b>Freelance Kill Fee, Pause & Rush Surcharge Calculator</b> (ScopeGuard Studio)\n\n🎯 <b>For:</b> Independent web developers, brand designers, and B2B copywriters quoting $2,500 to $25,000 fixed-price projects\n💡 <b>Solves:</b> Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/scope-guard/freelance-kill-fee-pause-rush-surcharge-calculator.html\">Try the free browser calculator →</a>",
     "x_posts": [
       "Freelance Kill Fee, Pause & Rush Surcharge Calculator (ScopeGuard Studio) — built for Independent web developers, brand designers, and B2B copywriters quoting $2. Zero signup: https://kindang01.github.io/apex50/scope-guard/freelance-kill-fee-pause-rush-surcharge-calculator.html",
       "Stop guessing on Contract cancellation, client stalling, and expedited deadline fee calculators for fixed-scope . Free 2026 workflow + templates live at ScopeGuard Studio: https://kindang01.github.io/apex50/scope-guard/freelance-kill-fee-pause-rush-surcharge-calculator.html"
     ],
-    "reddit_post": "Title: Built a 2026 Freelance Kill Fee, Pause & Rush Surcharge Calculator for Independent web developers, brand designers, and B2B copywriters \n\nBody:\nClients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Enter Project Fee & Completion Stage** — Input your total fixed contract value, deposit collected, current completion milestone, and standard turnaround days.\n2. **Select Disruption Scenario** — Toggle between mid-project cancellation (kill fee), 14+ day client stall (pause/restart fee), or compressed deadline (rush surcharge).\n3. **Export Numbers & Ready-to-Paste Clause** — Get exact dollar payouts, displaced-capacity math, and a matching contract clause or client email notice in one click.\n\nLink: https://kindang01.github.io/apex50/scope-guard/freelance-kill-fee-pause-rush-surcharge-calculator.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/freelance, r/freelanceWriters, r/web_design\n\nTitle: Built a 2026 Freelance Kill Fee, Pause & Rush Surcharge Calculator for Independent web developers, brand designers, and B2B copywriters \n\nBody:\nClients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Enter Project Fee & Completion Stage** — Input your total fixed contract value, deposit collected, current completion milestone, and standard turnaround days.\n2. **Select Disruption Scenario** — Toggle between mid-project cancellation (kill fee), 14+ day client stall (pause/restart fee), or compressed deadline (rush surcharge).\n3. **Export Numbers & Ready-to-Paste Clause** — Get exact dollar payouts, displaced-capacity math, and a matching contract clause or client email notice in one click.\n\nLink: https://kindang01.github.io/apex50/scope-guard/freelance-kill-fee-pause-rush-surcharge-calculator.html (runs locally in your browser; feedback welcome!)"
   }
 }

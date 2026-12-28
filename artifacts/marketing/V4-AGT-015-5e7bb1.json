@@ -13,7 +13,31 @@
       "plumbing electrical break even billable hour calculator"
     ]
   },
+  "channel_fit": {
+    "brand": "ops-foundry",
+    "target_platforms": [
+      "Facebook HVAC/Trade Owner Groups",
+      "LinkedIn Home Services",
+      "ServiceTitan/Jobber Forums",
+      "YouTube Trades"
+    ],
+    "exact_communities": [
+      "r/HVAC",
+      "r/Plumbing",
+      "r/electricians",
+      "r/sweatystartup",
+      "r/smallbusiness"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "Facebook HVAC/Trade Owner Groups, LinkedIn Home Services, ServiceTitan/Jobber Forums",
+    "exact_communities": "r/HVAC, r/Plumbing, r/electricians",
     "devto_title": "Field Tech Burdened Labor & Utilization Calculator — Free 2026 Guide & Workflow (OpsFoundry)",
     "devto_tags": [
       "operations",
@@ -22,11 +46,17 @@
       "productivity"
     ],
     "devto_markdown": "Pricing service calls off base hourly wages instead of fully burdened cost per productive billable hour quietly hides $300+ per day in windshield time, payroll burden, and callback margin leaks.\n\nBuilt specifically for **HVAC, plumbing, electrical, and home-service operations managers setting flat-rate pricebooks and technician daily revenue targets**, **Field Tech Burdened Labor & Utilization Calculator** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Calculate Loaded Tech Wage & Productive Hours** — Input base hourly wage, payroll tax/workers-comp/benefits burden, and real weekly billable hours after drive time, PTO, and meetings.\n2. **Add Shop Overhead & Callback Cost Bleed** — Allocate monthly truck, dispatch, software, and rent overhead across total billable hours and quantify your true per-callback truck roll loss.\n3. **Output Flat-Rate Pricebook Floor & RPTD Target** — Instantly see your break-even hourly rate, 45%-55% gross margin flat-rate task quote, and required Revenue Per Tech Per Day (RPTD).\n\n## Real Example From Inside\n> Input: Base Hourly Wage ($), Labor Burden (%) [FICA/Workers Comp/Benefits], & Annual Paid vs. Billable Hours | Formula: Loaded_Wage = Base_Wage * (1 + Burden_Pct / 100); Utilization_Rate = Billable_Hours / Paid_Hours; Effective_Labor_Cost = Loaded_Wage / Utilization_Rate.\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **OpsFoundry**: [Field Tech Burdened Labor & Utilization Calculator](https://kindang01.github.io/apex50/ops-foundry/field-tech-burdened-labor-utilization-calculator.html)\n",
+    "pinterest_pin": {
+      "title": "Field Tech Burdened Labor & Utilization Calculator — 2026 Free Guide & Calculator",
+      "description": "Pricing service calls off base hourly wages instead of fully burdened cost per productive billable hour quietly hides $300+ per day in windshield time, payroll burden, and callback margin leaks. Built for HVAC, plumbing, electrical, and home-service operations managers setting flat-rate pricebooks and technician daily revenue targets. Try free at OpsFoundry.",
+      "target_board": "OpsFoundry — Facebook HVAC/Trade Owner Groups"
+    },
+    "linkedin_post": "Pricing service calls off base hourly wages instead of fully burdened cost per productive billable hour quietly hides $300+ per day in windshield time, payroll burden, and callback margin leaks.\n\nBuilt a 2026 resource specifically for HVAC, plumbing, electrical, and home-service operations managers setting flat-rate pricebooks and technician daily revenue targets: Field Tech Burdened Labor & Utilization Calculator.\n\n3 steps inside:\n1. **Calculate Loaded Tech Wage & Productive Hours** — Input base hourly wage, payroll tax/workers-comp/benefits burden, and real weekly billable hours after drive time, PTO, and meetings.\n2. **Add Shop Overhead & Callback Cost Bleed** — Allocate monthly truck, dispatch, software, and rent overhead across total billable hours and quantify your true per-callback truck roll loss.\n3. **Output Flat-Rate Pricebook Floor & RPTD Target** — Instantly see your break-even hourly rate, 45%-55% gross margin flat-rate task quote, and required Revenue Per Tech Per Day (RPTD).\n\nTry it free (zero signup): https://kindang01.github.io/apex50/ops-foundry/field-tech-burdened-labor-utilization-calculator.html",
     "telegram_post": "✨ <b>Field Tech Burdened Labor & Utilization Calculator</b> (OpsFoundry)\n\n🎯 <b>For:</b> HVAC, plumbing, electrical, and home-service operations managers setting flat-rate pricebooks and technician daily revenue targets\n💡 <b>Solves:</b> Pricing service calls off base hourly wages instead of fully burdened cost per productive billable hour quietly hides $300+ per day in windshield time, payroll burden, and callback\n\n🔗 <a href=\"https://kindang01.github.io/apex50/ops-foundry/field-tech-burdened-labor-utilization-calculator.html\">Try the free browser calculator →</a>",
     "x_posts": [
       "Field Tech Burdened Labor & Utilization Calculator (OpsFoundry) — built for HVAC, plumbing, electrical, and home-service operations managers setting fl. Zero signup: https://kindang01.github.io/apex50/ops-foundry/field-tech-burdened-labor-utilization-calculator.html",
       "Stop guessing on Fully burdened technician hourly cost, productive billable utilization, callback bleed, and fla. Free 2026 workflow + templates live at OpsFoundry: https://kindang01.github.io/apex50/ops-foundry/field-tech-burdened-labor-utilization-calculator.html"
     ],
-    "reddit_post": "Title: Built a 2026 Field Tech Burdened Labor & Utilization Calculator for HVAC, plumbing, electrical, and home-service operations managers \n\nBody:\nPricing service calls off base hourly wages instead of fully burdened cost per productive billable hour quietly hides $300+ per day in windshield time, payroll burden, and callback margin leaks.\n\nI put together a clean, zero-signup browser resource on OpsFoundry covering:\n1. **Calculate Loaded Tech Wage & Productive Hours** — Input base hourly wage, payroll tax/workers-comp/benefits burden, and real weekly billable hours after drive time, PTO, and meetings.\n2. **Add Shop Overhead & Callback Cost Bleed** — Allocate monthly truck, dispatch, software, and rent overhead across total billable hours and quantify your true per-callback truck roll loss.\n3. **Output Flat-Rate Pricebook Floor & RPTD Target** — Instantly see your break-even hourly rate, 45%-55% gross margin flat-rate task quote, and required Revenue Per Tech Per Day (RPTD).\n\nLink: https://kindang01.github.io/apex50/ops-foundry/field-tech-burdened-labor-utilization-calculator.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/HVAC, r/Plumbing, r/electricians\n\nTitle: Built a 2026 Field Tech Burdened Labor & Utilization Calculator for HVAC, plumbing, electrical, and home-service operations managers \n\nBody:\nPricing service calls off base hourly wages instead of fully burdened cost per productive billable hour quietly hides $300+ per day in windshield time, payroll burden, and callback margin leaks.\n\nI put together a clean, zero-signup browser resource on OpsFoundry covering:\n1. **Calculate Loaded Tech Wage & Productive Hours** — Input base hourly wage, payroll tax/workers-comp/benefits burden, and real weekly billable hours after drive time, PTO, and meetings.\n2. **Add Shop Overhead & Callback Cost Bleed** — Allocate monthly truck, dispatch, software, and rent overhead across total billable hours and quantify your true per-callback truck roll loss.\n3. **Output Flat-Rate Pricebook Floor & RPTD Target** — Instantly see your break-even hourly rate, 45%-55% gross margin flat-rate task quote, and required Revenue Per Tech Per Day (RPTD).\n\nLink: https://kindang01.github.io/apex50/ops-foundry/field-tech-burdened-labor-utilization-calculator.html (runs locally in your browser; feedback welcome!)"
   }
 }

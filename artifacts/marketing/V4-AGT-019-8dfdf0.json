@@ -13,7 +13,34 @@
       "90 day strategic roadmap QBR decision log kit"
     ]
   },
+  "channel_fit": {
+    "brand": "ops-foundry",
+    "target_platforms": [
+      "LinkedIn",
+      "Notion Marketplace",
+      "Gumroad Discover",
+      "Facebook Trade/Agency Groups",
+      "Pinterest Business"
+    ],
+    "exact_communities": [
+      "r/agency",
+      "r/smallbusiness",
+      "r/sweatystartup",
+      "r/HVAC",
+      "r/Plumbing",
+      "r/Entrepreneur",
+      "ServiceTitan & Jobber Owner Groups"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "LinkedIn, Notion Marketplace, Gumroad Discover",
+    "exact_communities": "r/agency, r/smallbusiness, r/sweatystartup",
     "devto_title": "Fractional COO Quarterly Business Review (QBR) Kit — Free 2026 Guide & Workflow (OpsFoundry)",
     "devto_tags": [
       "operations",
@@ -22,11 +49,17 @@
       "productivity"
     ],
     "devto_markdown": "Status-recap QBRs packed with vanity metrics bore C-suite sponsors and fail to anchor delivered ROI, turning renewal meetings into discount negotiations instead of expansion commitments.\n\nBuilt specifically for **Fractional COOs, boutique consulting partners, and senior agency account directors leading quarterly executive renewal meetings**, **Fractional COO Quarterly Business Review (QBR) Kit** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Build the 6-Slide Executive Narrative** — Replace 30-slide task dumps with a crisp 45-minute flow: 3-Sentence Story, RAG Outcome Scorecard, ROI Value Delivered, Blockers, 90-Day Roadmap, and Decisions.\n2. **Surface Friction & Variance Transparently** — Use the RAG Variance Table to explain missed targets alongside concrete mitigation owners—building executive credibility before asking for budget.\n3. **Close With Named Decisions & Expansion Scope** — End every QBR on Slide 6 by locking next-quarter priorities, client accountability dates, and approved Phase 2 upsells in writing.\n\n## Real Example From Inside\n> Turn these quarterly metrics '[PASTE_KPIS]' for [CLIENT_NAME] into a Slide 1 Executive Summary (The 3-Sentence Story: RAG Status, Biggest Revenue/Ops Win, Single Primary 90-Day Focus) written for a busy CEO/COO.\n\n## Try It Directly (Zero Signup)\nPreview the full kit & sample templates on **OpsFoundry**: [Fractional COO Quarterly Business Review (QBR) Kit](https://kindang01.github.io/apex50/ops-foundry/fractional-coo-quarterly-business-review-qbr-kit.html)\n",
+    "pinterest_pin": {
+      "title": "Fractional COO Quarterly Business Review (QBR) Kit — 2026 Free Guide & Calculator",
+      "description": "Status-recap QBRs packed with vanity metrics bore C-suite sponsors and fail to anchor delivered ROI, turning renewal meetings into discount negotiations instead of expansion commitments. Built for Fractional COOs, boutique consulting partners, and senior agency account directors leading quarterly executive renewal meetings. Try free at OpsFoundry.",
+      "target_board": "OpsFoundry — LinkedIn"
+    },
+    "linkedin_post": "Status-recap QBRs packed with vanity metrics bore C-suite sponsors and fail to anchor delivered ROI, turning renewal meetings into discount negotiations instead of expansion commitments.\n\nBuilt a 2026 resource specifically for Fractional COOs, boutique consulting partners, and senior agency account directors leading quarterly executive renewal meetings: Fractional COO Quarterly Business Review (QBR) Kit.\n\n3 steps inside:\n1. **Build the 6-Slide Executive Narrative** — Replace 30-slide task dumps with a crisp 45-minute flow: 3-Sentence Story, RAG Outcome Scorecard, ROI Value Delivered, Blockers, 90-Day Roadmap, and Decisions.\n2. **Surface Friction & Variance Transparently** — Use the RAG Variance Table to explain missed targets alongside concrete mitigation owners—building executive credibility before asking for budget.\n3. **Close With Named Decisions & Expansion Scope** — End every QBR on Slide 6 by locking next-quarter priorities, client accountability dates, and approved Phase 2 upsells in writing.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/ops-foundry/fractional-coo-quarterly-business-review-qbr-kit.html",
     "telegram_post": "✨ <b>Fractional COO Quarterly Business Review (QBR) Kit</b> (OpsFoundry)\n\n🎯 <b>For:</b> Fractional COOs, boutique consulting partners, and senior agency account directors leading quarterly executive renewal meetings\n💡 <b>Solves:</b> Status-recap QBRs packed with vanity metrics bore C-suite sponsors and fail to anchor delivered ROI, turning renewal meetings into discount negotiations instead of expansion commit\n\n🔗 <a href=\"https://kindang01.github.io/apex50/ops-foundry/fractional-coo-quarterly-business-review-qbr-kit.html\">Preview the full kit & sample templates →</a>",
     "x_posts": [
       "Fractional COO Quarterly Business Review (QBR) Kit (OpsFoundry) — built for Fractional COOs, boutique consulting partners, and senior agency account di. Zero signup: https://kindang01.github.io/apex50/ops-foundry/fractional-coo-quarterly-business-review-qbr-kit.html",
       "Stop guessing on Executive QBR presentation blueprints, RAG KPI variance scorecards, and renewal decision logs f. Free 2026 workflow + templates live at OpsFoundry: https://kindang01.github.io/apex50/ops-foundry/fractional-coo-quarterly-business-review-qbr-kit.html"
     ],
-    "reddit_post": "Title: Built a 2026 Fractional COO Quarterly Business Review (QBR) Kit for Fractional COOs, boutique consulting partners, and senior agency \n\nBody:\nStatus-recap QBRs packed with vanity metrics bore C-suite sponsors and fail to anchor delivered ROI, turning renewal meetings into discount negotiations instead of expansion commitments.\n\nI put together a clean, zero-signup browser resource on OpsFoundry covering:\n1. **Build the 6-Slide Executive Narrative** — Replace 30-slide task dumps with a crisp 45-minute flow: 3-Sentence Story, RAG Outcome Scorecard, ROI Value Delivered, Blockers, 90-Day Roadmap, and Decisions.\n2. **Surface Friction & Variance Transparently** — Use the RAG Variance Table to explain missed targets alongside concrete mitigation owners—building executive credibility before asking for budget.\n3. **Close With Named Decisions & Expansion Scope** — End every QBR on Slide 6 by locking next-quarter priorities, client accountability dates, and approved Phase 2 upsells in writing.\n\nLink: https://kindang01.github.io/apex50/ops-foundry/fractional-coo-quarterly-business-review-qbr-kit.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/agency, r/smallbusiness, r/sweatystartup\n\nTitle: Built a 2026 Fractional COO Quarterly Business Review (QBR) Kit for Fractional COOs, boutique consulting partners, and senior agency \n\nBody:\nStatus-recap QBRs packed with vanity metrics bore C-suite sponsors and fail to anchor delivered ROI, turning renewal meetings into discount negotiations instead of expansion commitments.\n\nI put together a clean, zero-signup browser resource on OpsFoundry covering:\n1. **Build the 6-Slide Executive Narrative** — Replace 30-slide task dumps with a crisp 45-minute flow: 3-Sentence Story, RAG Outcome Scorecard, ROI Value Delivered, Blockers, 90-Day Roadmap, and Decisions.\n2. **Surface Friction & Variance Transparently** — Use the RAG Variance Table to explain missed targets alongside concrete mitigation owners—building executive credibility before asking for budget.\n3. **Close With Named Decisions & Expansion Scope** — End every QBR on Slide 6 by locking next-quarter priorities, client accountability dates, and approved Phase 2 upsells in writing.\n\nLink: https://kindang01.github.io/apex50/ops-foundry/fractional-coo-quarterly-business-review-qbr-kit.html (runs locally in your browser; feedback welcome!)"
   }
 }

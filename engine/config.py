@@ -77,11 +77,11 @@ class SystemConfig:
     # Selection & Evolution Rules
     # Modes: NATURAL_SELECTION_V3 | PHASE0_HARSH_TRAFFIC_SALES | HARSH_50_TOP_20 | BELOW_MEAN | FIXED_THRESHOLD
     selection_mode: str = "NATURAL_SELECTION_V3"
-    cull_ratio: float = 0.50          # Kill bottom 50% (25 agents) every week even if profitable
-    elite_clone_ratio: float = 0.20   # Clone from top 20% (10 elite agents) to replace culled agents
+    cull_ratio: float = 0.60          # Zero-Mercy: SHUTDOWN bottom 60% every week!
+    elite_clone_ratio: float = 0.20   # Top 20% earners seize ALL replacement + growth slots!
     min_weekly_target_usd: float = 0.0
     min_weekly_traffic_target: int = 0
-    mutation_sigma: float = 0.12
+    mutation_sigma: float = 0.16
     archetype_mutation_prob: float = 0.05
 
     # Treasury Split Rules (70% Reinvest / 30% Owner)
@@ -89,8 +89,8 @@ class SystemConfig:
     owner_payout_ratio: float = 0.30
 
     # Phase-0 Fitness Formula Weights (Traffic + Orders + Real USD dominate!)
-    real_revenue_weight: float = 10.0
-    order_weight: float = 25.0
+    real_revenue_weight: float = 50.0
+    order_weight: float = 40.0
     traffic_weight: float = 0.35
     outbound_click_weight: float = 1.50
     paper_tiebreak_weight: float = 0.05  # Used ONLY as gentle cold-start tie-breaker before traffic arrives

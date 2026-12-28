@@ -13,7 +13,34 @@
       "30 60 90 day agency kickoff meeting agenda kit"
     ]
   },
+  "channel_fit": {
+    "brand": "ops-foundry",
+    "target_platforms": [
+      "LinkedIn",
+      "Notion Marketplace",
+      "Gumroad Discover",
+      "Facebook Trade/Agency Groups",
+      "Pinterest Business"
+    ],
+    "exact_communities": [
+      "r/agency",
+      "r/smallbusiness",
+      "r/sweatystartup",
+      "r/HVAC",
+      "r/Plumbing",
+      "r/Entrepreneur",
+      "ServiceTitan & Jobber Owner Groups"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "LinkedIn, Notion Marketplace, Gumroad Discover",
+    "exact_communities": "r/agency, r/smallbusiness, r/sweatystartup",
     "devto_title": "Hard-Stop Client Onboarding System for Small Agencies — Free 2026 Guide & Workflow (OpsFoundry)",
     "devto_tags": [
       "operations",
@@ -22,11 +49,17 @@
       "productivity"
     ],
     "devto_markdown": "Agency teams burn unbilled weeks chasing scattered client logins and brand assets while inheriting overpromised timelines from chaotic sales-to-delivery handoffs.\n\nBuilt specifically for **Founders and account managers of 2 to 15 person digital marketing, web design, and creative service agencies**, **Hard-Stop Client Onboarding System for Small Agencies** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Gate Kickoff Behind Legal, Deposit & Access** — Enforce the Phase 1-2 hard-stop gate so production hours are never scheduled until the deposit clears and 100% of credentials are verified.\n2. **Run the Internal Sales-to-Delivery Handoff** — Use the structured 1-page handoff brief to expose custom promises, red flags, and SOW boundaries before the delivery team meets the client.\n3. **Align 30/60/90-Day Wins & Communication Rules** — Lead a tight 45-minute kickoff call with written first-value milestones, Slack response SLAs, and ClickUp/Asana task templates.\n\n## Real Example From Inside\n> Create a 4-Phase Hard-Stop Client Onboarding Checklist for a [AGENCY_TYPE] onboarding a [$RETAINER]/mo client, ensuring the delivery clock does not start until SOW, deposit, and all [LIST_PLATFORMS] credentials are verified.\n\n## Try It Directly (Zero Signup)\nPreview the full kit & sample templates on **OpsFoundry**: [Hard-Stop Client Onboarding System for Small Agencies](https://kindang01.github.io/apex50/ops-foundry/hard-stop-client-onboarding-system-for-small-agencies.html)\n",
+    "pinterest_pin": {
+      "title": "Hard-Stop Client Onboarding System for Small Agencies — 2026 Free Guide & Calculator",
+      "description": "Agency teams burn unbilled weeks chasing scattered client logins and brand assets while inheriting overpromised timelines from chaotic sales-to-delivery handoffs. Built for Founders and account managers of 2 to 15 person digital marketing, web design, and creative service agencies. Try free at OpsFoundry.",
+      "target_board": "OpsFoundry — LinkedIn"
+    },
+    "linkedin_post": "Agency teams burn unbilled weeks chasing scattered client logins and brand assets while inheriting overpromised timelines from chaotic sales-to-delivery handoffs.\n\nBuilt a 2026 resource specifically for Founders and account managers of 2 to 15 person digital marketing, web design, and creative service agencies: Hard-Stop Client Onboarding System for Small Agencies.\n\n3 steps inside:\n1. **Gate Kickoff Behind Legal, Deposit & Access** — Enforce the Phase 1-2 hard-stop gate so production hours are never scheduled until the deposit clears and 100% of credentials are verified.\n2. **Run the Internal Sales-to-Delivery Handoff** — Use the structured 1-page handoff brief to expose custom promises, red flags, and SOW boundaries before the delivery team meets the client.\n3. **Align 30/60/90-Day Wins & Communication Rules** — Lead a tight 45-minute kickoff call with written first-value milestones, Slack response SLAs, and ClickUp/Asana task templates.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/ops-foundry/hard-stop-client-onboarding-system-for-small-agencies.html",
     "telegram_post": "✨ <b>Hard-Stop Client Onboarding System for Small Agencies</b> (OpsFoundry)\n\n🎯 <b>For:</b> Founders and account managers of 2 to 15 person digital marketing, web design, and creative service agencies\n💡 <b>Solves:</b> Agency teams burn unbilled weeks chasing scattered client logins and brand assets while inheriting overpromised timelines from chaotic sales-to-delivery handoffs.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/ops-foundry/hard-stop-client-onboarding-system-for-small-agencies.html\">Preview the full kit & sample templates →</a>",
     "x_posts": [
       "Hard-Stop Client Onboarding System for Small Agencies (OpsFoundry) — built for Founders and account managers of 2 to 15 person digital marketing, web desi. Zero signup: https://kindang01.github.io/apex50/ops-foundry/hard-stop-client-onboarding-system-for-small-agencies.html",
       "Stop guessing on Sales-to-delivery handoff briefs, centralized asset-intake gates, and Day 1-7 onboarding SOPs f. Free 2026 workflow + templates live at OpsFoundry: https://kindang01.github.io/apex50/ops-foundry/hard-stop-client-onboarding-system-for-small-agencies.html"
     ],
-    "reddit_post": "Title: Built a 2026 Hard-Stop Client Onboarding System for Small Agencies for Founders and account managers of 2 to 15 person digital marketing\n\nBody:\nAgency teams burn unbilled weeks chasing scattered client logins and brand assets while inheriting overpromised timelines from chaotic sales-to-delivery handoffs.\n\nI put together a clean, zero-signup browser resource on OpsFoundry covering:\n1. **Gate Kickoff Behind Legal, Deposit & Access** — Enforce the Phase 1-2 hard-stop gate so production hours are never scheduled until the deposit clears and 100% of credentials are verified.\n2. **Run the Internal Sales-to-Delivery Handoff** — Use the structured 1-page handoff brief to expose custom promises, red flags, and SOW boundaries before the delivery team meets the client.\n3. **Align 30/60/90-Day Wins & Communication Rules** — Lead a tight 45-minute kickoff call with written first-value milestones, Slack response SLAs, and ClickUp/Asana task templates.\n\nLink: https://kindang01.github.io/apex50/ops-foundry/hard-stop-client-onboarding-system-for-small-agencies.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/agency, r/smallbusiness, r/sweatystartup\n\nTitle: Built a 2026 Hard-Stop Client Onboarding System for Small Agencies for Founders and account managers of 2 to 15 person digital marketing\n\nBody:\nAgency teams burn unbilled weeks chasing scattered client logins and brand assets while inheriting overpromised timelines from chaotic sales-to-delivery handoffs.\n\nI put together a clean, zero-signup browser resource on OpsFoundry covering:\n1. **Gate Kickoff Behind Legal, Deposit & Access** — Enforce the Phase 1-2 hard-stop gate so production hours are never scheduled until the deposit clears and 100% of credentials are verified.\n2. **Run the Internal Sales-to-Delivery Handoff** — Use the structured 1-page handoff brief to expose custom promises, red flags, and SOW boundaries before the delivery team meets the client.\n3. **Align 30/60/90-Day Wins & Communication Rules** — Lead a tight 45-minute kickoff call with written first-value milestones, Slack response SLAs, and ClickUp/Asana task templates.\n\nLink: https://kindang01.github.io/apex50/ops-foundry/hard-stop-client-onboarding-system-for-small-agencies.html (runs locally in your browser; feedback welcome!)"
   }
 }

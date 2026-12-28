@@ -13,7 +13,36 @@
       "ugc brand deal licensing line item quote generator"
     ]
   },
+  "channel_fit": {
+    "brand": "growth-desk",
+    "target_platforms": [
+      "X / Bluesky",
+      "LinkedIn",
+      "YouTube / TikTok",
+      "Product Hunt",
+      "Pinterest",
+      "Gumroad Discover"
+    ],
+    "exact_communities": [
+      "r/NewTubers",
+      "r/PartneredYoutube",
+      "r/Tiktokhelp",
+      "r/Substack",
+      "r/beehiiv",
+      "r/podcasting",
+      "r/SEO",
+      "r/Blogging"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "X / Bluesky, LinkedIn, YouTube / TikTok",
+    "exact_communities": "r/NewTubers, r/PartneredYoutube, r/Tiktokhelp",
     "devto_title": "Creator Whitelisting, Usage Rights & Exclusivity Rate Calculator — Free 2026 Guide & Workflow (GrowthDesk)",
     "devto_tags": [
       "marketing",
@@ -22,11 +51,17 @@
       "newsletter"
     ],
     "devto_markdown": "Mid-tier creators routinely sign away 90-day Spark Ads whitelisting and broad category exclusivity inside a flat video fee, forfeiting 40% to 120% in licensing revenue and blocking competing sponsors.\n\nBuilt specifically for **Micro and mid-tier TikTok, Instagram Reels, and YouTube creators (10k-250k followers) negotiating agency sponsorships**, **Creator Whitelisting, Usage Rights & Exclusivity Rate Calculator** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Set Base Deliverable & Niche Floor** — Enter your base video creation rate, median 30-day organic views, and deliverable count across TikTok, Reels, or YouTube.\n2. **Toggle Licensing, Ad-Spend Cap & Exclusivity** — Add 30/60/90-day paid whitelisting (+20%-30% per 30 days), organic repost rights (+15%-20%), and narrow vs. broad exclusivity (+10%-20%).\n3. **Copy Itemized Contract Clause & Quote** — Output a clean multi-line rate quote and ready-to-paste licensing clause with ad-spend caps and renewal terms.\n\n## Real Example From Inside\n> Base Deliverable: 1x 60s TikTok Integration ($1,500) | Organic Usage: 30 days included\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **GrowthDesk**: [Creator Whitelisting, Usage Rights & Exclusivity Rate Calculator](https://kindang01.github.io/apex50/growth-desk/creator-whitelisting-usage-rights-exclusivity-rate-cal.html)\n",
+    "pinterest_pin": {
+      "title": "Creator Whitelisting, Usage Rights & Exclusivity Rate Calculator — 2026 Free Guide & Calculator",
+      "description": "Mid-tier creators routinely sign away 90-day Spark Ads whitelisting and broad category exclusivity inside a flat video fee, forfeiting 40% to 120% in licensing revenue and blocking competing sponsors. Built for Micro and mid-tier TikTok, Instagram Reels, and YouTube creators (10k-250k followers) negotiating agency sponsorships. Try free at GrowthDesk.",
+      "target_board": "GrowthDesk — X / Bluesky"
+    },
+    "linkedin_post": "Mid-tier creators routinely sign away 90-day Spark Ads whitelisting and broad category exclusivity inside a flat video fee, forfeiting 40% to 120% in licensing revenue and blocking competing sponsors.\n\nBuilt a 2026 resource specifically for Micro and mid-tier TikTok, Instagram Reels, and YouTube creators (10k-250k followers) negotiating agency sponsorships: Creator Whitelisting, Usage Rights & Exclusivity Rate Calculator.\n\n3 steps inside:\n1. **Set Base Deliverable & Niche Floor** — Enter your base video creation rate, median 30-day organic views, and deliverable count across TikTok, Reels, or YouTube.\n2. **Toggle Licensing, Ad-Spend Cap & Exclusivity** — Add 30/60/90-day paid whitelisting (+20%-30% per 30 days), organic repost rights (+15%-20%), and narrow vs. broad exclusivity (+10%-20%).\n3. **Copy Itemized Contract Clause & Quote** — Output a clean multi-line rate quote and ready-to-paste licensing clause with ad-spend caps and renewal terms.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/growth-desk/creator-whitelisting-usage-rights-exclusivity-rate-cal.html",
     "telegram_post": "✨ <b>Creator Whitelisting, Usage Rights & Exclusivity Rate Calculator</b> (GrowthDesk)\n\n🎯 <b>For:</b> Micro and mid-tier TikTok, Instagram Reels, and YouTube creators (10k-250k followers) negotiating agency sponsorships\n💡 <b>Solves:</b> Mid-tier creators routinely sign away 90-day Spark Ads whitelisting and broad category exclusivity inside a flat video fee, forfeiting 40% to 120% in licensing revenue and blocking\n\n🔗 <a href=\"https://kindang01.github.io/apex50/growth-desk/creator-whitelisting-usage-rights-exclusivity-rate-cal.html\">Try the free browser calculator →</a>",
     "x_posts": [
       "Creator Whitelisting, Usage Rights & Exclusivity Rate Calculator (GrowthDesk) — built for Micro and mid-tier TikTok, Instagram Reels, and YouTube creators (10k-250k . Zero signup: https://kindang01.github.io/apex50/growth-desk/creator-whitelisting-usage-rights-exclusivity-rate-cal.htm",
       "Stop guessing on Brand deal licensing, Spark Ads allowlisting and exclusivity pricing. Free 2026 workflow + templates live at GrowthDesk: https://kindang01.github.io/apex50/growth-desk/creator-whitelisting-usage-rights-exclusivity-rate-cal.html"
     ],
-    "reddit_post": "Title: Built a 2026 Creator Whitelisting, Usage Rights & Exclusivity Rate Calculator for Micro and mid-tier TikTok, Instagram Reels, and YouTube creators \n\nBody:\nMid-tier creators routinely sign away 90-day Spark Ads whitelisting and broad category exclusivity inside a flat video fee, forfeiting 40% to 120% in licensing revenue and blocking competing sponsors.\n\nI put together a clean, zero-signup browser resource on GrowthDesk covering:\n1. **Set Base Deliverable & Niche Floor** — Enter your base video creation rate, median 30-day organic views, and deliverable count across TikTok, Reels, or YouTube.\n2. **Toggle Licensing, Ad-Spend Cap & Exclusivity** — Add 30/60/90-day paid whitelisting (+20%-30% per 30 days), organic repost rights (+15%-20%), and narrow vs. broad exclusivity (+10%-20%).\n3. **Copy Itemized Contract Clause & Quote** — Output a clean multi-line rate quote and ready-to-paste licensing clause with ad-spend caps and renewal terms.\n\nLink: https://kindang01.github.io/apex50/growth-desk/creator-whitelisting-usage-rights-exclusivity-rate-cal.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/NewTubers, r/PartneredYoutube, r/Tiktokhelp\n\nTitle: Built a 2026 Creator Whitelisting, Usage Rights & Exclusivity Rate Calculator for Micro and mid-tier TikTok, Instagram Reels, and YouTube creators \n\nBody:\nMid-tier creators routinely sign away 90-day Spark Ads whitelisting and broad category exclusivity inside a flat video fee, forfeiting 40% to 120% in licensing revenue and blocking competing sponsors.\n\nI put together a clean, zero-signup browser resource on GrowthDesk covering:\n1. **Set Base Deliverable & Niche Floor** — Enter your base video creation rate, median 30-day organic views, and deliverable count across TikTok, Reels, or YouTube.\n2. **Toggle Licensing, Ad-Spend Cap & Exclusivity** — Add 30/60/90-day paid whitelisting (+20%-30% per 30 days), organic repost rights (+15%-20%), and narrow vs. broad exclusivity (+10%-20%).\n3. **Copy Itemized Contract Clause & Quote** — Output a clean multi-line rate quote and ready-to-paste licensing clause with ad-spend caps and renewal terms.\n\nLink: https://kindang01.github.io/apex50/growth-desk/creator-whitelisting-usage-rights-exclusivity-rate-cal.html (runs locally in your browser; feedback welcome!)"
   }
 }

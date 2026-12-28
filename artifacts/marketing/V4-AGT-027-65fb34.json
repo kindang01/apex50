@@ -13,7 +13,30 @@
       "bulk candle supply lb to gram unit cost calculator"
     ]
   },
+  "channel_fit": {
+    "brand": "maker-margin",
+    "target_platforms": [
+      "Pinterest",
+      "YouTube Tutorials",
+      "Facebook Candle/Soap Maker Groups",
+      "Gumroad Discover"
+    ],
+    "exact_communities": [
+      "r/candlemaking",
+      "r/soapmaking",
+      "CraftServer Forum",
+      "Pinterest DIY Candle Making"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "Pinterest, YouTube Tutorials, Facebook Candle/Soap Maker Groups",
+    "exact_communities": "r/candlemaking, r/soapmaking, CraftServer Forum",
     "devto_title": "Candle & Soap Multi-Oil Batch & IFRA Cost Calculator — Free 2026 Guide & Workflow (MakerMargin)",
     "devto_tags": [
       "ecommerce",
@@ -22,11 +45,17 @@
       "entrepreneurship"
     ],
     "devto_markdown": "Candle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only weight, break down on 3-to-5 oil blends, and fail to convert bulk supplier pounds into true per-jar COGS.\n\nBuilt specifically for **Independent candle and artisan soap makers pouring multi-scent batches who struggle with wax-only vs total-fill weight math, IFRA safety ceilings, and bulk-to-gram COGS**, **Candle & Soap Multi-Oil Batch & IFRA Cost Calculator** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Set Vessel Fill & Batch Yield** — Choose candle pouring pot or cold-process soap loaf mode, enter net fill weight per unit, jar or bar count, and a realistic cure or spill waste buffer.\n2. **Build Your Multi-Oil Blend & IFRA Check** — Add up to 5 fragrance or essential oils with blend ratios, bulk bottle prices, and vendor IFRA Category 9 or Category 12 maximum usage caps.\n3. **Get Exact Pour Weights & True Unit COGS** — Read exact gram measurements for wax/base oils and each fragrance oil alongside true landed cost per finished jar or cured bar including wicks, jars, and labels.\n\n## Real Example From Inside\n> Input: Net Vessel Fill Weight (oz or g) & Target Fragrance Load % — Formula separates pure wax via Wax Weight = Total Fill / (1 + FO%) and Fragrance Weight = Total Fill - Wax Weight.\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **MakerMargin**: [Candle & Soap Multi-Oil Batch & IFRA Cost Calculator](https://kindang01.github.io/apex50/maker-margin/candle-soap-multi-oil-batch-ifra-cost-calculator.html)\n",
+    "pinterest_pin": {
+      "title": "Candle & Soap Multi-Oil Batch & IFRA Cost Calculator — 2026 Free Guide & Calculator",
+      "description": "Candle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only weight, break down on 3-to-5 oil blends, and fail to convert bulk supplier pounds into true per-jar COGS. Built for Independent candle and artisan soap makers pouring multi-scent batches who struggle with wax-only vs total-fill weight math, IFRA safety ceilings, and bulk-to-gram COGS. Try free at MakerMargin.",
+      "target_board": "MakerMargin — Pinterest"
+    },
+    "linkedin_post": "Candle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only weight, break down on 3-to-5 oil blends, and fail to convert bulk supplier pounds into true per-jar COGS.\n\nBuilt a 2026 resource specifically for Independent candle and artisan soap makers pouring multi-scent batches who struggle with wax-only vs total-fill weight math, IFRA safety ceilings, and bulk-to-gram COGS: Candle & Soap Multi-Oil Batch & IFRA Cost Calculator.\n\n3 steps inside:\n1. **Set Vessel Fill & Batch Yield** — Choose candle pouring pot or cold-process soap loaf mode, enter net fill weight per unit, jar or bar count, and a realistic cure or spill waste buffer.\n2. **Build Your Multi-Oil Blend & IFRA Check** — Add up to 5 fragrance or essential oils with blend ratios, bulk bottle prices, and vendor IFRA Category 9 or Category 12 maximum usage caps.\n3. **Get Exact Pour Weights & True Unit COGS** — Read exact gram measurements for wax/base oils and each fragrance oil alongside true landed cost per finished jar or cured bar including wicks, jars, and labels.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/maker-margin/candle-soap-multi-oil-batch-ifra-cost-calculator.html",
     "telegram_post": "✨ <b>Candle & Soap Multi-Oil Batch & IFRA Cost Calculator</b> (MakerMargin)\n\n🎯 <b>For:</b> Independent candle and artisan soap makers pouring multi-scent batches who struggle with wax-only vs total-fill weight math, IFRA safety cei\n💡 <b>Solves:</b> Candle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only weight, break down on 3-to-5 oil blends, and fai\n\n🔗 <a href=\"https://kindang01.github.io/apex50/maker-margin/candle-soap-multi-oil-batch-ifra-cost-calculator.html\">Try the free browser calculator →</a>",
     "x_posts": [
       "Candle & Soap Multi-Oil Batch & IFRA Cost Calculator (MakerMargin) — built for Independent candle and artisan soap makers pouring multi-scent batches who . Zero signup: https://kindang01.github.io/apex50/maker-margin/candle-soap-multi-oil-batch-ifra-cost-calculator.html",
       "Stop guessing on Small-batch candle pourers and cold-process soap makers mixing custom fragrance oil blends. Free 2026 workflow + templates live at MakerMargin: https://kindang01.github.io/apex50/maker-margin/candle-soap-multi-oil-batch-ifra-cost-calculator.html"
     ],
-    "reddit_post": "Title: Built a 2026 Candle & Soap Multi-Oil Batch & IFRA Cost Calculator for Independent candle and artisan soap makers pouring multi-scent ba\n\nBody:\nCandle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only weight, break down on 3-to-5 oil blends, and fail to convert bulk supplier pounds into true per-jar COGS.\n\nI put together a clean, zero-signup browser resource on MakerMargin covering:\n1. **Set Vessel Fill & Batch Yield** — Choose candle pouring pot or cold-process soap loaf mode, enter net fill weight per unit, jar or bar count, and a realistic cure or spill waste buffer.\n2. **Build Your Multi-Oil Blend & IFRA Check** — Add up to 5 fragrance or essential oils with blend ratios, bulk bottle prices, and vendor IFRA Category 9 or Category 12 maximum usage caps.\n3. **Get Exact Pour Weights & True Unit COGS** — Read exact gram measurements for wax/base oils and each fragrance oil alongside true landed cost per finished jar or cured bar including wicks, jars, and labels.\n\nLink: https://kindang01.github.io/apex50/maker-margin/candle-soap-multi-oil-batch-ifra-cost-calculator.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/candlemaking, r/soapmaking, CraftServer Forum\n\nTitle: Built a 2026 Candle & Soap Multi-Oil Batch & IFRA Cost Calculator for Independent candle and artisan soap makers pouring multi-scent ba\n\nBody:\nCandle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only weight, break down on 3-to-5 oil blends, and fail to convert bulk supplier pounds into true per-jar COGS.\n\nI put together a clean, zero-signup browser resource on MakerMargin covering:\n1. **Set Vessel Fill & Batch Yield** — Choose candle pouring pot or cold-process soap loaf mode, enter net fill weight per unit, jar or bar count, and a realistic cure or spill waste buffer.\n2. **Build Your Multi-Oil Blend & IFRA Check** — Add up to 5 fragrance or essential oils with blend ratios, bulk bottle prices, and vendor IFRA Category 9 or Category 12 maximum usage caps.\n3. **Get Exact Pour Weights & True Unit COGS** — Read exact gram measurements for wax/base oils and each fragrance oil alongside true landed cost per finished jar or cured bar including wicks, jars, and labels.\n\nLink: https://kindang01.github.io/apex50/maker-margin/candle-soap-multi-oil-batch-ifra-cost-calculator.html (runs locally in your browser; feedback welcome!)"
   }
 }

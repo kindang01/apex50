@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .brands import BRANDS
+from .brands import BRANDS, get_channel_fit_for_item
 from .config import ARTIFACTS_DIR, DATA_DIR, load_secrets
 from .db import db_session, get_state, init_db, rows_to_dicts, utc_now_iso
 from .tools_part2 import get_tool_widget_html, wrap_standalone_tool_html
@@ -152,6 +152,20 @@ Built specifically for **{item['target_buyer']}**, **{item['title']}** gives you
         f"I put together a clean, zero-signup browser resource on {brand['name']} covering:\n{step_md}\n\n"
         f"Link: {public_url} (runs locally in your browser; feedback welcome!)"
     )
+    fit = get_channel_fit_for_item(item["brand"], item["title"], item["niche"])
+    comm_list = ", ".join(fit["exact_communities"][:3])
+    plat_list = ", ".join(fit["target_platforms"][:3])
+    linkedin_post = (
+        f"{item['pain_point']}\n\n"
+        f"Built a 2026 resource specifically for {item['target_buyer']}: {item['title']}.\n\n"
+        f"3 steps inside:\n{step_md}\n\n"
+        f"Try it free (zero signup): {public_url}"
+    )
+    pinterest_pin = {
+        "title": f"{item['title']} — 2026 Free Guide & Calculator"[:95],
+        "description": f"{item['pain_point']} Built for {item['target_buyer']}. Try free at {brand['name']}."[:460],
+        "target_board": f"{brand['name']} — {fit['target_platforms'][0]}",
+    }
     return {
         "research": {
             "brand": item["brand"],
@@ -162,13 +176,18 @@ Built specifically for **{item['target_buyer']}**, **{item['title']}** gives you
             "kind": item["kind"],
             "keywords": item.get("keywords") or [],
         },
+        "channel_fit": fit,
         "marketing": {
+            "target_platforms": plat_list,
+            "exact_communities": comm_list,
             "devto_title": f"{item['title']} — Free 2026 Guide & Workflow ({brand['name']})",
             "devto_tags": tags,
             "devto_markdown": devto_md,
+            "pinterest_pin": pinterest_pin,
+            "linkedin_post": linkedin_post,
             "telegram_post": tg,
             "x_posts": [x1, x2],
-            "reddit_post": reddit,
+            "reddit_post": f"Target Communities: {comm_list}\n\n" + reddit,
         },
     }
 

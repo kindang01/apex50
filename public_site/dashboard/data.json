@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T09:40:58+00:00",
+  "updated_at": "2026-12-28T09:52:53+00:00",
   "version": "v5-traffic-first-50-agents",
   "current_week": 1,
   "phase0_day": 1,
@@ -7,7 +7,7 @@
   "business_agents_active": 40,
   "business_agents_target": 40,
   "trading_sandbox_agents": 10,
-  "trading_weekly_virtual_pnl_usd": 95.24,
+  "trading_weekly_virtual_pnl_usd": 93.61,
   "ai_products_created": 42,
   "gumroad_live_products": 0,
   "standalone_repos": [

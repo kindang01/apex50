@@ -13,7 +13,30 @@
       "independent contractor effective net margin tax estimator"
     ]
   },
+  "channel_fit": {
+    "brand": "scope-guard",
+    "target_platforms": [
+      "Reddit Contractor/Tax",
+      "LinkedIn",
+      "Indie Hackers",
+      "Product Hunt"
+    ],
+    "exact_communities": [
+      "r/freelance",
+      "r/tax",
+      "r/smallbusiness",
+      "r/overemployed",
+      "r/consulting"
+    ],
+    "allowed_auto_apis": [
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "Reddit Contractor/Tax, LinkedIn, Indie Hackers",
+    "exact_communities": "r/freelance, r/tax, r/smallbusiness",
     "devto_title": "2026 1099 Quarterly Tax & S-Corp Breakeven Calculator — Free 2026 Guide & Workflow (ScopeGuard Studio)",
     "devto_tags": [
       "freelance",
@@ -22,11 +45,17 @@
       "pricing"
     ],
     "devto_markdown": "Independent contractors under-save for the 15.3% self-employment tax and quarterly 1040-ES deadlines or elect S-Corp status before net tax savings exceed payroll and CPA overhead.\n\nBuilt specifically for **US 1099 independent contractors, freelance developers, and single-member LLC consultants netting $65,000 to $250,000 per year**, **2026 1099 Quarterly Tax & S-Corp Breakeven Calculator** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Input 2026 Gross Revenue & Deductible Expenses** — Enter projected 1099 revenue, business expenses, filing status, and estimated state tax rate to compute Schedule C net profit.\n2. **Calculate Exact 2026 SE Tax & Quarterly Vouchers** — See your 92.35% SE taxable base, $184,500 Social Security cap math, half-SE deduction, and April/June/Sept/Jan 1040-ES reserve amounts.\n3. **Stress-Test S-Corp Salary vs. Compliance Overhead** — Adjust W-2 reasonable salary and annual payroll/CPA fees ($1,500-$3,000) to see true net dollar savings before electing Form 2553.\n\n## Real Example From Inside\n> Input: Projected 2026 Gross 1099 Income ($) & Business Deductions ($) | Formula: Net_Schedule_C = max(0, Gross_Income - Deductions); SE_Tax_Base = Net_Schedule_C * 0.9235.\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **ScopeGuard Studio**: [2026 1099 Quarterly Tax & S-Corp Breakeven Calculator](https://kindang01.github.io/apex50/scope-guard/2026-1099-quarterly-tax-s-corp-breakeven-calculator.html)\n",
+    "pinterest_pin": {
+      "title": "2026 1099 Quarterly Tax & S-Corp Breakeven Calculator — 2026 Free Guide & Calculator",
+      "description": "Independent contractors under-save for the 15.3% self-employment tax and quarterly 1040-ES deadlines or elect S-Corp status before net tax savings exceed payroll and CPA overhead. Built for US 1099 independent contractors, freelance developers, and single-member LLC consultants netting $65,000 to $250,000 per year. Try free at ScopeGuard Studio.",
+      "target_board": "ScopeGuard Studio — Reddit Contractor/Tax"
+    },
+    "linkedin_post": "Independent contractors under-save for the 15.3% self-employment tax and quarterly 1040-ES deadlines or elect S-Corp status before net tax savings exceed payroll and CPA overhead.\n\nBuilt a 2026 resource specifically for US 1099 independent contractors, freelance developers, and single-member LLC consultants netting $65,000 to $250,000 per year: 2026 1099 Quarterly Tax & S-Corp Breakeven Calculator.\n\n3 steps inside:\n1. **Input 2026 Gross Revenue & Deductible Expenses** — Enter projected 1099 revenue, business expenses, filing status, and estimated state tax rate to compute Schedule C net profit.\n2. **Calculate Exact 2026 SE Tax & Quarterly Vouchers** — See your 92.35% SE taxable base, $184,500 Social Security cap math, half-SE deduction, and April/June/Sept/Jan 1040-ES reserve amounts.\n3. **Stress-Test S-Corp Salary vs. Compliance Overhead** — Adjust W-2 reasonable salary and annual payroll/CPA fees ($1,500-$3,000) to see true net dollar savings before electing Form 2553.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/scope-guard/2026-1099-quarterly-tax-s-corp-breakeven-calculator.html",
     "telegram_post": "✨ <b>2026 1099 Quarterly Tax & S-Corp Breakeven Calculator</b> (ScopeGuard Studio)\n\n🎯 <b>For:</b> US 1099 independent contractors, freelance developers, and single-member LLC consultants netting $65,000 to $250,000 per year\n💡 <b>Solves:</b> Independent contractors under-save for the 15.3% self-employment tax and quarterly 1040-ES deadlines or elect S-Corp status before net tax savings exceed payroll and CPA overhead.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/scope-guard/2026-1099-quarterly-tax-s-corp-breakeven-calculator.html\">Try the free browser calculator →</a>",
     "x_posts": [
       "2026 1099 Quarterly Tax & S-Corp Breakeven Calculator (ScopeGuard Studio) — built for US 1099 independent contractors, freelance developers, and single-member LL. Zero signup: https://kindang01.github.io/apex50/scope-guard/2026-1099-quarterly-tax-s-corp-breakeven-calculator.html",
       "Stop guessing on 2026 US self-employment tax, quarterly 1040-ES voucher reserve, and S-Corp reasonable-salary br. Free 2026 workflow + templates live at ScopeGuard Studio: https://kindang01.github.io/apex50/scope-guard/2026-1099-quarterly-tax-s-corp-breakeven-calculator.html"
     ],
-    "reddit_post": "Title: Built a 2026 2026 1099 Quarterly Tax & S-Corp Breakeven Calculator for US 1099 independent contractors, freelance developers, and single\n\nBody:\nIndependent contractors under-save for the 15.3% self-employment tax and quarterly 1040-ES deadlines or elect S-Corp status before net tax savings exceed payroll and CPA overhead.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Input 2026 Gross Revenue & Deductible Expenses** — Enter projected 1099 revenue, business expenses, filing status, and estimated state tax rate to compute Schedule C net profit.\n2. **Calculate Exact 2026 SE Tax & Quarterly Vouchers** — See your 92.35% SE taxable base, $184,500 Social Security cap math, half-SE deduction, and April/June/Sept/Jan 1040-ES reserve amounts.\n3. **Stress-Test S-Corp Salary vs. Compliance Overhead** — Adjust W-2 reasonable salary and annual payroll/CPA fees ($1,500-$3,000) to see true net dollar savings before electing Form 2553.\n\nLink: https://kindang01.github.io/apex50/scope-guard/2026-1099-quarterly-tax-s-corp-breakeven-calculator.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/freelance, r/tax, r/smallbusiness\n\nTitle: Built a 2026 2026 1099 Quarterly Tax & S-Corp Breakeven Calculator for US 1099 independent contractors, freelance developers, and single\n\nBody:\nIndependent contractors under-save for the 15.3% self-employment tax and quarterly 1040-ES deadlines or elect S-Corp status before net tax savings exceed payroll and CPA overhead.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Input 2026 Gross Revenue & Deductible Expenses** — Enter projected 1099 revenue, business expenses, filing status, and estimated state tax rate to compute Schedule C net profit.\n2. **Calculate Exact 2026 SE Tax & Quarterly Vouchers** — See your 92.35% SE taxable base, $184,500 Social Security cap math, half-SE deduction, and April/June/Sept/Jan 1040-ES reserve amounts.\n3. **Stress-Test S-Corp Salary vs. Compliance Overhead** — Adjust W-2 reasonable salary and annual payroll/CPA fees ($1,500-$3,000) to see true net dollar savings before electing Form 2553.\n\nLink: https://kindang01.github.io/apex50/scope-guard/2026-1099-quarterly-tax-s-corp-breakeven-calculator.html (runs locally in your browser; feedback welcome!)"
   }
 }

@@ -13,7 +13,30 @@
       "b2b email newsletter click based sponsor rate card tool"
     ]
   },
+  "channel_fit": {
+    "brand": "growth-desk",
+    "target_platforms": [
+      "X / Bluesky",
+      "LinkedIn",
+      "Substack Notes",
+      "Beehiiv Community"
+    ],
+    "exact_communities": [
+      "r/beehiiv",
+      "r/Substack",
+      "r/Newsletters",
+      "Newsletter Operator Slack/Groups"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "X / Bluesky, LinkedIn, Substack Notes",
+    "exact_communities": "r/beehiiv, r/Substack, r/Newsletters",
     "devto_title": "Newsletter MPP-Adjusted Sponsor CPM & Flight Bundle Calculator — Free 2026 Guide & Workflow (GrowthDesk)",
     "devto_tags": [
       "marketing",
@@ -22,11 +45,17 @@
       "newsletter"
     ],
     "devto_markdown": "Apple Mail Privacy Protection inflates newsletter open rates by 30% to 50%, causing informed B2B sponsors to reject open-based CPM rate cards unless publishers price on verified clicks and multi-issue flight bundles.\n\nBuilt specifically for **Independent Beehiiv, Substack, and Kit newsletter operators with 2,500 to 75,000 subscribers selling direct sponsorships**, **Newsletter MPP-Adjusted Sponsor CPM & Flight Bundle Calculator** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Input List Size & Apple Mail Share** — Enter active subscribers, reported open rate, estimated Apple MPP share, and verified unique sponsor click-through rate (CTR).\n2. **Compare True-Open CPM vs. Verified CPC** — Compute MPP-adjusted effective impressions alongside verified CPC pricing across Primary ($40-$120 B2B CPM) and Classified slots.\n3. **Build 4-Flight & 8-Flight Package Tiers** — Generate transparent single-send, 4-issue (-15%), and 8-issue (-18%) sponsorship tiers that maximize recurring cash flow.\n\n## Real Example From Inside\n> Active Subscribers: 14,500 | Reported Open Rate: 48% | Apple MPP Share: 52% | Verified CTR: 3.4%\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **GrowthDesk**: [Newsletter MPP-Adjusted Sponsor CPM & Flight Bundle Calculator](https://kindang01.github.io/apex50/growth-desk/newsletter-mpp-adjusted-sponsor-cpm-flight-bundle-calc.html)\n",
+    "pinterest_pin": {
+      "title": "Newsletter MPP-Adjusted Sponsor CPM & Flight Bundle Calculator — 2026 Free Guide & Calculator",
+      "description": "Apple Mail Privacy Protection inflates newsletter open rates by 30% to 50%, causing informed B2B sponsors to reject open-based CPM rate cards unless publishers price on verified clicks and multi-issue flight bundles. Built for Independent Beehiiv, Substack, and Kit newsletter operators with 2,500 to 75,000 subscribers selling direct sponsorships. Try free at GrowthDesk.",
+      "target_board": "GrowthDesk — X / Bluesky"
+    },
+    "linkedin_post": "Apple Mail Privacy Protection inflates newsletter open rates by 30% to 50%, causing informed B2B sponsors to reject open-based CPM rate cards unless publishers price on verified clicks and multi-issue flight bundles.\n\nBuilt a 2026 resource specifically for Independent Beehiiv, Substack, and Kit newsletter operators with 2,500 to 75,000 subscribers selling direct sponsorships: Newsletter MPP-Adjusted Sponsor CPM & Flight Bundle Calculator.\n\n3 steps inside:\n1. **Input List Size & Apple Mail Share** — Enter active subscribers, reported open rate, estimated Apple MPP share, and verified unique sponsor click-through rate (CTR).\n2. **Compare True-Open CPM vs. Verified CPC** — Compute MPP-adjusted effective impressions alongside verified CPC pricing across Primary ($40-$120 B2B CPM) and Classified slots.\n3. **Build 4-Flight & 8-Flight Package Tiers** — Generate transparent single-send, 4-issue (-15%), and 8-issue (-18%) sponsorship tiers that maximize recurring cash flow.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/growth-desk/newsletter-mpp-adjusted-sponsor-cpm-flight-bundle-calc.html",
     "telegram_post": "✨ <b>Newsletter MPP-Adjusted Sponsor CPM & Flight Bundle Calculator</b> (GrowthDesk)\n\n🎯 <b>For:</b> Independent Beehiiv, Substack, and Kit newsletter operators with 2,500 to 75,000 subscribers selling direct sponsorships\n💡 <b>Solves:</b> Apple Mail Privacy Protection inflates newsletter open rates by 30% to 50%, causing informed B2B sponsors to reject open-based CPM rate cards unless publishers price on verified cl\n\n🔗 <a href=\"https://kindang01.github.io/apex50/growth-desk/newsletter-mpp-adjusted-sponsor-cpm-flight-bundle-calc.html\">Try the free browser calculator →</a>",
     "x_posts": [
       "Newsletter MPP-Adjusted Sponsor CPM & Flight Bundle Calculator (GrowthDesk) — built for Independent Beehiiv, Substack, and Kit newsletter operators with 2,500 to 7. Zero signup: https://kindang01.github.io/apex50/growth-desk/newsletter-mpp-adjusted-sponsor-cpm-flight-bundle-calc.html",
       "Stop guessing on Apple MPP-corrected newsletter ad valuation and multi-flight bundling. Free 2026 workflow + templates live at GrowthDesk: https://kindang01.github.io/apex50/growth-desk/newsletter-mpp-adjusted-sponsor-cpm-flight-bundle-calc.html"
     ],
-    "reddit_post": "Title: Built a 2026 Newsletter MPP-Adjusted Sponsor CPM & Flight Bundle Calculator for Independent Beehiiv, Substack, and Kit newsletter operators with \n\nBody:\nApple Mail Privacy Protection inflates newsletter open rates by 30% to 50%, causing informed B2B sponsors to reject open-based CPM rate cards unless publishers price on verified clicks and multi-issue flight bundles.\n\nI put together a clean, zero-signup browser resource on GrowthDesk covering:\n1. **Input List Size & Apple Mail Share** — Enter active subscribers, reported open rate, estimated Apple MPP share, and verified unique sponsor click-through rate (CTR).\n2. **Compare True-Open CPM vs. Verified CPC** — Compute MPP-adjusted effective impressions alongside verified CPC pricing across Primary ($40-$120 B2B CPM) and Classified slots.\n3. **Build 4-Flight & 8-Flight Package Tiers** — Generate transparent single-send, 4-issue (-15%), and 8-issue (-18%) sponsorship tiers that maximize recurring cash flow.\n\nLink: https://kindang01.github.io/apex50/growth-desk/newsletter-mpp-adjusted-sponsor-cpm-flight-bundle-calc.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/beehiiv, r/Substack, r/Newsletters\n\nTitle: Built a 2026 Newsletter MPP-Adjusted Sponsor CPM & Flight Bundle Calculator for Independent Beehiiv, Substack, and Kit newsletter operators with \n\nBody:\nApple Mail Privacy Protection inflates newsletter open rates by 30% to 50%, causing informed B2B sponsors to reject open-based CPM rate cards unless publishers price on verified clicks and multi-issue flight bundles.\n\nI put together a clean, zero-signup browser resource on GrowthDesk covering:\n1. **Input List Size & Apple Mail Share** — Enter active subscribers, reported open rate, estimated Apple MPP share, and verified unique sponsor click-through rate (CTR).\n2. **Compare True-Open CPM vs. Verified CPC** — Compute MPP-adjusted effective impressions alongside verified CPC pricing across Primary ($40-$120 B2B CPM) and Classified slots.\n3. **Build 4-Flight & 8-Flight Package Tiers** — Generate transparent single-send, 4-issue (-15%), and 8-issue (-18%) sponsorship tiers that maximize recurring cash flow.\n\nLink: https://kindang01.github.io/apex50/growth-desk/newsletter-mpp-adjusted-sponsor-cpm-flight-bundle-calc.html (runs locally in your browser; feedback welcome!)"
   }
 }

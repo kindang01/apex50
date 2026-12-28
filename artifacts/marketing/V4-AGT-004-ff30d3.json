@@ -13,7 +13,32 @@
       "outcome based fixed scope proposal playbook"
     ]
   },
+  "channel_fit": {
+    "brand": "scope-guard",
+    "target_platforms": [
+      "LinkedIn",
+      "Gumroad Discover",
+      "Indie Hackers",
+      "Bluesky / X",
+      "Product Hunt"
+    ],
+    "exact_communities": [
+      "r/freelance",
+      "r/freelanceWriters",
+      "r/web_design",
+      "r/consulting",
+      "r/tax",
+      "Indie Hackers Freelance Group"
+    ],
+    "allowed_auto_apis": [
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "LinkedIn, Gumroad Discover, Indie Hackers",
+    "exact_communities": "r/freelance, r/freelanceWriters, r/web_design",
     "devto_title": "3-Tier Value Proposal & Fixed-Scope Pricing Kit — Free 2026 Guide & Workflow (ScopeGuard Studio)",
     "devto_tags": [
       "freelance",
@@ -22,11 +47,17 @@
       "pricing"
     ],
     "devto_markdown": "Single-price proposals force prospects into a binary yes-or-no sticker-shock decision and routinely leave 30% to 50% of available client budget on the table.\n\nBuilt specifically for **Senior independent consultants, web agencies-of-one, and freelance strategists moving from hourly rates to $5,000+ project proposals**, **3-Tier Value Proposal & Fixed-Scope Pricing Kit** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Run the 20-Minute Value Discovery Diagnostic** — Use the 12 ROI-anchoring discovery questions to quantify the client's revenue leak or operational cost before quoting.\n2. **Build Distinct Baseline, Target & Anchor Tiers** — Map your scope into Tier 1 (MVP), Tier 2 (Recommended 1.6x target), and Tier 3 (Comprehensive 2.8x anchor) with clear boundaries.\n3. **Present Live & Lock Milestone Payments** — Walk the client through the side-by-side comparison matrix and close on a 40/30/30 milestone schedule without discounting.\n\n## Real Example From Inside\n> Turn these discovery call notes '[PASTE_NOTES]' for [CLIENT_INDUSTRY] into a 3-tier Good/Better/Best proposal table where Tier 1 solves the baseline request at [$BASE_PRICE], Tier 2 delivers the recommended outcome at 1.6x, and Tier 3 anchors comprehensive speed/support at 2.8x.\n\n## Try It Directly (Zero Signup)\nPreview the full kit & sample templates on **ScopeGuard Studio**: [3-Tier Value Proposal & Fixed-Scope Pricing Kit](https://kindang01.github.io/apex50/scope-guard/3-tier-value-proposal-fixed-scope-pricing-kit.html)\n",
+    "pinterest_pin": {
+      "title": "3-Tier Value Proposal & Fixed-Scope Pricing Kit — 2026 Free Guide & Calculator",
+      "description": "Single-price proposals force prospects into a binary yes-or-no sticker-shock decision and routinely leave 30% to 50% of available client budget on the table. Built for Senior independent consultants, web agencies-of-one, and freelance strategists moving from hourly rates to $5,000+ project proposals. Try free at ScopeGuard Studio.",
+      "target_board": "ScopeGuard Studio — LinkedIn"
+    },
+    "linkedin_post": "Single-price proposals force prospects into a binary yes-or-no sticker-shock decision and routinely leave 30% to 50% of available client budget on the table.\n\nBuilt a 2026 resource specifically for Senior independent consultants, web agencies-of-one, and freelance strategists moving from hourly rates to $5,000+ project proposals: 3-Tier Value Proposal & Fixed-Scope Pricing Kit.\n\n3 steps inside:\n1. **Run the 20-Minute Value Discovery Diagnostic** — Use the 12 ROI-anchoring discovery questions to quantify the client's revenue leak or operational cost before quoting.\n2. **Build Distinct Baseline, Target & Anchor Tiers** — Map your scope into Tier 1 (MVP), Tier 2 (Recommended 1.6x target), and Tier 3 (Comprehensive 2.8x anchor) with clear boundaries.\n3. **Present Live & Lock Milestone Payments** — Walk the client through the side-by-side comparison matrix and close on a 40/30/30 milestone schedule without discounting.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/scope-guard/3-tier-value-proposal-fixed-scope-pricing-kit.html",
     "telegram_post": "✨ <b>3-Tier Value Proposal & Fixed-Scope Pricing Kit</b> (ScopeGuard Studio)\n\n🎯 <b>For:</b> Senior independent consultants, web agencies-of-one, and freelance strategists moving from hourly rates to $5,000+ project proposals\n💡 <b>Solves:</b> Single-price proposals force prospects into a binary yes-or-no sticker-shock decision and routinely leave 30% to 50% of available client budget on the table.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/scope-guard/3-tier-value-proposal-fixed-scope-pricing-kit.html\">Preview the full kit & sample templates →</a>",
     "x_posts": [
       "3-Tier Value Proposal & Fixed-Scope Pricing Kit (ScopeGuard Studio) — built for Senior independent consultants, web agencies-of-one, and freelance strategi. Zero signup: https://kindang01.github.io/apex50/scope-guard/3-tier-value-proposal-fixed-scope-pricing-kit.html",
       "Stop guessing on Good/Better/Best price-anchoring proposal templates and discovery diagnostic scripts for high-t. Free 2026 workflow + templates live at ScopeGuard Studio: https://kindang01.github.io/apex50/scope-guard/3-tier-value-proposal-fixed-scope-pricing-kit.html"
     ],
-    "reddit_post": "Title: Built a 2026 3-Tier Value Proposal & Fixed-Scope Pricing Kit for Senior independent consultants, web agencies-of-one, and freelanc\n\nBody:\nSingle-price proposals force prospects into a binary yes-or-no sticker-shock decision and routinely leave 30% to 50% of available client budget on the table.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Run the 20-Minute Value Discovery Diagnostic** — Use the 12 ROI-anchoring discovery questions to quantify the client's revenue leak or operational cost before quoting.\n2. **Build Distinct Baseline, Target & Anchor Tiers** — Map your scope into Tier 1 (MVP), Tier 2 (Recommended 1.6x target), and Tier 3 (Comprehensive 2.8x anchor) with clear boundaries.\n3. **Present Live & Lock Milestone Payments** — Walk the client through the side-by-side comparison matrix and close on a 40/30/30 milestone schedule without discounting.\n\nLink: https://kindang01.github.io/apex50/scope-guard/3-tier-value-proposal-fixed-scope-pricing-kit.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/freelance, r/freelanceWriters, r/web_design\n\nTitle: Built a 2026 3-Tier Value Proposal & Fixed-Scope Pricing Kit for Senior independent consultants, web agencies-of-one, and freelanc\n\nBody:\nSingle-price proposals force prospects into a binary yes-or-no sticker-shock decision and routinely leave 30% to 50% of available client budget on the table.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Run the 20-Minute Value Discovery Diagnostic** — Use the 12 ROI-anchoring discovery questions to quantify the client's revenue leak or operational cost before quoting.\n2. **Build Distinct Baseline, Target & Anchor Tiers** — Map your scope into Tier 1 (MVP), Tier 2 (Recommended 1.6x target), and Tier 3 (Comprehensive 2.8x anchor) with clear boundaries.\n3. **Present Live & Lock Milestone Payments** — Walk the client through the side-by-side comparison matrix and close on a 40/30/30 milestone schedule without discounting.\n\nLink: https://kindang01.github.io/apex50/scope-guard/3-tier-value-proposal-fixed-scope-pricing-kit.html (runs locally in your browser; feedback welcome!)"
   }
 }

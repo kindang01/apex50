@@ -13,7 +13,37 @@
       "commercial mcp server stripe webhook idempotency boilerplate"
     ]
   },
+  "channel_fit": {
+    "brand": "dev-pilot",
+    "target_platforms": [
+      "GitHub Search & Repos",
+      "Dev.to",
+      "Hashnode",
+      "Hacker News (Show HN)",
+      "Hugging Face Spaces",
+      "PyPI / npm"
+    ],
+    "exact_communities": [
+      "r/LocalLLaMA",
+      "r/ClaudeAI",
+      "r/SaaS",
+      "r/SideProject",
+      "r/Python",
+      "r/devops",
+      "r/nextjs",
+      "MCP Developer Discord"
+    ],
+    "allowed_auto_apis": [
+      "devto",
+      "hashnode",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "GitHub Search & Repos, Dev.to, Hashnode",
+    "exact_communities": "r/LocalLLaMA, r/ClaudeAI, r/SaaS",
     "devto_title": "Python FastMCP Production Server Boilerplate Kit — Free 2026 Guide & Workflow (DevPilot)",
     "devto_tags": [
       "webdev",
@@ -22,11 +52,17 @@
       "saas"
     ],
     "devto_markdown": "Almost every MCP tutorial stops at a local stdio toy script, leaving Python builders to spend weeks hand-rolling Streamable HTTP ASGI routing, API-key auth, rate limiting, stderr logging, and containerized cloud deploys.\n\nBuilt specifically for **Python backend developers, AI automation consultants, and indie hackers turning SaaS APIs or internal tools into secure, monetizable Streamable HTTP Model Context Protocol servers**, **Python FastMCP Production Server Boilerplate Kit** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Clone Modular FastMCP ASGI Repo** — Unzip the clean Python 3.12 + uv project skeleton featuring FastMCP 3.x Streamable HTTP export (`mcp.http_app()`), Pydantic settings, and strict stderr structured logging.\n2. **Wire Auth, Rate Limits & Custom Tools** — Drop your business logic into typed `@mcp.tool()` modules protected by ready-made bearer API-key auth, per-tenant sliding-window rate limits, and idempotent webhook handlers.\n3. **Test Locally & Deploy in 5 Minutes** — Run the included async pytest suite, build the multi-stage uv Dockerfile, and deploy straight to Railway, Render, or Fly.io with pre-tested Claude Desktop and Cursor client configs.\n\n## Real Example From Inside\n> Deliverable 1 — Production FastMCP ASGI Core (`src/server.py` + `src/middleware.py`): Streamable HTTP `/mcp` export over Uvicorn, bearer-token auth, per-key rate limiting, structured stderr JSON logs, and graceful error schemas.\n\n## Try It Directly (Zero Signup)\nPreview the full kit & sample templates on **DevPilot**: [Python FastMCP Production Server Boilerplate Kit](https://kindang01.github.io/apex50/dev-pilot/python-fastmcp-production-server-boilerplate-kit.html)\n",
+    "pinterest_pin": {
+      "title": "Python FastMCP Production Server Boilerplate Kit — 2026 Free Guide & Calculator",
+      "description": "Almost every MCP tutorial stops at a local stdio toy script, leaving Python builders to spend weeks hand-rolling Streamable HTTP ASGI routing, API-key auth, rate limiting, stderr logging, and containerized cloud deploys. Built for Python backend developers, AI automation consultants, and indie hackers turning SaaS APIs or internal tools into secure, monetizable Streamable HTTP Model Context Protocol servers. Try free at DevPilot.",
+      "target_board": "DevPilot — GitHub Search & Repos"
+    },
+    "linkedin_post": "Almost every MCP tutorial stops at a local stdio toy script, leaving Python builders to spend weeks hand-rolling Streamable HTTP ASGI routing, API-key auth, rate limiting, stderr logging, and containerized cloud deploys.\n\nBuilt a 2026 resource specifically for Python backend developers, AI automation consultants, and indie hackers turning SaaS APIs or internal tools into secure, monetizable Streamable HTTP Model Context Protocol servers: Python FastMCP Production Server Boilerplate Kit.\n\n3 steps inside:\n1. **Clone Modular FastMCP ASGI Repo** — Unzip the clean Python 3.12 + uv project skeleton featuring FastMCP 3.x Streamable HTTP export (`mcp.http_app()`), Pydantic settings, and strict stderr structured logging.\n2. **Wire Auth, Rate Limits & Custom Tools** — Drop your business logic into typed `@mcp.tool()` modules protected by ready-made bearer API-key auth, per-tenant sliding-window rate limits, and idempotent webhook handlers.\n3. **Test Locally & Deploy in 5 Minutes** — Run the included async pytest suite, build the multi-stage uv Dockerfile, and deploy straight to Railway, Render, or Fly.io with pre-tested Claude Desktop and Cursor client configs.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/dev-pilot/python-fastmcp-production-server-boilerplate-kit.html",
     "telegram_post": "✨ <b>Python FastMCP Production Server Boilerplate Kit</b> (DevPilot)\n\n🎯 <b>For:</b> Python backend developers, AI automation consultants, and indie hackers turning SaaS APIs or internal tools into secure, monetizable Streama\n💡 <b>Solves:</b> Almost every MCP tutorial stops at a local stdio toy script, leaving Python builders to spend weeks hand-rolling Streamable HTTP ASGI routing, API-key auth, rate limiting, stderr l\n\n🔗 <a href=\"https://kindang01.github.io/apex50/dev-pilot/python-fastmcp-production-server-boilerplate-kit.html\">Preview the full kit & sample templates →</a>",
     "x_posts": [
       "Python FastMCP Production Server Boilerplate Kit (DevPilot) — built for Python backend developers, AI automation consultants, and indie hackers tur. Zero signup: https://kindang01.github.io/apex50/dev-pilot/python-fastmcp-production-server-boilerplate-kit.html",
       "Stop guessing on Python developers and indie AI founders shipping hosted commercial MCP servers for Claude and C. Free 2026 workflow + templates live at DevPilot: https://kindang01.github.io/apex50/dev-pilot/python-fastmcp-production-server-boilerplate-kit.html"
     ],
-    "reddit_post": "Title: Built a 2026 Python FastMCP Production Server Boilerplate Kit for Python backend developers, AI automation consultants, and indie h\n\nBody:\nAlmost every MCP tutorial stops at a local stdio toy script, leaving Python builders to spend weeks hand-rolling Streamable HTTP ASGI routing, API-key auth, rate limiting, stderr logging, and containerized cloud deploys.\n\nI put together a clean, zero-signup browser resource on DevPilot covering:\n1. **Clone Modular FastMCP ASGI Repo** — Unzip the clean Python 3.12 + uv project skeleton featuring FastMCP 3.x Streamable HTTP export (`mcp.http_app()`), Pydantic settings, and strict stderr structured logging.\n2. **Wire Auth, Rate Limits & Custom Tools** — Drop your business logic into typed `@mcp.tool()` modules protected by ready-made bearer API-key auth, per-tenant sliding-window rate limits, and idempotent webhook handlers.\n3. **Test Locally & Deploy in 5 Minutes** — Run the included async pytest suite, build the multi-stage uv Dockerfile, and deploy straight to Railway, Render, or Fly.io with pre-tested Claude Desktop and Cursor client configs.\n\nLink: https://kindang01.github.io/apex50/dev-pilot/python-fastmcp-production-server-boilerplate-kit.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/LocalLLaMA, r/ClaudeAI, r/SaaS\n\nTitle: Built a 2026 Python FastMCP Production Server Boilerplate Kit for Python backend developers, AI automation consultants, and indie h\n\nBody:\nAlmost every MCP tutorial stops at a local stdio toy script, leaving Python builders to spend weeks hand-rolling Streamable HTTP ASGI routing, API-key auth, rate limiting, stderr logging, and containerized cloud deploys.\n\nI put together a clean, zero-signup browser resource on DevPilot covering:\n1. **Clone Modular FastMCP ASGI Repo** — Unzip the clean Python 3.12 + uv project skeleton featuring FastMCP 3.x Streamable HTTP export (`mcp.http_app()`), Pydantic settings, and strict stderr structured logging.\n2. **Wire Auth, Rate Limits & Custom Tools** — Drop your business logic into typed `@mcp.tool()` modules protected by ready-made bearer API-key auth, per-tenant sliding-window rate limits, and idempotent webhook handlers.\n3. **Test Locally & Deploy in 5 Minutes** — Run the included async pytest suite, build the multi-stage uv Dockerfile, and deploy straight to Railway, Render, or Fly.io with pre-tested Claude Desktop and Cursor client configs.\n\nLink: https://kindang01.github.io/apex50/dev-pilot/python-fastmcp-production-server-boilerplate-kit.html (runs locally in your browser; feedback welcome!)"
   }
 }

@@ -13,7 +13,32 @@
       "information gain seo editorial brief pack for writers"
     ]
   },
+  "channel_fit": {
+    "brand": "growth-desk",
+    "target_platforms": [
+      "X / Bluesky SEO",
+      "LinkedIn",
+      "Indie Hackers",
+      "Dev.to (Tech SEO)"
+    ],
+    "exact_communities": [
+      "r/SEO",
+      "r/Blogging",
+      "r/juststart",
+      "r/TechSEO",
+      "r/Affiliatemarketing"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow",
+      "devto"
+    ]
+  },
   "marketing": {
+    "target_platforms": "X / Bluesky SEO, LinkedIn, Indie Hackers",
+    "exact_communities": "r/SEO, r/Blogging, r/juststart",
     "devto_title": "GEO & AI Overview Citation-Ready SEO Content Brief Templates — Free 2026 Guide & Workflow (GrowthDesk)",
     "devto_tags": [
       "marketing",
@@ -22,11 +47,17 @@
       "newsletter"
     ],
     "devto_markdown": "Niche SEO bloggers lose up to 60% of informational clicks to Google AI Overviews and Perplexity because legacy keyword-density briefs produce commodity summaries that LLMs absorb without citing or driving clicks.\n\nBuilt specifically for **Niche SEO bloggers, boutique content editors, and freelance B2B writers facing traffic erosion from Google AI Overviews**, **GEO & AI Overview Citation-Ready SEO Content Brief Templates** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Run Crawler & AI-Visibility Pre-Check** — Audit raw HTML rendering, Bing Webmaster indexing, and robots.txt rules for Googlebot, OAI-SearchBot, PerplexityBot, and Claude-SearchBot.\n2. **Structure Extractable Direct-Answer Sections** — Use question-phrased H2s with inverted-pyramid 2-sentence answers, top TL;DR boxes, comparison matrices, and FAQ schema specs.\n3. **Mandate Un-AI-able Information Gain Blocks** — Assign first-hand test logs, pricing teardown tables, and primary-source citations that force RAG engines to link your page as the authority.\n\n## Real Example From Inside\n> GEO Direct-Answer Brief Rule: 'Under every question H2, write a 40-to-55-word self-contained factual answer with one concrete benchmark before elaborating.'\n\n## Try It Directly (Zero Signup)\nPreview the full kit & sample templates on **GrowthDesk**: [GEO & AI Overview Citation-Ready SEO Content Brief Templates](https://kindang01.github.io/apex50/growth-desk/geo-ai-overview-citation-ready-seo-content-brief-templ.html)\n",
+    "pinterest_pin": {
+      "title": "GEO & AI Overview Citation-Ready SEO Content Brief Templates — 2026 Free Guide & Calculator",
+      "description": "Niche SEO bloggers lose up to 60% of informational clicks to Google AI Overviews and Perplexity because legacy keyword-density briefs produce commodity summaries that LLMs absorb without citing or driving clicks. Built for Niche SEO bloggers, boutique content editors, and freelance B2B writers facing traffic erosion from Google AI Overviews. Try free at GrowthDesk.",
+      "target_board": "GrowthDesk — X / Bluesky SEO"
+    },
+    "linkedin_post": "Niche SEO bloggers lose up to 60% of informational clicks to Google AI Overviews and Perplexity because legacy keyword-density briefs produce commodity summaries that LLMs absorb without citing or driving clicks.\n\nBuilt a 2026 resource specifically for Niche SEO bloggers, boutique content editors, and freelance B2B writers facing traffic erosion from Google AI Overviews: GEO & AI Overview Citation-Ready SEO Content Brief Templates.\n\n3 steps inside:\n1. **Run Crawler & AI-Visibility Pre-Check** — Audit raw HTML rendering, Bing Webmaster indexing, and robots.txt rules for Googlebot, OAI-SearchBot, PerplexityBot, and Claude-SearchBot.\n2. **Structure Extractable Direct-Answer Sections** — Use question-phrased H2s with inverted-pyramid 2-sentence answers, top TL;DR boxes, comparison matrices, and FAQ schema specs.\n3. **Mandate Un-AI-able Information Gain Blocks** — Assign first-hand test logs, pricing teardown tables, and primary-source citations that force RAG engines to link your page as the authority.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/growth-desk/geo-ai-overview-citation-ready-seo-content-brief-templ.html",
     "telegram_post": "✨ <b>GEO & AI Overview Citation-Ready SEO Content Brief Templates</b> (GrowthDesk)\n\n🎯 <b>For:</b> Niche SEO bloggers, boutique content editors, and freelance B2B writers facing traffic erosion from Google AI Overviews\n💡 <b>Solves:</b> Niche SEO bloggers lose up to 60% of informational clicks to Google AI Overviews and Perplexity because legacy keyword-density briefs produce commodity summaries that LLMs absorb w\n\n🔗 <a href=\"https://kindang01.github.io/apex50/growth-desk/geo-ai-overview-citation-ready-seo-content-brief-templ.html\">Preview the full kit & sample templates →</a>",
     "x_posts": [
       "GEO & AI Overview Citation-Ready SEO Content Brief Templates (GrowthDesk) — built for Niche SEO bloggers, boutique content editors, and freelance B2B writers fac. Zero signup: https://kindang01.github.io/apex50/growth-desk/geo-ai-overview-citation-ready-seo-content-brief-templ.html",
       "Stop guessing on Generative Engine Optimization editorial briefs for niche publishers. Free 2026 workflow + templates live at GrowthDesk: https://kindang01.github.io/apex50/growth-desk/geo-ai-overview-citation-ready-seo-content-brief-templ.html"
     ],
-    "reddit_post": "Title: Built a 2026 GEO & AI Overview Citation-Ready SEO Content Brief Templates for Niche SEO bloggers, boutique content editors, and freelance B2B w\n\nBody:\nNiche SEO bloggers lose up to 60% of informational clicks to Google AI Overviews and Perplexity because legacy keyword-density briefs produce commodity summaries that LLMs absorb without citing or driving clicks.\n\nI put together a clean, zero-signup browser resource on GrowthDesk covering:\n1. **Run Crawler & AI-Visibility Pre-Check** — Audit raw HTML rendering, Bing Webmaster indexing, and robots.txt rules for Googlebot, OAI-SearchBot, PerplexityBot, and Claude-SearchBot.\n2. **Structure Extractable Direct-Answer Sections** — Use question-phrased H2s with inverted-pyramid 2-sentence answers, top TL;DR boxes, comparison matrices, and FAQ schema specs.\n3. **Mandate Un-AI-able Information Gain Blocks** — Assign first-hand test logs, pricing teardown tables, and primary-source citations that force RAG engines to link your page as the authority.\n\nLink: https://kindang01.github.io/apex50/growth-desk/geo-ai-overview-citation-ready-seo-content-brief-templ.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/SEO, r/Blogging, r/juststart\n\nTitle: Built a 2026 GEO & AI Overview Citation-Ready SEO Content Brief Templates for Niche SEO bloggers, boutique content editors, and freelance B2B w\n\nBody:\nNiche SEO bloggers lose up to 60% of informational clicks to Google AI Overviews and Perplexity because legacy keyword-density briefs produce commodity summaries that LLMs absorb without citing or driving clicks.\n\nI put together a clean, zero-signup browser resource on GrowthDesk covering:\n1. **Run Crawler & AI-Visibility Pre-Check** — Audit raw HTML rendering, Bing Webmaster indexing, and robots.txt rules for Googlebot, OAI-SearchBot, PerplexityBot, and Claude-SearchBot.\n2. **Structure Extractable Direct-Answer Sections** — Use question-phrased H2s with inverted-pyramid 2-sentence answers, top TL;DR boxes, comparison matrices, and FAQ schema specs.\n3. **Mandate Un-AI-able Information Gain Blocks** — Assign first-hand test logs, pricing teardown tables, and primary-source citations that force RAG engines to link your page as the authority.\n\nLink: https://kindang01.github.io/apex50/growth-desk/geo-ai-overview-citation-ready-seo-content-brief-templ.html (runs locally in your browser; feedback welcome!)"
   }
 }

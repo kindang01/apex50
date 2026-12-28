@@ -102,14 +102,25 @@ def _evolve_division(
     for idx, a in enumerate(agents):
         rank = idx + 1
         fit = float(a["weekly_fitness_usd"])
-        if rank <= keep_count:
+        zero_rev_guillotine = (
+            division_name == "BUSINESS"
+            and int(a.get("weeks_survived") or 0) >= 2
+            and float(a.get("total_real_usd") or 0.0) <= 0.0
+            and rank > max(4, int(round(n * 0.20)))
+        )
+        if rank <= keep_count and not zero_rev_guillotine:
             survivors.append(a)
         else:
             if division_name == "TRADING_SANDBOX":
-                reason = f"[Virtual Lab] Khai tử Bottom {int(cfg.cull_ratio*100)}% (#{rank}/{n} • Paper P&L {fit:+.2f}$ ảo)"
+                reason = f"[Virtual Lab] SHUTDOWN Bottom {int(cfg.cull_ratio*100)}% (#{rank}/{n} • Paper P&L {fit:+.2f}$ ảo)"
+            elif zero_rev_guillotine:
+                reason = (
+                    f"[ZERO-REVENUE GUILLOTINE] SHUTDOWN vĩnh viễn: sống {a.get('weeks_survived')} tuần nhưng $0.00 tiền thật "
+                    f"(#{rank}/{n} • Traffic {a['weekly_traffic']})"
+                )
             else:
                 reason = (
-                    f"[Business Swarm] Đào thải tự nhiên Bottom {int(cfg.cull_ratio*100)}% "
+                    f"[Business Swarm] SHUTDOWN Bottom {int(cfg.cull_ratio*100)}% "
                     f"(#{rank}/{n} • Thực thu ${a['weekly_real_usd']:.2f} • Đơn {a['weekly_orders']} • Traffic {a['weekly_traffic']})"
                 )
             terminated.append((a, reason))

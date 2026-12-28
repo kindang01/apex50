@@ -13,7 +13,30 @@
       "etsy attribute vs tag deduplication audit checklist 2026"
     ]
   },
+  "channel_fit": {
+    "brand": "maker-margin",
+    "target_platforms": [
+      "Pinterest",
+      "Etsy Community Forums",
+      "YouTube Shorts",
+      "Gumroad Discover"
+    ],
+    "exact_communities": [
+      "r/EtsySellers",
+      "r/Etsy",
+      "Etsy Seller Handbook Forums",
+      "Pinterest Etsy Tips Boards"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
   "marketing": {
+    "target_platforms": "Pinterest, Etsy Community Forums, YouTube Shorts",
+    "exact_communities": "r/EtsySellers, r/Etsy, Etsy Seller Handbook Forums",
     "devto_title": "Etsy 2026 Semantic SEO & 13-Tag Listing Kit — Free 2026 Guide & Workflow (MakerMargin)",
     "devto_tags": [
       "ecommerce",
@@ -22,11 +45,17 @@
       "entrepreneurship"
     ],
     "devto_markdown": "Legacy comma-separated Etsy titles and repetitive single-word tags now lose organic visibility under Etsy's 2026 semantic NLP algorithm, leaving handmade sellers unsure how to fill 13 tags and attributes without cannibalizing slots.\n\nBuilt specifically for **Etsy shop owners with 15-300 listings whose impressions dropped after Etsy penalized comma-stuffed keyword titles and shifted to natural-language semantic intent matching**, **Etsy 2026 Semantic SEO & 13-Tag Listing Kit** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Audit Existing Listings Against 2026 Rules** — Run your top 20 listings through the included Semantic Health Scorecard to flag keyword stuffing, attribute-tag duplicates, and shipping-price search downgrades.\n2. **Generate Human-First Titles & 13 Intent Tags** — Use the fill-in-the-blank prompt library and 20-character phrase matrix to write concise sub-15-word mobile titles and 13 distinct aesthetic, occasion, and recipient tags.\n3. **Optimize Descriptions & Under-$6 Shipping Tiers** — Rewrite opening description paragraphs for AI context parsing and structure domestic shipping under Etsy's $6 search-ranking sweet spot without eroding profit.\n\n## Real Example From Inside\n> Prompt 1 — Sub-15-Word Semantic Title Rewriter: Convert a comma-stuffed legacy Etsy title into 3 natural, buyer-friendly mobile titles under 15 words that lead with the core handmade product and primary benefit.\n\n## Try It Directly (Zero Signup)\nPreview the full kit & sample templates on **MakerMargin**: [Etsy 2026 Semantic SEO & 13-Tag Listing Kit](https://kindang01.github.io/apex50/maker-margin/etsy-2026-semantic-seo-13-tag-listing-kit.html)\n",
+    "pinterest_pin": {
+      "title": "Etsy 2026 Semantic SEO & 13-Tag Listing Kit — 2026 Free Guide & Calculator",
+      "description": "Legacy comma-separated Etsy titles and repetitive single-word tags now lose organic visibility under Etsy's 2026 semantic NLP algorithm, leaving handmade sellers unsure how to fill 13 tags and attributes without cannibalizing slots. Built for Etsy shop owners with 15-300 listings whose impressions dropped after Etsy penalized comma-stuffed keyword titles and shifted to natural-language semantic intent matching. Try free at MakerMargin.",
+      "target_board": "MakerMargin — Pinterest"
+    },
+    "linkedin_post": "Legacy comma-separated Etsy titles and repetitive single-word tags now lose organic visibility under Etsy's 2026 semantic NLP algorithm, leaving handmade sellers unsure how to fill 13 tags and attributes without cannibalizing slots.\n\nBuilt a 2026 resource specifically for Etsy shop owners with 15-300 listings whose impressions dropped after Etsy penalized comma-stuffed keyword titles and shifted to natural-language semantic intent matching: Etsy 2026 Semantic SEO & 13-Tag Listing Kit.\n\n3 steps inside:\n1. **Audit Existing Listings Against 2026 Rules** — Run your top 20 listings through the included Semantic Health Scorecard to flag keyword stuffing, attribute-tag duplicates, and shipping-price search downgrades.\n2. **Generate Human-First Titles & 13 Intent Tags** — Use the fill-in-the-blank prompt library and 20-character phrase matrix to write concise sub-15-word mobile titles and 13 distinct aesthetic, occasion, and recipient tags.\n3. **Optimize Descriptions & Under-$6 Shipping Tiers** — Rewrite opening description paragraphs for AI context parsing and structure domestic shipping under Etsy's $6 search-ranking sweet spot without eroding profit.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/maker-margin/etsy-2026-semantic-seo-13-tag-listing-kit.html",
     "telegram_post": "✨ <b>Etsy 2026 Semantic SEO & 13-Tag Listing Kit</b> (MakerMargin)\n\n🎯 <b>For:</b> Etsy shop owners with 15-300 listings whose impressions dropped after Etsy penalized comma-stuffed keyword titles and shifted to natural-lan\n💡 <b>Solves:</b> Legacy comma-separated Etsy titles and repetitive single-word tags now lose organic visibility under Etsy's 2026 semantic NLP algorithm, leaving handmade sellers unsure how to fill\n\n🔗 <a href=\"https://kindang01.github.io/apex50/maker-margin/etsy-2026-semantic-seo-13-tag-listing-kit.html\">Preview the full kit & sample templates →</a>",
     "x_posts": [
       "Etsy 2026 Semantic SEO & 13-Tag Listing Kit (MakerMargin) — built for Etsy shop owners with 15-300 listings whose impressions dropped after Etsy . Zero signup: https://kindang01.github.io/apex50/maker-margin/etsy-2026-semantic-seo-13-tag-listing-kit.html",
       "Stop guessing on Etsy handmade, jewelry, and POD sellers rebuilding listings for Etsy's 2026 NLP semantic search. Free 2026 workflow + templates live at MakerMargin: https://kindang01.github.io/apex50/maker-margin/etsy-2026-semantic-seo-13-tag-listing-kit.html"
     ],
-    "reddit_post": "Title: Built a 2026 Etsy 2026 Semantic SEO & 13-Tag Listing Kit for Etsy shop owners with 15-300 listings whose impressions dropped a\n\nBody:\nLegacy comma-separated Etsy titles and repetitive single-word tags now lose organic visibility under Etsy's 2026 semantic NLP algorithm, leaving handmade sellers unsure how to fill 13 tags and attributes without cannibalizing slots.\n\nI put together a clean, zero-signup browser resource on MakerMargin covering:\n1. **Audit Existing Listings Against 2026 Rules** — Run your top 20 listings through the included Semantic Health Scorecard to flag keyword stuffing, attribute-tag duplicates, and shipping-price search downgrades.\n2. **Generate Human-First Titles & 13 Intent Tags** — Use the fill-in-the-blank prompt library and 20-character phrase matrix to write concise sub-15-word mobile titles and 13 distinct aesthetic, occasion, and recipient tags.\n3. **Optimize Descriptions & Under-$6 Shipping Tiers** — Rewrite opening description paragraphs for AI context parsing and structure domestic shipping under Etsy's $6 search-ranking sweet spot without eroding profit.\n\nLink: https://kindang01.github.io/apex50/maker-margin/etsy-2026-semantic-seo-13-tag-listing-kit.html (runs locally in your browser; feedback welcome!)"
+    "reddit_post": "Target Communities: r/EtsySellers, r/Etsy, Etsy Seller Handbook Forums\n\nTitle: Built a 2026 Etsy 2026 Semantic SEO & 13-Tag Listing Kit for Etsy shop owners with 15-300 listings whose impressions dropped a\n\nBody:\nLegacy comma-separated Etsy titles and repetitive single-word tags now lose organic visibility under Etsy's 2026 semantic NLP algorithm, leaving handmade sellers unsure how to fill 13 tags and attributes without cannibalizing slots.\n\nI put together a clean, zero-signup browser resource on MakerMargin covering:\n1. **Audit Existing Listings Against 2026 Rules** — Run your top 20 listings through the included Semantic Health Scorecard to flag keyword stuffing, attribute-tag duplicates, and shipping-price search downgrades.\n2. **Generate Human-First Titles & 13 Intent Tags** — Use the fill-in-the-blank prompt library and 20-character phrase matrix to write concise sub-15-word mobile titles and 13 distinct aesthetic, occasion, and recipient tags.\n3. **Optimize Descriptions & Under-$6 Shipping Tiers** — Rewrite opening description paragraphs for AI context parsing and structure domestic shipping under Etsy's $6 search-ranking sweet spot without eroding profit.\n\nLink: https://kindang01.github.io/apex50/maker-margin/etsy-2026-semantic-seo-13-tag-listing-kit.html (runs locally in your browser; feedback welcome!)"
   }
 }

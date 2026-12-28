@@ -29,7 +29,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .brands import BRANDS, BUSINESS_BRAND_ORDER, infer_brand_for_agent
+from .brands import BRANDS, BUSINESS_BRAND_ORDER, get_channel_fit_for_item, infer_brand_for_agent
 from .config import ARTIFACTS_DIR, DATA_DIR, PUBLIC_SITE_DIR, ensure_directories, load_config, load_secrets
 from .db import db_session, get_state, init_db, rows_to_dicts, set_state, utc_now_iso
 from .tools_part2 import TOOL_WIDGET_CSS, get_tool_widget_html
@@ -1198,7 +1198,10 @@ def build_public_site() -> dict[str, Any]:
             for bslug in BUSINESS_BRAND_ORDER + ["trade-edge"]
         )
         all40_rows = []
-        for a in biz_agents:
+        biz_n = len(biz_agents)
+        biz_elite_cut = max(2, int(round(biz_n * cfg.elite_clone_ratio)))
+        biz_keep_cut = max(biz_elite_cut, biz_n - int(round(biz_n * cfg.cull_ratio)))
+        for idx, a in enumerate(biz_agents, 1):
             g = a.get("genome") or {}
             bslug = g.get("brand_slug") or infer_brand_for_agent(a, g)
             bname = BRANDS.get(bslug, {}).get("name", bslug)
@@ -1208,25 +1211,33 @@ def build_public_site() -> dict[str, Any]:
                 if it
                 else _esc(g.get("ai_last_product") or "Đang tạo...")
             )
-            st_raw = (it["dlv"].get("status") if it else "TESTING") or "TESTING"
-            st_badge = (
-                '<span class="st st-win">WIN (GIỮ BÁN)</span>'
-                if st_raw == "PROVEN_WINNER"
-                else '<span class="st st-test">TEST 14 NGÀY</span>'
-            )
+            fit = get_channel_fit_for_item(bslug, it["dlv"]["title"] if it else "", g.get("ai_niche", ""))
+            chan_cell = f'<span style="font-size:.76rem;color:var(--muted)"><strong>{_esc(", ".join(fit["target_platforms"][:2]))}</strong><br>{_esc(", ".join(fit["exact_communities"][:2]))}</span>'
+            if idx <= biz_elite_cut:
+                zone_badge = '<span class="st st-win">TOP 20% NHÂN BẢN</span>'
+            elif idx <= biz_keep_cut:
+                zone_badge = '<span class="st st-test">SỐNG SÓT (BÁO ĐỘNG)</span>'
+            else:
+                zone_badge = '<span class="st st-risk">ÁN TỬ THỨ 2 (SHUTDOWN)</span>'
             all40_rows.append(
-                f"<tr><td><strong>{_esc(a['id'])}</strong></td><td>{_esc(bname)}</td><td>{prod_cell}</td>"
-                f"<td>{st_badge}</td><td>{a['weekly_traffic']}</td><td>{a['weekly_orders']}</td>"
-                f"<td><strong>${a['weekly_real_usd']:.2f}</strong></td><td>{a['reproduction_index']:.1f}</td></tr>"
+                f"<tr><td><strong>#{idx} {_esc(a['id'])}</strong></td><td>{_esc(bname)}</td><td>{prod_cell}</td>"
+                f"<td>{chan_cell}</td><td>{zone_badge}</td><td>{a['weekly_traffic']}</td><td>{a['weekly_orders']}</td>"
+                f"<td><strong>${a['weekly_real_usd']:.2f}</strong></td></tr>"
             )
 
         quant10_rows = []
+        q_keep_cut = max(2, quant_cnt - int(round(quant_cnt * cfg.cull_ratio)))
         for idx, q in enumerate(quant_agents_list, 1):
             qg = q.get("genome") or {}
             wpnl = float(q["weekly_paper_usd"] or 0.0)
             tpnl = float(q["total_paper_usd"] or 0.0)
             pnl_cls = "color:#34d399;font-weight:800" if wpnl >= 0 else "color:#fb7185;font-weight:800"
-            zone = '<span class="st st-win">TOP 50% SỐNG</span>' if idx <= max(1, quant_cnt // 2) else '<span class="st st-risk">BOTTOM 50% SẮP CULL</span>'
+            if idx <= 2:
+                zone = '<span class="st st-win">TOP 20% NHÂN BẢN</span>'
+            elif idx <= q_keep_cut:
+                zone = '<span class="st st-test">SỐNG SÓT</span>'
+            else:
+                zone = '<span class="st st-risk">ÁN TỬ THỨ 2 (SHUTDOWN)</span>'
             quant10_rows.append(
                 f"<tr><td><strong>#{idx} {_esc(q['id'])}</strong></td><td>{_esc(q['archetype'])}</td>"
                 f"<td><code>{_esc(qg.get('asset_pair','BTCUSDT'))}</code></td>"
@@ -1280,7 +1291,7 @@ def build_public_site() -> dict[str, Any]:
     <section class="hero">
       <div style="font-size:.76rem;font-weight:800;color:#6ee7b7">APEX-50 v5 • MINH BẠCH ĐỦ {len(biz_agents)+quant_cnt}/50 AGENT • TRAFFIC-FIRST (5 REPO ĐỘC LẬP) • NGÀY {p0_day}/{cfg.phase0_duration_days}</div>
       <h1>Báo Cáo Chủ Nhân 24/7 — 40 Agent Kinh Doanh Tiền Thật + 10 Agent Trading Ảo</h1>
-      <div style="color:var(--muted);font-size:.85rem">Cập nhật: {now} • {_esc(gr_note)} • Luật vòng đời: Test thị trường 14 ngày → Top thắng giữ bán dài hạn (`WIN`) / Bottom 50% khai tử &amp; pivot ngách mới mỗi Thứ 2 09:00 • <a href="../index.html">Xem danh mục tổng →</a></div>
+      <div style="color:var(--muted);font-size:.85rem">Cập nhật: {now} • {_esc(gr_note)} • Luật Sinh Tử: Bottom 60% bị SHUTDOWN mỗi Thứ 2 09:00 + Máy chém $0 sau 14 ngày • Đúng Tệp → Đúng Nền Tảng → Đúng Nơi Lui Tới • <a href="../index.html">Xem danh mục tổng →</a></div>
     </section>
 
     <div class="kpis">
@@ -1311,7 +1322,7 @@ def build_public_site() -> dict[str, Any]:
       <h2>Phân Khu 1 — Đủ 40/40 Agent Kinh Doanh Tiền Thật (`AGT-001` → `AGT-040`)</h2>
       <p class="panel-sub">Mỗi sản phẩm mới giữ Live test thị trường tối thiểu 14 ngày. Sản phẩm có đơn/traffic chuyển <code>WIN</code> (bán dài hạn); con rớt Bottom 50% bị khai tử và thế hệ sau pivot ngách mới.</p>
       <table>
-        <thead><tr><th>Agent</th><th>Thương hiệu</th><th>Sản phẩm / Công cụ Live</th><th>Vòng đời</th><th>Traffic</th><th>Đơn</th><th>Tiền thật</th><th>CSNB</th></tr></thead>
+        <thead><tr><th>Hạng / Agent</th><th>Thương hiệu</th><th>Sản phẩm / Công cụ Live</th><th>Đúng Nền Tảng &amp; Nơi Lui Tới</th><th>Trạng Thái Sinh Tử</th><th>Traffic</th><th>Đơn</th><th>Tiền thật</th></tr></thead>
         <tbody>{"".join(all40_rows)}</tbody>
       </table>
     </section>
