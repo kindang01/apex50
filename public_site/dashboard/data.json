@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T09:52:53+00:00",
+  "updated_at": "2026-12-28T10:02:42+00:00",
   "version": "v5-traffic-first-50-agents",
   "current_week": 1,
   "phase0_day": 1,
@@ -7,7 +7,7 @@
   "business_agents_active": 40,
   "business_agents_target": 40,
   "trading_sandbox_agents": 10,
-  "trading_weekly_virtual_pnl_usd": 93.61,
+  "trading_weekly_virtual_pnl_usd": 69.51,
   "ai_products_created": 42,
   "gumroad_live_products": 0,
   "standalone_repos": [
@@ -24,13 +24,13 @@
     "maker-margin": 7,
     "dev-pilot": 6,
     "growth-desk": 13,
-    "trade-edge": 3
+    "trade-edge": 5
   },
   "real_gross_usd": 0.0,
   "real_reinvest_70_usd": 0.0,
   "real_owner_30_usd": 0.0,
   "total_traffic": 0,
   "total_orders": 0,
-  "published_urls": 53,
+  "published_urls": 55,
   "weekly_cycles": []
 }
