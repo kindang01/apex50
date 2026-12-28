@@ -38,9 +38,6 @@ jobs:
       MARKET_LOCALE: en
       SITE_BASE_URL: ${{ secrets.SITE_BASE_URL || 'https://kindang01.github.io/apex50' }}
       SITE_TITLE: ${{ secrets.SITE_TITLE || 'APEX-50 Autonomous AI Tools, Digital Kits & Signals' }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
-      AI_AGENTS_PER_CYCLE: ${{ secrets.AI_AGENTS_PER_CYCLE || '3' }}
       PAYPAL_ME_URL: ${{ secrets.PAYPAL_ME_URL || 'https://paypal.me/01trung' }}
       USDT_APTOS_ADDRESS: ${{ secrets.USDT_APTOS_ADDRESS || '0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068' }}
       USDT_ERC20_ADDRESS: ${{ secrets.USDT_ERC20_ADDRESS || '0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17' }}
