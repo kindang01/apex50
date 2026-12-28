@@ -100,6 +100,39 @@ def sync_goatcounter_traffic() -> dict[str, Any]:
         return {"provider": "goatcounter", "status": "ERROR", "error": str(exc)}
 
 
+def sync_gumroad_products() -> dict[str, Any]:
+    """Check which products ACTUALLY exist on the Gumroad storefront so we NEVER show links to an empty shop."""
+    secrets = load_secrets()
+    token = secrets.get("GUMROAD_ACCESS_TOKEN", "").strip()
+    if not token:
+        with db_session() as conn:
+            set_state(conn, "gumroad_live_count", "0")
+            set_state(conn, "gumroad_live_products_json", "[]")
+        return {"provider": "gumroad_products", "status": "SKIPPED_MISSING_KEY", "live_products": 0}
+
+    url = f"https://api.gumroad.com/v2/products?access_token={urllib.parse.quote(token)}"
+    try:
+        _st, payload = _http_request(url)
+        raw_prods = payload.get("products", []) if isinstance(payload, dict) else []
+        live = [
+            {
+                "id": str(p.get("id", "")),
+                "name": str(p.get("name", "")),
+                "short_url": str(p.get("short_url", "")),
+                "price": round(int(p.get("price", 0)) / 100.0, 2),
+                "published": bool(p.get("published", False)),
+            }
+            for p in raw_prods
+            if p.get("published") and not p.get("deleted")
+        ]
+        with db_session() as conn:
+            set_state(conn, "gumroad_live_count", str(len(live)))
+            set_state(conn, "gumroad_live_products_json", json.dumps(live, ensure_ascii=False))
+        return {"provider": "gumroad_products", "status": "OK", "live_products": len(live), "products": live[:10]}
+    except Exception as exc:
+        return {"provider": "gumroad_products", "status": "ERROR", "error": str(exc)[:200]}
+
+
 def sync_gumroad_sales() -> dict[str, Any]:
     secrets = load_secrets()
     token = secrets.get("GUMROAD_ACCESS_TOKEN", "").strip()
@@ -338,13 +371,21 @@ def send_owner_telegram_report(kind: str = "daily") -> dict[str, Any]:
         top3 = conn.execute(
             "SELECT id, archetype, weekly_traffic, weekly_orders, weekly_real_usd, reproduction_index FROM agents WHERE status='ACTIVE' AND archetype NOT IN ('QUANT_MOMENTUM','QUANT_MEAN_REV') ORDER BY weekly_fitness_usd DESC LIMIT 3"
         ).fetchall()
+        top3_quant = conn.execute(
+            "SELECT id, archetype, weekly_paper_usd, total_paper_usd FROM agents WHERE status='ACTIVE' AND archetype IN ('QUANT_MOMENTUM','QUANT_MEAN_REV') ORDER BY weekly_paper_usd DESC LIMIT 3"
+        ).fetchall()
+        gr_live = int(get_state(conn, "gumroad_live_count", "0") or "0")
 
     bonus = int(math.floor(max(0.0, float(real_t["r"])) / cfg.usd_per_new_agent))
     target_biz = min(cfg.max_population_size - cfg.trading_sandbox_population, cfg.base_business_population + bonus)
-    title = "📊 BÁO CÁO TUẦN APEX-50 v4 (THANH LỌC SINH TỒN)" if kind == "weekly" else "⚡ BÁO CÁO 24/7 APEX-50 v4 (6 THƯƠNG HIỆU)"
+    title = "📊 BÁO CÁO TUẦN APEX-50 v5 (50/50 AGENT • THANH LỌC)" if kind == "weekly" else "⚡ BÁO CÁO 24/7 APEX-50 v5 (50/50 AGENT)"
     top_lines = "\n".join(
-        f"  • <code>{r['id']}</code> ({r['archetype']}): {r['weekly_traffic']} traffic | {r['weekly_orders']} đơn | ${r['weekly_real_usd']:.2f} | CSNB {r['reproduction_index']:.1f}"
+        f"  • <code>{r['id']}</code> ({r['archetype']}): {r['weekly_traffic']} traffic | {r['weekly_orders']} đơn | ${r['weekly_real_usd']:.2f}"
         for r in top3
+    )
+    quant_lines = "\n".join(
+        f"  • <code>{q['id']}</code> ({q['archetype']}): Tuần {q['weekly_paper_usd']:+.2f}$ ảo | Tổng {q['total_paper_usd']:+.2f}$ ảo"
+        for q in top3_quant
     )
     cyc_line = (
         f"\n🧬 Tuần chốt gần nhất (W{last_cyc['week_number']}): Đào thải -{last_cyc['killed_count']} / Nhân bản +{last_cyc['spawned_count']} | Thắng: <b>{last_cyc['winning_archetype']}</b>"
@@ -353,13 +394,14 @@ def send_owner_telegram_report(kind: str = "daily") -> dict[str, Any]:
     msg = (
         f"<b>{title}</b>\n"
         f"🗓 Giai đoạn 0: Ngày <b>{p0_day}/{cfg.phase0_duration_days}</b> • Tuần {wk}\n"
-        f"💵 Tổng Tiền Thật (PayPal+Gumroad+USDT): <b>${real_t['g']:,.2f}</b>\n"
+        f"💵 Tổng Tiền Thật (PayPal+USDT+Gumroad[{gr_live} SP]): <b>${real_t['g']:,.2f}</b>\n"
         f"🏦 Quỹ 70% tái đầu tư: <b>${real_t['r']:,.2f}</b> | 👤 Trích chủ nhân 30%: <b>${real_t['o']:,.2f}</b>\n"
-        f"🤖 Quy mô: <b>{biz_cnt}</b> Kinh Doanh (mục tiêu {target_biz}, +{bonus} suất từ quỹ 70%) + <b>{quant_cnt}</b> Trading Ảo\n"
-        f"🧠 Sản phẩm thương mại Live: <b>{ai_cnt}</b> (6 thương hiệu độc lập) | 📈 Tuần này: <b>{wk_live['tr']:,}</b> traffic • <b>{wk_live['od']}</b> đơn"
+        f"🤖 Tổng <b>{biz_cnt + quant_cnt} Agent</b> = <b>{biz_cnt}</b> Kinh Doanh (mục tiêu {target_biz}, +{bonus} suất) + <b>{quant_cnt}</b> Trading Ảo\n"
+        f"🧠 Sản phẩm thương mại Live: <b>{ai_cnt}</b> + <b>5 GitHub Repo Độc Lập</b> | 📈 Tuần này: <b>{wk_live['tr']:,}</b> traffic • <b>{wk_live['od']}</b> đơn"
         f"{cyc_line}\n\n"
-        f"🏆 Top 3 Kinh Doanh hiện tại:\n{top_lines}\n"
-        + (f"\n🌐 Dashboard 24/7: {base_url}/dashboard/index.html" if base_url else "")
+        f"🏆 Top 3 Kinh Doanh (40 con):\n{top_lines}\n\n"
+        f"🧪 Top 3 Trading Ảo (10 con, giá thật CoinGecko):\n{quant_lines}\n"
+        + (f"\n🌐 Dashboard 50/50 Live: {base_url}/dashboard/index.html" if base_url else "")
     )
     try:
         _http_request(
@@ -390,6 +432,7 @@ def run_autopilot_cycle(prefer_live_market: bool = True, send_report: bool = Tru
     syncs = {
         "usdt_multichain": sync_all_usdt_wallets(),
         "goatcounter": sync_goatcounter_traffic(),
+        "gumroad_products": sync_gumroad_products(),
         "gumroad": sync_gumroad_sales(),
         "lemonsqueezy": sync_lemonsqueezy_sales(),
         "sepay": sync_sepay_transactions(),

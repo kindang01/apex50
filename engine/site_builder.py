@@ -328,9 +328,16 @@ def _unified_checkout_html(
     price_usd: float,
     download_rel: str = "",
     is_tool: bool = False,
+    gumroad_live_products: list[dict[str, Any]] | None = None,
 ) -> str:
     pp_base = secrets.get("PAYPAL_ME_URL", "").strip()
-    gumroad = secrets.get("GUMROAD_STORE_URL", "").strip()
+    gumroad_live = gumroad_live_products or []
+    gumroad = ""
+    if gumroad_live:
+        # Match specific live Gumroad product if title overlaps, else use first published product URL
+        tl = title.lower()
+        matched = next((p["short_url"] for p in gumroad_live if p.get("short_url") and any(w in p.get("name", "").lower() for w in tl.split() if len(w) > 4)), "")
+        gumroad = matched or gumroad_live[0].get("short_url") or secrets.get("GUMROAD_STORE_URL", "").strip()
     kofi = secrets.get("TIP_JAR_URL", "").strip()
     sol = secrets.get("USDT_SOLANA_ADDRESS", "").strip()
     apt = secrets.get("USDT_APTOS_ADDRESS", "").strip()
@@ -694,7 +701,8 @@ def build_public_site() -> dict[str, Any]:
             conn.execute(
                 """
                 SELECT * FROM deliverables
-                ORDER BY CASE WHEN id LIKE 'V4-%' THEN 0 WHEN id LIKE 'AI-%' THEN 1 ELSE 2 END,
+                WHERE status != 'ARCHIVED_PIVOT'
+                ORDER BY CASE WHEN status='PROVEN_WINNER' THEN 0 WHEN id LIKE 'V4-%' THEN 1 WHEN id LIKE 'AI-%' THEN 2 ELSE 3 END,
                          week_number DESC, quality_score DESC
                 """
             ).fetchall()
@@ -702,6 +710,10 @@ def build_public_site() -> dict[str, Any]:
         agent_map = {r["id"]: r for r in rows_to_dicts(conn.execute("SELECT * FROM agents").fetchall())}
         current_week = int(get_state(conn, "current_week", "1"))
         phase0_start = get_state(conn, "phase0_start_date", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+        try:
+            gumroad_live_products = json.loads(get_state(conn, "gumroad_live_products_json", "[]") or "[]")
+        except Exception:
+            gumroad_live_products = []
 
         seen_brand_slugs: set[str] = set()
 
@@ -897,7 +909,7 @@ def build_public_site() -> dict[str, Any]:
                 hero_html
                 + main_stage_html
                 + _steps_section_html(steps)
-                + _unified_checkout_html(secrets, brand, aid, title, price, dl_rel, is_tool=is_tool)
+                + _unified_checkout_html(secrets, brand, aid, title, price, dl_rel, is_tool=is_tool, gumroad_live_products=gumroad_live_products)
                 + editorial_html
                 + _faq_section_html(faqs)
                 + related_html
@@ -987,7 +999,7 @@ def build_public_site() -> dict[str, Any]:
             </section>
             {'<section id="tools" class="section"><div class="sec-head"><h2>Interactive Browser Calculators (' + str(len(b_tools)) + ')</h2><span class="muted">100% browser-local • Zero signup</span></div><div class="cards-grid">' + _cards_for(b_tools) + '</div></section>' if b_tools else ''}
             {'<section id="kits" class="section"><div class="sec-head"><h2>Digital Toolkits &amp; 2026 Playbooks (' + str(len(b_kits)) + ')</h2><span class="muted">Instant .ZIP delivery with templates &amp; checklists</span></div><div class="cards-grid">' + _cards_for(b_kits) + '</div></section>' if b_kits else ''}
-            {_unified_checkout_html(secrets, brand, f'BRAND-{bslug.upper()}', f"{brand['name']} All-Access Complete Suite", 49.0, is_tool=False)}"""
+            {_unified_checkout_html(secrets, brand, f'BRAND-{bslug.upper()}', f"{brand['name']} All-Access Complete Suite", 49.0, is_tool=False, gumroad_live_products=gumroad_live_products)}"""
 
             (PUBLIC_SITE_DIR / bslug / "index.html").write_text(
                 _brand_shell(brand, brand["tagline"], brand["tagline"], b_home_body, secrets, f"BRAND-{bslug.upper()}", base_url, current_nav="home"),
@@ -1092,7 +1104,7 @@ def build_public_site() -> dict[str, Any]:
 """
         (PUBLIC_SITE_DIR / "index.html").write_text(root_html, encoding="utf-8")
 
-        # Pass 5: Full Vietnamese 24/7 Owner Dashboard (`public_site/dashboard/index.html`)
+        # Pass 5: Full Vietnamese 24/7 Owner Dashboard (`public_site/dashboard/index.html`) — FULL 50/50 AGENTS!
         cycles = rows_to_dicts(conn.execute("SELECT * FROM weekly_cycles ORDER BY week_number DESC LIMIT 12").fetchall())
         real_t = conn.execute("SELECT COALESCE(SUM(gross_usd),0) AS g, COALESCE(SUM(reinvest_usd),0) AS r, COALESCE(SUM(owner_usd),0) AS o FROM treasury_ledger WHERE ledger_type='REAL'").fetchone()
         tot_tr = conn.execute("SELECT COALESCE(SUM(total_traffic),0) AS t, COALESCE(SUM(total_orders),0) AS o FROM agents").fetchone()
@@ -1106,29 +1118,60 @@ def build_public_site() -> dict[str, Any]:
                 """
             ).fetchall()
         )
-        quant_cnt = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='ACTIVE' AND archetype IN ('QUANT_MOMENTUM','QUANT_MEAN_REV')").fetchone()["c"]
-        v4_cnt = conn.execute("SELECT COUNT(*) AS c FROM deliverables WHERE id LIKE 'V4-%' OR id LIKE 'AI-%'").fetchone()["c"]
+        quant_agents_list = rows_to_dicts(
+            conn.execute(
+                """
+                SELECT id, codename, archetype, generation, weekly_paper_usd, total_paper_usd,
+                       weeks_survived, reproduction_index, genome_json
+                FROM agents WHERE status='ACTIVE' AND archetype IN ('QUANT_MOMENTUM','QUANT_MEAN_REV')
+                ORDER BY weekly_paper_usd DESC, total_paper_usd DESC, id ASC
+                """
+            ).fetchall()
+        )
+        quant_last_logs: dict[str, str] = {}
+        for qa in quant_agents_list:
+            lrow = conn.execute(
+                "SELECT action_summary FROM agent_daily_logs WHERE agent_id=? ORDER BY id DESC LIMIT 1", (qa["id"],)
+            ).fetchone()
+            quant_last_logs[qa["id"]] = lrow["action_summary"] if lrow else "Chờ phiên CoinGecko tiếp theo"
+
+        quant_cnt = len(quant_agents_list)
+        quant_week_pnl = round(sum(float(q["weekly_paper_usd"] or 0.0) for q in quant_agents_list), 2)
+        v4_cnt = conn.execute("SELECT COUNT(*) AS c FROM deliverables WHERE status != 'ARCHIVED_PIVOT' AND (id LIKE 'V4-%' OR id LIKE 'AI-%')").fetchone()["c"]
+        gr_live_cnt = len(gumroad_live_products)
         bonus_slots = int(math.floor(max(0.0, float(real_t["r"])) / cfg.usd_per_new_agent))
         target_biz = min(cfg.max_population_size - cfg.trading_sandbox_population, cfg.base_business_population + bonus_slots)
         start_dt = datetime.strptime(phase0_start, "%Y-%m-%d").replace(tzinfo=timezone.utc)
         p0_day = min(cfg.phase0_duration_days, max(1, (datetime.now(timezone.utc) - start_dt).days + 1))
 
-        # Map each agent -> primary live product link
+        # Map each agent -> primary live product link & lifecycle status
         agent_dlv_map: dict[str, dict[str, Any]] = {}
         for it in prepared:
             aid = it["dlv"]["agent_id"]
             if aid not in agent_dlv_map:
                 agent_dlv_map[aid] = it
 
+        standalone_repos = [
+            ("etsy-2026-profit-offsite-ads-calculator", "MakerMargin • Etsy 2026 Profit & Offsite Ads"),
+            ("ai-agent-token-cache-calculator", "DevPilot • AI Agent Multi-Turn Token & Cache"),
+            ("freelance-scope-creep-change-order-tool", "ScopeGuard • Freelance Scope Creep & Change Order"),
+            ("webhook-hmac-backoff-dst-cron-debugger", "DevPilot • Webhook HMAC + Backoff + DST Cron"),
+            ("fastmcp-python-production-starter", "DevPilot • Python FastMCP Production Starter"),
+        ]
+
         snap_data = {
             "updated_at": now,
-            "version": "v4-multi-brand",
+            "version": "v5-traffic-first-50-agents",
             "current_week": current_week,
             "phase0_day": p0_day,
+            "total_active_agents": len(biz_agents) + quant_cnt,
             "business_agents_active": len(biz_agents),
             "business_agents_target": target_biz,
             "trading_sandbox_agents": quant_cnt,
+            "trading_weekly_virtual_pnl_usd": quant_week_pnl,
             "ai_products_created": v4_cnt,
+            "gumroad_live_products": gr_live_cnt,
+            "standalone_repos": [r[0] for r in standalone_repos],
             "brands_live": len(BRANDS),
             "brand_counts": {k: len(v) for k, v in brand_items.items()},
             "real_gross_usd": round(float(real_t["g"]), 2),
@@ -1140,6 +1183,15 @@ def build_public_site() -> dict[str, Any]:
             "weekly_cycles": cycles,
         }
         (PUBLIC_SITE_DIR / "dashboard" / "data.json").write_text(json.dumps(snap_data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+        repo_pills = "".join(
+            f'<div class="d-repo"><strong>{_esc(lbl)}</strong>'
+            f'<div style="display:flex;gap:.55rem;flex-wrap:wrap;font-size:.76rem;margin-top:.25rem">'
+            f'<a href="https://github.com/kindang01/{slug}" target="_blank" rel="noopener">GitHub Repo ↗</a>'
+            f'<a href="https://kindang01.github.io/{slug}/" target="_blank" rel="noopener" style="color:var(--ok)">URL Độc Lập ↗</a>'
+            f'</div></div>'
+            for slug, lbl in standalone_repos
+        )
 
         brand_pills = "".join(
             f'<a class="d-brand" href="../{bslug}/index.html"><strong>{_esc(BRANDS[bslug]["name"])}</strong><span>{len(brand_items[bslug])} trang Live →</span></a>'
@@ -1156,63 +1208,110 @@ def build_public_site() -> dict[str, Any]:
                 if it
                 else _esc(g.get("ai_last_product") or "Đang tạo...")
             )
+            st_raw = (it["dlv"].get("status") if it else "TESTING") or "TESTING"
+            st_badge = (
+                '<span class="st st-win">WIN (GIỮ BÁN)</span>'
+                if st_raw == "PROVEN_WINNER"
+                else '<span class="st st-test">TEST 14 NGÀY</span>'
+            )
             all40_rows.append(
                 f"<tr><td><strong>{_esc(a['id'])}</strong></td><td>{_esc(bname)}</td><td>{prod_cell}</td>"
-                f"<td>{_esc(a['archetype'])}</td><td>{a['weekly_traffic']}</td><td>{a['weekly_orders']}</td>"
+                f"<td>{st_badge}</td><td>{a['weekly_traffic']}</td><td>{a['weekly_orders']}</td>"
                 f"<td><strong>${a['weekly_real_usd']:.2f}</strong></td><td>{a['reproduction_index']:.1f}</td></tr>"
             )
+
+        quant10_rows = []
+        for idx, q in enumerate(quant_agents_list, 1):
+            qg = q.get("genome") or {}
+            wpnl = float(q["weekly_paper_usd"] or 0.0)
+            tpnl = float(q["total_paper_usd"] or 0.0)
+            pnl_cls = "color:#34d399;font-weight:800" if wpnl >= 0 else "color:#fb7185;font-weight:800"
+            zone = '<span class="st st-win">TOP 50% SỐNG</span>' if idx <= max(1, quant_cnt // 2) else '<span class="st st-risk">BOTTOM 50% SẮP CULL</span>'
+            quant10_rows.append(
+                f"<tr><td><strong>#{idx} {_esc(q['id'])}</strong></td><td>{_esc(q['archetype'])}</td>"
+                f"<td><code>{_esc(qg.get('asset_pair','BTCUSDT'))}</code></td>"
+                f"<td>{qg.get('stop_loss_pct',2.5)}% / {qg.get('take_profit_pct',6.0)}%</td>"
+                f"<td style='font-size:.78rem;color:var(--muted)'>{_esc(quant_last_logs.get(q['id'],''))}</td>"
+                f"<td style='{pnl_cls}'>{wpnl:+.2f}$ ảo</td><td>{tpnl:+.2f}$ ảo</td><td>{zone}</td></tr>"
+            )
+
         cycle_rows = "".join(
             f"<tr><td>W{c['week_number']}</td><td><strong>${c['total_real_usd']:.2f}</strong></td><td>{c.get('total_traffic',0)}</td><td>{c.get('total_orders',0)}</td><td>${c['reinvest_70_real_usd']:.2f} / ${c['owner_30_real_usd']:.2f}</td><td>-{c['killed_count']} / +{c['spawned_count']} → {c['active_after_count']}</td><td>{_esc(c['winning_archetype'])}</td></tr>"
             for c in cycles
-        ) or "<tr><td colspan='7'>Chưa chốt tuần nào (Đợt thanh lọc đầu tiên: Thứ 2 lúc 09:00)</td></tr>"
+        ) or "<tr><td colspan='7'>Chưa chốt tuần nào (Đợt thanh lọc đầu tiên: Thứ 2 lúc 09:00 giờ VN)</td></tr>"
+
+        gr_note = (
+            f"Gumroad: {gr_live_cnt} SP thật đang bán"
+            if gr_live_cnt > 0
+            else "Gumroad: 0 SP (đã tự ẩn nút trống — khách thanh toán thẳng qua PayPal USD & USDT 3 mạng)"
+        )
 
         dash_html = f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>APEX-50 v4 — Báo Cáo Chủ Nhân 24/7 (40/40 Agent &amp; 6 Thương Hiệu)</title>
+  <title>APEX-50 v5 — Báo Cáo Chủ Nhân 24/7 (ĐỦ 50/50 AGENT + 5 REPO TRAFFIC ĐỘC LẬP)</title>
   <style>
-    :root{{--bg:#0b101b;--card:#131b2c;--line:#24324c;--ink:#edf2fa;--muted:#94a7c6;--acc:#38bdf8;--ok:#10b981;--warn:#f59e0b}}
+    :root{{--bg:#0b101b;--card:#131b2c;--line:#24324c;--ink:#edf2fa;--muted:#94a7c6;--acc:#38bdf8;--ok:#10b981;--warn:#f59e0b;--bad:#f43f5e}}
     *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}}
     a{{color:var(--acc);text-decoration:none}}a:hover{{text-decoration:underline}}
-    .wrap{{max-width:1240px;margin:0 auto;padding:1.5rem 1.2rem 4rem}}
+    .wrap{{max-width:1280px;margin:0 auto;padding:1.5rem 1.2rem 4rem}}
     .hero{{background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(16,185,129,.12));border:1px solid rgba(56,189,248,.35);border-radius:16px;padding:1.5rem;margin-bottom:1.3rem}}
     .hero h1{{margin:.35rem 0 .45rem;font-size:clamp(1.35rem,2.6vw,1.95rem)}}
     .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:1.3rem}}
     .card{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.15rem}}
-    .card span{{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase}}.card strong{{display:block;font-size:1.6rem;margin:.25rem 0;color:#fff}}
-    .brands-strip{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin-bottom:1.4rem}}
-    .d-brand{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.2rem}}
-    .d-brand:hover{{border-color:var(--acc);text-decoration:none}}.d-brand strong{{color:#fff;font-size:.92rem}}.d-brand span{{font-size:.78rem;color:var(--ok)}}
+    .card span{{font-size:.74rem;font-weight:700;color:var(--muted);text-transform:uppercase}}.card strong{{display:block;font-size:1.55rem;margin:.25rem 0;color:#fff}}
+    .brands-strip{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin-bottom:1.25rem}}
+    .d-brand,.d-repo{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.2rem}}
+    .d-brand:hover{{border-color:var(--acc);text-decoration:none}}.d-brand strong,.d-repo strong{{color:#fff;font-size:.88rem}}.d-brand span{{font-size:.78rem;color:var(--ok)}}
     .panel{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.25rem;margin-bottom:1.3rem;overflow-x:auto}}
-    .panel h2{{margin:0 0 .85rem;font-size:1.08rem}}
-    table{{width:100%;border-collapse:collapse;font-size:.84rem}}
-    th,td{{padding:.58rem .65rem;border-bottom:1px solid var(--line);text-align:left}}
-    th{{color:var(--muted);font-size:.76rem;text-transform:uppercase;white-space:nowrap}}
+    .panel h2{{margin:0 0 .35rem;font-size:1.08rem}}
+    .panel-sub{{margin:0 0 .85rem;font-size:.82rem;color:var(--muted)}}
+    table{{width:100%;border-collapse:collapse;font-size:.83rem}}
+    th,td{{padding:.55rem .62rem;border-bottom:1px solid var(--line);text-align:left}}
+    th{{color:var(--muted);font-size:.74rem;text-transform:uppercase;white-space:nowrap}}
+    .st{{display:inline-block;padding:.15rem .5rem;border-radius:999px;font-size:.7rem;font-weight:800;white-space:nowrap}}
+    .st-win{{background:rgba(16,185,129,.18);color:#6ee7b7}}.st-test{{background:rgba(56,189,248,.16);color:#7dd3fc}}.st-risk{{background:rgba(244,63,94,.2);color:#fda4af}}
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="hero">
-      <div style="font-size:.76rem;font-weight:800;color:#6ee7b7">APEX-50 v4 • 40/40 AGENT KINH DOANH LIVE • 6 THƯƠNG HIỆU ĐỘC LẬP • NGÀY {p0_day}/{cfg.phase0_duration_days}</div>
-      <h1>Báo Cáo Chủ Nhân 24/7 — Doanh Thu Thật &amp; Thanh Lọc Sinh Tồn</h1>
-      <div style="color:var(--muted);font-size:.86rem">Cập nhật: {now} • Nhận tiền: PayPal + Gumroad + Ko-fi + USDT (Solana / Aptos / ERC-20) • Cứ mỗi $5 Quỹ 70% mở +1 Agent mới (tối đa {cfg.max_population_size}) • <a href="../index.html">Xem trang 6 thương hiệu →</a></div>
+      <div style="font-size:.76rem;font-weight:800;color:#6ee7b7">APEX-50 v5 • MINH BẠCH ĐỦ {len(biz_agents)+quant_cnt}/50 AGENT • TRAFFIC-FIRST (5 REPO ĐỘC LẬP) • NGÀY {p0_day}/{cfg.phase0_duration_days}</div>
+      <h1>Báo Cáo Chủ Nhân 24/7 — 40 Agent Kinh Doanh Tiền Thật + 10 Agent Trading Ảo</h1>
+      <div style="color:var(--muted);font-size:.85rem">Cập nhật: {now} • {_esc(gr_note)} • Luật vòng đời: Test thị trường 14 ngày → Top thắng giữ bán dài hạn (`WIN`) / Bottom 50% khai tử &amp; pivot ngách mới mỗi Thứ 2 09:00 • <a href="../index.html">Xem danh mục tổng →</a></div>
     </section>
 
     <div class="kpis">
       <div class="card"><span>Tổng Tiền Thật Đã Xác Minh</span><strong>${snap_data['real_gross_usd']:.2f}</strong><small style="color:var(--muted)">Quỹ 70%: ${snap_data['real_reinvest_70_usd']:.2f} • Chủ nhân 30%: ${snap_data['real_owner_30_usd']:.2f}</small></div>
-      <div class="card"><span>Quy Mô 2 Phân Khu Tách Biệt</span><strong>{len(biz_agents)} Kinh Doanh / {quant_cnt} Trading Ảo</strong><small style="color:var(--muted)">Mục tiêu hiện tại: {target_biz} agent (+{bonus_slots} suất từ quỹ 70%)</small></div>
-      <div class="card"><span>Sản Phẩm &amp; Website Thương Mại</span><strong>{v4_cnt} SP • {snap_data['published_urls']} Trang</strong><small style="color:var(--muted)">{len(BRANDS)} microsite độc lập • {len(copied_images)} ảnh mockup HD</small></div>
-      <div class="card"><span>Traffic &amp; Đơn Hàng Thật</span><strong>{snap_data['total_traffic']:,} lượt • {snap_data['total_orders']} đơn</strong><small style="color:var(--muted)">Auto-Marketing: Dev.to + Hashnode + Bluesky + Telegram + IndexNow</small></div>
+      <div class="card"><span>Đủ 50/50 Agent (2 Phân Khu)</span><strong>{len(biz_agents)} Kinh Doanh + {quant_cnt} Trading Ảo</strong><small style="color:var(--muted)">Cứ mỗi $5 Quỹ 70% mở +1 Agent KD (mục tiêu hiện tại: {target_biz}, tối đa {cfg.max_population_size})</small></div>
+      <div class="card"><span>P&amp;L Tuần Phân Khu Trading Ảo</span><strong style="color:{'#34d399' if quant_week_pnl>=0 else '#fb7185'}">{quant_week_pnl:+.2f}$ ảo</strong><small style="color:var(--muted)">10 con chạy giá CoinGecko thật (tiền ảo tối ưu chiến lược)</small></div>
+      <div class="card"><span>Kênh Phân Phối &amp; Traffic Thật</span><strong>{snap_data['total_traffic']:,} lượt • {snap_data['total_orders']} đơn</strong><small style="color:var(--muted)">5 Repo GitHub Độc Lập + {v4_cnt} SP Live + IndexNow SEO</small></div>
     </div>
+
+    <section class="panel" style="padding:1rem 1.2rem">
+      <h2>5 Kho Sản Phẩm Độc Lập Ăn Traffic GitHub Search (URL Sạch Không Dính /apex50)</h2>
+      <p class="panel-sub">Mỗi công cụ/kit mũi nhọn có GitHub Repo riêng + URL GitHub Pages riêng + README chuẩn SEO để tiếp cận trực tiếp nguồn tìm kiếm trên GitHub &amp; Google.</p>
+      <div class="brands-strip" style="margin-bottom:0">{repo_pills}</div>
+    </section>
 
     <div class="brands-strip">{brand_pills}</div>
 
     <section class="panel">
-      <h2>Toàn Bộ 40 Agent Kinh Doanh Tiền Thật &amp; Sản Phẩm Đang Bán (Tuần {current_week})</h2>
+      <h2>Phân Khu 2 — Đủ 10/10 Agent Trading Ảo Tối Ưu Chiến Lược (`AGT-041` → `AGT-050`)</h2>
+      <p class="panel-sub">Chạy hoàn toàn trên giá thị trường CoinGecko thật bằng tiền ảo (không ảnh hưởng quỹ tiền thật). Thứ 2 hàng tuần đào thải Bottom 50% lỗ nhất và nhân bản Top 50% thắng nhất.</p>
       <table>
-        <thead><tr><th>Agent</th><th>Thương hiệu</th><th>Sản phẩm / Công cụ Live</th><th>Nhóm</th><th>Traffic</th><th>Đơn</th><th>Tiền thật</th><th>CSNB</th></tr></thead>
+        <thead><tr><th>Hạng / Agent</th><th>Chiến lược</th><th>Cặp Coin</th><th>SL / TP</th><th>Lệnh gần nhất (giá thật)</th><th>P&amp;L Tuần (Ảo)</th><th>Tổng P&amp;L (Ảo)</th><th>Dự báo Thứ 2</th></tr></thead>
+        <tbody>{"".join(quant10_rows)}</tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Phân Khu 1 — Đủ 40/40 Agent Kinh Doanh Tiền Thật (`AGT-001` → `AGT-040`)</h2>
+      <p class="panel-sub">Mỗi sản phẩm mới giữ Live test thị trường tối thiểu 14 ngày. Sản phẩm có đơn/traffic chuyển <code>WIN</code> (bán dài hạn); con rớt Bottom 50% bị khai tử và thế hệ sau pivot ngách mới.</p>
+      <table>
+        <thead><tr><th>Agent</th><th>Thương hiệu</th><th>Sản phẩm / Công cụ Live</th><th>Vòng đời</th><th>Traffic</th><th>Đơn</th><th>Tiền thật</th><th>CSNB</th></tr></thead>
         <tbody>{"".join(all40_rows)}</tbody>
       </table>
     </section>

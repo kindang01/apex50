@@ -9,11 +9,13 @@ from pathlib import Path
 
 from engine.autonomous import get_next_agent_briefs, register_ai_deliverable, run_ai_business_cycle
 from engine.catalog_seeder import seed_v4_catalog
+from engine.standalone_repos import build_standalone_repos_and_packs
 from engine.config import get_connector_readiness, load_config, update_config
 from engine.connectors import (
     run_autopilot_cycle,
     send_owner_telegram_report,
     sync_goatcounter_traffic,
+    sync_gumroad_products,
     sync_gumroad_sales,
     sync_lemonsqueezy_sales,
     sync_sepay_transactions,
@@ -63,6 +65,7 @@ def cmd_sync(_args: argparse.Namespace) -> None:
     _print_json({
         "usdt_multichain": sync_all_usdt_wallets(),
         "goatcounter": sync_goatcounter_traffic(),
+        "gumroad_products": sync_gumroad_products(),
         "gumroad": sync_gumroad_sales(),
         "lemonsqueezy": sync_lemonsqueezy_sales(),
         "sepay": sync_sepay_transactions(),
@@ -87,6 +90,10 @@ def cmd_register_ai_product(args: argparse.Namespace) -> None:
         rebuild_site=not args.no_site,
     )
     _print_json(res)
+
+
+def cmd_build_standalone(_args: argparse.Namespace) -> None:
+    _print_json(build_standalone_repos_and_packs())
 
 
 def cmd_seed_v4(args: argparse.Namespace) -> None:
@@ -324,6 +331,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_reg.add_argument("--brand", default="")
     p_reg.add_argument("--no-site", action="store_true")
     p_reg.set_defaults(func=cmd_register_ai_product)
+
+    p_st = sub.add_parser("build-standalone", help="Tạo 5 GitHub Repo độc lập (URL sạch không dính /apex50) + Gumroad Ready Pack")
+    p_st.set_defaults(func=cmd_build_standalone)
 
     p_sv4 = sub.add_parser("seed-v4", help="Kích hoạt toàn bộ 40/40 Agent Kinh Doanh trên 5 thương hiệu độc lập (v4)")
     p_sv4.add_argument("--no-site", action="store_true")

@@ -1,12 +1,22 @@
 {
-  "updated_at": "2026-12-28T09:15:23+00:00",
-  "version": "v4-multi-brand",
+  "updated_at": "2026-12-28T09:40:58+00:00",
+  "version": "v5-traffic-first-50-agents",
   "current_week": 1,
   "phase0_day": 1,
+  "total_active_agents": 50,
   "business_agents_active": 40,
   "business_agents_target": 40,
   "trading_sandbox_agents": 10,
+  "trading_weekly_virtual_pnl_usd": 95.24,
   "ai_products_created": 42,
+  "gumroad_live_products": 0,
+  "standalone_repos": [
+    "etsy-2026-profit-offsite-ads-calculator",
+    "ai-agent-token-cache-calculator",
+    "freelance-scope-creep-change-order-tool",
+    "webhook-hmac-backoff-dst-cron-debugger",
+    "fastmcp-python-production-starter"
+  ],
   "brands_live": 6,
   "brand_counts": {
     "scope-guard": 8,

@@ -233,6 +233,20 @@ def run_weekly_evolution(auto_run_daily_if_empty: bool = True, rebuild_site: boo
                 "UPDATE agents SET status='TERMINATED', terminated_week=?, cause_of_death=?, last_rank=?, updated_at=? WHERE id=?",
                 (week_number, reason, rank_map[a["id"]], now, a["id"]),
             )
+            # Product Lifecycle v5: Archive 0-order / low-traffic products of dead agents after 14d (2 weeks) test window
+            if a["archetype"] not in TRADING_ARCHETYPES:
+                conn.execute(
+                    """
+                    UPDATE deliverables
+                    SET status = 'ARCHIVED_PIVOT'
+                    WHERE agent_id = ?
+                      AND status NOT IN ('PROVEN_WINNER', 'ARCHIVED_PIVOT')
+                      AND (? - week_number) >= 2
+                      AND orders_count = 0
+                      AND traffic_count < 15
+                    """,
+                    (a["id"], week_number),
+                )
             conn.execute(
                 """
                 INSERT INTO weekly_agent_snapshots (
@@ -248,6 +262,14 @@ def run_weekly_evolution(auto_run_daily_if_empty: bool = True, rebuild_site: boo
                     reason, a["genome_json"],
                 ),
             )
+
+        # Product Lifecycle v5: Protect winning deliverables forever so they keep selling 24/7
+        for s in surviving_agents:
+            if s["archetype"] not in TRADING_ARCHETYPES and (int(s["weekly_orders"]) > 0 or int(s["weekly_traffic"]) >= 25 or float(s["weekly_real_usd"]) > 0):
+                conn.execute(
+                    "UPDATE deliverables SET status = 'PROVEN_WINNER' WHERE agent_id = ? AND status != 'ARCHIVED_PIVOT'",
+                    (s["id"],),
+                )
 
         # Spawn mutated offspring strictly within parent's division (Business stays Business; Virtual Trading stays Trading!)
         next_seq = int(get_state(conn, "next_agent_seq", str(len(all_ranked) + 1)))
