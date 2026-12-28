@@ -1416,31 +1416,71 @@ def build_public_site() -> dict[str, Any]:
     </div>
 
     <section class="panel" style="border-color:rgba(56,189,248,.45)">
-      <h2>🎛️ Bảng Điều Khiển &amp; Hiệu Chỉnh Trực Tiếp Cho Chủ Nhân (Áp Dụng Tự Động Trên Cloud)</h2>
-      <p class="panel-sub">Bạn không chỉ đứng ngoài xem — sửa bất kỳ thông số nào hoặc gõ mệnh lệnh bên dưới rồi bấm nút gửi (chỉ chấp nhận tài khoản chủ nhân <code>kindang01</code>), hệ thống Cloud sẽ tự cập nhật luật và chạy ngay sau ~20 giây.</p>
-      <div class="cmd-grid">
-        <label>Tỉ lệ Đào thải Thứ 2 (0.10–0.85)<input id="c-cull" type="number" step="0.05" min="0.1" max="0.85" value="{cfg.cull_ratio}"></label>
-        <label>Top Nhân bản (0.10–0.50)<input id="c-elite" type="number" step="0.05" min="0.1" max="0.50" value="{cfg.elite_clone_ratio}"></label>
-        <label>Trọng số Tiền Thật<input id="c-rw" type="number" step="5" min="1" max="200" value="{cfg.real_revenue_weight}"></label>
-        <label>Biên độ Đột biến Gen<input id="c-mut" type="number" step="0.02" min="0.04" max="0.40" value="{cfg.mutation_sigma}"></label>
-        <label>Hành động thực thi ngay
-          <select id="c-act">
-            <option value="autopilot" selected>Lưu luật + Chạy Autopilot ngay</option>
-            <option value="evolve">Lưu luật + Chốt Thanh Lọc Sinh Tử ngay</option>
-            <option value="build-site">Chỉ lưu luật &amp; cập nhật Dashboard</option>
+      <h2>🎛️ Bảng Điều Khiển Chủ Nhân (Chọn Bằng Tiếng Việt — Không Cần Nhớ Thông Số)</h2>
+      <p class="panel-sub">Chọn mức độ bạn muốn hoặc gõ lệnh trực tiếp, hệ thống sẽ tự dịch sang thông số kỹ thuật và áp dụng lên Cloud sau ~20 giây (chỉ nhận lệnh từ tài khoản chủ nhân <code>kindang01</code>).</p>
+      <div class="cmd-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <label>1. Mỗi Thứ Hai đào thải bao nhiêu con yếu?
+          <select id="c-cull">
+            <option value="0.4" {'selected' if cfg.cull_ratio <= 0.45 else ''}>Vừa phải — Tắt 40% yếu nhất (16 KD + 4 Trading)</option>
+            <option value="0.5" {'selected' if 0.45 < cfg.cull_ratio <= 0.55 else ''}>Khắt khe — Tắt 50% yếu nhất (20 KD + 5 Trading)</option>
+            <option value="0.6" {'selected' if 0.55 < cfg.cull_ratio <= 0.68 else ''}>Rất gắt — Tắt 60% yếu nhất (24 KD + 6 Trading)</option>
+            <option value="0.75" {'selected' if cfg.cull_ratio > 0.68 else ''}>Tàn khốc — Tắt 75% yếu nhất (30 KD + 7 Trading)</option>
           </select>
         </label>
-        <label style="grid-column:1/-1">Mệnh lệnh chiến lược mới (tuỳ chọn — ghi thẳng vào bộ nhớ hệ thống)<input id="c-dir" type="text" placeholder="Ví dụ: Tập trung mạnh hơn vào sản phẩm Excel/Word cho chủ shop Etsy và tăng bài viết Dev.to..."></label>
+        <label>2. Nhóm dẫn đầu nào được thưởng nhân bản?
+          <select id="c-elite">
+            <option value="0.1" {'selected' if cfg.elite_clone_ratio <= 0.14 else ''}>Tinh hoa — Chỉ Top 10% giỏi nhất (4 KD + 1 Trading)</option>
+            <option value="0.2" {'selected' if 0.14 < cfg.elite_clone_ratio <= 0.25 else ''}>Chuẩn — Top 20% giỏi nhất (8 KD + 2 Trading)</option>
+            <option value="0.3" {'selected' if cfg.elite_clone_ratio > 0.25 else ''}>Mở rộng — Top 30% giỏi nhất (12 KD + 3 Trading)</option>
+          </select>
+        </label>
+        <label>3. Chấm điểm sống sót ưu tiên cái gì?
+          <select id="c-rw">
+            <option value="15" {'selected' if cfg.real_revenue_weight <= 25 else ''}>Cân bằng Tiền Thật + Lượng khách xem (Kéo traffic mới)</option>
+            <option value="50" {'selected' if 25 < cfg.real_revenue_weight <= 80 else ''}>Tiền Thật là Vua (Có 1 USD đè bẹp traffic rỗng)</option>
+            <option value="120" {'selected' if cfg.real_revenue_weight > 80 else ''}>Tuyệt đối chỉ tính Đơn Hàng &amp; Tiền Thật</option>
+          </select>
+        </label>
+        <label>4. Con bản sao mới được phép thử nghiệm cỡ nào?
+          <select id="c-mut">
+            <option value="0.08" {'selected' if cfg.mutation_sigma <= 0.11 else ''}>An toàn — Làm giống 90% con thắng (chỉ chỉnh nhẹ)</option>
+            <option value="0.16" {'selected' if 0.11 < cfg.mutation_sigma <= 0.22 else ''}>Cân bằng — Giữ ngách thắng, thử góc tiếp cận mới</option>
+            <option value="0.28" {'selected' if cfg.mutation_sigma > 0.22 else ''}>Táo bạo — Cho phép đột phá hẳn sang ngách/giá mới</option>
+          </select>
+        </label>
+        <label>5. Khi bấm gửi thì chạy lệnh nào ngay?
+          <select id="c-act">
+            <option value="autopilot" selected>Lưu luật mới + Quét tiền &amp; cập nhật web ngay</option>
+            <option value="evolve">Lưu luật mới + Chốt Thanh Lọc Sinh Tử ngay lập tức</option>
+            <option value="build-site">Chỉ lưu luật mới, chờ đúng Thứ 2 09:00 mới thanh lọc</option>
+          </select>
+        </label>
+        <label style="grid-column:1/-1">6. Ra lệnh riêng bằng Tiếng Việt (không bắt buộc — gõ gì hệ thống ghi nhớ &amp; làm theo đó)
+          <input id="c-dir" type="text" placeholder="Ví dụ: Tập trung làm thêm bộ Excel cho chủ shop Etsy, tăng tốc đăng bài kéo khách...">
+        </label>
       </div>
+      <div id="cmd-preview" style="background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:10px;padding:.75rem 1rem;font-size:.84rem;margin-bottom:.9rem;color:#e0f2fe"></div>
       <div style="display:flex;flex-wrap:wrap;gap:.65rem;align-items:center">
-        <button type="button" class="btn btn-go" id="send-cmd-btn">🚀 Gửi Lệnh Hiệu Chỉnh Lên Hệ Thống Ngay →</button>
-        <a class="btn" href="https://github.com/kindang01/apex50/actions/workflows/apex50-24x7.yml" target="_blank" rel="noopener">⚡ Mở Nút Chạy Tay Autopilot / Evolve ↗</a>
+        <button type="button" class="btn btn-go" id="send-cmd-btn">🚀 Áp Dụng Luật &amp; Gửi Lệnh Ngay →</button>
+        <a class="btn" href="https://github.com/kindang01/apex50/actions/workflows/apex50-24x7.yml" target="_blank" rel="noopener">⚡ Xem Tiến Trình Chạy Trên Cloud ↗</a>
       </div>
       <ul style="margin:.9rem 0 0;padding-left:1.15rem;font-size:.79rem;color:var(--muted)">{dir_rows}</ul>
       <script>
       (function(){{
         const btn = document.getElementById('send-cmd-btn');
-        if(!btn) return;
+        const prev = document.getElementById('cmd-preview');
+        if(!btn || !prev) return;
+        function updateSummary(){{
+          const cullPct = Math.round(parseFloat(document.getElementById('c-cull').value) * 100);
+          const elitePct = Math.round(parseFloat(document.getElementById('c-elite').value) * 100);
+          const bizKill = Math.round(40 * cullPct / 100), qKill = Math.round(10 * cullPct / 100);
+          const bizWin = Math.round(40 * elitePct / 100), qWin = Math.max(1, Math.round(10 * elitePct / 100));
+          const rwTxt = document.getElementById('c-rw').selectedOptions[0].text;
+          const mutTxt = document.getElementById('c-mut').selectedOptions[0].text.split('—')[0].trim();
+          prev.innerHTML = '👉 <strong>Tóm tắt dễ hiểu:</strong> Thứ Hai 09:00 sẽ <strong>SHUTDOWN ' + bizKill + ' con Kinh Doanh + ' + qKill + ' con Trading yếu nhất</strong> (' + cullPct + '%), thưởng cho <strong>' + bizWin + ' con Kinh Doanh + ' + qWin + ' con Trading giỏi nhất</strong> (' + elitePct + '%) đẻ bản sao mới (độ liều lĩnh: <strong>' + mutTxt + '</strong>) • Tiêu chí chấm: <strong>' + rwTxt + '</strong>.';
+        }}
+        ['c-cull','c-elite','c-rw','c-mut','c-act'].forEach(id => document.getElementById(id).addEventListener('change', updateSummary));
+        updateSummary();
         btn.addEventListener('click', () => {{
           const cull = document.getElementById('c-cull').value;
           const elite = document.getElementById('c-elite').value;
@@ -1448,7 +1488,7 @@ def build_public_site() -> dict[str, Any]:
           const mut = document.getElementById('c-mut').value;
           const act = document.getElementById('c-act').value;
           const dir = document.getElementById('c-dir').value.trim();
-          const title = '[OWNER-CMD] Update APEX-50 Rules (' + act + ')';
+          const title = '[OWNER-CMD] Cap nhat luat APEX-50 (' + act + ')';
           const body = [
             'cull_ratio=' + cull,
             'elite_ratio=' + elite,
