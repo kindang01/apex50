@@ -71,46 +71,71 @@ def _http_json(url: str, payload: dict[str, Any] | None = None, timeout: float =
         return json.loads(resp.read().decode("utf-8", errors="replace"))
 
 
+ERC20_TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+
+
 def sync_usdt_erc20(wallet: str) -> dict[str, Any]:
-    """Scan incoming ERC-20 USDT transfers via public Blockscout v2 API (no API key needed)."""
+    """Scan incoming ERC-20 USDT transfers via public Ethereum JSON-RPC eth_getLogs (no API key needed)."""
     wallet = wallet.strip()
     if not wallet:
         return {"network": "ERC20", "status": "SKIPPED_MISSING_WALLET"}
-    url = (
-        f"https://eth.blockscout.com/api/v2/addresses/{wallet}/token-transfers"
-        f"?type=ERC-20&filter=to&token={ERC20_USDT_CONTRACT}"
-    )
-    try:
-        data = _http_json(url)
-        items = data.get("items", []) if isinstance(data, dict) else []
-        imported = 0
-        usd_added = 0.0
-        for tx in items[:30]:
-            to_addr = ((tx.get("to") or {}).get("hash") or "").lower()
-            if to_addr != wallet.lower():
-                continue
-            tx_hash = tx.get("transaction_hash") or tx.get("tx_hash") or ""
-            total_obj = tx.get("total") or {}
-            raw_val = float(total_obj.get("value") or 0)
-            decimals = int(total_obj.get("decimals") or 6)
-            amount = round(raw_val / (10 ** decimals), 2)
-            if not tx_hash or amount < 0.50:
-                continue
-            aid = resolve_agent_from_usdt_amount(amount)
-            res = ingest_real_revenue(
-                amount_usd=amount,
-                agent_id=aid,
-                channel="USDT_ERC20",
-                note=f"USDT ERC-20 tx {tx_hash[:14]}... ({amount:.2f} USDT)",
-                orders_count=1,
-                external_id=f"usdt:erc20:{tx_hash}",
+    clean_hex = wallet.lower().removeprefix("0x").zfill(64)
+    to_topic = f"0x{clean_hex}"
+
+    rpcs = [
+        "https://ethereum-rpc.publicnode.com",
+        "https://rpc.ankr.com/eth",
+    ]
+    last_err = ""
+    for rpc in rpcs:
+        try:
+            blk_resp = _http_json(rpc, {"jsonrpc": "2.0", "id": 1, "method": "eth_blockNumber", "params": []})
+            latest = int(blk_resp["result"], 16)
+            # Scan last ~5,000 blocks (~16.5 hours, covers every 6h autopilot cycle with wide overlap!)
+            from_blk = hex(max(0, latest - 5000))
+            logs_resp = _http_json(
+                rpc,
+                {
+                    "jsonrpc": "2.0",
+                    "id": 2,
+                    "method": "eth_getLogs",
+                    "params": [{
+                        "fromBlock": from_blk,
+                        "toBlock": "latest",
+                        "address": ERC20_USDT_CONTRACT,
+                        "topics": [ERC20_TRANSFER_TOPIC, None, to_topic],
+                    }],
+                },
             )
-            if not res.get("duplicate"):
-                imported += 1
-                usd_added += amount
-        return {"network": "ERC20", "status": "OK", "orders_imported": imported, "usdt_added": round(usd_added, 2)}
-    except Exception as exc:
-        return {"network": "ERC20", "status": "ERROR", "error": str(exc)[:220]}
+            if "error" in logs_resp:
+                last_err = str(logs_resp["error"])
+                continue
+            logs = logs_resp.get("result") or []
+            imported = 0
+            usd_added = 0.0
+            for lg in logs:
+                tx_hash = lg.get("transactionHash") or ""
+                log_idx = lg.get("logIndex") or "0"
+                raw_val = int(lg.get("data") or "0x0", 16)
+                amount = round(raw_val / 1_000_000.0, 2)
+                if not tx_hash or amount < 0.50:
+                    continue
+                aid = resolve_agent_from_usdt_amount(amount)
+                res = ingest_real_revenue(
+                    amount_usd=amount,
+                    agent_id=aid,
+                    channel="USDT_ERC20",
+                    note=f"USDT ERC-20 tx {tx_hash[:14]}... ({amount:.2f} USDT)",
+                    orders_count=1,
+                    external_id=f"usdt:erc20:{tx_hash}:{log_idx}",
+                )
+                if not res.get("duplicate"):
+                    imported += 1
+                    usd_added += amount
+            return {"network": "ERC20", "status": "OK", "orders_imported": imported, "usdt_added": round(usd_added, 2), "blocks_scanned": 5000}
+        except Exception as exc:
+            last_err = str(exc)[:220]
+    return {"network": "ERC20", "status": "ERROR", "error": last_err}
 
 
 def sync_usdt_solana(wallet: str) -> dict[str, Any]:
