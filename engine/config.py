@@ -61,13 +61,22 @@ class SystemConfig:
     starting_cash_usd: float = 0.0
     infrastructure_stack: str = "Google AI Pro + Antigravity + GitHub Pages/Actions 24/7 ($0 Capital)"
 
+    # Division & Dynamic Scaling Rules (APEX-50 v3)
+    # Business Division (Real Money): starts at 40 agents, expands +1 agent per $5 in 70% Reinvest Pool (up to 500!)
+    # Virtual Trading Lab (Paper Money ONLY): fixed isolated sandbox cohort of 10 quant agents
+    base_business_population: int = 40
+    trading_sandbox_population: int = 10
+    usd_per_new_agent: float = 5.0
+    max_population_size: int = 500
+    ai_agents_per_cycle: int = 3
+
     # Phase 0 (30-Day Traffic + Real Sales Survival Mode)
-    phase_name: str = "PHASE_0_30D_TRAFFIC_SALES"
+    phase_name: str = "PHASE_0_NATURAL_SELECTION_V3"
     phase0_duration_days: int = 30
 
     # Selection & Evolution Rules
-    # Modes: PHASE0_HARSH_TRAFFIC_SALES | HARSH_50_TOP_20 | BELOW_MEAN | FIXED_THRESHOLD
-    selection_mode: str = "PHASE0_HARSH_TRAFFIC_SALES"
+    # Modes: NATURAL_SELECTION_V3 | PHASE0_HARSH_TRAFFIC_SALES | HARSH_50_TOP_20 | BELOW_MEAN | FIXED_THRESHOLD
+    selection_mode: str = "NATURAL_SELECTION_V3"
     cull_ratio: float = 0.50          # Kill bottom 50% (25 agents) every week even if profitable
     elite_clone_ratio: float = 0.20   # Clone from top 20% (10 elite agents) to replace culled agents
     min_weekly_target_usd: float = 0.0
@@ -106,7 +115,12 @@ class SystemConfig:
     dashboard_port: int = 8787
 
     def validate(self) -> None:
-        self.population_size = max(10, min(200, int(self.population_size)))
+        self.population_size = max(10, min(500, int(self.population_size)))
+        self.base_business_population = max(10, min(200, int(self.base_business_population)))
+        self.trading_sandbox_population = max(0, min(50, int(self.trading_sandbox_population)))
+        self.usd_per_new_agent = max(1.0, float(self.usd_per_new_agent))
+        self.max_population_size = max(50, min(500, int(self.max_population_size)))
+        self.ai_agents_per_cycle = max(1, min(20, int(self.ai_agents_per_cycle)))
         self.cull_ratio = max(0.10, min(0.80, float(self.cull_ratio)))
         self.elite_clone_ratio = max(0.05, min(0.50, float(self.elite_clone_ratio)))
         self.mutation_sigma = max(0.01, min(0.45, float(self.mutation_sigma)))
@@ -117,12 +131,13 @@ class SystemConfig:
         self.reinvest_ratio = round(reinvest, 4)
         self.owner_payout_ratio = round(1.0 - self.reinvest_ratio, 4)
         if self.selection_mode not in (
+            "NATURAL_SELECTION_V3",
             "PHASE0_HARSH_TRAFFIC_SALES",
             "HARSH_50_TOP_20",
             "BELOW_MEAN",
             "FIXED_THRESHOLD",
         ):
-            self.selection_mode = "PHASE0_HARSH_TRAFFIC_SALES"
+            self.selection_mode = "NATURAL_SELECTION_V3"
 
 
 def ensure_directories() -> None:
@@ -158,8 +173,10 @@ def load_secrets() -> dict[str, str]:
     # Environment variables always take precedence (ideal for GitHub Actions 24/7)
     known_keys = [
         "MARKET_LOCALE", "SITE_BASE_URL", "SITE_TITLE", "GIT_DEPLOY_BRANCH",
+        "GEMINI_API_KEY", "GEMINI_MODEL", "AI_AGENTS_PER_CYCLE",
         "GOATCOUNTER_SITE", "GOATCOUNTER_API_TOKEN", "INDEXNOW_KEY",
         "PAYPAL_ME_URL",
+        "USDT_APTOS_ADDRESS", "USDT_ERC20_ADDRESS", "USDT_SOLANA_ADDRESS",
         "GUMROAD_ACCESS_TOKEN", "GUMROAD_STORE_URL",
         "LEMONSQUEEZY_API_KEY", "LEMONSQUEEZY_STORE_ID", "LEMONSQUEEZY_STORE_URL",
         "VIETQR_BANK_ID", "VIETQR_ACCOUNT_NO", "VIETQR_ACCOUNT_NAME", "SEPAY_API_TOKEN",
@@ -200,6 +217,26 @@ def get_connector_readiness() -> list[dict[str, Any]]:
             "category": "TRAFFIC_PHASE0",
             "configured": bool(s.get("SITE_BASE_URL") and s.get("INDEXNOW_KEY")),
             "detail": "Sẵn sàng ping khi có SITE_BASE_URL" if s.get("INDEXNOW_KEY") else "Chưa có INDEXNOW_KEY",
+        },
+        {
+            "id": "gemini_ai_brain",
+            "name": "Bộ Não AI Nghiên Cứu & Tạo Sản Phẩm (Gemini + Google Search)",
+            "category": "AI_BRAIN_V3",
+            "configured": bool(s.get("GEMINI_API_KEY")),
+            "detail": f"Model {s.get('GEMINI_MODEL') or 'gemini-2.5-flash'} đang kích hoạt" if s.get("GEMINI_API_KEY") else "Chưa điền GEMINI_API_KEY (lấy miễn phí tại aistudio.google.com/apikey)",
+        },
+        {
+            "id": "usdt_multichain",
+            "name": "Thanh Toán USDT 3 Mạng (Aptos / ERC-20 / Solana)",
+            "category": "PAYMENTS_REAL",
+            "configured": bool(s.get("USDT_APTOS_ADDRESS") or s.get("USDT_ERC20_ADDRESS") or s.get("USDT_SOLANA_ADDRESS")),
+            "detail": ", ".join(
+                lbl for cond, lbl in (
+                    (bool(s.get("USDT_APTOS_ADDRESS")), "Aptos"),
+                    (bool(s.get("USDT_ERC20_ADDRESS")), "ERC-20"),
+                    (bool(s.get("USDT_SOLANA_ADDRESS")), "Solana"),
+                ) if cond
+            ) or "Chưa điền địa chỉ ví USDT",
         },
         {
             "id": "paypal_global",

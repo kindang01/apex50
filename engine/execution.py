@@ -1,4 +1,4 @@
-"""Population initialization, daily 50-agent execution, Phase-0 Traffic/Sales fitness & real revenue ingestion."""
+"""APEX-50 v3 Execution Engine: 40 Real-Money Business Agents + 10 Isolated Virtual Trading Lab Agents."""
 
 from __future__ import annotations
 
@@ -12,9 +12,11 @@ from typing import Any
 from .asset_factory import generate_deliverable_artifact
 from .config import SystemConfig, load_config
 from .db import db_session, get_state, init_db, set_state, utc_now_iso
-from .genome import ARCHETYPE_LIST, generate_initial_genome, make_codename
+from .genome import generate_initial_genome, make_codename
 from .market_feed import fetch_market_snapshot
 
+BUSINESS_ARCHETYPES = ["DIGITAL_PRODUCT", "CONTENT_AFFILIATE", "MICRO_SAAS_FREELANCE"]
+TRADING_ARCHETYPES = ["QUANT_MOMENTUM", "QUANT_MEAN_REV"]
 
 NICHE_DEMAND_FACTOR = {
     "AI Automation cho SME": 1.24,
@@ -43,21 +45,25 @@ def compute_agent_fitness(
     weekly_traffic: int,
     weekly_clicks: int,
     weekly_paper_usd: float,
+    archetype: str = "DIGITAL_PRODUCT",
 ) -> float:
     """
-    Compute survival fitness score.
-    In PHASE0_HARSH_TRAFFIC_SALES (default 30-day bootstrap):
-      Real USD + Real Orders + Real Traffic strictly dominate survival.
-      Paper/Rubric score acts ONLY as a tiny cold-start tiebreaker when traffic & orders are both 0.
+    Division-aware fitness:
+    - Virtual Trading Lab (QUANT_*): scored STRICTLY on virtual paper trading P&L (sandbox only!).
+    - Real-Money Business Swarm: scored STRICTLY on verified Real USD + Real Orders + Real Traffic + Clicks,
+      with a tiny cold-start tiebreak only when everyone starts at 0.
     """
-    if cfg.selection_mode == "PHASE0_HARSH_TRAFFIC_SALES":
+    if archetype in TRADING_ARCHETYPES:
+        return round(float(weekly_paper_usd), 2)
+
+    if cfg.selection_mode in ("NATURAL_SELECTION_V3", "PHASE0_HARSH_TRAFFIC_SALES"):
         real_score = (
             weekly_real_usd * cfg.real_revenue_weight
             + weekly_orders * cfg.order_weight
             + weekly_traffic * cfg.traffic_weight
             + weekly_clicks * cfg.outbound_click_weight
         )
-        cold_start_tiebreak = weekly_paper_usd * cfg.paper_tiebreak_weight
+        cold_start_tiebreak = weekly_paper_usd * 0.02
         return round(real_score + cold_start_tiebreak, 2)
 
     return round(
@@ -70,7 +76,11 @@ def compute_agent_fitness(
 
 
 def initialize_population(force_reset: bool = False, seed: int = 20261228) -> dict[str, Any]:
-    """Initialize SQLite DB and spawn 50 distinct Gen-1 agents."""
+    """
+    Initialize SQLite DB and spawn initial 50 distinct agents:
+      - 40 Real-Money Business Agents (DIGITAL_PRODUCT / CONTENT_AFFILIATE / MICRO_SAAS_FREELANCE)
+      - 10 Virtual Trading Lab Agents (QUANT_MOMENTUM / QUANT_MEAN_REV — virtual money sandbox ONLY)
+    """
     init_db()
     cfg = load_config()
     rng = random.Random(seed)
@@ -110,9 +120,12 @@ def initialize_population(force_reset: bool = False, seed: int = 20261228) -> di
             set_state(conn, "last_evolution_at", "")
 
         seq = int(get_state(conn, "next_agent_seq", "1"))
-        created = 0
-        for i in range(cfg.population_size):
-            archetype = ARCHETYPE_LIST[i % len(ARCHETYPE_LIST)]
+        created_biz = 0
+        created_quant = 0
+
+        # 1. Spawn 40 Real-Money Business Agents
+        for i in range(cfg.base_business_population):
+            archetype = BUSINESS_ARCHETYPES[i % len(BUSINESS_ARCHETYPES)]
             agent_id = f"AGT-{seq:03d}"
             codename = make_codename(archetype, seq, 1)
             genome = generate_initial_genome(archetype, i, rng)
@@ -127,18 +140,32 @@ def initialize_population(force_reset: bool = False, seed: int = 20261228) -> di
                     published_pages_count, genome_json, created_at, updated_at
                 ) VALUES (?, ?, ?, 1, NULL, ?, 'ACTIVE', 1, 0, 0, 0, 0.0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0, 0.0, 0, 0, 0, ?, ?, ?)
                 """,
-                (
-                    agent_id,
-                    codename,
-                    archetype,
-                    agent_id,
-                    json.dumps(genome, ensure_ascii=False),
-                    now,
-                    now,
-                ),
+                (agent_id, codename, archetype, agent_id, json.dumps(genome, ensure_ascii=False), now, now),
             )
             seq += 1
-            created += 1
+            created_biz += 1
+
+        # 2. Spawn 10 Isolated Virtual Paper-Trading Quant Agents
+        for j in range(cfg.trading_sandbox_population):
+            archetype = TRADING_ARCHETYPES[j % len(TRADING_ARCHETYPES)]
+            agent_id = f"AGT-{seq:03d}"
+            codename = make_codename(archetype, seq, 1)
+            genome = generate_initial_genome(archetype, j + 40, rng)
+            conn.execute(
+                """
+                INSERT INTO agents (
+                    id, codename, archetype, generation, parent_id, root_ancestor_id,
+                    status, created_week, weeks_survived, reproduction_count, total_descendants,
+                    reproduction_index, weekly_real_usd, weekly_paper_usd,
+                    weekly_traffic, weekly_orders, weekly_outbound_clicks, weekly_fitness_usd,
+                    total_real_usd, total_paper_usd, total_traffic, total_orders,
+                    published_pages_count, genome_json, created_at, updated_at
+                ) VALUES (?, ?, ?, 1, NULL, ?, 'ACTIVE', 1, 0, 0, 0, 0.0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0, 0.0, 0, 0, 0, ?, ?, ?)
+                """,
+                (agent_id, codename, archetype, agent_id, json.dumps(genome, ensure_ascii=False), now, now),
+            )
+            seq += 1
+            created_quant += 1
 
         set_state(conn, "next_agent_seq", seq)
         set_state(conn, "initialized", "1")
@@ -153,12 +180,18 @@ def initialize_population(force_reset: bool = False, seed: int = 20261228) -> di
             ) VALUES (1, 'REAL', 'BOOTSTRAP_INIT', NULL, 'SYSTEM', 0.0, 0.0, 0.0, ?, ?)
             """,
             (
-                "Khởi tạo Giai đoạn 0 (30 ngày) với 50 Agent, vốn $0.00 — Micro-Tools + Sản phẩm số + Blog SEO + Thu nhỏ giọt 24/7 (70% tái đầu tư / 30% chủ nhân).",
+                f"Khởi tạo APEX-50 v3: {created_biz} Agent Kinh Doanh tiền thật (mở rộng +1 agent/$5 quỹ 70%, tối đa {cfg.max_population_size}) + {created_quant} Agent Trading tiền ảo tách biệt.",
                 now,
             ),
         )
 
-    return {"status": "initialized", "created_agents": created, "current_week": 1}
+    return {
+        "status": "initialized",
+        "business_agents": created_biz,
+        "trading_sandbox_agents": created_quant,
+        "created_agents": created_biz + created_quant,
+        "current_week": 1,
+    }
 
 
 def _agent_rng(agent_id: str, week_number: int, day_index: int) -> random.Random:
@@ -208,15 +241,14 @@ def _evaluate_quant_agent(
     if direction == 0:
         net_ret = 0.0
         paper_pnl = round(rng.uniform(-0.4, 1.4), 2)
-        action = f"Quan sát {pair} (chưa đạt ngưỡng tín hiệu {sig_thresh:.4f})"
+        action = f"[Virtual Lab] Hold {pair} (chưa đạt ngưỡng {sig_thresh:.4f})"
     else:
         capped_ret = max(-sl_pct, min(tp_pct, realized_move * (0.75 + 0.5 * risk_tol)))
         net_ret = capped_ret - 0.0010
         paper_pnl = round(notional * net_ret, 2)
         side = "LONG" if direction > 0 else "SHORT"
-        action = f"Paper {side} {pair} @ ${m['price']:,.2f} | Ret {net_ret*100:+.2f}% | P&L {paper_pnl:+.2f}$"
+        action = f"[Virtual Lab] Paper {side} {pair} @ ${m['price']:,.2f} | {net_ret*100:+.2f}% | P&L {paper_pnl:+.2f}$ ảo"
 
-    paper_pnl = round(paper_pnl * cfg.channel_weights.get(archetype, 1.0), 2)
     quality_score = max(15.0, min(99.0, 60.0 + paper_pnl * 1.4 - abs(risk_tol - 0.55) * 18.0))
     metrics = {
         "pair": pair, "price": m["price"], "direction": direction,
@@ -233,51 +265,24 @@ def _evaluate_zero_cap_asset_agent(
     rng: random.Random,
 ) -> tuple[float, float, str, dict[str, Any]]:
     archetype = agent["archetype"]
-    niche = genome.get("niche", "AI Automation cho SME")
+    niche = genome.get("ai_niche") or genome.get("niche", "AI Automation cho SME")
     hook = genome.get("hook_style", "Zero-to-One Blueprint")
     price = float(genome.get("price_point_usd", 19.0))
     quality_focus = float(genome.get("quality_focus", 0.7))
     cadence = float(genome.get("cadence_aggression", 0.6))
-    exploration = float(genome.get("exploration_bias", 0.25))
 
-    niche_mult = NICHE_DEMAND_FACTOR.get(niche, 1.0)
+    niche_mult = NICHE_DEMAND_FACTOR.get(niche, 1.15)
     hook_mult = HOOK_CONVERSION_FACTOR.get(hook, 1.0)
-
-    if archetype == "DIGITAL_PRODUCT":
-        sweet_spot, base_leads = 24.0, 22.0 * cadence
-    elif archetype == "CONTENT_AFFILIATE":
-        sweet_spot, base_leads = 14.0, 38.0 * cadence
-    else:
-        sweet_spot, base_leads = 49.0, 11.5 * cadence
-
-    price_fit = math.exp(-((price - sweet_spot) / (sweet_spot * 0.78)) ** 2)
     craft_score = 0.72 * quality_focus + 0.28 * (1.0 - max(0.0, cadence - 0.80))
-    market_noise = rng.gauss(1.0, 0.28 + exploration * 0.25)
-
     quality_score = max(
         20.0,
-        min(99.0, (46.0 + 40.0 * craft_score) * (0.85 + 0.15 * niche_mult) + rng.gauss(0, 4.5)),
+        min(99.0, (50.0 + 38.0 * craft_score) * (0.85 + 0.15 * niche_mult) + rng.gauss(0, 3.5)),
     )
-    conv_rate = max(0.004, 0.042 * price_fit * niche_mult * hook_mult * (craft_score ** 1.25))
-    expected_units = max(0.0, base_leads * conv_rate * max(0.10, market_noise))
-    raw_paper_value = expected_units * price * 0.72
-
-    if rng.random() < exploration * 0.14 and quality_score > 72.0:
-        raw_paper_value *= rng.uniform(1.45, 2.20)
-        hit_note = " [Breakout]"
-    elif rng.random() < 0.12:
-        raw_paper_value *= 0.25
-        hit_note = " [Low Reach]"
-    else:
-        hit_note = ""
-
-    paper_value = round(max(0.0, raw_paper_value * cfg.channel_weights.get(archetype, 1.0)), 2)
-    action = f"{archetype}: {niche} | {hook} | ${price:.0f} | Rubric {quality_score:.1f}/100{hit_note}"
-    metrics = {
-        "niche": niche, "hook_style": hook, "price_point_usd": price,
-        "quality_score": round(quality_score, 2), "price_fit": round(price_fit, 3),
-    }
-    return paper_value, round(quality_score, 2), action, metrics
+    # In v3, Business agents earn REAL USD/Traffic; rubric_score is only a small cold-start tiebreak
+    rubric_tiebreak = round(quality_score * 0.10 * hook_mult * cfg.channel_weights.get(archetype, 1.0), 2)
+    action = f"[Business Swarm] {archetype}: {niche[:45]} | Giá ${price:.0f} | Rubric {quality_score:.1f}/100"
+    metrics = {"niche": niche, "hook_style": hook, "price_point_usd": price, "quality_score": round(quality_score, 2)}
+    return rubric_tiebreak, round(quality_score, 2), action, metrics
 
 
 def run_daily_cycle(
@@ -286,7 +291,7 @@ def run_daily_cycle(
     seed_override: str | None = None,
     rebuild_site: bool = True,
 ) -> dict[str, Any]:
-    """Execute one daily cycle across all 50 active agents and rebuild the live public site."""
+    """Execute one daily cycle across both Divisions (Business Swarm + Virtual Trading Lab)."""
     init_db()
     cfg = load_config()
 
@@ -301,10 +306,7 @@ def run_daily_cycle(
     with db_session() as conn:
         week_number = int(get_state(conn, "current_week", "1"))
         day_index = (
-            conn.execute(
-                "SELECT COALESCE(MAX(day_index), 0) AS d FROM daily_runs WHERE week_number = ?",
-                (week_number,),
-            ).fetchone()["d"]
+            conn.execute("SELECT COALESCE(MAX(day_index), 0) AS d FROM daily_runs WHERE week_number = ?", (week_number,)).fetchone()["d"]
             + 1
         )
         active_rows = conn.execute("SELECT * FROM agents WHERE status = 'ACTIVE' ORDER BY id ASC").fetchall()
@@ -313,18 +315,18 @@ def run_daily_cycle(
     market_source, market_snapshot = fetch_market_snapshot(seed_tag=seed_tag, prefer_live=prefer_live_market)
 
     evaluated: list[dict[str, Any]] = []
-    total_paper_today = 0.0
+    total_virtual_quant_pnl = 0.0
 
     for row in active_rows:
         agent = dict(row)
         genome = json.loads(agent["genome_json"])
         rng = _agent_rng(agent["id"], week_number, day_index)
-        if agent["archetype"] in ("QUANT_MOMENTUM", "QUANT_MEAN_REV"):
+        if agent["archetype"] in TRADING_ARCHETYPES:
             paper_usd, q_score, action, metrics = _evaluate_quant_agent(agent, genome, market_snapshot, cfg, rng)
+            total_virtual_quant_pnl += paper_usd
         else:
             paper_usd, q_score, action, metrics = _evaluate_zero_cap_asset_agent(agent, genome, cfg, rng)
 
-        total_paper_today += paper_usd
         evaluated.append({
             "agent": agent, "genome": genome, "paper_usd": paper_usd,
             "quality_score": q_score, "action": action, "metrics": metrics,
@@ -364,9 +366,9 @@ def run_daily_cycle(
             """,
             (
                 week_number, day_index, run_date, market_source,
-                json.dumps(market_snapshot), round(total_paper_today, 2),
+                json.dumps(market_snapshot), round(total_virtual_quant_pnl, 2),
                 len(deliverables_created),
-                f"Chu kỳ W{week_number:02d}D{day_index}: 50 agent ({market_source}), xuất {len(deliverables_created)} tài sản số/tín hiệu.",
+                f"Chu kỳ W{week_number:02d}D{day_index}: {len(evaluated)} agent ({market_source}), Virtual Trading Lab {total_virtual_quant_pnl:+.2f}$ ảo.",
                 now,
             ),
         )
@@ -383,16 +385,10 @@ def run_daily_cycle(
                 weekly_traffic=int(a["weekly_traffic"]),
                 weekly_clicks=int(a["weekly_outbound_clicks"]),
                 weekly_paper_usd=new_weekly_paper,
+                archetype=a["archetype"],
             )
             conn.execute(
-                """
-                UPDATE agents
-                SET weekly_paper_usd = ?,
-                    total_paper_usd = ?,
-                    weekly_fitness_usd = ?,
-                    updated_at = ?
-                WHERE id = ?
-                """,
+                "UPDATE agents SET weekly_paper_usd=?, total_paper_usd=?, weekly_fitness_usd=?, updated_at=? WHERE id=?",
                 (new_weekly_paper, new_total_paper, new_fitness, now, a["id"]),
             )
             conn.execute(
@@ -403,11 +399,7 @@ def run_daily_cycle(
                     action_summary, metrics_json, created_at
                 ) VALUES (?, ?, ?, ?, 0.0, ?, 0, 0, ?, ?, ?)
                 """,
-                (
-                    daily_run_id, week_number, a["id"], a["archetype"],
-                    item["paper_usd"], item["action"],
-                    json.dumps(item["metrics"], ensure_ascii=False), now,
-                ),
+                (daily_run_id, week_number, a["id"], a["archetype"], item["paper_usd"], item["action"], json.dumps(item["metrics"], ensure_ascii=False), now),
             )
 
         for dlv in deliverables_created:
@@ -420,18 +412,14 @@ def run_daily_cycle(
                     traffic_count, orders_count, status, created_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, '', '', '', ?, ?, ?, 0.0, 0, 0, 'READY_TO_PUBLISH', ?)
                 """,
-                (
-                    dlv["id"], dlv["week_number"], dlv["agent_id"], dlv["archetype"],
-                    dlv["title"], dlv["channel"], dlv["file_path"], dlv["price_usd"],
-                    dlv["quality_score"], dlv["estimated_paper_usd"], now,
-                ),
+                (dlv["id"], dlv["week_number"], dlv["agent_id"], dlv["archetype"], dlv["title"], dlv["channel"], dlv["file_path"], dlv["price_usd"], dlv["quality_score"], dlv["estimated_paper_usd"], now),
             )
 
         ranked = conn.execute(
             """
-            SELECT id FROM agents
-            WHERE status = 'ACTIVE'
-            ORDER BY weekly_fitness_usd DESC, weekly_orders DESC, weekly_traffic DESC, weekly_real_usd DESC, id ASC
+            SELECT id FROM agents WHERE status = 'ACTIVE'
+            ORDER BY CASE WHEN archetype IN ('QUANT_MOMENTUM','QUANT_MEAN_REV') THEN 1 ELSE 0 END ASC,
+                     weekly_fitness_usd DESC, weekly_orders DESC, weekly_traffic DESC, weekly_real_usd DESC, id ASC
             """
         ).fetchall()
         for idx, r in enumerate(ranked, start=1):
@@ -450,7 +438,7 @@ def run_daily_cycle(
         "day_index": day_index,
         "market_source": market_source,
         "agents_executed": len(evaluated),
-        "total_paper_usd": round(total_paper_today, 2),
+        "virtual_trading_pnl_usd": round(total_virtual_quant_pnl, 2),
         "deliverables_created": deliverables_created,
         "site_build": {k: v for k, v in site_summary.items() if k != "urls"} if site_summary else None,
     }
@@ -464,7 +452,6 @@ def record_agent_traffic(
     external_id: str | None = None,
     provider: str = "MANUAL",
 ) -> dict[str, Any]:
-    """Record real verified traffic/visits for an agent (drives Phase-0 survival)."""
     init_db()
     cfg = load_config()
     visits = max(0, int(visits))
@@ -475,10 +462,7 @@ def record_agent_traffic(
     now = utc_now_iso()
     with db_session() as conn:
         if external_id:
-            dup = conn.execute(
-                "SELECT id FROM external_sync_events WHERE external_id = ?", (external_id,)
-            ).fetchone()
-            if dup:
+            if conn.execute("SELECT id FROM external_sync_events WHERE external_id = ?", (external_id,)).fetchone():
                 return {"duplicate": True, "external_id": external_id}
 
         arow = conn.execute("SELECT * FROM agents WHERE id = ?", (agent_id,)).fetchone()
@@ -495,36 +479,19 @@ def record_agent_traffic(
             weekly_traffic=new_w_tr,
             weekly_clicks=new_w_cl,
             weekly_paper_usd=float(arow["weekly_paper_usd"]),
+            archetype=arow["archetype"],
         )
         conn.execute(
-            """
-            UPDATE agents
-            SET weekly_traffic = ?, total_traffic = ?, weekly_outbound_clicks = ?,
-                weekly_fitness_usd = ?, updated_at = ?
-            WHERE id = ?
-            """,
+            "UPDATE agents SET weekly_traffic=?, total_traffic=?, weekly_outbound_clicks=?, weekly_fitness_usd=?, updated_at=? WHERE id=?",
             (new_w_tr, new_t_tr, new_w_cl, new_fit, now, agent_id),
         )
         if deliverable_id:
-            conn.execute(
-                "UPDATE deliverables SET traffic_count = traffic_count + ? WHERE id = ?",
-                (visits, deliverable_id),
-            )
+            conn.execute("UPDATE deliverables SET traffic_count = traffic_count + ? WHERE id = ?", (visits, deliverable_id))
         if external_id:
             conn.execute(
-                """
-                INSERT INTO external_sync_events (external_id, provider, event_type, agent_id, amount_usd, traffic_count, payload_json, created_at)
-                VALUES (?, ?, 'TRAFFIC', ?, 0.0, ?, ?, ?)
-                """,
+                "INSERT INTO external_sync_events (external_id, provider, event_type, agent_id, amount_usd, traffic_count, payload_json, created_at) VALUES (?, ?, 'TRAFFIC', ?, 0.0, ?, ?, ?)",
                 (external_id, provider, agent_id, visits, json.dumps({"clicks": outbound_clicks}), now),
             )
-
-        ranked = conn.execute(
-            "SELECT id FROM agents WHERE status='ACTIVE' ORDER BY weekly_fitness_usd DESC, weekly_orders DESC, weekly_traffic DESC, id ASC"
-        ).fetchall()
-        for idx, r in enumerate(ranked, start=1):
-            conn.execute("UPDATE agents SET last_rank = ? WHERE id = ?", (idx, r["id"]))
-
     return {"agent_id": agent_id, "added_traffic": visits, "added_clicks": outbound_clicks, "new_fitness": new_fit}
 
 
@@ -537,7 +504,7 @@ def ingest_real_revenue(
     orders_count: int = 1,
     external_id: str | None = None,
 ) -> dict[str, Any]:
-    """Record verified real USD revenue & order count; auto-split 70% System / 30% Owner."""
+    """Record verified REAL USD/USDT revenue; auto-split 70% Reinvestment (scales agent count!) / 30% Owner."""
     init_db()
     cfg = load_config()
     amount = round(float(amount_usd), 2)
@@ -551,10 +518,7 @@ def ingest_real_revenue(
 
     with db_session() as conn:
         if external_id:
-            dup = conn.execute(
-                "SELECT id FROM external_sync_events WHERE external_id = ?", (external_id,)
-            ).fetchone()
-            if dup:
+            if conn.execute("SELECT id FROM external_sync_events WHERE external_id = ?", (external_id,)).fetchone():
                 return {"duplicate": True, "external_id": external_id}
 
         week_number = int(get_state(conn, "current_week", "1"))
@@ -565,9 +529,12 @@ def ingest_real_revenue(
                 channel = channel or drow["channel"]
 
         if not agent_id:
+            # Default attribution to top active Business agent
             top = conn.execute(
-                "SELECT id FROM agents WHERE status = 'ACTIVE' ORDER BY weekly_fitness_usd DESC LIMIT 1"
+                "SELECT id FROM agents WHERE status='ACTIVE' AND archetype NOT IN ('QUANT_MOMENTUM','QUANT_MEAN_REV') ORDER BY weekly_fitness_usd DESC LIMIT 1"
             ).fetchone()
+            if not top:
+                top = conn.execute("SELECT id FROM agents WHERE status='ACTIVE' ORDER BY weekly_fitness_usd DESC LIMIT 1").fetchone()
             if not top:
                 raise ValueError("Chưa có agent hoạt động để ghi nhận doanh thu.")
             agent_id = top["id"]
@@ -587,48 +554,27 @@ def ingest_real_revenue(
             weekly_traffic=int(arow["weekly_traffic"]),
             weekly_clicks=int(arow["weekly_outbound_clicks"]),
             weekly_paper_usd=float(arow["weekly_paper_usd"]),
+            archetype=arow["archetype"],
         )
 
         conn.execute(
-            """
-            UPDATE agents
-            SET weekly_real_usd = ?, total_real_usd = ?,
-                weekly_orders = ?, total_orders = ?,
-                weekly_fitness_usd = ?, updated_at = ?
-            WHERE id = ?
-            """,
+            "UPDATE agents SET weekly_real_usd=?, total_real_usd=?, weekly_orders=?, total_orders=?, weekly_fitness_usd=?, updated_at=? WHERE id=?",
             (new_weekly_real, new_total_real, new_w_orders, new_t_orders, new_fitness, now, agent_id),
         )
-
         if deliverable_id:
             conn.execute(
                 "UPDATE deliverables SET verified_real_usd = verified_real_usd + ?, orders_count = orders_count + ?, status = 'EARNING' WHERE id = ?",
                 (amount, orders_count, deliverable_id),
             )
-
         conn.execute(
-            """
-            INSERT INTO treasury_ledger (
-                week_number, ledger_type, source_type, agent_id, channel,
-                gross_usd, reinvest_usd, owner_usd, note, created_at
-            ) VALUES (?, 'REAL', 'DIRECT_REVENUE', ?, ?, ?, ?, ?, ?, ?)
-            """,
+            "INSERT INTO treasury_ledger (week_number, ledger_type, source_type, agent_id, channel, gross_usd, reinvest_usd, owner_usd, note, created_at) VALUES (?, 'REAL', 'DIRECT_REVENUE', ?, ?, ?, ?, ?, ?, ?)",
             (week_number, agent_id, channel, amount, reinvest_usd, owner_usd, note, now),
         )
         if external_id:
             conn.execute(
-                """
-                INSERT INTO external_sync_events (external_id, provider, event_type, agent_id, amount_usd, traffic_count, payload_json, created_at)
-                VALUES (?, ?, 'SALE', ?, ?, 0, ?, ?)
-                """,
+                "INSERT INTO external_sync_events (external_id, provider, event_type, agent_id, amount_usd, traffic_count, payload_json, created_at) VALUES (?, ?, 'SALE', ?, ?, 0, ?, ?)",
                 (external_id, channel, agent_id, amount, json.dumps({"note": note, "orders": orders_count}), now),
             )
-
-        ranked = conn.execute(
-            "SELECT id FROM agents WHERE status='ACTIVE' ORDER BY weekly_fitness_usd DESC, weekly_orders DESC, weekly_traffic DESC, id ASC"
-        ).fetchall()
-        for idx, r in enumerate(ranked, start=1):
-            conn.execute("UPDATE agents SET last_rank = ? WHERE id = ?", (idx, r["id"]))
 
     return {
         "week_number": week_number,

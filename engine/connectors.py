@@ -1,15 +1,16 @@
 """
-Real-world 24/7 external connectors for APEX-50:
-- Real Traffic Sync: GoatCounter API (free tier)
-- Real Sales & Order Sync: Gumroad API v2, LemonSqueezy API v1, SePay VN Bank API
-- Auto-Publishing & Traffic Distribution: IndexNow SEO ping, Dev.to API, Telegram Public Channel
-- Owner 24/7 Phone Reporting: Telegram Bot API
-All connectors fail safely / report SKIPPED_MISSING_KEY when a key is left blank in secrets.env.
+APEX-50 v3 Real-World Connectors:
+  - Traffic Sync: GoatCounter API
+  - Real Sales Sync: Gumroad API v2, LemonSqueezy API v1, SePay VN Bank API, USDT 3-Chain On-Chain Watcher (Aptos / ERC-20 / Solana)
+  - Autonomous AI Cycle: Gemini + Google Search Market Research -> Product Creation -> Organic Marketing
+  - Auto-Publishing: IndexNow SEO ping, Dev.to API (using AI marketing articles), Telegram Public Channel
+  - Owner 24/7 Reporting: Telegram Bot API
 """
 
 from __future__ import annotations
 
 import json
+import math
 import re
 import urllib.error
 import urllib.parse
@@ -18,9 +19,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from .config import load_config, load_secrets
+from .autonomous import run_ai_business_cycle
+from .config import ARTIFACTS_DIR, load_config, load_secrets
 from .db import db_session, get_state, init_db, rows_to_dicts, set_state, utc_now_iso
 from .execution import ingest_real_revenue, record_agent_traffic
+from .usdt_watcher import sync_all_usdt_wallets
 
 AGENT_ID_RE = re.compile(r"(AGT-\d{3,5})", re.IGNORECASE)
 
@@ -32,7 +35,7 @@ def _http_request(
     json_body: dict[str, Any] | None = None,
     timeout: float = 12.0,
 ) -> tuple[int, Any]:
-    hdrs = {"User-Agent": "APEX50-Autopilot/2.0"}
+    hdrs = {"User-Agent": "APEX50-Autopilot/3.0"}
     if headers:
         hdrs.update(headers)
     data = None
@@ -61,16 +64,12 @@ def _extract_agent_id(*texts: Any) -> str | None:
 def _log_publish(week_number: int, provider: str, target_ref: str, status: str, detail: str) -> None:
     with db_session() as conn:
         conn.execute(
-            """
-            INSERT INTO publish_logs (week_number, provider, target_ref, status, detail, created_at)
-            VALUES (?, ?, ?, ?, ?, ?)
-            """,
+            "INSERT INTO publish_logs (week_number, provider, target_ref, status, detail, created_at) VALUES (?, ?, ?, ?, ?, ?)",
             (week_number, provider, target_ref, status, detail[:500], utc_now_iso()),
         )
 
 
 def sync_goatcounter_traffic() -> dict[str, Any]:
-    """Pull real per-path hit counts from GoatCounter API and attribute traffic to owning agents."""
     secrets = load_secrets()
     site = secrets.get("GOATCOUNTER_SITE", "").strip().removeprefix("https://").removeprefix("http://").rstrip("/")
     token = secrets.get("GOATCOUNTER_API_TOKEN", "").strip()
@@ -83,8 +82,7 @@ def sync_goatcounter_traffic() -> dict[str, Any]:
     try:
         _st, payload = _http_request(url, headers={"Authorization": f"Bearer {token}"})
         hits = payload.get("hits", []) if isinstance(payload, dict) else []
-        synced_agents = 0
-        total_visits = 0
+        synced_agents, total_visits = 0, 0
         for h in hits:
             path = str(h.get("path", ""))
             count = int(h.get("count", 0))
@@ -93,8 +91,7 @@ def sync_goatcounter_traffic() -> dict[str, Any]:
             aid = _extract_agent_id(path, h.get("title", ""))
             if not aid:
                 continue
-            ext_id = f"gc:{today}:{aid}:{path}:{count}"
-            res = record_agent_traffic(agent_id=aid, visits=count, external_id=ext_id, provider="GOATCOUNTER")
+            res = record_agent_traffic(agent_id=aid, visits=count, external_id=f"gc:{today}:{aid}:{path}:{count}", provider="GOATCOUNTER")
             if not res.get("duplicate") and not res.get("skipped"):
                 synced_agents += 1
                 total_visits += count
@@ -104,7 +101,6 @@ def sync_goatcounter_traffic() -> dict[str, Any]:
 
 
 def sync_gumroad_sales() -> dict[str, Any]:
-    """Pull real paid sales from Gumroad API v2 and split 70/30 automatically."""
     secrets = load_secrets()
     token = secrets.get("GUMROAD_ACCESS_TOKEN", "").strip()
     if not token:
@@ -115,24 +111,18 @@ def sync_gumroad_sales() -> dict[str, Any]:
     try:
         _st, payload = _http_request(url)
         sales = payload.get("sales", []) if isinstance(payload, dict) else []
-        imported = 0
-        gross_added = 0.0
+        imported, gross_added = 0, 0.0
         for s in sales:
             if s.get("refunded") or s.get("chargebacked"):
                 continue
             sale_id = str(s.get("id", ""))
-            price_cents = int(s.get("price", 0))
-            usd = round(price_cents / 100.0, 2)
+            usd = round(int(s.get("price", 0)) / 100.0, 2)
             if not sale_id or usd <= 0:
                 continue
             aid = _extract_agent_id(s.get("url_params"), s.get("referrer"), s.get("product_name"), s.get("custom_fields"))
             res = ingest_real_revenue(
-                amount_usd=usd,
-                agent_id=aid,
-                channel="GUMROAD",
-                note=f"Gumroad sale #{sale_id}: {s.get('product_name', '')}",
-                orders_count=1,
-                external_id=f"gumroad:{sale_id}",
+                amount_usd=usd, agent_id=aid, channel="GUMROAD",
+                note=f"Gumroad sale #{sale_id}: {s.get('product_name', '')}", orders_count=1, external_id=f"gumroad:{sale_id}",
             )
             if not res.get("duplicate"):
                 imported += 1
@@ -143,23 +133,16 @@ def sync_gumroad_sales() -> dict[str, Any]:
 
 
 def sync_lemonsqueezy_sales() -> dict[str, Any]:
-    """Pull real paid orders from LemonSqueezy API v1."""
     secrets = load_secrets()
     api_key = secrets.get("LEMONSQUEEZY_API_KEY", "").strip()
     store_id = secrets.get("LEMONSQUEEZY_STORE_ID", "").strip()
     if not api_key or not store_id:
         return {"provider": "lemonsqueezy", "status": "SKIPPED_MISSING_KEY"}
-
     url = f"https://api.lemonsqueezy.com/v1/orders?filter[store_id]={urllib.parse.quote(store_id)}&page[size]=50"
     try:
-        _st, payload = _http_request(
-            url,
-            headers={"Authorization": f"Bearer {api_key}", "Accept": "application/vnd.api+json"},
-        )
-        orders = payload.get("data", []) if isinstance(payload, dict) else []
-        imported = 0
-        gross_added = 0.0
-        for o in orders:
+        _st, payload = _http_request(url, headers={"Authorization": f"Bearer {api_key}", "Accept": "application/vnd.api+json"})
+        imported, gross_added = 0, 0.0
+        for o in (payload.get("data", []) if isinstance(payload, dict) else []):
             oid = str(o.get("id", ""))
             attrs = o.get("attributes") or {}
             if attrs.get("status") != "paid":
@@ -168,15 +151,8 @@ def sync_lemonsqueezy_sales() -> dict[str, Any]:
             if not oid or usd <= 0:
                 continue
             first_item = attrs.get("first_order_item") or {}
-            aid = _extract_agent_id(first_item.get("product_name"), attrs.get("user_email"), json.dumps(attrs))
-            res = ingest_real_revenue(
-                amount_usd=usd,
-                agent_id=aid,
-                channel="LEMONSQUEEZY",
-                note=f"LemonSqueezy order #{oid}: {first_item.get('product_name', '')}",
-                orders_count=1,
-                external_id=f"ls:{oid}",
-            )
+            aid = _extract_agent_id(first_item.get("product_name"), json.dumps(attrs))
+            res = ingest_real_revenue(amount_usd=usd, agent_id=aid, channel="LEMONSQUEEZY", note=f"LS #{oid}", orders_count=1, external_id=f"ls:{oid}")
             if not res.get("duplicate"):
                 imported += 1
                 gross_added += usd
@@ -186,38 +162,23 @@ def sync_lemonsqueezy_sales() -> dict[str, Any]:
 
 
 def sync_sepay_transactions(vnd_per_usd: float = 25000.0) -> dict[str, Any]:
-    """Pull incoming VN bank transfers via SePay API matching 'APEX50 AGT-XXX' memo."""
     secrets = load_secrets()
     token = secrets.get("SEPAY_API_TOKEN", "").strip()
     if not token:
         return {"provider": "sepay", "status": "SKIPPED_MISSING_KEY"}
-
-    url = "https://my.sepay.vn/userapi/transactions/list?limit=50"
     try:
-        _st, payload = _http_request(url, headers={"Authorization": f"Bearer {token}"})
-        txs = payload.get("transactions", []) if isinstance(payload, dict) else []
-        imported = 0
-        gross_usd = 0.0
-        for tx in txs:
+        _st, payload = _http_request("https://my.sepay.vn/userapi/transactions/list?limit=50", headers={"Authorization": f"Bearer {token}"})
+        imported, gross_usd = 0, 0.0
+        for tx in (payload.get("transactions", []) if isinstance(payload, dict) else []):
             amt_in = float(tx.get("amount_in") or 0)
             content = str(tx.get("transaction_content") or "")
             tx_id = str(tx.get("id") or "")
-            if amt_in <= 0 or not tx_id:
+            if amt_in <= 0 or not tx_id or "APEX50" not in content.upper():
                 continue
-            if "APEX50" not in content.upper():
-                continue
-            aid = _extract_agent_id(content)
             usd = round(amt_in / vnd_per_usd, 2)
             if usd <= 0:
                 continue
-            res = ingest_real_revenue(
-                amount_usd=usd,
-                agent_id=aid,
-                channel="VIETQR_SEPAY",
-                note=f"VietQR +{int(amt_in):,} VND ({content[:80]})",
-                orders_count=1,
-                external_id=f"sepay:{tx_id}",
-            )
+            res = ingest_real_revenue(amount_usd=usd, agent_id=_extract_agent_id(content), channel="VIETQR_SEPAY", note=f"VietQR +{int(amt_in):,} VND", orders_count=1, external_id=f"sepay:{tx_id}")
             if not res.get("duplicate"):
                 imported += 1
                 gross_usd += usd
@@ -227,24 +188,15 @@ def sync_sepay_transactions(vnd_per_usd: float = 25000.0) -> dict[str, Any]:
 
 
 def ping_indexnow(urls: list[str]) -> dict[str, Any]:
-    """Notify Bing/Yandex/Seznam immediately via IndexNow when new pages are built."""
     secrets = load_secrets()
     base_url = secrets.get("SITE_BASE_URL", "").strip().rstrip("/")
     key = secrets.get("INDEXNOW_KEY", "").strip()
     if not base_url or not key or not urls:
         return {"provider": "indexnow", "status": "SKIPPED_MISSING_KEY"}
-
-    parsed = urllib.parse.urlparse(base_url)
-    host = parsed.netloc
+    host = urllib.parse.urlparse(base_url).netloc
     if not host:
-        return {"provider": "indexnow", "status": "ERROR", "error": "SITE_BASE_URL không hợp lệ"}
-
-    body = {
-        "host": host,
-        "key": key,
-        "keyLocation": f"{base_url}/{key}.txt",
-        "urlList": urls[:100],
-    }
+        return {"provider": "indexnow", "status": "ERROR", "error": "Invalid SITE_BASE_URL"}
+    body = {"host": host, "key": key, "keyLocation": f"{base_url}/{key}.txt", "urlList": urls[:100]}
     try:
         st, _resp = _http_request("https://api.indexnow.org/indexnow", method="POST", json_body=body)
         with db_session() as conn:
@@ -255,8 +207,18 @@ def ping_indexnow(urls: list[str]) -> dict[str, Any]:
         return {"provider": "indexnow", "status": "ERROR", "error": str(exc)}
 
 
+def _load_ai_marketing(dlv_id: str) -> dict[str, Any] | None:
+    p = ARTIFACTS_DIR / "marketing" / f"{dlv_id}.json"
+    if p.is_file():
+        try:
+            return json.loads(p.read_text(encoding="utf-8")).get("marketing")
+        except Exception:
+            return None
+    return None
+
+
 def publish_to_devto(max_posts: int = 1) -> dict[str, Any]:
-    """Auto-publish unpublished SEO/tool articles to Dev.to with canonical link back to storefront."""
+    """Auto-publish AI-written organic marketing articles to Dev.to with canonical link back to storefront."""
     secrets = load_secrets()
     api_key = secrets.get("DEVTO_API_KEY", "").strip()
     if not api_key:
@@ -264,20 +226,12 @@ def publish_to_devto(max_posts: int = 1) -> dict[str, Any]:
 
     base_url = secrets.get("SITE_BASE_URL", "").strip().rstrip("/")
     published: list[str] = []
-
     with db_session() as conn:
         wk = int(get_state(conn, "current_week", "1"))
-        already = {
-            r["target_ref"]
-            for r in conn.execute("SELECT target_ref FROM publish_logs WHERE provider='DEVTO' AND status='OK'").fetchall()
-        }
+        already = {r["target_ref"] for r in conn.execute("SELECT target_ref FROM publish_logs WHERE provider='DEVTO' AND status='OK'").fetchall()}
         candidates = rows_to_dicts(
             conn.execute(
-                """
-                SELECT * FROM deliverables
-                WHERE archetype IN ('CONTENT_AFFILIATE', 'DIGITAL_PRODUCT', 'MICRO_SAAS_FREELANCE')
-                ORDER BY week_number DESC, quality_score DESC LIMIT 20
-                """
+                "SELECT * FROM deliverables WHERE archetype IN ('CONTENT_AFFILIATE','DIGITAL_PRODUCT','MICRO_SAAS_FREELANCE') ORDER BY CASE WHEN id LIKE 'AI-%' THEN 0 ELSE 1 END, week_number DESC, quality_score DESC LIMIT 20"
             ).fetchall()
         )
 
@@ -286,32 +240,30 @@ def publish_to_devto(max_posts: int = 1) -> dict[str, Any]:
             break
         if c["id"] in already:
             continue
-        fp = Path(c["file_path"])
-        if not fp.is_file() or fp.suffix.lower() != ".md":
-            continue
-        body_md = fp.read_text(encoding="utf-8", errors="replace")
+        mkt = _load_ai_marketing(c["id"])
         canon = c.get("public_url") or ""
         if canon and not canon.startswith("http") and base_url:
             canon = f"{base_url}/{canon.lstrip('/')}"
-        if canon.startswith("http"):
-            body_md += f"\n\n---\n👉 **Truy cập bản đầy đủ & công cụ miễn phí tại**: {canon}\n"
-        payload: dict[str, Any] = {
-            "article": {
-                "title": c["title"][:120],
-                "published": True,
-                "body_markdown": body_md,
-                "tags": ["ai", "productivity", "automation", "tools"],
-            }
-        }
+
+        if mkt and mkt.get("devto_markdown"):
+            title = str(mkt.get("devto_title") or c["title"])[:110]
+            body_md = str(mkt["devto_markdown"])
+            tags = mkt.get("devto_tags") or ["ai", "productivity", "tools"]
+        else:
+            fp = Path(c["file_path"])
+            if not fp.is_file() or fp.suffix.lower() != ".md":
+                continue
+            title = c["title"][:110]
+            body_md = fp.read_text(encoding="utf-8", errors="replace")
+            if canon.startswith("http"):
+                body_md += f"\n\n---\nTry the interactive tool & download kit: {canon}\n"
+            tags = ["ai", "productivity", "automation", "tools"]
+
+        payload: dict[str, Any] = {"article": {"title": title, "published": True, "body_markdown": body_md, "tags": tags[:4]}}
         if canon.startswith("http"):
             payload["article"]["canonical_url"] = canon
         try:
-            _st, resp = _http_request(
-                "https://dev.to/api/articles",
-                method="POST",
-                headers={"api-key": api_key},
-                json_body=payload,
-            )
+            _st, resp = _http_request("https://dev.to/api/articles", method="POST", headers={"api-key": api_key}, json_body=payload)
             art_url = resp.get("url", "") if isinstance(resp, dict) else ""
             _log_publish(wk, "DEVTO", c["id"], "OK", art_url or "Published")
             published.append(art_url or c["id"])
@@ -323,7 +275,6 @@ def publish_to_devto(max_posts: int = 1) -> dict[str, Any]:
 
 
 def publish_to_telegram_channel(max_posts: int = 2) -> dict[str, Any]:
-    """Post newest Micro-Tools / Digital Kits / Crypto Signals to public Telegram channel."""
     secrets = load_secrets()
     token = secrets.get("TELEGRAM_BOT_TOKEN", "").strip()
     chan = secrets.get("TELEGRAM_PUBLIC_CHANNEL_ID", "").strip()
@@ -334,13 +285,8 @@ def publish_to_telegram_channel(max_posts: int = 2) -> dict[str, Any]:
     posted: list[str] = []
     with db_session() as conn:
         wk = int(get_state(conn, "current_week", "1"))
-        already = {
-            r["target_ref"]
-            for r in conn.execute("SELECT target_ref FROM publish_logs WHERE provider='TELEGRAM_CHANNEL' AND status='OK'").fetchall()
-        }
-        items = rows_to_dicts(
-            conn.execute("SELECT * FROM deliverables ORDER BY created_at DESC, quality_score DESC LIMIT 15").fetchall()
-        )
+        already = {r["target_ref"] for r in conn.execute("SELECT target_ref FROM publish_logs WHERE provider='TELEGRAM_CHANNEL' AND status='OK'").fetchall()}
+        items = rows_to_dicts(conn.execute("SELECT * FROM deliverables ORDER BY CASE WHEN id LIKE 'AI-%' THEN 0 ELSE 1 END, created_at DESC LIMIT 15").fetchall())
 
     for it in items:
         if len(posted) >= max_posts:
@@ -350,11 +296,9 @@ def publish_to_telegram_channel(max_posts: int = 2) -> dict[str, Any]:
         link = it.get("public_url") or ""
         if link and not link.startswith("http") and base_url:
             link = f"{base_url}/{link.lstrip('/')}"
-        text = (
-            f"⚡ <b>{it['title']}</b>\n"
-            f"🤖 Agent: <code>{it['agent_id']}</code> • Điểm chất lượng: <b>{it['quality_score']:.1f}/100</b>\n"
-            f"📦 Kênh: {it['channel']}\n"
-            + (f"🔗 Trải nghiệm / Tải về: {link}" if link else "")
+        mkt = _load_ai_marketing(it["id"])
+        text = str(mkt["telegram_post"]) if (mkt and mkt.get("telegram_post")) else (
+            f"⚡ <b>{it['title']}</b>\n🤖 Agent <code>{it['agent_id']}</code>\n🔗 {link}"
         )
         try:
             _http_request(
@@ -367,12 +311,10 @@ def publish_to_telegram_channel(max_posts: int = 2) -> dict[str, Any]:
         except Exception as exc:
             _log_publish(wk, "TELEGRAM_CHANNEL", it["id"], "ERROR", str(exc))
             return {"provider": "telegram_channel", "status": "ERROR", "error": str(exc)}
-
     return {"provider": "telegram_channel", "status": "OK", "posted": posted}
 
 
 def send_owner_telegram_report(kind: str = "daily") -> dict[str, Any]:
-    """Send executive summary straight to Owner's phone via Telegram Bot."""
     secrets = load_secrets()
     token = secrets.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = secrets.get("TELEGRAM_OWNER_CHAT_ID", "").strip()
@@ -387,35 +329,37 @@ def send_owner_telegram_report(kind: str = "daily") -> dict[str, Any]:
         start_dt = datetime.strptime(start_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
         p0_day = min(cfg.phase0_duration_days, max(1, (datetime.now(timezone.utc) - start_dt).days + 1))
 
-        real_t = conn.execute(
-            "SELECT COALESCE(SUM(gross_usd),0) AS g, COALESCE(SUM(reinvest_usd),0) AS r, COALESCE(SUM(owner_usd),0) AS o FROM treasury_ledger WHERE ledger_type='REAL'"
-        ).fetchone()
-        wk_live = conn.execute(
-            "SELECT COALESCE(SUM(weekly_traffic),0) AS tr, COALESCE(SUM(weekly_orders),0) AS od, COALESCE(SUM(weekly_real_usd),0) AS ru FROM agents WHERE status='ACTIVE'"
-        ).fetchone()
+        real_t = conn.execute("SELECT COALESCE(SUM(gross_usd),0) AS g, COALESCE(SUM(reinvest_usd),0) AS r, COALESCE(SUM(owner_usd),0) AS o FROM treasury_ledger WHERE ledger_type='REAL'").fetchone()
+        wk_live = conn.execute("SELECT COALESCE(SUM(weekly_traffic),0) AS tr, COALESCE(SUM(weekly_orders),0) AS od, COALESCE(SUM(weekly_real_usd),0) AS ru FROM agents WHERE status='ACTIVE'").fetchone()
+        biz_cnt = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='ACTIVE' AND archetype NOT IN ('QUANT_MOMENTUM','QUANT_MEAN_REV')").fetchone()["c"]
+        quant_cnt = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='ACTIVE' AND archetype IN ('QUANT_MOMENTUM','QUANT_MEAN_REV')").fetchone()["c"]
+        ai_cnt = conn.execute("SELECT COUNT(*) AS c FROM deliverables WHERE id LIKE 'AI-%'").fetchone()["c"]
         last_cyc = conn.execute("SELECT * FROM weekly_cycles ORDER BY week_number DESC LIMIT 1").fetchone()
         top3 = conn.execute(
-            "SELECT id, archetype, weekly_traffic, weekly_orders, weekly_real_usd, reproduction_index FROM agents WHERE status='ACTIVE' ORDER BY weekly_fitness_usd DESC LIMIT 3"
+            "SELECT id, archetype, weekly_traffic, weekly_orders, weekly_real_usd, reproduction_index FROM agents WHERE status='ACTIVE' AND archetype NOT IN ('QUANT_MOMENTUM','QUANT_MEAN_REV') ORDER BY weekly_fitness_usd DESC LIMIT 3"
         ).fetchall()
 
-    title = "📊 BÁO CÁO TUẦN APEX-50 (TIẾN HÓA KHẮC NGHIỆT)" if kind == "weekly" else "⚡ BÁO CÁO 24/7 APEX-50"
+    bonus = int(math.floor(max(0.0, float(real_t["r"])) / cfg.usd_per_new_agent))
+    target_biz = min(cfg.max_population_size - cfg.trading_sandbox_population, cfg.base_business_population + bonus)
+    title = "📊 BÁO CÁO TUẦN APEX-50 v3 (THANH LỌC SINH TỒN)" if kind == "weekly" else "⚡ BÁO CÁO 24/7 APEX-50 v3"
     top_lines = "\n".join(
         f"  • <code>{r['id']}</code> ({r['archetype']}): {r['weekly_traffic']} traffic | {r['weekly_orders']} đơn | ${r['weekly_real_usd']:.2f} | CSNB {r['reproduction_index']:.1f}"
         for r in top3
     )
     cyc_line = (
-        f"\n🧬 Tuần chốt gần nhất (W{last_cyc['week_number']}): Khai tử -{last_cyc['killed_count']} / Sản sinh +{last_cyc['spawned_count']} | Thắng: <b>{last_cyc['winning_archetype']}</b>"
-        if last_cyc
-        else ""
+        f"\n🧬 Tuần chốt gần nhất (W{last_cyc['week_number']}): Đào thải -{last_cyc['killed_count']} / Nhân bản +{last_cyc['spawned_count']} | Thắng: <b>{last_cyc['winning_archetype']}</b>"
+        if last_cyc else ""
     )
     msg = (
         f"<b>{title}</b>\n"
         f"🗓 Giai đoạn 0: Ngày <b>{p0_day}/{cfg.phase0_duration_days}</b> • Tuần {wk}\n"
-        f"💵 Tổng Tiền Thật: <b>${real_t['g']:,.2f}</b> (Quỹ 70%: ${real_t['r']:,.2f} | Chủ nhân 30%: ${real_t['o']:,.2f})\n"
-        f"📈 Tuần này: <b>{wk_live['tr']:,}</b> traffic thật • <b>{wk_live['od']}</b> đơn • <b>${wk_live['ru']:,.2f}</b>"
+        f"💵 Tổng Tiền Thật (PayPal+Gumroad+USDT): <b>${real_t['g']:,.2f}</b>\n"
+        f"🏦 Quỹ 70% tái đầu tư: <b>${real_t['r']:,.2f}</b> | 👤 Trích chủ nhân 30%: <b>${real_t['o']:,.2f}</b>\n"
+        f"🤖 Quy mô: <b>{biz_cnt}</b> Kinh Doanh (mục tiêu {target_biz}, +{bonus} suất từ quỹ 70%) + <b>{quant_cnt}</b> Trading Ảo\n"
+        f"🧠 Sản phẩm AI tự nghiên cứu: <b>{ai_cnt}</b> | 📈 Tuần này: <b>{wk_live['tr']:,}</b> traffic • <b>{wk_live['od']}</b> đơn"
         f"{cyc_line}\n\n"
-        f"🏆 Top 3 Agent hiện tại:\n{top_lines}\n"
-        + (f"\n🌐 Dashboard Di Động 24/7: {base_url}/dashboard/index.html" if base_url else "")
+        f"🏆 Top 3 Kinh Doanh hiện tại:\n{top_lines}\n"
+        + (f"\n🌐 Dashboard 24/7: {base_url}/dashboard/index.html" if base_url else "")
     )
     try:
         _http_request(
@@ -423,34 +367,34 @@ def send_owner_telegram_report(kind: str = "daily") -> dict[str, Any]:
             method="POST",
             json_body={"chat_id": chat_id, "text": msg, "parse_mode": "HTML"},
         )
-        _log_publish(wk, "TELEGRAM_OWNER", kind, "OK", "Sent report to owner")
+        _log_publish(wk, "TELEGRAM_OWNER", kind, "OK", "Sent v3 report")
         return {"provider": "telegram_owner", "status": "OK"}
     except Exception as exc:
         return {"provider": "telegram_owner", "status": "ERROR", "error": str(exc)}
 
 
-def run_autopilot_cycle(
-    prefer_live_market: bool = True,
-    send_report: bool = True,
-) -> dict[str, Any]:
+def run_autopilot_cycle(prefer_live_market: bool = True, send_report: bool = True) -> dict[str, Any]:
     """
-    Full 24/7 hands-free cycle:
-      1. Sync real traffic (GoatCounter) + real sales (Gumroad, LemonSqueezy, SePay)
-      2. Execute 50-agent daily production cycle (real prices + new zero-cap artifacts)
-      3. Rebuild complete live static website (`public_site/`) with Micro-Tools, .ZIP kits, SEO Blog, Mobile Dashboard
-      4. Ping IndexNow + Auto-publish to Dev.to & Telegram Channel
-      5. Push concise 24/7 status report to Owner's Telegram
+    APEX-50 v3 Full 24/7 Hands-Free Cycle:
+      1. Sync real payments & traffic (USDT 3-Chain Aptos/ERC-20/Solana + Gumroad + GoatCounter + SePay)
+      2. Run Autonomous Gemini AI Research -> Product Creation -> Marketing Generation (when GEMINI_API_KEY set)
+      3. Execute 50-agent daily cycle (Business Swarm + Isolated Virtual Trading Lab)
+      4. Rebuild public site (Micro-Tools, AI Tools, .ZIP Kits, PayPal + 3-Chain USDT Checkout, Mobile Dashboard)
+      5. Distribute organically (IndexNow SEO ping + Dev.to AI Articles + Telegram Channel)
+      6. Push 24/7 Executive Report to Owner Telegram
     """
     init_db()
     from .execution import run_daily_cycle
     from .site_builder import build_public_site
 
     syncs = {
+        "usdt_multichain": sync_all_usdt_wallets(),
         "goatcounter": sync_goatcounter_traffic(),
         "gumroad": sync_gumroad_sales(),
         "lemonsqueezy": sync_lemonsqueezy_sales(),
         "sepay": sync_sepay_transactions(),
     }
+    ai_cycle = run_ai_business_cycle()
     daily = run_daily_cycle(prefer_live_market=prefer_live_market, materialize_top_assets=5, rebuild_site=False)
     site = build_public_site()
 
@@ -469,6 +413,7 @@ def run_autopilot_cycle(
     return {
         "timestamp": utc_now_iso(),
         "syncs": syncs,
+        "ai_cycle": ai_cycle,
         "daily": daily,
         "site": {k: v for k, v in site.items() if k != "urls"},
         "publishes": publishes,

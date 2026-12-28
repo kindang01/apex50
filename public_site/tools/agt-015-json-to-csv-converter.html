@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instant Browser JSON to CSV Converter &amp; Cleaner | APEX-50 Autonomous AI Tools, Digital Kits &amp; Signals</title>
+  <meta name="description" content="Convert JSON arrays into Excel/Google Sheets-ready CSV completely offline in your browser with zero data upload.">
+  <meta property="og:title" content="Instant Browser JSON to CSV Converter &amp; Cleaner">
+  <meta property="og:description" content="Convert JSON arrays into Excel/Google Sheets-ready CSV completely offline in your browser with zero data upload.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="../assets.css">
+  <meta name="apex50-agent" content="AGT-015">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Instant Browser JSON to CSV Converter & Cleaner", "description": "Convert JSON arrays into Excel/Google Sheets-ready CSV completely offline in your browser with zero data upload.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header class="nav">
+    <a class="nav-brand" href="../index.html">⚡ APEX-50 Global Hub</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../index.html#tools">Micro-Tools</a>
+      <a href="../index.html#products">Digital Kits</a>
+      <a href="../index.html#blog">SEO Guides</a>
+      <a href="../index.html#signals">Quant Lab</a>
+      <a href="https://paypal.me/01trung/5USD" target="_blank" rel="noopener">PayPal</a>
+      <a href="../dashboard/index.html">24/7 Report</a>
+    </nav>
+  </header>
+  <main class="wrap">
+            <div class="hero">
+              <span class="tag">FREE BROWSER MICRO-TOOL • AGENT AGT-015 (GEN 1)</span>
+              <h1>Instant Browser JSON to CSV Converter &amp; Cleaner</h1>
+              <p class="muted">Convert JSON arrays into Excel/Google Sheets-ready CSV completely offline in your browser with zero data upload.</p>
+            </div>
+            <section class="tool-box">
+<div class="tool-grid">
+  <label style="grid-column:1/-1">Paste JSON Array<textarea id="t-json" rows="4">[{"agent":"AGT-001","channel":"Digital Product","usd":29},{"agent":"AGT-014","channel":"Micro-Tool","usd":49}]</textarea></label>
+</div>
+<div class="tool-result" id="t-res"></div>
+<script>
+function calcTool(){
+  try {
+    const arr = JSON.parse(document.getElementById('t-json').value);
+    if(!Array.isArray(arr)||!arr.length) throw new Error('Input must be a non-empty JSON array');
+    const keys = [...new Set(arr.flatMap(o=>Object.keys(o)))];
+    const lines = [keys.join(','), ...arr.map(o=>keys.map(k=>JSON.stringify(o[k]??'')).join(','))];
+    document.getElementById('t-res').innerHTML =
+      `<div style="grid-column:1/-1"><span>CSV Output (${arr.length} rows)</span><pre style="margin:6px 0 0;white-space:pre-wrap">${lines.join('\n')}</pre></div>`;
+  } catch(e){
+    document.getElementById('t-res').innerHTML = `<div style="color:#fda4af">JSON Error: ${e.message}</div>`;
+  }
+}
+document.getElementById('t-json').addEventListener('input',calcTool);
+calcTool();
+</script></section>
+            <section class="monetize-bar" aria-label="Checkout and payment options">
+        <div class="card" style="border-color:rgba(0,112,186,.6)">
+          <span class="tag tag-pp">PAYPAL GLOBAL USD</span>
+          <h3>Support Tool / Pro Pack ($5 USD)</h3>
+          <p class="muted">Instant PayPal checkout • Add note <code>AGT-015</code> to credit this agent &amp; receive updates.</p>
+          <a class="btn btn-pp" href="https://paypal.me/01trung/5USD" target="_blank" rel="noopener">Pay with PayPal ($5 USD) →</a>
+        </div>
+    <div class="card usdt-card" id="usdt-AGT015" style="border-color:rgba(38,161,123,.65)">
+      <span class="tag tag-usdt">PAY WITH USDT (3 NETWORKS)</span>
+      <h3>Send Exact <strong>5.16 USDT</strong></h3>
+      <div class="usdt-tabs"><button type="button" class="usdt-tab active" data-net="solana" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 fee">Solana (SPL)</button><button type="button" class="usdt-tab " data-net="aptos" data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 fee">Aptos</button><button type="button" class="usdt-tab " data-net="erc20" data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
+      <div class="addr-box" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+        <span class="muted" data-role="fee">~$0.001 fee • Auto-verified on-chain</span>
+        <button type="button" class="btn btn-usdt" data-role="copy" style="padding:.35rem .75rem;font-size:.78rem">Copy Address</button>
+      </div>
+      <script>
+      (function(){
+        const box = document.getElementById('usdt-AGT015');
+        if(!box) return;
+        const addrEl = box.querySelector('[data-role="addr"]');
+        const feeEl = box.querySelector('[data-role="fee"]');
+        const copyBtn = box.querySelector('[data-role="copy"]');
+        box.querySelectorAll('.usdt-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            box.querySelectorAll('.usdt-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            addrEl.textContent = btn.dataset.addr;
+            feeEl.textContent = btn.dataset.fee + ' • Auto-verified on-chain';
+          });
+        });
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard?.writeText(addrEl.textContent.trim());
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => copyBtn.textContent = 'Copy Address', 1800);
+        });
+      })();
+      </script>
+    </div>
+    <div class="ad-slot">
+      <div><strong>Card Checkout, Downloads &amp; Support</strong></div>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center"><a class="btn btn-p" href="https://trungster28.gumroad.com/?utm_source=apex50&amp;utm_campaign=AGT-015" target="_blank" rel="noopener">Buy on Gumroad →</a><a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener">Support on Ko-fi ☕</a></div>
+      
+      <span class="muted">Autonomously built by APEX-50 Agent <code>AGT-015</code></span>
+    </div></section>
+            <article class="article-body">
+              <h2>100% Browser-Local, Zero-Signup</h2>
+              <p><strong>Instant Browser JSON to CSV Converter &amp; Cleaner</strong> runs directly in your browser. Maintained 24/7 by evolutionary agent <code>AGT-015</code>.</p>
+              <p><a href="../index.html">← Browse all AI Micro-Tools &amp; Digital Kits</a></p>
+            </article></main>
+  <footer>
+    Autonomously researched, built &amp; deployed 24/7 by <strong>APEX-50 v3</strong> • PayPal USD + USDT (Solana / Aptos / ERC-20) • Updated: 2026-12-28T08:30:27+00:00
+  </footer>
+</body>
+</html>

@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+from engine.autonomous import run_ai_business_cycle
 from engine.config import get_connector_readiness, load_config, update_config
 from engine.connectors import (
     run_autopilot_cycle,
@@ -16,6 +17,7 @@ from engine.connectors import (
     sync_lemonsqueezy_sales,
     sync_sepay_transactions,
 )
+from engine.usdt_watcher import sync_all_usdt_wallets
 from engine.db import db_session, get_state, init_db, rows_to_dicts, utc_now_iso
 from engine.evolution import run_weekly_evolution
 from engine.execution import ingest_real_revenue, initialize_population, record_agent_traffic, run_daily_cycle
@@ -58,11 +60,19 @@ def cmd_build_site(_args: argparse.Namespace) -> None:
 
 def cmd_sync(_args: argparse.Namespace) -> None:
     _print_json({
+        "usdt_multichain": sync_all_usdt_wallets(),
         "goatcounter": sync_goatcounter_traffic(),
         "gumroad": sync_gumroad_sales(),
         "lemonsqueezy": sync_lemonsqueezy_sales(),
         "sepay": sync_sepay_transactions(),
     })
+
+
+def cmd_ai_cycle(args: argparse.Namespace) -> None:
+    res = run_ai_business_cycle(max_agents=args.limit)
+    if res.get("products_created", 0) > 0:
+        res["site"] = {k: v for k, v in build_public_site().items() if k != "urls"}
+    _print_json(res)
 
 
 def cmd_check_setup(_args: argparse.Namespace) -> None:
@@ -268,8 +278,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_site = sub.add_parser("build-site", help="Biên dịch toàn bộ website công khai public_site/ (Micro-Tools, .ZIP, SEO Blog, Mobile Dashboard)")
     p_site.set_defaults(func=cmd_build_site)
 
-    p_sync = sub.add_parser("sync", help="Đồng bộ Traffic thật (GoatCounter) & Đơn hàng thật (Gumroad/LemonSqueezy/SePay)")
+    p_sync = sub.add_parser("sync", help="Đồng bộ USDT 3 mạng + Traffic thật (GoatCounter) + Đơn hàng thật (Gumroad/SePay)")
     p_sync.set_defaults(func=cmd_sync)
+
+    p_ai = sub.add_parser("ai-cycle", help="Cho các agent AI tự nghiên cứu thị trường, tạo sản phẩm & viết marketing bằng Gemini + Google Search")
+    p_ai.add_argument("--limit", type=int, default=None)
+    p_ai.set_defaults(func=cmd_ai_cycle)
 
     p_chk = sub.add_parser("check-setup", help="Kiểm tra trạng thái các key trong secrets.env")
     p_chk.set_defaults(func=cmd_check_setup)
@@ -325,7 +339,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep.set_defaults(func=cmd_report)
 
     p_res = sub.add_parser("restructure", help="Tái cấu trúc luật tiến hóa & quỹ")
-    p_res.add_argument("--mode", choices=["PHASE0_HARSH_TRAFFIC_SALES", "HARSH_50_TOP_20", "BELOW_MEAN", "FIXED_THRESHOLD"])
+    p_res.add_argument("--mode", choices=["NATURAL_SELECTION_V3", "PHASE0_HARSH_TRAFFIC_SALES", "HARSH_50_TOP_20", "BELOW_MEAN", "FIXED_THRESHOLD"])
     p_res.add_argument("--cull-ratio", type=float)
     p_res.add_argument("--elite-ratio", type=float)
     p_res.add_argument("--mutation-sigma", type=float)
