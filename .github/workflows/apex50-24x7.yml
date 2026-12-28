@@ -1,4 +1,4 @@
-name: APEX-50 v3 Autonomous 24/7 AI Swarm & GitHub Pages Deploy
+name: APEX-50 v4 Autonomous 24/7 Multi-Brand Swarm & GitHub Pages Deploy
 
 on:
   schedule:
@@ -48,7 +48,7 @@ jobs:
       GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
       INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || 'apex50indexnow2026key998877665544' }}
       GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
-      GUMROAD_STORE_URL: ${{ secrets.GUMROAD_STORE_URL }}
+      GUMROAD_STORE_URL: ${{ secrets.GUMROAD_STORE_URL || 'https://trungster28.gumroad.com' }}
       LEMONSQUEEZY_API_KEY: ${{ secrets.LEMONSQUEEZY_API_KEY }}
       LEMONSQUEEZY_STORE_ID: ${{ secrets.LEMONSQUEEZY_STORE_ID }}
       LEMONSQUEEZY_STORE_URL: ${{ secrets.LEMONSQUEEZY_STORE_URL }}
@@ -63,6 +63,10 @@ jobs:
       TELEGRAM_OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
       TELEGRAM_PUBLIC_CHANNEL_ID: ${{ secrets.TELEGRAM_PUBLIC_CHANNEL_ID }}
       DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+      HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+      HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
+      BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+      BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -82,7 +86,7 @@ jobs:
       - name: Install minimal dependency (numpy)
         run: pip install --quiet numpy
 
-      - name: Execute 24/7 v3 Autopilot Cycle
+      - name: Execute 24/7 v4 Autopilot Cycle
         if: ${{ github.event.inputs.action != 'evolve' && github.event.inputs.action != 'build-site' && github.event.inputs.action != 'ai-cycle' }}
         run: python cli.py autopilot
 
@@ -106,7 +110,7 @@ jobs:
           git config user.email "apex50-bot@users.noreply.github.com"
           git add -A
           git reset -- secrets.env 2>/dev/null || true
-          git diff --staged --quiet || git commit -m "chore(apex50-v3): autonomous 24/7 cycle update [skip ci]"
+          git diff --staged --quiet || git commit -m "chore(apex50-v4): autonomous 24/7 multi-brand cycle update [skip ci]"
           git push || true
 
       - name: Setup GitHub Pages
