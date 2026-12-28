@@ -1,0 +1,114 @@
+name: APEX-50 Autonomous 24/7 Revenue Swarm & GitHub Pages Deploy
+
+on:
+  schedule:
+    # Tự vận hành mỗi 6 giờ (24/7 kể cả khi tắt máy tính)
+    - cron: "0 */6 * * *"
+    # Phiên Tiến Hóa Khắc Nghiệt Hàng Tuần: Thứ Hai 09:00 giờ VN (02:00 UTC)
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Action to execute"
+        required: true
+        default: "autopilot"
+        type: choice
+        options:
+          - autopilot
+          - evolve
+          - build-site
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "apex50-pages"
+  cancel-in-progress: false
+
+jobs:
+  run-swarm:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      MARKET_LOCALE: en
+      SITE_BASE_URL: ${{ secrets.SITE_BASE_URL || 'https://kindang01.github.io/apex50' }}
+      PAYPAL_ME_URL: ${{ secrets.PAYPAL_ME_URL || 'https://paypal.me/01trung' }}
+      TIP_JAR_URL: ${{ secrets.TIP_JAR_URL || 'https://ko-fi.com/thankyous' }}
+      BUYMEACOFFEE_URL: ${{ secrets.BUYMEACOFFEE_URL || 'https://buymeacoffee.com/dangtrung2o' }}
+      SITE_TITLE: ${{ secrets.SITE_TITLE || 'APEX-50 Free AI Micro-Tools, Automation Kits & Quant Signals' }}
+      GOATCOUNTER_SITE: ${{ secrets.GOATCOUNTER_SITE }}
+      GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+      INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || 'apex50indexnow2026key998877665544' }}
+      GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+      GUMROAD_STORE_URL: ${{ secrets.GUMROAD_STORE_URL }}
+      LEMONSQUEEZY_API_KEY: ${{ secrets.LEMONSQUEEZY_API_KEY }}
+      LEMONSQUEEZY_STORE_ID: ${{ secrets.LEMONSQUEEZY_STORE_ID }}
+      LEMONSQUEEZY_STORE_URL: ${{ secrets.LEMONSQUEEZY_STORE_URL }}
+      VIETQR_BANK_ID: ${{ secrets.VIETQR_BANK_ID }}
+      VIETQR_ACCOUNT_NO: ${{ secrets.VIETQR_ACCOUNT_NO }}
+      VIETQR_ACCOUNT_NAME: ${{ secrets.VIETQR_ACCOUNT_NAME }}
+      SEPAY_API_TOKEN: ${{ secrets.SEPAY_API_TOKEN }}
+      ADSENSE_CLIENT_ID: ${{ secrets.ADSENSE_CLIENT_ID }}
+      AADS_UNIT_ID: ${{ secrets.AADS_UNIT_ID }}
+      AFFILIATE_LINKS_JSON: ${{ secrets.AFFILIATE_LINKS_JSON }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_OWNER_CHAT_ID: ${{ secrets.TELEGRAM_OWNER_CHAT_ID }}
+      TELEGRAM_PUBLIC_CHANNEL_ID: ${{ secrets.TELEGRAM_PUBLIC_CHANNEL_ID }}
+      DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unpack initial source bundle if present
+        run: |
+          if [ -f apex50_source.zip ]; then
+            python -m zipfile -e apex50_source.zip .
+            rm -f apex50_source.zip
+          fi
+
+      - name: Install minimal dependency (numpy)
+        run: pip install --quiet numpy
+
+      - name: Execute 24/7 Autopilot Cycle
+        if: ${{ github.event.inputs.action != 'evolve' && github.event.inputs.action != 'build-site' }}
+        run: python cli.py autopilot
+
+      - name: Execute Weekly Harsh Evolution (Monday 09:00 VN or manual)
+        if: ${{ github.event.schedule == '0 2 * * 1' || github.event.inputs.action == 'evolve' }}
+        run: |
+          python cli.py evolve
+          python cli.py notify --kind weekly
+
+      - name: Build Public Site Snapshot
+        if: ${{ github.event.inputs.action == 'build-site' }}
+        run: python cli.py build-site
+
+      - name: Persist updated repository, SQLite DB, artifacts & weekly reports
+        run: |
+          git config user.name "APEX-50 Bot"
+          git config user.email "apex50-bot@users.noreply.github.com"
+          git add -A
+          git reset -- secrets.env 2>/dev/null || true
+          git diff --staged --quiet || git commit -m "chore(apex50): autonomous 24/7 cycle update [skip ci]"
+          git push || true
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact (public_site)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "public_site"
+
+      - name: Deploy 24/7 Public Storefront, Micro-Tools & Mobile Dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
