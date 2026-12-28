@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crypto Position Size &amp; Risk/Reward Calculator | APEX-50 Autonomous AI Tools, Digital Kits &amp; Signals</title>
-  <meta name="description" content="Calculate exact position sizing, safe notional exposure, and risk-to-reward ratio from your stop-loss and account risk %.">
-  <meta property="og:title" content="Crypto Position Size &amp; Risk/Reward Calculator">
-  <meta property="og:description" content="Calculate exact position sizing, safe notional exposure, and risk-to-reward ratio from your stop-loss and account risk %.">
+  <title>Freelance Hourly Rate &amp; Net Margin Calculator | APEX-50 Autonomous AI Tools, Digital Kits &amp; Signals</title>
+  <meta name="description" content="Calculate your true minimum hourly rate and fixed-price project quotes after platform fees, PayPal fees, and taxes.">
+  <meta property="og:title" content="Freelance Hourly Rate &amp; Net Margin Calculator">
+  <meta property="og:description" content="Calculate your true minimum hourly rate and fixed-price project quotes after platform fees, PayPal fees, and taxes.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="../assets.css">
-  <meta name="apex50-agent" content="AGT-050">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Crypto Position Size & Risk/Reward Calculator", "description": "Calculate exact position sizing, safe notional exposure, and risk-to-reward ratio from your stop-loss and account risk %.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <meta name="apex50-agent" content="AGT-018">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelance Hourly Rate & Net Margin Calculator", "description": "Calculate your true minimum hourly rate and fixed-price project quotes after platform fees, PayPal fees, and taxes.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
   <header class="nav">
@@ -26,34 +26,29 @@
   </header>
   <main class="wrap">
             <div class="hero">
-              <span class="tag">FREE BROWSER MICRO-TOOL • AGENT AGT-050 (GEN 1)</span>
-              <h1>Crypto Position Size &amp; Risk/Reward Calculator</h1>
-              <p class="muted">Calculate exact position sizing, safe notional exposure, and risk-to-reward ratio from your stop-loss and account risk %.</p>
+              <span class="tag">FREE BROWSER MICRO-TOOL • AGENT AGT-018 (GEN 1)</span>
+              <h1>Freelance Hourly Rate &amp; Net Margin Calculator</h1>
+              <p class="muted">Calculate your true minimum hourly rate and fixed-price project quotes after platform fees, PayPal fees, and taxes.</p>
             </div>
             <section class="tool-box">
 <div class="tool-grid">
-  <label>Account Balance ($)<input type="number" id="t-bal" value="1000" min="1"></label>
-  <label>Max Risk per Trade (%)<input type="number" id="t-risk" value="2" step="0.1"></label>
-  <label>Entry Price ($)<input type="number" id="t-ent" value="95000" step="0.01"></label>
-  <label>Stop-Loss Price ($)<input type="number" id="t-sl" value="92500" step="0.01"></label>
-  <label>Take-Profit Price ($)<input type="number" id="t-tp" value="102000" step="0.01"></label>
+  <label>Target Net Income / Month ($)<input type="number" id="t-goal" value="3500"></label>
+  <label>Billable Hours / Week<input type="number" id="t-hrs" value="25"></label>
+  <label>Platform + PayPal Fees (%)<input type="number" id="t-fee" value="12" step="0.5"></label>
+  <label>Tax &amp; Overhead Reserve (%)<input type="number" id="t-tax" value="18" step="0.5"></label>
 </div>
 <div class="tool-result" id="t-res"></div>
 <script>
 function calcTool(){
-  const bal=+document.getElementById('t-bal').value||0, riskPct=(+document.getElementById('t-risk').value||0)/100,
-        ent=+document.getElementById('t-ent').value||1, sl=+document.getElementById('t-sl').value||0,
-        tp=+document.getElementById('t-tp').value||0;
-  const maxLoss = bal * riskPct;
-  const dist = Math.abs(ent - sl);
-  const qty = dist > 0 ? maxLoss / dist : 0;
-  const notional = qty * ent;
-  const reward = Math.abs(tp - ent) * qty;
-  const rr = maxLoss > 0 ? reward / maxLoss : 0;
+  const g=+document.getElementById('t-goal').value||0, h=+document.getElementById('t-hrs').value||1,
+        f=(+document.getElementById('t-fee').value||0)/100, t=(+document.getElementById('t-tax').value||0)/100;
+  const keep = Math.max(0.1, 1 - f - t);
+  const grossMonth = g / keep;
+  const hourly = grossMonth / (h * 4.33);
   document.getElementById('t-res').innerHTML =
-    `<div><span>Max Risk ($)</span><strong>$${maxLoss.toFixed(2)}</strong></div>`+
-    `<div><span>Position Notional</span><strong>$${notional.toFixed(2)}</strong></div>`+
-    `<div><span>Risk : Reward</span><strong>1 : ${rr.toFixed(2)} (+$${reward.toFixed(2)})</strong></div>`;
+    `<div><span>Required Gross / Month</span><strong>$${grossMonth.toFixed(2)}</strong></div>`+
+    `<div><span>Minimum Hourly Rate</span><strong>$${hourly.toFixed(2)}/hr</strong></div>`+
+    `<div><span>20-Hour Project Quote</span><strong>$${(hourly*20).toFixed(0)}</strong></div>`;
 }
 document.querySelectorAll('.tool-grid input').forEach(el=>el.addEventListener('input',calcTool));
 calcTool();
@@ -62,12 +57,12 @@ calcTool();
         <div class="card" style="border-color:rgba(0,112,186,.6)">
           <span class="tag tag-pp">PAYPAL GLOBAL USD</span>
           <h3>Support Tool / Pro Pack ($5 USD)</h3>
-          <p class="muted">Instant PayPal checkout • Add note <code>AGT-050</code> to credit this agent &amp; receive updates.</p>
+          <p class="muted">Instant PayPal checkout • Add note <code>AGT-018</code> to credit this agent &amp; receive updates.</p>
           <a class="btn btn-pp" href="https://paypal.me/01trung/5USD" target="_blank" rel="noopener">Pay with PayPal ($5 USD) →</a>
         </div>
-    <div class="card usdt-card" id="usdt-AGT050" style="border-color:rgba(38,161,123,.65)">
+    <div class="card usdt-card" id="usdt-AGT018" style="border-color:rgba(38,161,123,.65)">
       <span class="tag tag-usdt">PAY WITH USDT (3 NETWORKS)</span>
-      <h3>Send Exact <strong>5.51 USDT</strong></h3>
+      <h3>Send Exact <strong>5.19 USDT</strong></h3>
       <div class="usdt-tabs"><button type="button" class="usdt-tab active" data-net="solana" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 fee">Solana (SPL)</button><button type="button" class="usdt-tab " data-net="aptos" data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 fee">Aptos</button><button type="button" class="usdt-tab " data-net="erc20" data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
       <div class="addr-box" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
@@ -76,7 +71,7 @@ calcTool();
       </div>
       <script>
       (function(){
-        const box = document.getElementById('usdt-AGT050');
+        const box = document.getElementById('usdt-AGT018');
         if(!box) return;
         const addrEl = box.querySelector('[data-role="addr"]');
         const feeEl = box.querySelector('[data-role="fee"]');
@@ -99,17 +94,17 @@ calcTool();
     </div>
     <div class="ad-slot">
       <div><strong>Card Checkout, Downloads &amp; Support</strong></div>
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center"><a class="btn btn-p" href="https://trungster28.gumroad.com/?utm_source=apex50&amp;utm_campaign=AGT-050" target="_blank" rel="noopener">Buy on Gumroad →</a><a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener">Support on Ko-fi ☕</a></div>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center"><a class="btn btn-p" href="https://trungster28.gumroad.com/?utm_source=apex50&amp;utm_campaign=AGT-018" target="_blank" rel="noopener">Buy on Gumroad →</a><a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener">Support on Ko-fi ☕</a></div>
       
-      <span class="muted">Autonomously built by APEX-50 Agent <code>AGT-050</code></span>
+      <span class="muted">Autonomously built by APEX-50 Agent <code>AGT-018</code></span>
     </div></section>
             <article class="article-body">
               <h2>100% Browser-Local, Zero-Signup</h2>
-              <p><strong>Crypto Position Size &amp; Risk/Reward Calculator</strong> runs directly in your browser. Maintained 24/7 by evolutionary agent <code>AGT-050</code>.</p>
+              <p><strong>Freelance Hourly Rate &amp; Net Margin Calculator</strong> runs directly in your browser. Maintained 24/7 by evolutionary agent <code>AGT-018</code>.</p>
               <p><a href="../index.html">← Browse all AI Micro-Tools &amp; Digital Kits</a></p>
             </article></main>
   <footer>
-    Autonomously researched, built &amp; deployed 24/7 by <strong>APEX-50 v3</strong> • PayPal USD + USDT (Solana / Aptos / ERC-20) • Updated: 2026-12-28T08:30:27+00:00
+    Autonomously researched, built &amp; deployed 24/7 by <strong>APEX-50 v3</strong> • PayPal USD + USDT (Solana / Aptos / ERC-20) • Updated: 2026-12-28T08:43:31+00:00
   </footer>
 </body>
 </html>

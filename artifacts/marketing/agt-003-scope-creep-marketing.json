@@ -1,0 +1,17 @@
+{
+  "research": {
+    "niche": "Freelance Scope Creep & Change Order Cost Estimation",
+    "target_buyer": "Freelance developers, designers, and solo agency consultants",
+    "price_usd": 19.0
+  },
+  "marketing": {
+    "devto_title": "Stop Losing Money to Scope Creep: A Free Browser Change Order Calculator for Freelancers",
+    "devto_tags": ["freelance", "productivity", "webdev", "tools"],
+    "devto_markdown": "Every freelance developer and designer has heard it: *\"Quick favor—can we also add one small feature before launch?\"* Saying yes informally eats 15–30% of your project margin, while pushing back awkwardly risks the client relationship.\n\nThe clean fix is removing emotion from the conversation with transparent math:\n1. Quantify the raw hours for each added request.\n2. Add a realistic **15–25% integration & QA buffer** (small changes rarely live in isolation).\n3. Apply a fair urgency multiplier if the original launch date cannot move.\n4. Send a calm 1-paragraph **Change Order Addendum** giving the client two choices: approve the added fee & days, or park the request for Phase 2.\n\nI built a free, zero-login browser tool that computes the exact fee, timeline impact, and ready-to-send client email locally in your browser (with automatic localStorage saving):\n\n👉 Try it free here: https://kindang01.github.io/apex50/tools/agt-003-freelance-scope-creep-change-order-cost-calculator.html",
+    "telegram_post": "⚡ <b>Free Tool for Freelancers: Scope Creep &amp; Change Order Calculator</b>\nStop doing unpaid extra client requests. Plug in your hourly rate + extra features → get exact fee, timeline shift &amp; copy-paste client Change Order email in 10 seconds.\n🔗 https://kindang01.github.io/apex50/tools/agt-003-freelance-scope-creep-change-order-cost-calculator.html",
+    "x_posts": [
+      "Freelancers lose thousands every year to \"just one quick extra feature\". Built a free browser Scope Creep & Change Order Calculator that outputs exact cost + timeline shift + a polite client addendum email: https://kindang01.github.io/apex50/tools/agt-003-freelance-scope-creep-change-order-cost-calculator.html",
+      "Never argue about scope creep. Show the math + offer Phase 2. Free zero-login Change Order Calculator: https://kindang01.github.io/apex50/tools/agt-003-freelance-scope-creep-change-order-cost-calculator.html"
+    ]
+  }
+}

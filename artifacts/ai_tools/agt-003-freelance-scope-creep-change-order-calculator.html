@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Freelance Scope Creep &amp; Change Order Cost Calculator</title>
+<style>
+  :root{--bg:#0b111c;--panel:#131c2e;--line:#263652;--text:#e8effa;--muted:#94a8c7;--accent:#38bdf8;--ok:#10b981;--warn:#f59e0b;--danger:#f43f5e}
+  *{box-sizing:border-box}body{margin:0;padding:18px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:14px}
+  label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:600}
+  input,select,textarea{background:#090e17;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 10px;font:inherit}
+  .items{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+  .row{display:grid;grid-template-columns:2fr 90px 120px 38px;gap:8px;align-items:center}
+  @media(max-width:600px){.row{grid-template-columns:1fr 1fr}}
+  button{background:linear-gradient(135deg,#0284c7,#059669);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer}
+  button.sec{background:var(--panel);border:1px solid var(--line);color:var(--text)}
+  button.del{background:rgba(244,63,94,.2);color:#fda4af;padding:8px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .kpi span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase}.kpi strong{font-size:20px;color:#6ee7b7}
+  .kpi.warn strong{color:#fcd34d}
+  .out-box{background:#070b12;border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:#dbeafe}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+</style>
+</head>
+<body>
+  <div class="grid">
+    <label>Client / Project Name<input id="proj" value="Acme Web Redesign"></label>
+    <label>Base Hourly Rate ($)<input id="rate" type="number" value="85" min="1"></label>
+    <label>Original Contract ($)<input id="orig" type="number" value="3500" min="0"></label>
+    <label>Working Hours / Day<input id="hday" type="number" value="6" min="1" max="16"></label>
+    <label>Context-Switch &amp; QA Buffer (%)<input id="buf" type="number" value="20" min="0" max="100"></label>
+    <label>Urgency Multiplier
+      <select id="rush">
+        <option value="1">Standard Timeline (1.0x)</option>
+        <option value="1.25">Priority / Tight Deadline (1.25x)</option>
+        <option value="1.5">Rush / Weekend Delivery (1.50x)</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="bar">
+    <strong style="font-size:13px">Requested Out-of-Scope Changes</strong>
+    <button type="button" class="sec" id="add-btn">+ Add Extra Request</button>
+  </div>
+  <div class="items" id="items"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="bar">
+    <strong style="font-size:13px">Ready-to-Send Client Change Order Addendum</strong>
+    <button type="button" id="copy-btn">Copy Change Order Email</button>
+  </div>
+  <div class="out-box" id="email-out"></div>
+
+<script>
+const DEFAULT_ITEMS = [
+  { name: "Extra landing page section + mobile polish", hrs: 4, risk: "Normal" },
+  { name: "Custom Zapier / CRM webhook integration", hrs: 6, risk: "High QA" },
+  { name: "Additional revision round beyond contract limit", hrs: 3, risk: "Normal" }
+];
+let items = JSON.parse(localStorage.getItem("apex_scope_items") || "null") || DEFAULT_ITEMS;
+
+function renderItems() {
+  const wrap = document.getElementById("items");
+  wrap.innerHTML = "";
+  items.forEach((it, idx) => {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `
+      <input type="text" value="${it.name.replace(/"/g,'&quot;')}" placeholder="Describe added feature..." data-f="name">
+      <input type="number" value="${it.hrs}" min="0.5" step="0.5" placeholder="Hours" data-f="hrs">
+      <select data-f="risk">
+        <option ${it.risk==='Normal'?'selected':''}>Normal</option>
+        <option ${it.risk==='High QA'?'selected':''}>High QA</option>
+        <option ${it.risk==='Blocker'?'selected':''}>Blocker</option>
+      </select>
+      <button type="button" class="del" aria-label="Remove">✕</button>`;
+    row.querySelectorAll("input,select").forEach(el => {
+      el.addEventListener("input", () => {
+        items[idx][el.dataset.f] = el.dataset.f === "hrs" ? (+el.value || 0) : el.value;
+        calc();
+      });
+    });
+    row.querySelector(".del").addEventListener("click", () => {
+      items.splice(idx, 1);
+      renderItems();
+      calc();
+    });
+    wrap.appendChild(row);
+  });
+}
+
+function calc() {
+  localStorage.setItem("apex_scope_items", JSON.stringify(items));
+  const proj = document.getElementById("proj").value || "Project";
+  const rate = +document.getElementById("rate").value || 0;
+  const orig = +document.getElementById("orig").value || 0;
+  const hday = Math.max(1, +document.getElementById("hday").value || 6);
+  const buf = (+document.getElementById("buf").value || 0) / 100;
+  const rush = +document.getElementById("rush").value || 1;
+
+  const rawHrs = items.reduce((s, x) => s + (+x.hrs || 0), 0);
+  const billedHrs = rawHrs * (1 + buf);
+  const effectiveRate = rate * rush;
+  const changeFee = billedHrs * effectiveRate;
+  const extraDays = Math.ceil(billedHrs / hday);
+  const scopePct = orig > 0 ? (changeFee / orig) * 100 : 0;
+
+  document.getElementById("kpis").innerHTML = `
+    <div class="kpi"><span>Change Order Fee</span><strong>$${changeFee.toFixed(0)}</strong></div>
+    <div class="kpi warn"><span>Timeline Impact</span><strong>+${extraDays} business day${extraDays===1?'':'s'}</strong></div>
+    <div class="kpi"><span>Billed Hours (incl. QA)</span><strong>${billedHrs.toFixed(1)} hrs</strong></div>
+    <div class="kpi"><span>Scope Expansion</span><strong>+${scopePct.toFixed(1)}%</strong></div>`;
+
+  const lines = items.map((x, i) => `  ${i+1}. ${x.name} — est. ${x.hrs}h (${x.risk})`).join("\n");
+  document.getElementById("email-out").textContent =
+`Subject: Change Order Estimate — ${proj} (+$${changeFee.toFixed(0)} / +${extraDays} business days)
+
+Hi [Client Name],
+
+I'd be happy to include the additional items we discussed for ${proj}. Because these fall outside our original agreement ($${orig.toLocaleString()}), here is a quick Change Order breakdown so everything stays transparent:
+
+Additional Deliverables:
+${lines || "  (No extra items added yet)"}
+
+Estimated Effort: ${rawHrs.toFixed(1)} base hours + ${Math.round(buf*100)}% integration/QA buffer = ${billedHrs.toFixed(1)} billable hours
+Rate Applied: $${effectiveRate.toFixed(2)}/hr
+Change Order Total: $${changeFee.toFixed(2)} USD
+Schedule Adjustment: +${extraDays} business day(s) added to final delivery
+
+Once you reply "Approved" to this email, I'll lock these items into our sprint immediately. Alternatively, we can keep the current delivery date and budget by saving these for Phase 2.
+
+Best regards,
+[Your Name]`;
+}
+
+document.getElementById("add-btn").addEventListener("click", () => {
+  items.push({ name: "New client request", hrs: 2, risk: "Normal" });
+  renderItems();
+  calc();
+});
+document.getElementById("copy-btn").addEventListener("click", () => {
+  navigator.clipboard?.writeText(document.getElementById("email-out").textContent);
+  const b = document.getElementById("copy-btn");
+  b.textContent = "Copied Change Order ✓";
+  setTimeout(() => b.textContent = "Copy Change Order Email", 1800);
+});
+document.querySelectorAll("#proj,#rate,#orig,#hday,#buf,#rush").forEach(el => el.addEventListener("input", calc));
+renderItems();
+calc();
+</script>
+</body>
+</html>

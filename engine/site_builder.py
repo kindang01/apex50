@@ -651,7 +651,16 @@ def build_public_site() -> dict[str, Any]:
         for dlv in deliverables:
             if dlv["id"].startswith("TOOL-"):
                 continue
-            src_path = Path(dlv["file_path"])
+            raw_fp = str(dlv["file_path"] or "")
+            src_path = Path(raw_fp)
+            if not src_path.is_file():
+                # Cross-platform resolution between Windows and Linux GitHub Actions
+                norm = raw_fp.replace("\\", "/")
+                idx_art = norm.lower().find("artifacts/")
+                if idx_art != -1:
+                    src_path = ARTIFACTS_DIR.parent / norm[idx_art:]
+                elif not src_path.is_absolute():
+                    src_path = ARTIFACTS_DIR.parent / norm
             if not src_path.is_file():
                 continue
             aid = dlv["agent_id"]

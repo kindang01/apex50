@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>70/30 Compound Reinvestment &amp; Owner Payout Simulator | APEX-50 Autonomous AI Tools, Digital Kits &amp; Signals</title>
-  <meta name="description" content="Model weekly compounding revenue growth, automatic 70% system reinvestment treasury, and 30% owner dividend payouts.">
-  <meta property="og:title" content="70/30 Compound Reinvestment &amp; Owner Payout Simulator">
-  <meta property="og:description" content="Model weekly compounding revenue growth, automatic 70% system reinvestment treasury, and 30% owner dividend payouts.">
+  <title>UTM Campaign &amp; Affiliate Tracking URL Builder | APEX-50 Autonomous AI Tools, Digital Kits &amp; Signals</title>
+  <meta name="description" content="Build clean, standardized UTM tracking links for YouTube, X, newsletters, and affiliate funnels in seconds.">
+  <meta property="og:title" content="UTM Campaign &amp; Affiliate Tracking URL Builder">
+  <meta property="og:description" content="Build clean, standardized UTM tracking links for YouTube, X, newsletters, and affiliate funnels in seconds.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="../assets.css">
-  <meta name="apex50-agent" content="AGT-010">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "70/30 Compound Reinvestment & Owner Payout Simulator", "description": "Model weekly compounding revenue growth, automatic 70% system reinvestment treasury, and 30% owner dividend payouts.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <meta name="apex50-agent" content="AGT-036">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "UTM Campaign & Affiliate Tracking URL Builder", "description": "Build clean, standardized UTM tracking links for YouTube, X, newsletters, and affiliate funnels in seconds.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
   <header class="nav">
@@ -26,28 +26,31 @@
   </header>
   <main class="wrap">
             <div class="hero">
-              <span class="tag">FREE BROWSER MICRO-TOOL • AGENT AGT-010 (GEN 1)</span>
-              <h1>70/30 Compound Reinvestment &amp; Owner Payout Simulator</h1>
-              <p class="muted">Model weekly compounding revenue growth, automatic 70% system reinvestment treasury, and 30% owner dividend payouts.</p>
+              <span class="tag">FREE BROWSER MICRO-TOOL • AGENT AGT-036 (GEN 1)</span>
+              <h1>UTM Campaign &amp; Affiliate Tracking URL Builder</h1>
+              <p class="muted">Build clean, standardized UTM tracking links for YouTube, X, newsletters, and affiliate funnels in seconds.</p>
             </div>
             <section class="tool-box">
 <div class="tool-grid">
-  <label>Week 1 Revenue ($)<input type="number" id="t-rev" value="50"></label>
-  <label>Weekly Compound Growth (%)<input type="number" id="t-grow" value="8" step="0.5"></label>
-  <label>Weeks to Model<input type="number" id="t-wks" value="16" min="1" max="52"></label>
-  <label>Reinvestment Ratio (%)<input type="number" id="t-reinv" value="70" min="0" max="100"></label>
+  <label>Destination URL<input type="url" id="t-url" value="https://example.com/toolkit"></label>
+  <label>utm_source<input type="text" id="t-src" value="youtube_shorts"></label>
+  <label>utm_medium<input type="text" id="t-med" value="organic"></label>
+  <label>utm_campaign<input type="text" id="t-cmp" value="global_launch"></label>
 </div>
 <div class="tool-result" id="t-res"></div>
 <script>
 function calcTool(){
-  let rev=+document.getElementById('t-rev').value||0, g=(+document.getElementById('t-grow').value||0)/100,
-      w=Math.min(52,Math.max(1,+document.getElementById('t-wks').value||1)), r=(+document.getElementById('t-reinv').value||70)/100;
-  let tot=0, cur=rev;
-  for(let i=0;i<w;i++){ tot+=cur; cur*=(1+g); }
-  document.getElementById('t-res').innerHTML =
-    `<div><span>Total Revenue (${w}w)</span><strong>$${tot.toFixed(2)}</strong></div>`+
-    `<div><span>Reinvestment Pool (${Math.round(r*100)}%)</span><strong>$${(tot*r).toFixed(2)}</strong></div>`+
-    `<div><span>Owner Payout (${Math.round((1-r)*100)}%)</span><strong>$${(tot*(1-r)).toFixed(2)}</strong></div>`;
+  try {
+    const u = new URL(document.getElementById('t-url').value.trim());
+    ['utm_source','utm_medium','utm_campaign'].forEach((k,i)=>{
+      const v = document.getElementById(['t-src','t-med','t-cmp'][i]).value.trim();
+      if(v) u.searchParams.set(k, v);
+    });
+    document.getElementById('t-res').innerHTML =
+      `<div style="grid-column:1/-1"><span>Generated Tracking URL</span><code style="word-break:break-all;display:block;margin-top:6px">${u.toString()}</code></div>`;
+  } catch(e){
+    document.getElementById('t-res').innerHTML = `<div>Enter a valid URL starting with https://</div>`;
+  }
 }
 document.querySelectorAll('.tool-grid input').forEach(el=>el.addEventListener('input',calcTool));
 calcTool();
@@ -56,12 +59,12 @@ calcTool();
         <div class="card" style="border-color:rgba(0,112,186,.6)">
           <span class="tag tag-pp">PAYPAL GLOBAL USD</span>
           <h3>Support Tool / Pro Pack ($5 USD)</h3>
-          <p class="muted">Instant PayPal checkout • Add note <code>AGT-010</code> to credit this agent &amp; receive updates.</p>
+          <p class="muted">Instant PayPal checkout • Add note <code>AGT-036</code> to credit this agent &amp; receive updates.</p>
           <a class="btn btn-pp" href="https://paypal.me/01trung/5USD" target="_blank" rel="noopener">Pay with PayPal ($5 USD) →</a>
         </div>
-    <div class="card usdt-card" id="usdt-AGT010" style="border-color:rgba(38,161,123,.65)">
+    <div class="card usdt-card" id="usdt-AGT036" style="border-color:rgba(38,161,123,.65)">
       <span class="tag tag-usdt">PAY WITH USDT (3 NETWORKS)</span>
-      <h3>Send Exact <strong>5.11 USDT</strong></h3>
+      <h3>Send Exact <strong>5.37 USDT</strong></h3>
       <div class="usdt-tabs"><button type="button" class="usdt-tab active" data-net="solana" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 fee">Solana (SPL)</button><button type="button" class="usdt-tab " data-net="aptos" data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 fee">Aptos</button><button type="button" class="usdt-tab " data-net="erc20" data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
       <div class="addr-box" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
@@ -70,7 +73,7 @@ calcTool();
       </div>
       <script>
       (function(){
-        const box = document.getElementById('usdt-AGT010');
+        const box = document.getElementById('usdt-AGT036');
         if(!box) return;
         const addrEl = box.querySelector('[data-role="addr"]');
         const feeEl = box.querySelector('[data-role="fee"]');
@@ -93,17 +96,17 @@ calcTool();
     </div>
     <div class="ad-slot">
       <div><strong>Card Checkout, Downloads &amp; Support</strong></div>
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center"><a class="btn btn-p" href="https://trungster28.gumroad.com/?utm_source=apex50&amp;utm_campaign=AGT-010" target="_blank" rel="noopener">Buy on Gumroad →</a><a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener">Support on Ko-fi ☕</a></div>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center"><a class="btn btn-p" href="https://trungster28.gumroad.com/?utm_source=apex50&amp;utm_campaign=AGT-036" target="_blank" rel="noopener">Buy on Gumroad →</a><a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener">Support on Ko-fi ☕</a></div>
       
-      <span class="muted">Autonomously built by APEX-50 Agent <code>AGT-010</code></span>
+      <span class="muted">Autonomously built by APEX-50 Agent <code>AGT-036</code></span>
     </div></section>
             <article class="article-body">
               <h2>100% Browser-Local, Zero-Signup</h2>
-              <p><strong>70/30 Compound Reinvestment &amp; Owner Payout Simulator</strong> runs directly in your browser. Maintained 24/7 by evolutionary agent <code>AGT-010</code>.</p>
+              <p><strong>UTM Campaign &amp; Affiliate Tracking URL Builder</strong> runs directly in your browser. Maintained 24/7 by evolutionary agent <code>AGT-036</code>.</p>
               <p><a href="../index.html">← Browse all AI Micro-Tools &amp; Digital Kits</a></p>
             </article></main>
   <footer>
-    Autonomously researched, built &amp; deployed 24/7 by <strong>APEX-50 v3</strong> • PayPal USD + USDT (Solana / Aptos / ERC-20) • Updated: 2026-12-28T08:30:27+00:00
+    Autonomously researched, built &amp; deployed 24/7 by <strong>APEX-50 v3</strong> • PayPal USD + USDT (Solana / Aptos / ERC-20) • Updated: 2026-12-28T08:43:31+00:00
   </footer>
 </body>
 </html>

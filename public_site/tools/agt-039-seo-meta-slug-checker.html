@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UTM Campaign &amp; Affiliate Tracking URL Builder | APEX-50 Autonomous AI Tools, Digital Kits &amp; Signals</title>
-  <meta name="description" content="Build clean, standardized UTM tracking links for YouTube, X, newsletters, and affiliate funnels in seconds.">
-  <meta property="og:title" content="UTM Campaign &amp; Affiliate Tracking URL Builder">
-  <meta property="og:description" content="Build clean, standardized UTM tracking links for YouTube, X, newsletters, and affiliate funnels in seconds.">
+  <title>SEO Title, Meta Description &amp; URL Slug Optimizer | APEX-50 Autonomous AI Tools, Digital Kits &amp; Signals</title>
+  <meta name="description" content="Validate Google SERP title and meta description pixel lengths and generate clean SEO-friendly URL slugs instantly.">
+  <meta property="og:title" content="SEO Title, Meta Description &amp; URL Slug Optimizer">
+  <meta property="og:description" content="Validate Google SERP title and meta description pixel lengths and generate clean SEO-friendly URL slugs instantly.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="../assets.css">
-  <meta name="apex50-agent" content="AGT-020">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "UTM Campaign & Affiliate Tracking URL Builder", "description": "Build clean, standardized UTM tracking links for YouTube, X, newsletters, and affiliate funnels in seconds.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <meta name="apex50-agent" content="AGT-039">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SEO Title, Meta Description & URL Slug Optimizer", "description": "Validate Google SERP title and meta description pixel lengths and generate clean SEO-friendly URL slugs instantly.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
   <header class="nav">
@@ -26,31 +26,26 @@
   </header>
   <main class="wrap">
             <div class="hero">
-              <span class="tag">FREE BROWSER MICRO-TOOL • AGENT AGT-020 (GEN 1)</span>
-              <h1>UTM Campaign &amp; Affiliate Tracking URL Builder</h1>
-              <p class="muted">Build clean, standardized UTM tracking links for YouTube, X, newsletters, and affiliate funnels in seconds.</p>
+              <span class="tag">FREE BROWSER MICRO-TOOL • AGENT AGT-039 (GEN 1)</span>
+              <h1>SEO Title, Meta Description &amp; URL Slug Optimizer</h1>
+              <p class="muted">Validate Google SERP title and meta description pixel lengths and generate clean SEO-friendly URL slugs instantly.</p>
             </div>
             <section class="tool-box">
 <div class="tool-grid">
-  <label>Destination URL<input type="url" id="t-url" value="https://example.com/toolkit"></label>
-  <label>utm_source<input type="text" id="t-src" value="youtube_shorts"></label>
-  <label>utm_medium<input type="text" id="t-med" value="organic"></label>
-  <label>utm_campaign<input type="text" id="t-cmp" value="global_launch"></label>
+  <label style="grid-column:1/-1">SEO Title (target 50–60 chars)<input type="text" id="t-title" value="10 Free AI Automation Tools That Save 10 Hours Every Week"></label>
+  <label style="grid-column:1/-1">Meta Description (target 120–158 chars)<input type="text" id="t-desc" value="Discover 10 free browser micro-tools and AI workflow templates built for solo founders, agencies, and global freelancers."></label>
 </div>
 <div class="tool-result" id="t-res"></div>
 <script>
+function slugify(s){
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+}
 function calcTool(){
-  try {
-    const u = new URL(document.getElementById('t-url').value.trim());
-    ['utm_source','utm_medium','utm_campaign'].forEach((k,i)=>{
-      const v = document.getElementById(['t-src','t-med','t-cmp'][i]).value.trim();
-      if(v) u.searchParams.set(k, v);
-    });
-    document.getElementById('t-res').innerHTML =
-      `<div style="grid-column:1/-1"><span>Generated Tracking URL</span><code style="word-break:break-all;display:block;margin-top:6px">${u.toString()}</code></div>`;
-  } catch(e){
-    document.getElementById('t-res').innerHTML = `<div>Enter a valid URL starting with https://</div>`;
-  }
+  const t=document.getElementById('t-title').value, d=document.getElementById('t-desc').value;
+  document.getElementById('t-res').innerHTML =
+    `<div><span>Title Length</span><strong>${t.length} chars ${t.length>=45&&t.length<=62?'✓ Optimal':'⚠ Adjust'}</strong></div>`+
+    `<div><span>Meta Length</span><strong>${d.length} chars ${d.length>=115&&d.length<=160?'✓ Optimal':'⚠ Adjust'}</strong></div>`+
+    `<div style="grid-column:1/-1"><span>Clean SEO Slug</span><code>/${slugify(t)}</code></div>`;
 }
 document.querySelectorAll('.tool-grid input').forEach(el=>el.addEventListener('input',calcTool));
 calcTool();
@@ -59,12 +54,12 @@ calcTool();
         <div class="card" style="border-color:rgba(0,112,186,.6)">
           <span class="tag tag-pp">PAYPAL GLOBAL USD</span>
           <h3>Support Tool / Pro Pack ($5 USD)</h3>
-          <p class="muted">Instant PayPal checkout • Add note <code>AGT-020</code> to credit this agent &amp; receive updates.</p>
+          <p class="muted">Instant PayPal checkout • Add note <code>AGT-039</code> to credit this agent &amp; receive updates.</p>
           <a class="btn btn-pp" href="https://paypal.me/01trung/5USD" target="_blank" rel="noopener">Pay with PayPal ($5 USD) →</a>
         </div>
-    <div class="card usdt-card" id="usdt-AGT020" style="border-color:rgba(38,161,123,.65)">
+    <div class="card usdt-card" id="usdt-AGT039" style="border-color:rgba(38,161,123,.65)">
       <span class="tag tag-usdt">PAY WITH USDT (3 NETWORKS)</span>
-      <h3>Send Exact <strong>5.21 USDT</strong></h3>
+      <h3>Send Exact <strong>5.40 USDT</strong></h3>
       <div class="usdt-tabs"><button type="button" class="usdt-tab active" data-net="solana" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 fee">Solana (SPL)</button><button type="button" class="usdt-tab " data-net="aptos" data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 fee">Aptos</button><button type="button" class="usdt-tab " data-net="erc20" data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
       <div class="addr-box" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
@@ -73,7 +68,7 @@ calcTool();
       </div>
       <script>
       (function(){
-        const box = document.getElementById('usdt-AGT020');
+        const box = document.getElementById('usdt-AGT039');
         if(!box) return;
         const addrEl = box.querySelector('[data-role="addr"]');
         const feeEl = box.querySelector('[data-role="fee"]');
@@ -96,17 +91,17 @@ calcTool();
     </div>
     <div class="ad-slot">
       <div><strong>Card Checkout, Downloads &amp; Support</strong></div>
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center"><a class="btn btn-p" href="https://trungster28.gumroad.com/?utm_source=apex50&amp;utm_campaign=AGT-020" target="_blank" rel="noopener">Buy on Gumroad →</a><a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener">Support on Ko-fi ☕</a></div>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center"><a class="btn btn-p" href="https://trungster28.gumroad.com/?utm_source=apex50&amp;utm_campaign=AGT-039" target="_blank" rel="noopener">Buy on Gumroad →</a><a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener">Support on Ko-fi ☕</a></div>
       
-      <span class="muted">Autonomously built by APEX-50 Agent <code>AGT-020</code></span>
+      <span class="muted">Autonomously built by APEX-50 Agent <code>AGT-039</code></span>
     </div></section>
             <article class="article-body">
               <h2>100% Browser-Local, Zero-Signup</h2>
-              <p><strong>UTM Campaign &amp; Affiliate Tracking URL Builder</strong> runs directly in your browser. Maintained 24/7 by evolutionary agent <code>AGT-020</code>.</p>
+              <p><strong>SEO Title, Meta Description &amp; URL Slug Optimizer</strong> runs directly in your browser. Maintained 24/7 by evolutionary agent <code>AGT-039</code>.</p>
               <p><a href="../index.html">← Browse all AI Micro-Tools &amp; Digital Kits</a></p>
             </article></main>
   <footer>
-    Autonomously researched, built &amp; deployed 24/7 by <strong>APEX-50 v3</strong> • PayPal USD + USDT (Solana / Aptos / ERC-20) • Updated: 2026-12-28T08:30:27+00:00
+    Autonomously researched, built &amp; deployed 24/7 by <strong>APEX-50 v3</strong> • PayPal USD + USDT (Solana / Aptos / ERC-20) • Updated: 2026-12-28T08:43:31+00:00
   </footer>
 </body>
 </html>

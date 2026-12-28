@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from engine.autonomous import run_ai_business_cycle
+from engine.autonomous import get_next_agent_briefs, register_ai_deliverable, run_ai_business_cycle
 from engine.config import get_connector_readiness, load_config, update_config
 from engine.connectors import (
     run_autopilot_cycle,
@@ -66,6 +66,25 @@ def cmd_sync(_args: argparse.Namespace) -> None:
         "lemonsqueezy": sync_lemonsqueezy_sales(),
         "sepay": sync_sepay_transactions(),
     })
+
+
+def cmd_next_briefs(args: argparse.Namespace) -> None:
+    _print_json(get_next_agent_briefs(limit=args.limit))
+
+
+def cmd_register_ai_product(args: argparse.Namespace) -> None:
+    kws = [k.strip() for k in (args.keywords or "").split(",") if k.strip()]
+    res = register_ai_deliverable(
+        agent_id=args.agent,
+        title=args.title,
+        niche=args.niche,
+        file_path=args.file,
+        price_usd=args.price,
+        marketing_file=args.marketing_file or "",
+        keywords=kws,
+        rebuild_site=not args.no_site,
+    )
+    _print_json(res)
 
 
 def cmd_ai_cycle(args: argparse.Namespace) -> None:
@@ -281,7 +300,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_sync = sub.add_parser("sync", help="Đồng bộ USDT 3 mạng + Traffic thật (GoatCounter) + Đơn hàng thật (Gumroad/SePay)")
     p_sync.set_defaults(func=cmd_sync)
 
-    p_ai = sub.add_parser("ai-cycle", help="Cho các agent AI tự nghiên cứu thị trường, tạo sản phẩm & viết marketing bằng Gemini + Google Search")
+    p_nb = sub.add_parser("next-briefs", help="Lấy danh sách agent tiếp theo để Antigravity Pro tự nghiên cứu & tạo sản phẩm (0 USD API)")
+    p_nb.add_argument("--limit", type=int, default=2)
+    p_nb.set_defaults(func=cmd_next_briefs)
+
+    p_reg = sub.add_parser("register-ai-product", help="Đăng ký sản phẩm/Micro-Tool do Antigravity Pro tạo ra vào hệ thống")
+    p_reg.add_argument("--agent", required=True)
+    p_reg.add_argument("--title", required=True)
+    p_reg.add_argument("--niche", required=True)
+    p_reg.add_argument("--file", required=True)
+    p_reg.add_argument("--price", type=float, default=19.0)
+    p_reg.add_argument("--marketing-file", default="")
+    p_reg.add_argument("--keywords", default="")
+    p_reg.add_argument("--no-site", action="store_true")
+    p_reg.set_defaults(func=cmd_register_ai_product)
+
+    p_ai = sub.add_parser("ai-cycle", help="Trạng thái chu kỳ AI (Giai đoạn 0 chạy miễn phí qua Antigravity Pro)")
     p_ai.add_argument("--limit", type=int, default=None)
     p_ai.set_defaults(func=cmd_ai_cycle)
 

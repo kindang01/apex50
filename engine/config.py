@@ -219,11 +219,11 @@ def get_connector_readiness() -> list[dict[str, Any]]:
             "detail": "Sẵn sàng ping khi có SITE_BASE_URL" if s.get("INDEXNOW_KEY") else "Chưa có INDEXNOW_KEY",
         },
         {
-            "id": "gemini_ai_brain",
-            "name": "Bộ Não AI Nghiên Cứu & Tạo Sản Phẩm (Gemini + Google Search)",
+            "id": "antigravity_pro_brain",
+            "name": "Bộ Não AI Nghiên Cứu & Tạo SP (Antigravity + Google AI Pro • 0 USD API)",
             "category": "AI_BRAIN_V3",
-            "configured": bool(s.get("GEMINI_API_KEY")),
-            "detail": f"Model {s.get('GEMINI_MODEL') or 'gemini-2.5-flash'} đang kích hoạt" if s.get("GEMINI_API_KEY") else "Chưa điền GEMINI_API_KEY (lấy miễn phí tại aistudio.google.com/apikey)",
+            "configured": True,
+            "detail": "Chạy trực tiếp trên quota gói Google AI Pro mỗi 6 giờ (không cần GEMINI_API_KEY)",
         },
         {
             "id": "usdt_multichain",
