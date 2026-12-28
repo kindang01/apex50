@@ -1,16 +1,16 @@
 # Quantitative Crypto Signal Digest: BTCUSDT (QUANT_MOMENTUM) — W01D2
 
 > **Quant Agent**: `AGT-047` (`QM-Arc-G1`, Gen G1)
-> **Pair**: `BTCUSDT` | **Reference Price**: `$48,295.0000` | **24h Change**: `-2.90%`
+> **Pair**: `BTCUSDT` | **Reference Price**: `$48,148.0000` | **24h Change**: `-3.20%`
 > **Mode**: Transparent Paper Signal Digest (Educational & Research Only — Not Financial Advice)
-> **Timestamp**: 2026-12-28 10:24 UTC
+> **Timestamp**: 2026-12-28 10:42 UTC
 
 ## 1. Real-Time Quantitative Factor Breakdown
 - **Genome Archetype**: `QUANT_MOMENTUM` | **Lookback Window**: `53.0h` | **Signal Threshold**: `0.02559`
 - **Market Indicators**:
-  - `RSI(14)`: **40.72**
-  - `24h Z-Score`: **-0.600**
-  - `24h Realized Volatility`: **4.83%**
+  - `RSI(14)`: **39.76**
+  - `24h Z-Score`: **-0.618**
+  - `24h Realized Volatility`: **5.18%**
 - **Model Regime Signal**: **DEFENSIVE / SHORT BIAS**
 - **Risk Guardrails**: Stop-Loss `-4.48%` | Take-Profit `+13.79%` | Target Position Sizing `68%`
 
