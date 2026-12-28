@@ -2,10 +2,13 @@ name: APEX-50 v4 Autonomous 24/7 Multi-Brand Swarm & GitHub Pages Deploy
 
 on:
   schedule:
-    # Tự vận hành 24/7 mỗi 6 giờ (sync USDT 3 mạng + Gumroad + Traffic -> AI nghiên cứu/tạo SP/marketing -> deploy)
+    # Tự vận hành 24/7 mỗi 6 giờ (01:00, 07:00, 13:00, 19:00 giờ VN)
     - cron: "0 */6 * * *"
     # Phiên Thanh Lọc Sinh Tồn Hàng Tuần: Thứ Hai 09:00 giờ VN (02:00 UTC)
     - cron: "0 2 * * 1"
+  issues:
+    # Nhận lệnh hiệu chỉnh trực tiếp từ Chủ nhân (kindang01) gửi từ 1-Link Dashboard!
+    types: [opened]
   workflow_dispatch:
     inputs:
       action:
@@ -21,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -87,6 +91,16 @@ jobs:
 
       - name: Install minimal dependency (numpy)
         run: pip install --quiet numpy
+
+      - name: Apply Owner Remote Command from 1-Link Dashboard Issue (kindang01 only)
+        if: ${{ github.event_name == 'issues' && github.event.issue.user.login == 'kindang01' && startsWith(github.event.issue.title, '[OWNER-CMD]') }}
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          python -c "import os, pathlib; pathlib.Path('tmp_cmd.txt').write_text(os.environ.get('ISSUE_BODY',''), encoding='utf-8')"
+          python cli.py apply-issue-cmd --author "$ISSUE_AUTHOR" --file tmp_cmd.txt
+          rm -f tmp_cmd.txt
 
       - name: Execute 24/7 v4 Autopilot Cycle
         if: ${{ github.event.inputs.action != 'evolve' && github.event.inputs.action != 'build-site' && github.event.inputs.action != 'ai-cycle' }}
