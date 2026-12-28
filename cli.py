@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from engine.autonomous import get_next_agent_briefs, register_ai_deliverable, run_ai_business_cycle
+from engine.catalog_seeder import seed_v4_catalog
 from engine.config import get_connector_readiness, load_config, update_config
 from engine.connectors import (
     run_autopilot_cycle,
@@ -82,8 +83,16 @@ def cmd_register_ai_product(args: argparse.Namespace) -> None:
         price_usd=args.price,
         marketing_file=args.marketing_file or "",
         keywords=kws,
+        brand_slug=getattr(args, "brand", "") or "",
         rebuild_site=not args.no_site,
     )
+    _print_json(res)
+
+
+def cmd_seed_v4(args: argparse.Namespace) -> None:
+    res = seed_v4_catalog()
+    if not args.no_site:
+        res["site"] = {k: v for k, v in build_public_site().items() if k != "urls"}
     _print_json(res)
 
 
@@ -312,8 +321,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_reg.add_argument("--price", type=float, default=19.0)
     p_reg.add_argument("--marketing-file", default="")
     p_reg.add_argument("--keywords", default="")
+    p_reg.add_argument("--brand", default="")
     p_reg.add_argument("--no-site", action="store_true")
     p_reg.set_defaults(func=cmd_register_ai_product)
+
+    p_sv4 = sub.add_parser("seed-v4", help="Kích hoạt toàn bộ 40/40 Agent Kinh Doanh trên 5 thương hiệu độc lập (v4)")
+    p_sv4.add_argument("--no-site", action="store_true")
+    p_sv4.set_defaults(func=cmd_seed_v4)
 
     p_ai = sub.add_parser("ai-cycle", help="Trạng thái chu kỳ AI (Giai đoạn 0 chạy miễn phí qua Antigravity Pro)")
     p_ai.add_argument("--limit", type=int, default=None)

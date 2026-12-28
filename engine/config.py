@@ -182,7 +182,8 @@ def load_secrets() -> dict[str, str]:
         "VIETQR_BANK_ID", "VIETQR_ACCOUNT_NO", "VIETQR_ACCOUNT_NAME", "SEPAY_API_TOKEN",
         "ADSENSE_CLIENT_ID", "AADS_UNIT_ID", "TIP_JAR_URL", "BUYMEACOFFEE_URL", "AFFILIATE_LINKS_JSON",
         "TELEGRAM_BOT_TOKEN", "TELEGRAM_OWNER_CHAT_ID", "TELEGRAM_PUBLIC_CHANNEL_ID",
-        "DEVTO_API_KEY", "BINANCE_API_KEY", "BINANCE_API_SECRET", "LIVE_TRADING_ENABLED",
+        "DEVTO_API_KEY", "HASHNODE_TOKEN", "HASHNODE_PUBLICATION_ID", "BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD",
+        "BINANCE_API_KEY", "BINANCE_API_SECRET", "LIVE_TRADING_ENABLED",
     ]
     for k in known_keys:
         env_v = os.environ.get(k)
@@ -292,15 +293,17 @@ def get_connector_readiness() -> list[dict[str, Any]]:
         },
         {
             "id": "dist_channels",
-            "name": "Tự Đăng Kéo Traffic (Telegram Channel / Dev.to)",
+            "name": "Tự Động Quảng Bá Đa Kênh (Dev.to / Hashnode / Bluesky / Telegram Channel)",
             "category": "TRAFFIC_PHASE0",
-            "configured": bool(s.get("TELEGRAM_PUBLIC_CHANNEL_ID") or s.get("DEVTO_API_KEY")),
+            "configured": bool(s.get("TELEGRAM_PUBLIC_CHANNEL_ID") or s.get("DEVTO_API_KEY") or s.get("HASHNODE_TOKEN") or s.get("BLUESKY_HANDLE")),
             "detail": ", ".join(
                 label for cond, label in (
                     (bool(s.get("TELEGRAM_PUBLIC_CHANNEL_ID")), f"Telegram {s.get('TELEGRAM_PUBLIC_CHANNEL_ID')}"),
-                    (bool(s.get("DEVTO_API_KEY")), "Dev.to API"),
+                    (bool(s.get("DEVTO_API_KEY")), "Dev.to"),
+                    (bool(s.get("HASHNODE_TOKEN")), "Hashnode"),
+                    (bool(s.get("BLUESKY_HANDLE")), "Bluesky"),
                 ) if cond
-            ) or "Chưa điền kênh phân phối tự động",
+            ) or "Chưa điền kênh phân phối tự động (Dev.to / Hashnode / Bluesky đều 100% miễn phí)",
         },
     ]
 

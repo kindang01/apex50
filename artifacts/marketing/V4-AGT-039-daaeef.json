@@ -1,0 +1,32 @@
+{
+  "research": {
+    "brand": "dev-pilot",
+    "agent_id": "AGT-039",
+    "niche": "AI engineers budgeting multi-step tool-calling LLM agents across Claude, OpenAI, and Gemini",
+    "product_title": "AI Agent Multi-Turn Token & Prompt Cache Estimator",
+    "price_usd": 19,
+    "kind": "tool",
+    "keywords": [
+      "ai agent multi turn token cost calculator prompt caching",
+      "claude openai gemini prompt cache roi calculator 2026",
+      "llm tool calling quadratic context cost estimator",
+      "batch api 50 percent plus prompt caching cost calculator"
+    ]
+  },
+  "marketing": {
+    "devto_title": "AI Agent Multi-Turn Token & Prompt Cache Estimator — Free 2026 Guide & Workflow (DevPilot)",
+    "devto_tags": [
+      "webdev",
+      "ai",
+      "devops",
+      "saas"
+    ],
+    "devto_markdown": "Standard single-turn token calculators drastically underestimate real agent bills because multi-turn tool-calling loops compound conversation history quadratically unless static prefixes hit 90%-off prompt caches or 50%-off Batch APIs.\n\nBuilt specifically for **AI application engineers, indie AI SaaS founders, and product leads deploying autonomous coding, RAG, or support agents that run 5-30 LLM loops per user task**, **AI Agent Multi-Turn Token & Prompt Cache Estimator** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Configure Agent Loop & Tool Schema Size** — Enter system prompt size, JSON tool definition tokens, average turns per task (N), new tool-output tokens appended per turn, and average model completion tokens.\n2. **Apply Provider Caching & Batch Multipliers** — Select Claude, OpenAI, Gemini, or DeepSeek rates, configure cache-write premium (1.25x), cache-read discount (50%-95% off), cache hit rate %, and async Batch API 50% split.\n3. **Export Per-Task & Monthly Margin Projections** — Inspect the turn-by-turn quadratic token curve, exact monthly API spend at target user volume, and gross margin impact against your SaaS seat or credit pricing.\n\n## Real Example From Inside\n> Input: Static Prefix Tokens (System + Tool Schemas), Dynamic Tokens Added per Turn (d), & Agent Loop Depth (N) — Formula sums quadratic history growth: Unoptimized Input = N * Static + d * N * (N - 1) / 2.\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **DevPilot**: [AI Agent Multi-Turn Token & Prompt Cache Estimator](https://kindang01.github.io/apex50/dev-pilot/ai-agent-multi-turn-token-prompt-cache-estimator.html)\n",
+    "telegram_post": "✨ <b>AI Agent Multi-Turn Token & Prompt Cache Estimator</b> (DevPilot)\n\n🎯 <b>For:</b> AI application engineers, indie AI SaaS founders, and product leads deploying autonomous coding, RAG, or support agents that run 5-30 LLM lo\n💡 <b>Solves:</b> Standard single-turn token calculators drastically underestimate real agent bills because multi-turn tool-calling loops compound conversation history quadratically unless static pr\n\n🔗 <a href=\"https://kindang01.github.io/apex50/dev-pilot/ai-agent-multi-turn-token-prompt-cache-estimator.html\">Try the free browser calculator →</a>",
+    "x_posts": [
+      "AI Agent Multi-Turn Token & Prompt Cache Estimator (DevPilot) — built for AI application engineers, indie AI SaaS founders, and product leads deployi. Zero signup: https://kindang01.github.io/apex50/dev-pilot/ai-agent-multi-turn-token-prompt-cache-estimator.html",
+      "Stop guessing on AI engineers budgeting multi-step tool-calling LLM agents across Claude, OpenAI, and Gemini. Free 2026 workflow + templates live at DevPilot: https://kindang01.github.io/apex50/dev-pilot/ai-agent-multi-turn-token-prompt-cache-estimator.html"
+    ],
+    "reddit_post": "Title: Built a 2026 AI Agent Multi-Turn Token & Prompt Cache Estimator for AI application engineers, indie AI SaaS founders, and product lea\n\nBody:\nStandard single-turn token calculators drastically underestimate real agent bills because multi-turn tool-calling loops compound conversation history quadratically unless static prefixes hit 90%-off prompt caches or 50%-off Batch APIs.\n\nI put together a clean, zero-signup browser resource on DevPilot covering:\n1. **Configure Agent Loop & Tool Schema Size** — Enter system prompt size, JSON tool definition tokens, average turns per task (N), new tool-output tokens appended per turn, and average model completion tokens.\n2. **Apply Provider Caching & Batch Multipliers** — Select Claude, OpenAI, Gemini, or DeepSeek rates, configure cache-write premium (1.25x), cache-read discount (50%-95% off), cache hit rate %, and async Batch API 50% split.\n3. **Export Per-Task & Monthly Margin Projections** — Inspect the turn-by-turn quadratic token curve, exact monthly API spend at target user volume, and gross margin impact against your SaaS seat or credit pricing.\n\nLink: https://kindang01.github.io/apex50/dev-pilot/ai-agent-multi-turn-token-prompt-cache-estimator.html (runs locally in your browser; feedback welcome!)"
+  }
+}

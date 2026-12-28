@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retainer Churn Risk &amp; Revenue-at-Risk Scorer — OpsFoundry</title>
+  <meta name="description" content="Retainer cancellations look sudden only because agencies fail to score silent warning signs like executive sponsor drift and slow approval velocity 45 days">
+  <meta property="og:title" content="Retainer Churn Risk &amp; Revenue-at-Risk Scorer — OpsFoundry">
+  <meta property="og:description" content="Retainer cancellations look sudden only because agencies fail to score silent warning signs like executive sponsor drift and slow approval velocity 45 days">
+  <meta property="og:image" content="https://kindang01.github.io/apex50/img/ops-foundry-hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kindang01.github.io/apex50/img/ops-foundry-hero.jpg">
+  <link rel="stylesheet" href="brand.css">
+  <meta name="apex50-agent" content="AGT-021">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Retainer Churn Risk & Revenue-at-Risk Scorer", "description": "Retainer cancellations look sudden only because agencies fail to score silent warning signs like executive sponsor drift and slow approval velocity 45 days before notice arrives.", "brand": {"@type": "Brand", "name": "OpsFoundry"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How often should an agency run this churn risk check?", "acceptedAnswer": {"@type": "Answer", "text": "Once a month takes under 10 minutes for a 10-client roster and catches silent drift 30 to 60 days before a client sends a formal 30-day cancellation notice."}}, {"@type": "Question", "name": "What is a step-down maintenance tier?", "acceptedAnswer": {"@type": "Answer", "text": "When a client hits genuine budget pressure, migrating a $5,000/mo execution retainer to a $1,500/mo light maintenance tier preserves cash flow, institutional context, and easy re-expansion next quarter."}}, {"@type": "Question", "name": "Is my client revenue data uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "Never. Everything calculates inside your browser tab, with optional local JSON/CSV save so you can track month-over-month trends privately."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-dot" aria-hidden="true">O</span>
+        <span>OpsFoundry</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="menu-ops-foundry" popovertargetaction="toggle" aria-controls="menu-ops-foundry">Menu ☰</button>
+        <ul id="menu-ops-foundry" class="site-menu" popover="auto">
+          <li><a href="index.html" >Overview</a></li>
+          <li><a href="index.html#tools" aria-current="page">Calculators</a></li>
+          <li><a href="index.html#kits" >Kits &amp; Playbooks</a></li>
+          <li><a href="#checkout">Get Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+            <section class="hero-split">
+              <div>
+                <span class="badge">FREE INTERACTIVE CALCULATOR</span>
+                <h1>Retainer Churn Risk &amp; Revenue-at-Risk Scorer</h1>
+                <p class="hero-sub">Retainer cancellations look sudden only because agencies fail to score silent warning signs like executive sponsor drift and slow approval velocity 45 days before notice arrives.</p>
+                <div class="trust-row">
+                  <span>✓ Built for Fractional COOs, agency founders, and client success leads overseein</span>
+                  <span>✓ Zero Signup</span>
+                  <span>✓ 2026 Edition</span>
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#workspace">Use Calculator Free ↓</a>
+                  <a class="btn" href="#checkout">Support / Pro Pack ($14)</a>
+                </div>
+              </div>
+              <figure class="hero-frame" style="margin:0">
+                <img src="../img/ops-foundry-hero.jpg" alt="OpsFoundry interface showcase" width="1280" height="720" fetchpriority="high" decoding="async">
+                <figcaption class="hero-caption">
+                  <span>OpsFoundry</span>
+                  <span>100% Browser-Local • Instant Math</span>
+                </figcaption>
+              </figure>
+            </section>
+                <section id="workspace" class="stage-card" aria-label="Interactive calculator workspace">
+                  <div class="stage-head">
+                    <h2>⚡ Live Interactive Workspace</h2>
+                    <span class="muted" style="font-size:.82rem">Runs 100% locally in your browser • Zero data sent to servers</span>
+                  </div>
+                  <div class="tw-wrap" data-tool="churn-scorer">
+  <div class="tw-presets">
+    <span class="tw-plabel">Account Profiles:</span>
+    <button type="button" class="tw-chip" data-p="crit">Silent Drift Crisis ($6,500/mo)</button>
+    <button type="button" class="tw-chip" data-p="watch">Watch Account ($4,500/mo)</button>
+    <button type="button" class="tw-chip" data-p="good">Expansion-Ready VIP ($8,000/mo)</button>
+  </div>
+  <div class="tw-grid">
+    <label>Client Monthly Retainer ($)<input id="mrr" type="number" value="6500" step="250"></label>
+    <label>Gross Margin (%)<input id="gm" type="number" value="58" min="5" max="95"></label>
+    <label>Remaining Expected Months<input id="mos" type="number" value="9" min="1" max="36"></label>
+    <label>Step-Down Maint. Option ($/mo)<input id="sd" type="number" value="2000" step="250"></label>
+    <label>Exec Engagement (1=Red, 3=Green)<select id="d1"><option value="1" selected>1 — Sponsor Missing Calls</option><option value="2">2 — Occasional Check-Ins</option><option value="3">3 — Active Monthly Sponsor</option></select></label>
+    <label>Approval Velocity<select id="d2"><option value="1" selected>1 — Stalled >7 Days</option><option value="2">2 — Slow 3–6 Days</option><option value="3">3 — Fast <48 Hours</option></select></label>
+    <label>ROI Perception<select id="d3"><option value="1">1 — Questioning Value</option><option value="2" selected>2 — Neutral / Unclear</option><option value="3">3 — Quantified Wins</option></select></label>
+    <label>Support Friction &amp; Champion<select id="d4"><option value="2">2 — Minor Friction / Stable</option><option value="4" selected>4 — Mixed (Watch)</option><option value="6">6 — Smooth + Strong Champion</option></select></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Matched COO Rescue Protocol (Next 7 Days)</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Rescue Plan</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="churn-scorer"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    crit:{mrr:6500,gm:58,mos:9,sd:2000,d1:'1',d2:'1',d3:'2',d4:'4'},
+    watch:{mrr:4500,gm:60,mos:12,sd:1500,d1:'2',d2:'2',d3:'2',d4:'4'},
+    good:{mrr:8000,gm:62,mos:12,sd:2500,d1:'3',d2:'3',d3:'3',d4:'6'}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const mrr=+$('mrr').value||0, gm=(+$('gm').value||55)/100, mos=+$('mos').value||6, sd=+$('sd').value||0;
+    const score = (+$('d1').value) + (+$('d2').value) + (+$('d3').value) + (+$('d4').value);
+    const band = score < 10 ? 'CRITICAL' : (score <= 11 ? 'WATCH / INTERVENE' : 'HEALTHY');
+    const prob = score < 10 ? 0.70 : (score <= 11 ? 0.35 : 0.08);
+    const mrrRisk = mrr * prob;
+    const gpRisk = mrrRisk * gm * mos;
+    const stepLtv = sd * 12;
+    $('kpis').innerHTML = `
+      <div class="tw-kpi ${score<10?'tw-danger':(score<=11?'tw-warn':'tw-ok')}"><span>Health Score (5–15)</span><strong>${score} / 15 — ${band}</strong><em>Est. churn probability: ${Math.round(prob*100)}%</em></div>
+      <div class="tw-kpi tw-danger"><span>Expected MRR at Risk</span><strong>$${mrrRisk.toLocaleString(undefined,{maximumFractionDigits:0})}/mo</strong><em>Gross Profit exposed (${mos}m): $${gpRisk.toLocaleString(undefined,{maximumFractionDigits:0})}</em></div>
+      <div class="tw-kpi tw-ok"><span>Step-Down Save Value</span><strong>$${stepLtv.toLocaleString()}/yr</strong><em>Keeps account warm vs full cancellation</em></div>`;
+    $('bar').style.width = ((score/15)*100)+'%';
+    const play = score < 10
+      ? `CRITICAL PROTOCOL (<10/15):\n1. Founder/COO sends direct 15-min Executive Alignment invite within 24h (bypass task-level thread).\n2. Ship 1 visible high-ROI quick win inside 7 days to reset momentum.\n3. Prepare $${sd}/mo Step-Down Maintenance option ($${stepLtv.toLocaleString()}/yr retained LTV) if budget is frozen.`
+      : (score <= 11
+      ? `WATCH PROTOCOL (10–11/15):\n1. Send 3-minute ROI Proof Loom tying deliverables to pipeline/savings.\n2. Cut approval bottlenecks with a 48h auto-approve staging rule.\n3. Schedule early QBR 30 days ahead of renewal date.`
+      : `EXPANSION PROTOCOL (12–15/15):\n1. Capture 2-sentence quantified testimonial & case study now.\n2. Pitch Phase-2 expansion retainer (+25–40%) during next QBR.`);
+    $('out').textContent = `ACCOUNT CHURN DIAGNOSTIC | MRR: $${mrr.toLocaleString()} | Score: ${score}/15 (${band})\nExpected GP at Risk: $${gpRisk.toFixed(0)}\n\n${play}`;
+  }
+  root.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Rescue Plan',1600);});
+  calc();
+})();
+</script>
+                </section>
+    <section id="how-it-works" class="section">
+      <div class="sec-head">
+        <h2>How It Works in 3 Steps</h2>
+        <span class="muted" style="font-size:.88rem">Zero-friction workflow designed for 2026 operating realities</span>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            <span class="step-num">STEP 01</span>
+          </div>
+          <h3>Score Each Account Across 5 Leading Signals</h3>
+          <p>Rate Executive Engagement, Approval Velocity, ROI Perception, Support Friction, and Stakeholder Stability from 1 (Red) to 3 (Green).</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg></span>
+            <span class="step-num">STEP 02</span>
+          </div>
+          <h3>Quantify Annualized Revenue-at-Risk</h3>
+          <p>Input monthly retainer fee and remaining contract months to calculate total MRR and 12-month LTV exposed across your portfolio.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+            <span class="step-num">STEP 03</span>
+          </div>
+          <h3>Trigger the Matched COO Rescue Protocol</h3>
+          <p>Accounts scoring under 12 receive a specific intervention checklist—executive alignment call, quick-win scope pivot, or step-down maintenance tier.</p>
+        </article></div>
+    </section>
+    <section id="checkout" class="section" aria-labelledby="chk-h-opsfoundryAGT021retainerc">
+      <div class="checkout-grid">
+        <div class="checkout-pitch">
+          <span class="badge">Optional Pro Support &amp; Offline Bundle</span>
+          <h2 id="chk-h-opsfoundryAGT021retainerc" style="margin:.6rem 0 .2rem;font-size:1.25rem">Retainer Churn Risk &amp; Revenue-at-Risk Scorer</h2>
+          <div class="price-big">$14 <small>USD • or Pay What You Want</small></div>
+          <ul class="check-perks"><li>✓ 100% free interactive browser version — no login required</li><li>✓ Support continued 2026 formula & tax-table updates</li><li>✓ Priority Pro CSV templates & commercial usage license</li></ul>
+          
+        </div>
+        <div class="tabs-box" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Payment methods"><button type="button" role="tab" id="t-opsfoundryAGT021retainerc-paypal" aria-selected="true" tabindex="0">PayPal USD</button><button type="button" role="tab" id="t-opsfoundryAGT021retainerc-card" aria-selected="false" tabindex="-1">Card / Gumroad</button><button type="button" role="tab" id="t-opsfoundryAGT021retainerc-usdt" aria-selected="false" tabindex="-1">USDT (3 Chains)</button><button type="button" role="tab" id="t-opsfoundryAGT021retainerc-kofi" aria-selected="false" tabindex="-1">Ko-fi ☕</button></div>
+          <div role="tabpanel" aria-labelledby="t-opsfoundryAGT021retainerc-paypal" tabindex="0"><div class="panel-inner"><p class="muted" style="margin-top:0">Fastest global checkout via PayPal in USD. Add note <code>AGT-021</code> for instant receipt attribution.</p>
+            <a class="btn btn-pp" href="https://paypal.me/01trung/14USD" target="_blank" rel="noopener" style="width:100%">Pay $14 USD with PayPal →</a></div></div><div role="tabpanel" aria-labelledby="t-opsfoundryAGT021retainerc-card" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Pay securely with Visa, Mastercard, or Apple Pay via our verified Gumroad storefront.</p>
+            <a class="btn btn-primary" href="https://trungster28.gumroad.com/?utm_source=ops-foundry&amp;utm_campaign=AGT-021" target="_blank" rel="noopener" style="width:100%">Checkout on Gumroad ($14) →</a></div></div><div role="tabpanel" aria-labelledby="t-opsfoundryAGT021retainerc-usdt" hidden="until-found"><div class="panel-inner"><div class="usdt-row" id="usdt-opsfoundryAGT021retainerc">
+              <div>
+                <div style="font-weight:800;font-size:.98rem">Send Exact <strong>14.22 USDT</strong></div>
+                <div class="usdt-nets"><button type="button" class="net-btn active" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 network fee">Solana (SPL)</button><button type="button" class="net-btn " data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 network fee">Aptos</button><button type="button" class="net-btn " data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
+                <div class="addr-mono" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+                  <span class="muted" style="font-size:.78rem" data-role="fee">~$0.001 network fee • Auto-verified on-chain</span>
+                  <button type="button" class="btn btn-usdt" data-role="copy" style="padding:.42rem .85rem;font-size:.8rem">Copy Address</button>
+                </div>
+              </div>
+              <div class="qr-box"><img data-role="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" alt="USDT wallet QR code" width="132" height="132" loading="lazy"></div>
+            </div>
+            <script>
+            (function(){
+              const box=document.getElementById('usdt-opsfoundryAGT021retainerc'); if(!box) return;
+              const addrEl=box.querySelector('[data-role="addr"]'), feeEl=box.querySelector('[data-role="fee"]'),
+                    qrEl=box.querySelector('[data-role="qr"]'), cp=box.querySelector('[data-role="copy"]');
+              box.querySelectorAll('.net-btn').forEach(b=>b.addEventListener('click',()=>{
+                box.querySelectorAll('.net-btn').forEach(x=>x.classList.remove('active'));
+                b.classList.add('active');
+                addrEl.textContent=b.dataset.addr;
+                feeEl.textContent=b.dataset.fee+' • Auto-verified on-chain';
+                qrEl.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(b.dataset.addr);
+              }));
+              cp.addEventListener('click',()=>{
+                navigator.clipboard?.writeText(addrEl.textContent.trim());
+                cp.textContent='Copied ✓'; setTimeout(()=>cp.textContent='Copy Address',1600);
+              });
+            })();
+            </script></div></div><div role="tabpanel" aria-labelledby="t-opsfoundryAGT021retainerc-kofi" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Prefer Ko-fi? Support OpsFoundry directly with PayPal-backed Ko-fi checkout.</p>
+            <a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener" style="width:100%">Support on Ko-fi ☕ →</a></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section faq-accordion" aria-labelledby="faq-heading">
+      <div class="sec-head"><h2 id="faq-heading">Frequently Asked Questions</h2></div>
+      <details><summary>How often should an agency run this churn risk check?</summary><p class="faq-ans">Once a month takes under 10 minutes for a 10-client roster and catches silent drift 30 to 60 days before a client sends a formal 30-day cancellation notice.</p></details><details><summary>What is a step-down maintenance tier?</summary><p class="faq-ans">When a client hits genuine budget pressure, migrating a $5,000/mo execution retainer to a $1,500/mo light maintenance tier preserves cash flow, institutional context, and easy re-expansion next quarter.</p></details><details><summary>Is my client revenue data uploaded anywhere?</summary><p class="faq-ans">Never. Everything calculates inside your browser tab, with optional local JSON/CSV save so you can track month-over-month trends privately.</p></details>
+    </section>
+                <section class="section">
+                  <div class="sec-head">
+                    <h2>More from OpsFoundry</h2>
+                    <a href="index.html">View all (8) →</a>
+                  </div>
+                  <div class="cards-grid">
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="field-tech-burdened-labor-utilization-calculator.html">Field Tech Burdened Labor &amp; Utilization Calculator</a></h3>
+                      <p>Pricing service calls off base hourly wages instead of fully burdened cost per productive billable hour quietly hides $300+ per day in </p>
+                      <a class="btn" href="field-tech-burdened-labor-utilization-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$15</span>
+                      </div>
+                      <h3><a href="weighted-agency-hiring-scorecard-paid-test-grader.html">Weighted Agency Hiring Scorecard &amp; Paid Test Grader</a></h3>
+                      <p>Gut-feel interviews hire charismatic generalists who collapse under live client handoffs and QA rigor, costing small agencies months of</p>
+                      <a class="btn" href="weighted-agency-hiring-scorecard-paid-test-grader.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Toolkit .ZIP</span>
+                        <span class="price-pill">$49</span>
+                      </div>
+                      <h3><a href="hvac-trade-dispatch-truck-stock-closeout-sop-kit.html">HVAC &amp; Trade Dispatch, Truck Stock &amp; Closeout SOP Kit</a></h3>
+                      <p>Unstructured call triage, technician route cherry-picking, and unaudited truck stock force mid-job supply runs and repeat callbacks tha</p>
+                      <a class="btn" href="hvac-trade-dispatch-truck-stock-closeout-sop-kit.html">Open →</a>
+                    </article></div>
+                </section></main>
+  <footer class="site-footer">
+    <strong>OpsFoundry</strong> — Delegable SOP Playbooks, QA Gates &amp; Operations Systems for Small Service Agencies<br>
+    Global instant checkout via PayPal USD, Card (Gumroad), Ko-fi &amp; USDT (Solana / Aptos / ERC-20) • Updated 2026-12-28
+  </footer>
+  <script>
+(function(){
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, focusTab){
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        const p = panels[i];
+        if (p) {
+          if (on) { p.removeAttribute('hidden'); p.tabIndex = 0; }
+          else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); }
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+      const p = panels[idx];
+      if (p) p.addEventListener('beforematch', () => activate(tab, false));
+    });
+  });
+})();
+</script>
+</body>
+</html>

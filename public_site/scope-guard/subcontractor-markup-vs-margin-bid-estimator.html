@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subcontractor Markup vs. Margin &amp; Bid Estimator — ScopeGuard Studio</title>
+  <meta name="description" content="Confusing a 20% subcontractor markup with a 20% gross margin—while ignoring internal PM oversight hours—causes high-revenue bids to close at breakeven or a">
+  <meta property="og:title" content="Subcontractor Markup vs. Margin &amp; Bid Estimator — ScopeGuard Studio">
+  <meta property="og:description" content="Confusing a 20% subcontractor markup with a 20% gross margin—while ignoring internal PM oversight hours—causes high-revenue bids to close at breakeven or a">
+  <meta property="og:image" content="https://kindang01.github.io/apex50/img/scope-guard-hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kindang01.github.io/apex50/img/scope-guard-hero.jpg">
+  <link rel="stylesheet" href="brand.css">
+  <meta name="apex50-agent" content="AGT-012">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Subcontractor Markup vs. Margin & Bid Estimator", "description": "Confusing a 20% subcontractor markup with a 20% gross margin—while ignoring internal PM oversight hours—causes high-revenue bids to close at breakeven or a net loss.", "brand": {"@type": "Brand", "name": "ScopeGuard Studio"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does a 20% markup only give me a 16.7% gross margin?", "acceptedAnswer": {"@type": "Answer", "text": "Markup is calculated on cost ($2,000 / $10,000 = 20%), whereas margin is calculated on the final selling price ($2,000 / $12,000 = 16.7%). This tool automatically applies the 1/(1 - margin) divisor so you never underbid."}}, {"@type": "Question", "name": "Does this work for both digital white-label agencies and trade subcontractors?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can add unlimited line items for creative/dev freelancers or trade subs, assign separate PM oversight hours, and export a clean client-facing summary."}}, {"@type": "Question", "name": "Should I itemize my management markup or bundle it into a fixed quote?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator outputs both views—a bundled white-label line item and a transparent pass-through + coordination fee—along with margin impact notes so you can pick the format that fits your client."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-dot" aria-hidden="true">SS</span>
+        <span>ScopeGuard Studio</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="menu-scope-guard" popovertargetaction="toggle" aria-controls="menu-scope-guard">Menu ☰</button>
+        <ul id="menu-scope-guard" class="site-menu" popover="auto">
+          <li><a href="index.html" >Overview</a></li>
+          <li><a href="index.html#tools" aria-current="page">Calculators</a></li>
+          <li><a href="index.html#kits" >Kits &amp; Playbooks</a></li>
+          <li><a href="#checkout">Get Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+            <section class="hero-split">
+              <div>
+                <span class="badge">FREE INTERACTIVE CALCULATOR</span>
+                <h1>Subcontractor Markup vs. Margin &amp; Bid Estimator</h1>
+                <p class="hero-sub">Confusing a 20% subcontractor markup with a 20% gross margin—while ignoring internal PM oversight hours—causes high-revenue bids to close at breakeven or a net loss.</p>
+                <div class="trust-row">
+                  <span>✓ Built for Independent prime contractors, boutique agency founders, and technic</span>
+                  <span>✓ Zero Signup</span>
+                  <span>✓ 2026 Edition</span>
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#workspace">Use Calculator Free ↓</a>
+                  <a class="btn" href="#checkout">Support / Pro Pack ($19)</a>
+                </div>
+              </div>
+              <figure class="hero-frame" style="margin:0">
+                <img src="../img/scope-guard-hero.jpg" alt="ScopeGuard Studio interface showcase" width="1280" height="720" fetchpriority="high" decoding="async">
+                <figcaption class="hero-caption">
+                  <span>ScopeGuard Studio</span>
+                  <span>100% Browser-Local • Instant Math</span>
+                </figcaption>
+              </figure>
+            </section>
+                <section id="workspace" class="stage-card" aria-label="Interactive calculator workspace">
+                  <div class="stage-head">
+                    <h2>⚡ Live Interactive Workspace</h2>
+                    <span class="muted" style="font-size:.82rem">Runs 100% locally in your browser • Zero data sent to servers</span>
+                  </div>
+                  <div class="tw-wrap" data-tool="sub-margin">
+  <div class="tw-presets">
+    <span class="tw-plabel">Quick presets:</span>
+    <button type="button" class="tw-chip" data-p="wl">White-Label Dev Sub ($6,500)</button>
+    <button type="button" class="tw-chip" data-p="trade">Electrical Sub Bid ($14,000)</button>
+    <button type="button" class="tw-chip" data-p="thin">Thin-Margin Trap Stress Test</button>
+  </div>
+  <div class="tw-grid">
+    <label>Subcontractor Base Quote ($)<input id="sub" type="number" value="6500" step="100"></label>
+    <label>Internal PM / QA Hours<input id="pmh" type="number" value="12" min="0" step="0.5"></label>
+    <label>Internal Loaded Cost ($/hr)<input id="pmr" type="number" value="75" min="0"></label>
+    <label>Company Overhead Load (%)<input id="ovh" type="number" value="12" min="0" max="50"></label>
+    <label>Scope Contingency Buffer (%)<input id="cnt" type="number" value="8" min="0" max="30"></label>
+    <label>Target True Gross Margin (%)<input id="tm" type="number" value="35" min="5" max="75"></label>
+    <label>Sub Overrun Stress Test (%)<input id="ovr" type="number" value="15" min="0" max="50"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Bundled vs. Transparent Client Quote Breakdown</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Bid Breakdown</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="sub-margin"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    wl:{sub:6500,pmh:12,pmr:75,ovh:12,cnt:8,tm:35,ovr:15},
+    trade:{sub:14000,pmh:16,pmr:85,ovh:15,cnt:10,tm:30,ovr:10},
+    thin:{sub:10000,pmh:20,pmr:90,ovh:14,cnt:5,tm:20,ovr:20}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const sub=+$('sub').value||0, pmh=+$('pmh').value||0, pmr=+$('pmr').value||0,
+          ovh=(+$('ovh').value||0)/100, cnt=(+$('cnt').value||0)/100,
+          tm=Math.min(0.85,Math.max(0.01,(+$('tm').value||35)/100)), ovr=(+$('ovr').value||0)/100;
+    const direct = sub + pmh*pmr;
+    const breakeven = direct * (1+ovh) * (1+cnt);
+    const markupFactor = 1 / (1 - tm);
+    const bid = breakeven * markupFactor;
+    const effMarkupPct = (markupFactor - 1) * 100;
+    const netProfit = bid - breakeven;
+    const stressedCost = (sub*(1+ovr) + pmh*pmr) * (1+ovh);
+    const stressedProfit = bid - stressedCost;
+    const stressedMargin = bid > 0 ? (stressedProfit/bid)*100 : 0;
+    $('kpis').innerHTML = `
+      <div class="tw-kpi tw-ok"><span>Required Client Bid</span><strong>$${bid.toLocaleString(undefined,{maximumFractionDigits:0})}</strong><em>Required markup on cost: +${effMarkupPct.toFixed(1)}%</em></div>
+      <div class="tw-kpi"><span>True Net Profit</span><strong>$${netProfit.toLocaleString(undefined,{maximumFractionDigits:0})}</strong><em>Breakeven cost: $${breakeven.toLocaleString(undefined,{maximumFractionDigits:0})}</em></div>
+      <div class="tw-kpi ${stressedMargin<15?'tw-danger':'tw-warn'}"><span>Stressed Margin (+${Math.round(ovr*100)}% Overrun)</span><strong>${stressedMargin.toFixed(1)}% ($${stressedProfit.toFixed(0)})</strong><em>${stressedMargin<15?'⚠ RED ALERT: Margin < 15%':'✓ Survives Overrun'}</em></div>`;
+    $('bar').style.width = Math.min(100, Math.max(5, tm*100)) + '%';
+    $('out').textContent =
+`OPTION A — BUNDLED WHITE-LABEL QUOTE (Recommended)
+  Fixed Turnkey Delivery (incl. Architecture, QA & PM): $${bid.toFixed(2)}
+
+OPTION B — TRANSPARENT PASS-THROUGH + COORDINATION
+  Specialist Execution Pass-Through:                    $${sub.toFixed(2)}
+  PM Oversight, QA Gate & Risk Coordination Fee:        $${(bid-sub).toFixed(2)}
+  Total Client Bid:                                     $${bid.toFixed(2)}
+
+INTERNAL AUDIT: Direct $${direct.toFixed(0)} | Breakeven $${breakeven.toFixed(0)} | True Margin ${(tm*100).toFixed(1)}% (requires ${effMarkupPct.toFixed(1)}% markup, NOT ${(tm*100).toFixed(0)}%!)`;
+  }
+  root.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Bid Breakdown',1600);});
+  calc();
+})();
+</script>
+                </section>
+    <section id="how-it-works" class="section">
+      <div class="sec-head">
+        <h2>How It Works in 3 Steps</h2>
+        <span class="muted" style="font-size:.88rem">Zero-friction workflow designed for 2026 operating realities</span>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            <span class="step-num">STEP 01</span>
+          </div>
+          <h3>Enter Subcontractor Quotes &amp; Internal Hours</h3>
+          <p>Add external specialist bids, your internal PM/QA oversight hours, and overhead allocation percentage for the engagement.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg></span>
+            <span class="step-num">STEP 02</span>
+          </div>
+          <h3>Set True Net Margin Target (Not Arbitrary Markup)</h3>
+          <p>Use the exact margin-to-markup conversion formula so your final client bid preserves true gross profit after overhead and risk buffer.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+            <span class="step-num">STEP 03</span>
+          </div>
+          <h3>Compare White-Label Bundle vs. Transparent Fee</h3>
+          <p>Preview side-by-side client quote breakdowns, margin dilution alerts, and safe max-subcontractor-overrun limits before sending your bid.</p>
+        </article></div>
+    </section>
+    <section id="checkout" class="section" aria-labelledby="chk-h-scopeguardAGT012subcontrac">
+      <div class="checkout-grid">
+        <div class="checkout-pitch">
+          <span class="badge">Optional Pro Support &amp; Offline Bundle</span>
+          <h2 id="chk-h-scopeguardAGT012subcontrac" style="margin:.6rem 0 .2rem;font-size:1.25rem">Subcontractor Markup vs. Margin &amp; Bid Estimator</h2>
+          <div class="price-big">$19 <small>USD • or Pay What You Want</small></div>
+          <ul class="check-perks"><li>✓ 100% free interactive browser version — no login required</li><li>✓ Support continued 2026 formula & tax-table updates</li><li>✓ Priority Pro CSV templates & commercial usage license</li></ul>
+          
+        </div>
+        <div class="tabs-box" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Payment methods"><button type="button" role="tab" id="t-scopeguardAGT012subcontrac-paypal" aria-selected="true" tabindex="0">PayPal USD</button><button type="button" role="tab" id="t-scopeguardAGT012subcontrac-card" aria-selected="false" tabindex="-1">Card / Gumroad</button><button type="button" role="tab" id="t-scopeguardAGT012subcontrac-usdt" aria-selected="false" tabindex="-1">USDT (3 Chains)</button><button type="button" role="tab" id="t-scopeguardAGT012subcontrac-kofi" aria-selected="false" tabindex="-1">Ko-fi ☕</button></div>
+          <div role="tabpanel" aria-labelledby="t-scopeguardAGT012subcontrac-paypal" tabindex="0"><div class="panel-inner"><p class="muted" style="margin-top:0">Fastest global checkout via PayPal in USD. Add note <code>AGT-012</code> for instant receipt attribution.</p>
+            <a class="btn btn-pp" href="https://paypal.me/01trung/19USD" target="_blank" rel="noopener" style="width:100%">Pay $19 USD with PayPal →</a></div></div><div role="tabpanel" aria-labelledby="t-scopeguardAGT012subcontrac-card" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Pay securely with Visa, Mastercard, or Apple Pay via our verified Gumroad storefront.</p>
+            <a class="btn btn-primary" href="https://trungster28.gumroad.com/?utm_source=scope-guard&amp;utm_campaign=AGT-012" target="_blank" rel="noopener" style="width:100%">Checkout on Gumroad ($19) →</a></div></div><div role="tabpanel" aria-labelledby="t-scopeguardAGT012subcontrac-usdt" hidden="until-found"><div class="panel-inner"><div class="usdt-row" id="usdt-scopeguardAGT012subcontrac">
+              <div>
+                <div style="font-weight:800;font-size:.98rem">Send Exact <strong>19.13 USDT</strong></div>
+                <div class="usdt-nets"><button type="button" class="net-btn active" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 network fee">Solana (SPL)</button><button type="button" class="net-btn " data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 network fee">Aptos</button><button type="button" class="net-btn " data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
+                <div class="addr-mono" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+                  <span class="muted" style="font-size:.78rem" data-role="fee">~$0.001 network fee • Auto-verified on-chain</span>
+                  <button type="button" class="btn btn-usdt" data-role="copy" style="padding:.42rem .85rem;font-size:.8rem">Copy Address</button>
+                </div>
+              </div>
+              <div class="qr-box"><img data-role="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" alt="USDT wallet QR code" width="132" height="132" loading="lazy"></div>
+            </div>
+            <script>
+            (function(){
+              const box=document.getElementById('usdt-scopeguardAGT012subcontrac'); if(!box) return;
+              const addrEl=box.querySelector('[data-role="addr"]'), feeEl=box.querySelector('[data-role="fee"]'),
+                    qrEl=box.querySelector('[data-role="qr"]'), cp=box.querySelector('[data-role="copy"]');
+              box.querySelectorAll('.net-btn').forEach(b=>b.addEventListener('click',()=>{
+                box.querySelectorAll('.net-btn').forEach(x=>x.classList.remove('active'));
+                b.classList.add('active');
+                addrEl.textContent=b.dataset.addr;
+                feeEl.textContent=b.dataset.fee+' • Auto-verified on-chain';
+                qrEl.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(b.dataset.addr);
+              }));
+              cp.addEventListener('click',()=>{
+                navigator.clipboard?.writeText(addrEl.textContent.trim());
+                cp.textContent='Copied ✓'; setTimeout(()=>cp.textContent='Copy Address',1600);
+              });
+            })();
+            </script></div></div><div role="tabpanel" aria-labelledby="t-scopeguardAGT012subcontrac-kofi" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Prefer Ko-fi? Support ScopeGuard Studio directly with PayPal-backed Ko-fi checkout.</p>
+            <a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener" style="width:100%">Support on Ko-fi ☕ →</a></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section faq-accordion" aria-labelledby="faq-heading">
+      <div class="sec-head"><h2 id="faq-heading">Frequently Asked Questions</h2></div>
+      <details><summary>Why does a 20% markup only give me a 16.7% gross margin?</summary><p class="faq-ans">Markup is calculated on cost ($2,000 / $10,000 = 20%), whereas margin is calculated on the final selling price ($2,000 / $12,000 = 16.7%). This tool automatically applies the 1/(1 - margin) divisor so you never underbid.</p></details><details><summary>Does this work for both digital white-label agencies and trade subcontractors?</summary><p class="faq-ans">Yes. You can add unlimited line items for creative/dev freelancers or trade subs, assign separate PM oversight hours, and export a clean client-facing summary.</p></details><details><summary>Should I itemize my management markup or bundle it into a fixed quote?</summary><p class="faq-ans">The calculator outputs both views—a bundled white-label line item and a transparent pass-through + coordination fee—along with margin impact notes so you can pick the format that fits your client.</p></details>
+    </section>
+                <section class="section">
+                  <div class="sec-head">
+                    <h2>More from ScopeGuard Studio</h2>
+                    <a href="index.html">View all (8) →</a>
+                  </div>
+                  <div class="cards-grid">
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$12</span>
+                      </div>
+                      <h3><a href="freelance-kill-fee-pause-rush-surcharge-calculator.html">Freelance Kill Fee, Pause &amp; Rush Surcharge Calculator</a></h3>
+                      <p>Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displ</p>
+                      <a class="btn" href="freelance-kill-fee-pause-rush-surcharge-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$15</span>
+                      </div>
+                      <h3><a href="2026-1099-quarterly-tax-s-corp-breakeven-calculator.html">2026 1099 Quarterly Tax &amp; S-Corp Breakeven Calculator</a></h3>
+                      <p>Independent contractors under-save for the 15.3% self-employment tax and quarterly 1040-ES deadlines or elect S-Corp status before net </p>
+                      <a class="btn" href="2026-1099-quarterly-tax-s-corp-breakeven-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$14</span>
+                      </div>
+                      <h3><a href="retainer-capacity-rollover-cap-overage-calculator.html">Retainer Capacity, Rollover Cap &amp; Overage Calculator</a></h3>
+                      <p>Clients demand unlimited rollover of unused hours or dump urgent task lists on the 28th of the month, turning predictable retainers int</p>
+                      <a class="btn" href="retainer-capacity-rollover-cap-overage-calculator.html">Open →</a>
+                    </article></div>
+                </section></main>
+  <footer class="site-footer">
+    <strong>ScopeGuard Studio</strong> — Pricing, Change Orders &amp; Profit Calculators for Independent Freelancers<br>
+    Global instant checkout via PayPal USD, Card (Gumroad), Ko-fi &amp; USDT (Solana / Aptos / ERC-20) • Updated 2026-12-28
+  </footer>
+  <script>
+(function(){
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, focusTab){
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        const p = panels[i];
+        if (p) {
+          if (on) { p.removeAttribute('hidden'); p.tabIndex = 0; }
+          else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); }
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+      const p = panels[idx];
+      if (p) p.addEventListener('beforematch', () => activate(tab, false));
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -17,7 +17,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .config import ARTIFACTS_DIR, load_secrets
+from .brands import BRANDS, infer_brand_for_agent
+from .config import ARTIFACTS_DIR, DATA_DIR, load_secrets
 from .db import db_session, get_state, init_db, rows_to_dicts, utc_now_iso
 from .site_builder import build_public_site
 
@@ -66,6 +67,7 @@ def get_next_agent_briefs(limit: int = 2) -> dict[str, Any]:
             "agent_id": a["id"],
             "codename": a["codename"],
             "archetype": arch,
+            "brand_slug": infer_brand_for_agent(a, g),
             "generation": a["generation"],
             "required_format": FORMAT_BY_ARCHETYPE.get(arch, FORMAT_BY_ARCHETYPE["DIGITAL_PRODUCT"]),
             "target_dir": str(ARTIFACTS_DIR / ("ai_tools" if arch == "MICRO_SAAS_FREELANCE" else "ai_products")),
@@ -89,6 +91,7 @@ def register_ai_deliverable(
     price_usd: float = 19.0,
     marketing_file: str = "",
     keywords: list[str] | None = None,
+    brand_slug: str = "",
     rebuild_site: bool = True,
 ) -> dict[str, Any]:
     """Register an Antigravity-researched & built product/tool into SQLite and update the agent's inherited genome."""
@@ -112,14 +115,11 @@ def register_ai_deliverable(
 
         uid = hashlib.sha1(f"{agent_id}{title}{src.name}".encode()).hexdigest()[:6]
         dlv_id = f"AI-W{week:02d}-{agent_id}-{uid}"
-        slug = f"{agent_id.lower()}-{_slug(title)}"
-        if src.suffix.lower() == ".html":
-            public_rel = f"tools/{slug}.html"
-        elif arch == "CONTENT_AFFILIATE":
-            public_rel = f"blog/{slug}.html"
-        else:
-            public_rel = f"products/{slug}.html"
+        resolved_brand = brand_slug if brand_slug in BRANDS else infer_brand_for_agent(agent, genome)
+        slug = _slug(title)
+        public_rel = f"{resolved_brand}/{slug}.html"
         public_url = f"{base_url}/{public_rel}" if base_url else public_rel
+        genome["brand_slug"] = resolved_brand
 
         # Normalize marketing file under artifacts/marketing/<dlv_id>.json if provided
         if marketing_file:

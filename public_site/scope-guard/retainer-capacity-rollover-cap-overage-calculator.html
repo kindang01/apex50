@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retainer Capacity, Rollover Cap &amp; Overage Calculator — ScopeGuard Studio</title>
+  <meta name="description" content="Clients demand unlimited rollover of unused hours or dump urgent task lists on the 28th of the month, turning predictable retainers into unbilled crunch ti">
+  <meta property="og:title" content="Retainer Capacity, Rollover Cap &amp; Overage Calculator — ScopeGuard Studio">
+  <meta property="og:description" content="Clients demand unlimited rollover of unused hours or dump urgent task lists on the 28th of the month, turning predictable retainers into unbilled crunch ti">
+  <meta property="og:image" content="https://kindang01.github.io/apex50/img/scope-guard-hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kindang01.github.io/apex50/img/scope-guard-hero.jpg">
+  <link rel="stylesheet" href="brand.css">
+  <meta name="apex50-agent" content="AGT-006">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Retainer Capacity, Rollover Cap & Overage Calculator", "description": "Clients demand unlimited rollover of unused hours or dump urgent task lists on the 28th of the month, turning predictable retainers into unbilled crunch time.", "brand": {"@type": "Brand", "name": "ScopeGuard Studio"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should my retainer hours roll over month to month?", "acceptedAnswer": {"@type": "Answer", "text": "Industry standard is use-it-or-lose-it because clients pay for reserved availability; if you offer flexibility for VIP clients, the calculator lets you cap rollover at 10%-25% expiring after one cycle."}}, {"@type": "Question", "name": "Why charge a 1.25x to 1.5x multiplier for overage hours?", "acceptedAnswer": {"@type": "Answer", "text": "An elevated overage rate prevents clients from under-buying a tiny retainer and casually spilling into your evenings or other clients' booked slots every month."}}, {"@type": "Question", "name": "Does this work for deliverable-based retainers instead of hourly pools?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can map each standard deliverable to its internal hour equivalent so you still track true capacity burn and trigger overage notices before margin erodes."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-dot" aria-hidden="true">SS</span>
+        <span>ScopeGuard Studio</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="menu-scope-guard" popovertargetaction="toggle" aria-controls="menu-scope-guard">Menu ☰</button>
+        <ul id="menu-scope-guard" class="site-menu" popover="auto">
+          <li><a href="index.html" >Overview</a></li>
+          <li><a href="index.html#tools" aria-current="page">Calculators</a></li>
+          <li><a href="index.html#kits" >Kits &amp; Playbooks</a></li>
+          <li><a href="#checkout">Get Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+            <section class="hero-split">
+              <div>
+                <span class="badge">FREE INTERACTIVE CALCULATOR</span>
+                <h1>Retainer Capacity, Rollover Cap &amp; Overage Calculator</h1>
+                <p class="hero-sub">Clients demand unlimited rollover of unused hours or dump urgent task lists on the 28th of the month, turning predictable retainers into unbilled crunch time.</p>
+                <div class="trust-row">
+                  <span>✓ Built for Fractional marketers, freelance developers, and monthly retainer con</span>
+                  <span>✓ Zero Signup</span>
+                  <span>✓ 2026 Edition</span>
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#workspace">Use Calculator Free ↓</a>
+                  <a class="btn" href="#checkout">Support / Pro Pack ($14)</a>
+                </div>
+              </div>
+              <figure class="hero-frame" style="margin:0">
+                <img src="../img/scope-guard-hero.jpg" alt="ScopeGuard Studio interface showcase" width="1280" height="720" fetchpriority="high" decoding="async">
+                <figcaption class="hero-caption">
+                  <span>ScopeGuard Studio</span>
+                  <span>100% Browser-Local • Instant Math</span>
+                </figcaption>
+              </figure>
+            </section>
+                <section id="workspace" class="stage-card" aria-label="Interactive calculator workspace">
+                  <div class="stage-head">
+                    <h2>⚡ Live Interactive Workspace</h2>
+                    <span class="muted" style="font-size:.82rem">Runs 100% locally in your browser • Zero data sent to servers</span>
+                  </div>
+                  <div class="tw-wrap" data-tool="retainer-cap">
+  <div class="tw-presets">
+    <span class="tw-plabel">Quick presets:</span>
+    <button type="button" class="tw-chip" data-p="burn">Hot Burn Warning (Day 18 / 28h used)</button>
+    <button type="button" class="tw-chip" data-p="roll">Under-Used Rollover Cap Check</button>
+    <button type="button" class="tw-chip" data-p="over">Heavy Month-End Overage (+9h)</button>
+  </div>
+  <div class="tw-grid">
+    <label>Standard Hourly Rate ($)<input id="rate" type="number" value="125" min="10"></label>
+    <label>Reserved Monthly Hours<input id="res" type="number" value="30" min="1"></label>
+    <label>Retainer Commitment Discount (%)<input id="disc" type="number" value="10" min="0" max="40"></label>
+    <label>Overage Multiplier
+      <select id="omult">
+        <option value="1.25">1.25x Priority Overage</option>
+        <option value="1.35" selected>1.35x Standard Protection</option>
+        <option value="1.5">1.50x Urgent Crunch Rate</option>
+      </select>
+    </label>
+    <label>Current Billing Day (1–30)<input id="day" type="number" value="18" min="1" max="30"></label>
+    <label>Hours Consumed So Far<input id="used" type="number" value="24" min="0" step="0.5"></label>
+    <label>Max Allowed Rollover Cap (%)<input id="rcap" type="number" value="15" min="0" max="100"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Ready-to-Send Client Burn / Overage Update</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Email</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="retainer-cap"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    burn:{rate:125,res:30,disc:10,omult:'1.35',day:18,used:24,rcap:15},
+    roll:{rate:150,res:25,disc:10,omult:'1.25',day:30,used:16,rcap:20},
+    over:{rate:110,res:20,disc:10,omult:'1.5',day:27,used:29,rcap:10}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const rate=+$('rate').value||0, res=Math.max(1,+$('res').value||1), disc=(+$('disc').value||0)/100,
+          omult=+$('omult').value||1.35, day=Math.min(30,Math.max(1,+$('day').value||1)),
+          used=Math.max(0,+$('used').value||0), rcap=(+$('rcap').value||0)/100;
+    const monthly = res * rate * (1 - disc);
+    const effRate = monthly / res;
+    const overRate = rate * omult;
+    const projHrs = (used / day) * 30;
+    const projOverHrs = Math.max(0, projHrs - res);
+    const actualOverHrs = Math.max(0, used - res);
+    const overInv = (actualOverHrs || projOverHrs) * overRate;
+    const unused = Math.max(0, res - used);
+    const allowedRoll = Math.min(unused, res * rcap);
+    const expired = Math.max(0, unused - allowedRoll);
+    const burnWarn = projHrs > res * 0.85;
+    $('kpis').innerHTML = `
+      <div class="tw-kpi"><span>Monthly Retainer</span><strong>$${monthly.toLocaleString(undefined,{maximumFractionDigits:0})}</strong><em>Effective $${effRate.toFixed(2)}/hr</em></div>
+      <div class="tw-kpi ${burnWarn?'tw-danger':'tw-ok'}"><span>Projected Month-End</span><strong>${projHrs.toFixed(1)}h / ${res}h</strong><em>${burnWarn?'⚠ Early Burn Warning (>85%)':'✓ Healthy Pace'}</em></div>
+      <div class="tw-kpi tw-warn"><span>Overage Rate (${omult}x)</span><strong>$${overRate.toFixed(0)}/hr</strong><em>${actualOverHrs>0?`Current overage: +$${(actualOverHrs*overRate).toFixed(0)}`:`Projected extra: +$${overInv.toFixed(0)}`}</em></div>
+      <div class="tw-kpi"><span>Rollover Cap (${Math.round(rcap*100)}%)</span><strong>${allowedRoll.toFixed(1)}h max</strong><em>${expired>0?`${expired.toFixed(1)}h expires end of cycle`:`Next-mo cap load: ${(res+allowedRoll).toFixed(1)}h`}</em></div>`;
+    $('bar').style.width = Math.min(100,(used/res)*100)+'%';
+    $('out').textContent = burnWarn
+      ? `Subject: Retainer Capacity Update — Day ${day} (${used}h of ${res}h used)\n\nHi team,\n\nQuick pacing update: we have logged ${used}h of your ${res}h monthly retainer by Day ${day} (projecting ~${projHrs.toFixed(1)}h by month-end).\n\nPlease let me know which option you prefer for remaining requests this cycle:\n  1. Authorize overage hours at $${overRate.toFixed(0)}/hr (${omult}x priority rate) — est. +$${overInv.toFixed(0)}.\n  2. Re-prioritize the current backlog to stay strictly inside the remaining ${Math.max(0,res-used).toFixed(1)}h.\n  3. Queue lower-priority tasks for Day 1 of next month's fresh ${res}h cycle.\n\nReply with Option 1, 2, or 3 so we keep delivery smooth.`
+      : `Subject: Monthly Retainer Summary — ${used}h / ${res}h Utilized\n\nHi team,\n\nWe are on a healthy pace at ${used}h of ${res}h used (${unused.toFixed(1)}h remaining).\nPer our retainer rollover policy (${Math.round(rcap*100)}% cap, valid 1 cycle), up to ${allowedRoll.toFixed(1)}h can carry into next month (next-cycle max load: ${(res+allowedRoll).toFixed(1)}h). Send any priority tickets before Day 28 to maximize this month's allocation!`;
+  }
+  root.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Email',1600);});
+  calc();
+})();
+</script>
+                </section>
+    <section id="how-it-works" class="section">
+      <div class="sec-head">
+        <h2>How It Works in 3 Steps</h2>
+        <span class="muted" style="font-size:.88rem">Zero-friction workflow designed for 2026 operating realities</span>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            <span class="step-num">STEP 01</span>
+          </div>
+          <h3>Set Retainer Pool &amp; Discount Terms</h3>
+          <p>Enter your standard hourly rate, reserved monthly hours, commitment discount, and overage multiplier (1.25x to 1.5x).</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg></span>
+            <span class="step-num">STEP 02</span>
+          </div>
+          <h3>Model Mid-Month Burn &amp; Rollover Exposure</h3>
+          <p>Input hours logged to date and maximum allowed rollover percentage to see end-of-month bottleneck risk and banked liability.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+            <span class="step-num">STEP 03</span>
+          </div>
+          <h3>Generate Client Burn Update or Overage Notice</h3>
+          <p>Copy the ready-to-send 3-option overage notice (pay overage, swap queue priority, or schedule for next cycle).</p>
+        </article></div>
+    </section>
+    <section id="checkout" class="section" aria-labelledby="chk-h-scopeguardAGT006retainerc">
+      <div class="checkout-grid">
+        <div class="checkout-pitch">
+          <span class="badge">Optional Pro Support &amp; Offline Bundle</span>
+          <h2 id="chk-h-scopeguardAGT006retainerc" style="margin:.6rem 0 .2rem;font-size:1.25rem">Retainer Capacity, Rollover Cap &amp; Overage Calculator</h2>
+          <div class="price-big">$14 <small>USD • or Pay What You Want</small></div>
+          <ul class="check-perks"><li>✓ 100% free interactive browser version — no login required</li><li>✓ Support continued 2026 formula & tax-table updates</li><li>✓ Priority Pro CSV templates & commercial usage license</li></ul>
+          
+        </div>
+        <div class="tabs-box" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Payment methods"><button type="button" role="tab" id="t-scopeguardAGT006retainerc-paypal" aria-selected="true" tabindex="0">PayPal USD</button><button type="button" role="tab" id="t-scopeguardAGT006retainerc-card" aria-selected="false" tabindex="-1">Card / Gumroad</button><button type="button" role="tab" id="t-scopeguardAGT006retainerc-usdt" aria-selected="false" tabindex="-1">USDT (3 Chains)</button><button type="button" role="tab" id="t-scopeguardAGT006retainerc-kofi" aria-selected="false" tabindex="-1">Ko-fi ☕</button></div>
+          <div role="tabpanel" aria-labelledby="t-scopeguardAGT006retainerc-paypal" tabindex="0"><div class="panel-inner"><p class="muted" style="margin-top:0">Fastest global checkout via PayPal in USD. Add note <code>AGT-006</code> for instant receipt attribution.</p>
+            <a class="btn btn-pp" href="https://paypal.me/01trung/14USD" target="_blank" rel="noopener" style="width:100%">Pay $14 USD with PayPal →</a></div></div><div role="tabpanel" aria-labelledby="t-scopeguardAGT006retainerc-card" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Pay securely with Visa, Mastercard, or Apple Pay via our verified Gumroad storefront.</p>
+            <a class="btn btn-primary" href="https://trungster28.gumroad.com/?utm_source=scope-guard&amp;utm_campaign=AGT-006" target="_blank" rel="noopener" style="width:100%">Checkout on Gumroad ($14) →</a></div></div><div role="tabpanel" aria-labelledby="t-scopeguardAGT006retainerc-usdt" hidden="until-found"><div class="panel-inner"><div class="usdt-row" id="usdt-scopeguardAGT006retainerc">
+              <div>
+                <div style="font-weight:800;font-size:.98rem">Send Exact <strong>14.07 USDT</strong></div>
+                <div class="usdt-nets"><button type="button" class="net-btn active" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 network fee">Solana (SPL)</button><button type="button" class="net-btn " data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 network fee">Aptos</button><button type="button" class="net-btn " data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
+                <div class="addr-mono" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+                  <span class="muted" style="font-size:.78rem" data-role="fee">~$0.001 network fee • Auto-verified on-chain</span>
+                  <button type="button" class="btn btn-usdt" data-role="copy" style="padding:.42rem .85rem;font-size:.8rem">Copy Address</button>
+                </div>
+              </div>
+              <div class="qr-box"><img data-role="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" alt="USDT wallet QR code" width="132" height="132" loading="lazy"></div>
+            </div>
+            <script>
+            (function(){
+              const box=document.getElementById('usdt-scopeguardAGT006retainerc'); if(!box) return;
+              const addrEl=box.querySelector('[data-role="addr"]'), feeEl=box.querySelector('[data-role="fee"]'),
+                    qrEl=box.querySelector('[data-role="qr"]'), cp=box.querySelector('[data-role="copy"]');
+              box.querySelectorAll('.net-btn').forEach(b=>b.addEventListener('click',()=>{
+                box.querySelectorAll('.net-btn').forEach(x=>x.classList.remove('active'));
+                b.classList.add('active');
+                addrEl.textContent=b.dataset.addr;
+                feeEl.textContent=b.dataset.fee+' • Auto-verified on-chain';
+                qrEl.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(b.dataset.addr);
+              }));
+              cp.addEventListener('click',()=>{
+                navigator.clipboard?.writeText(addrEl.textContent.trim());
+                cp.textContent='Copied ✓'; setTimeout(()=>cp.textContent='Copy Address',1600);
+              });
+            })();
+            </script></div></div><div role="tabpanel" aria-labelledby="t-scopeguardAGT006retainerc-kofi" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Prefer Ko-fi? Support ScopeGuard Studio directly with PayPal-backed Ko-fi checkout.</p>
+            <a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener" style="width:100%">Support on Ko-fi ☕ →</a></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section faq-accordion" aria-labelledby="faq-heading">
+      <div class="sec-head"><h2 id="faq-heading">Frequently Asked Questions</h2></div>
+      <details><summary>Should my retainer hours roll over month to month?</summary><p class="faq-ans">Industry standard is use-it-or-lose-it because clients pay for reserved availability; if you offer flexibility for VIP clients, the calculator lets you cap rollover at 10%-25% expiring after one cycle.</p></details><details><summary>Why charge a 1.25x to 1.5x multiplier for overage hours?</summary><p class="faq-ans">An elevated overage rate prevents clients from under-buying a tiny retainer and casually spilling into your evenings or other clients&#x27; booked slots every month.</p></details><details><summary>Does this work for deliverable-based retainers instead of hourly pools?</summary><p class="faq-ans">Yes. You can map each standard deliverable to its internal hour equivalent so you still track true capacity burn and trigger overage notices before margin erodes.</p></details>
+    </section>
+                <section class="section">
+                  <div class="sec-head">
+                    <h2>More from ScopeGuard Studio</h2>
+                    <a href="index.html">View all (8) →</a>
+                  </div>
+                  <div class="cards-grid">
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$12</span>
+                      </div>
+                      <h3><a href="freelance-kill-fee-pause-rush-surcharge-calculator.html">Freelance Kill Fee, Pause &amp; Rush Surcharge Calculator</a></h3>
+                      <p>Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displ</p>
+                      <a class="btn" href="freelance-kill-fee-pause-rush-surcharge-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$15</span>
+                      </div>
+                      <h3><a href="2026-1099-quarterly-tax-s-corp-breakeven-calculator.html">2026 1099 Quarterly Tax &amp; S-Corp Breakeven Calculator</a></h3>
+                      <p>Independent contractors under-save for the 15.3% self-employment tax and quarterly 1040-ES deadlines or elect S-Corp status before net </p>
+                      <a class="btn" href="2026-1099-quarterly-tax-s-corp-breakeven-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="subcontractor-markup-vs-margin-bid-estimator.html">Subcontractor Markup vs. Margin &amp; Bid Estimator</a></h3>
+                      <p>Confusing a 20% subcontractor markup with a 20% gross margin—while ignoring internal PM oversight hours—causes high-revenue bids to clo</p>
+                      <a class="btn" href="subcontractor-markup-vs-margin-bid-estimator.html">Open →</a>
+                    </article></div>
+                </section></main>
+  <footer class="site-footer">
+    <strong>ScopeGuard Studio</strong> — Pricing, Change Orders &amp; Profit Calculators for Independent Freelancers<br>
+    Global instant checkout via PayPal USD, Card (Gumroad), Ko-fi &amp; USDT (Solana / Aptos / ERC-20) • Updated 2026-12-28
+  </footer>
+  <script>
+(function(){
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, focusTab){
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        const p = panels[i];
+        if (p) {
+          if (on) { p.removeAttribute('hidden'); p.tabIndex = 0; }
+          else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); }
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+      const p = panels[idx];
+      if (p) p.addEventListener('beforematch', () => activate(tab, false));
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="true">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Position Size &amp; Risk/Reward Calculator — TradeEdge Quant</title>
+  <meta name="description" content="Guessing position size off gut feel or ignoring fee/slippage drag causes single stop-outs to wipe out weeks of disciplined gains.">
+  <meta property="og:title" content="Crypto Position Size &amp; Risk/Reward Calculator — TradeEdge Quant">
+  <meta property="og:description" content="Guessing position size off gut feel or ignoring fee/slippage drag causes single stop-outs to wipe out weeks of disciplined gains.">
+  <meta property="og:image" content="https://kindang01.github.io/apex50/img/trade-edge-hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kindang01.github.io/apex50/img/trade-edge-hero.jpg">
+  <link rel="stylesheet" href="brand.css">
+  <meta name="apex50-agent" content="AGT-041">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Crypto Position Size & Risk/Reward Calculator", "description": "Guessing position size off gut feel or ignoring fee/slippage drag causes single stop-outs to wipe out weeks of disciplined gains.", "brand": {"@type": "Brand", "name": "TradeEdge Quant"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this live trading or financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. TradeEdge Quant publishes educational risk-math utilities and paper-trading research simulations only."}}, {"@type": "Question", "name": "Why include round-trip fee and slippage %?", "acceptedAnswer": {"@type": "Answer", "text": "Tight stops magnify exchange taker fees and slippage; factoring 0.12% round-trip friction prevents underestimating true risk."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-dot" aria-hidden="true">TQ</span>
+        <span>TradeEdge Quant</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="menu-trade-edge" popovertargetaction="toggle" aria-controls="menu-trade-edge">Menu ☰</button>
+        <ul id="menu-trade-edge" class="site-menu" popover="auto">
+          <li><a href="index.html" >Overview</a></li>
+          <li><a href="index.html#tools" aria-current="page">Calculators</a></li>
+          <li><a href="index.html#kits" >Kits &amp; Playbooks</a></li>
+          <li><a href="#checkout">Get Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+            <section class="hero-split">
+              <div>
+                <span class="badge">FREE INTERACTIVE CALCULATOR</span>
+                <h1>Crypto Position Size &amp; Risk/Reward Calculator</h1>
+                <p class="hero-sub">Guessing position size off gut feel or ignoring fee/slippage drag causes single stop-outs to wipe out weeks of disciplined gains.</p>
+                <div class="trust-row">
+                  <span>✓ Built for Systematic crypto traders sizing spot &amp; futures entries with strict </span>
+                  <span>✓ Zero Signup</span>
+                  <span>✓ 2026 Edition</span>
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#workspace">Use Calculator Free ↓</a>
+                  <a class="btn" href="#checkout">Support / Pro Pack ($12)</a>
+                </div>
+              </div>
+              <figure class="hero-frame" style="margin:0">
+                <img src="../img/trade-edge-hero.jpg" alt="TradeEdge Quant interface showcase" width="1280" height="720" fetchpriority="high" decoding="async">
+                <figcaption class="hero-caption">
+                  <span>TradeEdge Quant</span>
+                  <span>100% Browser-Local • Instant Math</span>
+                </figcaption>
+              </figure>
+            </section>
+                <section id="workspace" class="stage-card" aria-label="Interactive calculator workspace">
+                  <div class="stage-head">
+                    <h2>⚡ Live Interactive Workspace</h2>
+                    <span class="muted" style="font-size:.82rem">Runs 100% locally in your browser • Zero data sent to servers</span>
+                  </div>
+                  
+<div class="tw-wrap" data-tool="trade-pos">
+  <div class="tw-presets">
+    <span class="tw-plabel">Setup Presets:</span>
+    <button type="button" class="tw-chip" data-p="btc">BTC Swing (1.5% Risk)</button>
+    <button type="button" class="tw-chip" data-p="eth">ETH Breakout (2% Risk)</button>
+    <button type="button" class="tw-chip" data-p="sol">SOL Tight Stop (1% Risk)</button>
+  </div>
+  <div class="tw-grid">
+    <label>Account Equity ($)<input id="bal" type="number" value="10000" step="500"></label>
+    <label>Max Risk per Trade (%)<input id="rsk" type="number" value="1.5" step="0.25" min="0.1" max="10"></label>
+    <label>Entry Price ($)<input id="ent" type="number" value="95000" step="10"></label>
+    <label>Stop-Loss Price ($)<input id="sl" type="number" value="92200" step="10"></label>
+    <label>Take-Profit Price ($)<input id="tp" type="number" value="103500" step="10"></label>
+    <label>Round-Trip Fee + Slippage (%)<input id="fee" type="number" value="0.12" step="0.02"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Order Ticket &amp; Risk Checklist (Educational Paper Research)</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Trade Ticket</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="trade-pos"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    btc:{bal:10000,rsk:1.5,ent:95000,sl:92200,tp:103500,fee:0.12},
+    eth:{bal:10000,rsk:2.0,ent:3400,sl:3240,tp:3880,fee:0.12},
+    sol:{bal:5000,rsk:1.0,ent:195,sl:184,tp:228,fee:0.15}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const bal=+$('bal').value||0, rsk=(+$('rsk').value||1)/100, ent=+$('ent').value||1,
+          sl=+$('sl').value||0, tp=+$('tp').value||0, fee=(+$('fee').value||0)/100;
+    const maxLoss = bal * rsk;
+    const stopDist = Math.abs(ent - sl);
+    const stopPct = (stopDist / ent) * 100;
+    const qty = stopDist > 0 ? maxLoss / (stopDist + ent * fee) : 0;
+    const notional = qty * ent;
+    const lev = bal > 0 ? notional / bal : 0;
+    const reward = Math.abs(tp - ent) * qty - notional * fee;
+    const rr = maxLoss > 0 ? reward / maxLoss : 0;
+    const winBe = rr > 0 ? (1 / (1 + rr)) * 100 : 100;
+    $('kpis').innerHTML = `
+      <div class="tw-kpi tw-warn"><span>Exact Position Size</span><strong>${qty.toFixed(4)} units</strong><em>Notional: $${notional.toLocaleString(undefined,{maximumFractionDigits:0})} (${lev.toFixed(2)}x lev)</em></div>
+      <div class="tw-kpi"><span>Max Dollar Risk</span><strong>$${maxLoss.toFixed(2)}</strong><em>Stop distance: ${stopPct.toFixed(2)}%</em></div>
+      <div class="tw-kpi ${rr>=2?'tw-ok':'tw-danger'}"><span>Net Risk : Reward</span><strong>1 : ${rr.toFixed(2)}</strong><em>Target +$${reward.toFixed(2)} • Min Win Rate ${winBe.toFixed(0)}%</em></div>`;
+    $('bar').style.width = Math.min(100, Math.max(10, (rr/4)*100))+'%';
+    $('out').textContent =
+`RISK-MANAGED ORDER PLAN (Educational / Paper Simulation Only)
+  Direction: ${tp>=ent?'LONG':'SHORT'} | Entry: $${ent} | Stop: $${sl} (${stopPct.toFixed(2)}%) | Target: $${tp}
+  Max Risk (${(rsk*100).toFixed(2)}% of $${bal.toLocaleString()}): $${maxLoss.toFixed(2)}
+  Position Qty: ${qty.toFixed(5)} units ($${notional.toFixed(2)} notional, ${lev.toFixed(2)}x effective leverage)
+  Net R:R (after ${(fee*100).toFixed(2)}% fees): 1 : ${rr.toFixed(2)} | Break-Even Win Rate: ${winBe.toFixed(1)}%`;
+  }
+  root.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Trade Ticket',1600);});
+  calc();
+})();
+</script>
+                </section>
+    <section id="how-it-works" class="section">
+      <div class="sec-head">
+        <h2>How It Works in 3 Steps</h2>
+        <span class="muted" style="font-size:.88rem">Zero-friction workflow designed for 2026 operating realities</span>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            <span class="step-num">STEP 01</span>
+          </div>
+          <h3>Enter Equity &amp; Max Risk %</h3>
+          <p>Lock your hard stop-loss dollar cap (typically 1%–2% of total account equity).</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg></span>
+            <span class="step-num">STEP 02</span>
+          </div>
+          <h3>Set Entry, Stop &amp; Target</h3>
+          <p>Add exact invalidation stop-loss, profit target, and round-trip exchange fee + slippage %.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+            <span class="step-num">STEP 03</span>
+          </div>
+          <h3>Copy Verified Order Ticket</h3>
+          <p>Read exact unit quantity, effective leverage, net Risk:Reward ratio, and minimum break-even win rate.</p>
+        </article></div>
+    </section>
+    <section id="checkout" class="section" aria-labelledby="chk-h-tradeedgeAGT041cryptopos">
+      <div class="checkout-grid">
+        <div class="checkout-pitch">
+          <span class="badge">Optional Pro Support &amp; Offline Bundle</span>
+          <h2 id="chk-h-tradeedgeAGT041cryptopos" style="margin:.6rem 0 .2rem;font-size:1.25rem">Crypto Position Size &amp; Risk/Reward Calculator</h2>
+          <div class="price-big">$12 <small>USD • or Pay What You Want</small></div>
+          <ul class="check-perks"><li>✓ 100% free interactive browser version — no login required</li><li>✓ Support continued 2026 formula & tax-table updates</li><li>✓ Priority Pro CSV templates & commercial usage license</li></ul>
+          
+        </div>
+        <div class="tabs-box" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Payment methods"><button type="button" role="tab" id="t-tradeedgeAGT041cryptopos-paypal" aria-selected="true" tabindex="0">PayPal USD</button><button type="button" role="tab" id="t-tradeedgeAGT041cryptopos-card" aria-selected="false" tabindex="-1">Card / Gumroad</button><button type="button" role="tab" id="t-tradeedgeAGT041cryptopos-usdt" aria-selected="false" tabindex="-1">USDT (3 Chains)</button><button type="button" role="tab" id="t-tradeedgeAGT041cryptopos-kofi" aria-selected="false" tabindex="-1">Ko-fi ☕</button></div>
+          <div role="tabpanel" aria-labelledby="t-tradeedgeAGT041cryptopos-paypal" tabindex="0"><div class="panel-inner"><p class="muted" style="margin-top:0">Fastest global checkout via PayPal in USD. Add note <code>AGT-041</code> for instant receipt attribution.</p>
+            <a class="btn btn-pp" href="https://paypal.me/01trung/12USD" target="_blank" rel="noopener" style="width:100%">Pay $12 USD with PayPal →</a></div></div><div role="tabpanel" aria-labelledby="t-tradeedgeAGT041cryptopos-card" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Pay securely with Visa, Mastercard, or Apple Pay via our verified Gumroad storefront.</p>
+            <a class="btn btn-primary" href="https://trungster28.gumroad.com/?utm_source=trade-edge&amp;utm_campaign=AGT-041" target="_blank" rel="noopener" style="width:100%">Checkout on Gumroad ($12) →</a></div></div><div role="tabpanel" aria-labelledby="t-tradeedgeAGT041cryptopos-usdt" hidden="until-found"><div class="panel-inner"><div class="usdt-row" id="usdt-tradeedgeAGT041cryptopos">
+              <div>
+                <div style="font-weight:800;font-size:.98rem">Send Exact <strong>12.42 USDT</strong></div>
+                <div class="usdt-nets"><button type="button" class="net-btn active" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 network fee">Solana (SPL)</button><button type="button" class="net-btn " data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 network fee">Aptos</button><button type="button" class="net-btn " data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
+                <div class="addr-mono" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+                  <span class="muted" style="font-size:.78rem" data-role="fee">~$0.001 network fee • Auto-verified on-chain</span>
+                  <button type="button" class="btn btn-usdt" data-role="copy" style="padding:.42rem .85rem;font-size:.8rem">Copy Address</button>
+                </div>
+              </div>
+              <div class="qr-box"><img data-role="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" alt="USDT wallet QR code" width="132" height="132" loading="lazy"></div>
+            </div>
+            <script>
+            (function(){
+              const box=document.getElementById('usdt-tradeedgeAGT041cryptopos'); if(!box) return;
+              const addrEl=box.querySelector('[data-role="addr"]'), feeEl=box.querySelector('[data-role="fee"]'),
+                    qrEl=box.querySelector('[data-role="qr"]'), cp=box.querySelector('[data-role="copy"]');
+              box.querySelectorAll('.net-btn').forEach(b=>b.addEventListener('click',()=>{
+                box.querySelectorAll('.net-btn').forEach(x=>x.classList.remove('active'));
+                b.classList.add('active');
+                addrEl.textContent=b.dataset.addr;
+                feeEl.textContent=b.dataset.fee+' • Auto-verified on-chain';
+                qrEl.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(b.dataset.addr);
+              }));
+              cp.addEventListener('click',()=>{
+                navigator.clipboard?.writeText(addrEl.textContent.trim());
+                cp.textContent='Copied ✓'; setTimeout(()=>cp.textContent='Copy Address',1600);
+              });
+            })();
+            </script></div></div><div role="tabpanel" aria-labelledby="t-tradeedgeAGT041cryptopos-kofi" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Prefer Ko-fi? Support TradeEdge Quant directly with PayPal-backed Ko-fi checkout.</p>
+            <a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener" style="width:100%">Support on Ko-fi ☕ →</a></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section faq-accordion" aria-labelledby="faq-heading">
+      <div class="sec-head"><h2 id="faq-heading">Frequently Asked Questions</h2></div>
+      <details><summary>Is this live trading or financial advice?</summary><p class="faq-ans">No. TradeEdge Quant publishes educational risk-math utilities and paper-trading research simulations only.</p></details><details><summary>Why include round-trip fee and slippage %?</summary><p class="faq-ans">Tight stops magnify exchange taker fees and slippage; factoring 0.12% round-trip friction prevents underestimating true risk.</p></details>
+    </section>
+                <section class="section">
+                  <div class="sec-head">
+                    <h2>More from TradeEdge Quant</h2>
+                    <a href="index.html">View all (3) →</a>
+                  </div>
+                  <div class="cards-grid">
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Toolkit .ZIP</span>
+                        <span class="price-pill">$39</span>
+                      </div>
+                      <h3><a href="quantitative-crypto-signal-digest-btcusdt-quant-moment.html">Quantitative Crypto Signal Digest: BTCUSDT (QUANT_MOMENTUM) — W01D2</a></h3>
+                      <p>Position Sizing, Risk-to-Reward Calculators &amp; Quantitative Crypto Market Research</p>
+                      <a class="btn" href="quantitative-crypto-signal-digest-btcusdt-quant-moment.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Toolkit .ZIP</span>
+                        <span class="price-pill">$51</span>
+                      </div>
+                      <h3><a href="quantitative-crypto-signal-digest-avaxusdt-quant-mean-.html">Quantitative Crypto Signal Digest: AVAXUSDT (QUANT_MEAN_REV) — W01D2</a></h3>
+                      <p>Position Sizing, Risk-to-Reward Calculators &amp; Quantitative Crypto Market Research</p>
+                      <a class="btn" href="quantitative-crypto-signal-digest-avaxusdt-quant-mean-.html">Open →</a>
+                    </article></div>
+                </section></main>
+  <footer class="site-footer">
+    <strong>TradeEdge Quant</strong> — Position Sizing, Risk-to-Reward Calculators &amp; Quantitative Crypto Market Research<br>
+    Global instant checkout via PayPal USD, Card (Gumroad), Ko-fi &amp; USDT (Solana / Aptos / ERC-20) • Updated 2026-12-28
+  </footer>
+  <script>
+(function(){
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, focusTab){
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        const p = panels[i];
+        if (p) {
+          if (on) { p.removeAttribute('hidden'); p.tabIndex = 0; }
+          else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); }
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+      const p = panels[idx];
+      if (p) p.addEventListener('beforematch', () => activate(tab, false));
+    });
+  });
+})();
+</script>
+</body>
+</html>

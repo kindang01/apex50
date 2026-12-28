@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Retainer Churn Risk &amp; Revenue-at-Risk Scorer</title>
+<style>
+:root{--bg:#faf8f4;--surface:#ffffff;--surface-2:#f3efe6;--ink:#1c1917;--muted:#57534e;--border:#e7e0d3;--accent:#b45309;--accent-2:#92400e;--accent-soft:#fef3c7}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="churn-scorer">
+  <div class="tw-presets">
+    <span class="tw-plabel">Account Profiles:</span>
+    <button type="button" class="tw-chip" data-p="crit">Silent Drift Crisis ($6,500/mo)</button>
+    <button type="button" class="tw-chip" data-p="watch">Watch Account ($4,500/mo)</button>
+    <button type="button" class="tw-chip" data-p="good">Expansion-Ready VIP ($8,000/mo)</button>
+  </div>
+  <div class="tw-grid">
+    <label>Client Monthly Retainer ($)<input id="mrr" type="number" value="6500" step="250"></label>
+    <label>Gross Margin (%)<input id="gm" type="number" value="58" min="5" max="95"></label>
+    <label>Remaining Expected Months<input id="mos" type="number" value="9" min="1" max="36"></label>
+    <label>Step-Down Maint. Option ($/mo)<input id="sd" type="number" value="2000" step="250"></label>
+    <label>Exec Engagement (1=Red, 3=Green)<select id="d1"><option value="1" selected>1 — Sponsor Missing Calls</option><option value="2">2 — Occasional Check-Ins</option><option value="3">3 — Active Monthly Sponsor</option></select></label>
+    <label>Approval Velocity<select id="d2"><option value="1" selected>1 — Stalled >7 Days</option><option value="2">2 — Slow 3–6 Days</option><option value="3">3 — Fast <48 Hours</option></select></label>
+    <label>ROI Perception<select id="d3"><option value="1">1 — Questioning Value</option><option value="2" selected>2 — Neutral / Unclear</option><option value="3">3 — Quantified Wins</option></select></label>
+    <label>Support Friction &amp; Champion<select id="d4"><option value="2">2 — Minor Friction / Stable</option><option value="4" selected>4 — Mixed (Watch)</option><option value="6">6 — Smooth + Strong Champion</option></select></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Matched COO Rescue Protocol (Next 7 Days)</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Rescue Plan</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="churn-scorer"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    crit:{mrr:6500,gm:58,mos:9,sd:2000,d1:'1',d2:'1',d3:'2',d4:'4'},
+    watch:{mrr:4500,gm:60,mos:12,sd:1500,d1:'2',d2:'2',d3:'2',d4:'4'},
+    good:{mrr:8000,gm:62,mos:12,sd:2500,d1:'3',d2:'3',d3:'3',d4:'6'}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const mrr=+$('mrr').value||0, gm=(+$('gm').value||55)/100, mos=+$('mos').value||6, sd=+$('sd').value||0;
+    const score = (+$('d1').value) + (+$('d2').value) + (+$('d3').value) + (+$('d4').value);
+    const band = score < 10 ? 'CRITICAL' : (score <= 11 ? 'WATCH / INTERVENE' : 'HEALTHY');
+    const prob = score < 10 ? 0.70 : (score <= 11 ? 0.35 : 0.08);
+    const mrrRisk = mrr * prob;
+    const gpRisk = mrrRisk * gm * mos;
+    const stepLtv = sd * 12;
+    $('kpis').innerHTML = `
+      <div class="tw-kpi ${score<10?'tw-danger':(score<=11?'tw-warn':'tw-ok')}"><span>Health Score (5–15)</span><strong>${score} / 15 — ${band}</strong><em>Est. churn probability: ${Math.round(prob*100)}%</em></div>
+      <div class="tw-kpi tw-danger"><span>Expected MRR at Risk</span><strong>$${mrrRisk.toLocaleString(undefined,{maximumFractionDigits:0})}/mo</strong><em>Gross Profit exposed (${mos}m): $${gpRisk.toLocaleString(undefined,{maximumFractionDigits:0})}</em></div>
+      <div class="tw-kpi tw-ok"><span>Step-Down Save Value</span><strong>$${stepLtv.toLocaleString()}/yr</strong><em>Keeps account warm vs full cancellation</em></div>`;
+    $('bar').style.width = ((score/15)*100)+'%';
+    const play = score < 10
+      ? `CRITICAL PROTOCOL (<10/15):\n1. Founder/COO sends direct 15-min Executive Alignment invite within 24h (bypass task-level thread).\n2. Ship 1 visible high-ROI quick win inside 7 days to reset momentum.\n3. Prepare $${sd}/mo Step-Down Maintenance option ($${stepLtv.toLocaleString()}/yr retained LTV) if budget is frozen.`
+      : (score <= 11
+      ? `WATCH PROTOCOL (10–11/15):\n1. Send 3-minute ROI Proof Loom tying deliverables to pipeline/savings.\n2. Cut approval bottlenecks with a 48h auto-approve staging rule.\n3. Schedule early QBR 30 days ahead of renewal date.`
+      : `EXPANSION PROTOCOL (12–15/15):\n1. Capture 2-sentence quantified testimonial & case study now.\n2. Pitch Phase-2 expansion retainer (+25–40%) during next QBR.`);
+    $('out').textContent = `ACCOUNT CHURN DIAGNOSTIC | MRR: $${mrr.toLocaleString()} | Score: ${score}/15 (${band})\nExpected GP at Risk: $${gpRisk.toFixed(0)}\n\n${play}`;
+  }
+  root.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Rescue Plan',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

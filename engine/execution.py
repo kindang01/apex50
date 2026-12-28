@@ -338,8 +338,11 @@ def run_daily_cycle(
 
     deliverables_created: list[dict[str, Any]] = []
     if materialize_top_assets > 0:
+        # Only materialize daily virtual market digests for Trading Lab; Business brands publish real v4/AI products!
         picks: list[dict[str, Any]] = []
-        for _arch, items in by_archetype.items():
+        for arch, items in by_archetype.items():
+            if arch not in TRADING_ARCHETYPES:
+                continue
             items_sorted = sorted(items, key=lambda x: (x["paper_usd"], x["quality_score"]), reverse=True)
             if items_sorted:
                 picks.append(items_sorted[0])

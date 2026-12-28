@@ -1,0 +1,32 @@
+{
+  "research": {
+    "brand": "ops-foundry",
+    "agent_id": "AGT-016",
+    "niche": "Mandatory pre-launch quality assurance checklists, staging sign-off gates, and defect-log systems for one-person B2B studios",
+    "product_title": "Pre-Delivery QA Gate & Sign-Off Kit for Solo Operators",
+    "price_usd": 24,
+    "kind": "product",
+    "keywords": [
+      "pre launch QA checklist for freelance web agencies",
+      "client deliverable quality assurance gate template",
+      "solo operator project handoff sign off checklist",
+      "marketing campaign pre flight QA audit pack"
+    ]
+  },
+  "marketing": {
+    "devto_title": "Pre-Delivery QA Gate & Sign-Off Kit for Solo Operators — Free 2026 Guide & Workflow (OpsFoundry)",
+    "devto_tags": [
+      "operations",
+      "management",
+      "agency",
+      "productivity"
+    ],
+    "devto_markdown": "Skipping formal pre-delivery QA under deadline pressure lets clients spot broken links, misconfigured tracking, or brand typos, triggering unpaid rework loops that erode trust.\n\nBuilt specifically for **Solo B2B service operators, fractional specialists, and 1 to 3 person boutique studios shipping websites, ad campaigns, automations, or analytics builds**, **Pre-Delivery QA Gate & Sign-Off Kit for Solo Operators** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Attach the Right Pre-Flight QA Gate to Every Deliverable** — Pick from specialized QA gates for web launches, paid media/pixels, copy/brand packs, and CRM automations before sending any staging link.\n2. **Execute the Zero-Defect Hard-Stop Inspection** — Verify SOW alignment, mobile responsiveness, tracking pixels, permissions, and spelling in a focused 15-minute final sweep.\n3. **Send the Client Acceptance & Root-Cause Log** — Collect formal milestone sign-off with a 1-page acceptance artifact and log recurring glitches so the same mistake never repeats.\n\n## Real Example From Inside\n> Build a mandatory 20-point Pre-Delivery QA Gate Checklist for shipping a [DELIVERABLE_TYPE] to a B2B client, split into SOW Alignment, Technical/Tracking Verification, Brand Polish, and Staging Sign-Off.\n\n## Try It Directly (Zero Signup)\nPreview the full kit & sample templates on **OpsFoundry**: [Pre-Delivery QA Gate & Sign-Off Kit for Solo Operators](https://kindang01.github.io/apex50/ops-foundry/pre-delivery-qa-gate-sign-off-kit-for-solo-operators.html)\n",
+    "telegram_post": "✨ <b>Pre-Delivery QA Gate & Sign-Off Kit for Solo Operators</b> (OpsFoundry)\n\n🎯 <b>For:</b> Solo B2B service operators, fractional specialists, and 1 to 3 person boutique studios shipping websites, ad campaigns, automations, or anal\n💡 <b>Solves:</b> Skipping formal pre-delivery QA under deadline pressure lets clients spot broken links, misconfigured tracking, or brand typos, triggering unpaid rework loops that erode trust.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/ops-foundry/pre-delivery-qa-gate-sign-off-kit-for-solo-operators.html\">Preview the full kit & sample templates →</a>",
+    "x_posts": [
+      "Pre-Delivery QA Gate & Sign-Off Kit for Solo Operators (OpsFoundry) — built for Solo B2B service operators, fractional specialists, and 1 to 3 person bouti. Zero signup: https://kindang01.github.io/apex50/ops-foundry/pre-delivery-qa-gate-sign-off-kit-for-solo-operators.html",
+      "Stop guessing on Mandatory pre-launch quality assurance checklists, staging sign-off gates, and defect-log syste. Free 2026 workflow + templates live at OpsFoundry: https://kindang01.github.io/apex50/ops-foundry/pre-delivery-qa-gate-sign-off-kit-for-solo-operators.html"
+    ],
+    "reddit_post": "Title: Built a 2026 Pre-Delivery QA Gate & Sign-Off Kit for Solo Operators for Solo B2B service operators, fractional specialists, and 1 to 3 pe\n\nBody:\nSkipping formal pre-delivery QA under deadline pressure lets clients spot broken links, misconfigured tracking, or brand typos, triggering unpaid rework loops that erode trust.\n\nI put together a clean, zero-signup browser resource on OpsFoundry covering:\n1. **Attach the Right Pre-Flight QA Gate to Every Deliverable** — Pick from specialized QA gates for web launches, paid media/pixels, copy/brand packs, and CRM automations before sending any staging link.\n2. **Execute the Zero-Defect Hard-Stop Inspection** — Verify SOW alignment, mobile responsiveness, tracking pixels, permissions, and spelling in a focused 15-minute final sweep.\n3. **Send the Client Acceptance & Root-Cause Log** — Collect formal milestone sign-off with a 1-page acceptance artifact and log recurring glitches so the same mistake never repeats.\n\nLink: https://kindang01.github.io/apex50/ops-foundry/pre-delivery-qa-gate-sign-off-kit-for-solo-operators.html (runs locally in your browser; feedback welcome!)"
+  }
+}

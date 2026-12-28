@@ -1,0 +1,32 @@
+{
+  "research": {
+    "brand": "dev-pilot",
+    "agent_id": "AGT-017",
+    "niche": "Bootstrapped micro-SaaS founders modeling Stripe vs Paddle/MoR fees, global tax drag, and churn",
+    "product_title": "Micro-SaaS Churn, Net LTV & MoR Fee Simulator",
+    "price_usd": 19,
+    "kind": "tool",
+    "keywords": [
+      "stripe vs paddle mor net ltv calculator micro saas 2026",
+      "micro saas churn ltv cac payback simulator",
+      "stripe billing international fx fee stack calculator",
+      "merchant of record vs stripe tax break even calculator"
+    ]
+  },
+  "marketing": {
+    "devto_title": "Micro-SaaS Churn, Net LTV & MoR Fee Simulator — Free 2026 Guide & Workflow (DevPilot)",
+    "devto_tags": [
+      "webdev",
+      "ai",
+      "devops",
+      "saas"
+    ],
+    "devto_markdown": "Micro-SaaS founders overestimate LTV and CAC budgets by modeling gross ARPU instead of net post-fee revenue across Stripe's stacked billing/FX/international fees, Paddle's 5% plus $0.50 MoR rate, and involuntary card churn.\n\nBuilt specifically for **Solo and bootstrapped micro-SaaS founders selling $9-$99/month subscriptions globally who need accurate Net LTV, CAC payback, and Stripe vs Merchant of Record unit economics**, **Micro-SaaS Churn, Net LTV & MoR Fee Simulator** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Input Pricing, Mix & Payment Layer** — Enter monthly ARPU, international customer share %, and compare Stripe standard + Billing (0.7%) + intl/FX add-ons against Paddle or Lemon Squeezy MoR (5% + $0.50).\n2. **Model Voluntary & Involuntary Churn** — Set baseline monthly logo churn, failed-payment involuntary churn %, dunning recovery rate, and annual-plan upgrade share.\n3. **Compare Net LTV, Payback & Tax Hours** — See exact Net ARPU, Net LTV, LTV:CAC ratio, months to recover CAC, and your break-even revenue where hiring tax compliance beats paying an MoR's ~2% spread.\n\n## Real Example From Inside\n> Input: Monthly ARPU ($), International Buyer Share %, & Processor Stack — Formula compares Stripe Effective Rate (2.9%+$0.30 + 0.7% Billing + Intl_Share*(1.5% + 1.0% FX)) vs MoR (5% + $0.50).\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **DevPilot**: [Micro-SaaS Churn, Net LTV & MoR Fee Simulator](https://kindang01.github.io/apex50/dev-pilot/micro-saas-churn-net-ltv-mor-fee-simulator.html)\n",
+    "telegram_post": "✨ <b>Micro-SaaS Churn, Net LTV & MoR Fee Simulator</b> (DevPilot)\n\n🎯 <b>For:</b> Solo and bootstrapped micro-SaaS founders selling $9-$99/month subscriptions globally who need accurate Net LTV, CAC payback, and Stripe vs \n💡 <b>Solves:</b> Micro-SaaS founders overestimate LTV and CAC budgets by modeling gross ARPU instead of net post-fee revenue across Stripe's stacked billing/FX/international fees, Paddle's 5% plus \n\n🔗 <a href=\"https://kindang01.github.io/apex50/dev-pilot/micro-saas-churn-net-ltv-mor-fee-simulator.html\">Try the free browser calculator →</a>",
+    "x_posts": [
+      "Micro-SaaS Churn, Net LTV & MoR Fee Simulator (DevPilot) — built for Solo and bootstrapped micro-SaaS founders selling $9-$99/month subscription. Zero signup: https://kindang01.github.io/apex50/dev-pilot/micro-saas-churn-net-ltv-mor-fee-simulator.html",
+      "Stop guessing on Bootstrapped micro-SaaS founders modeling Stripe vs Paddle/MoR fees, global tax drag, and churn. Free 2026 workflow + templates live at DevPilot: https://kindang01.github.io/apex50/dev-pilot/micro-saas-churn-net-ltv-mor-fee-simulator.html"
+    ],
+    "reddit_post": "Title: Built a 2026 Micro-SaaS Churn, Net LTV & MoR Fee Simulator for Solo and bootstrapped micro-SaaS founders selling $9-$99/month su\n\nBody:\nMicro-SaaS founders overestimate LTV and CAC budgets by modeling gross ARPU instead of net post-fee revenue across Stripe's stacked billing/FX/international fees, Paddle's 5% plus $0.50 MoR rate, and involuntary card churn.\n\nI put together a clean, zero-signup browser resource on DevPilot covering:\n1. **Input Pricing, Mix & Payment Layer** — Enter monthly ARPU, international customer share %, and compare Stripe standard + Billing (0.7%) + intl/FX add-ons against Paddle or Lemon Squeezy MoR (5% + $0.50).\n2. **Model Voluntary & Involuntary Churn** — Set baseline monthly logo churn, failed-payment involuntary churn %, dunning recovery rate, and annual-plan upgrade share.\n3. **Compare Net LTV, Payback & Tax Hours** — See exact Net ARPU, Net LTV, LTV:CAC ratio, months to recover CAC, and your break-even revenue where hiring tax compliance beats paying an MoR's ~2% spread.\n\nLink: https://kindang01.github.io/apex50/dev-pilot/micro-saas-churn-net-ltv-mor-fee-simulator.html (runs locally in your browser; feedback welcome!)"
+  }
+}

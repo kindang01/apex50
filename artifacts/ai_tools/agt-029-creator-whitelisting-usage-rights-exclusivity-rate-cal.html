@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Creator Whitelisting, Usage Rights &amp; Exclusivity Rate Calculator</title>
+<style>
+:root{--bg:#f9f8ff;--surface:#ffffff;--surface-2:#f1edff;--ink:#18122b;--muted:#5c5475;--border:#dfd8f7;--accent:#7c3aed;--accent-2:#6d28d9;--accent-soft:#ede9fe}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="creator-rights">
+  <div class="tw-presets">
+    <span class="tw-plabel">Deal Templates:</span>
+    <button type="button" class="tw-chip" data-p="spark">TikTok + 60d Spark Ads ($1,500 Base)</button>
+    <button type="button" class="tw-chip" data-p="agency">Agency Q4 Bundle + 90d Exclusivity</button>
+    <button type="button" class="tw-chip" data-p="raw">UGC Paid Usage + Raw B-Roll</button>
+  </div>
+  <div class="tw-grid">
+    <label>Base Video Deliverable ($)<input id="base" type="number" value="1500" step="100"></label>
+    <label>Paid Whitelisting (Spark Ads)
+      <select id="wl"><option value="0">None (0 days)</option><option value="1">30 Days (+25%)</option><option value="2" selected>60 Days (+50%)</option><option value="3">90 Days (+75%)</option></select>
+    </label>
+    <label>Organic Brand Repost Rights
+      <select id="org"><option value="0" selected>30 Days Included ($0)</option><option value="1">60 Days (+15%)</option><option value="2">90 Days (+30%)</option></select>
+    </label>
+    <label>Category Exclusivity (30d Blocks)
+      <select id="exc"><option value="0">None</option><option value="1">30d Narrow SKU (+15%)</option><option value="2" selected>60d Narrow SKU (+30%)</option><option value="3">90d Broad Category (+60%)</option></select>
+    </label>
+    <label>Raw Footage / B-Roll Buyout?
+      <select id="raw"><option value="0" selected>No</option><option value="0.30">Yes (+30%)</option></select>
+    </label>
+    <label>48-Hour Rush Turnaround?
+      <select id="rush"><option value="0" selected>Standard</option><option value="0.20">Yes (+20%)</option></select>
+    </label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Itemized Brand Deal Quote &amp; Licensing Clause</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Brand Quote</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="creator-rights"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    spark:{base:1500,wl:'2',org:'0',exc:'2',raw:'0',rush:'0'},
+    agency:{base:3000,wl:'3',org:'2',exc:'3',raw:'0.30',rush:'0.20'},
+    raw:{base:1200,wl:'1',org:'1',exc:'0',raw:'0.30',rush:'0'}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const base=+$('base').value||0, wl=(+$('wl').value)*0.25*base, org=(+$('org').value)*0.15*base,
+          excMult=[0,0.15,0.30,0.60][+$('exc').value]||0, exc=excMult*base,
+          raw=(+$('raw').value)*base, rush=(+$('rush').value)*base;
+    const licTotal = wl + org + exc + raw + rush;
+    const grand = base + licTotal;
+    const liftPct = base > 0 ? (licTotal/base)*100 : 0;
+    $('kpis').innerHTML = `
+      <div class="tw-kpi tw-ok"><span>Total Itemized Quote</span><strong>$${grand.toLocaleString()}</strong><em>+${liftPct.toFixed(0)}% licensing lift above base rate</em></div>
+      <div class="tw-kpi"><span>Paid Whitelisting + Usage</span><strong>$${(wl+org).toLocaleString()}</strong><em>Includes $15k/mo ad-spend cap clause</em></div>
+      <div class="tw-kpi tw-warn"><span>Exclusivity + Add-Ons</span><strong>$${(exc+raw+rush).toLocaleString()}</strong><em>Perpetual buyout warning: never bundle free</em></div>`;
+    $('bar').style.width = Math.min(100, Math.max(10, (licTotal/(grand||1))*100))+'%';
+    $('out').textContent =
+`ITEMIZED CREATOR PARTNERSHIP QUOTE
+  1. Base Content Deliverable (1x Integration):        $${base.toLocaleString()}
+  2. Paid Whitelisting / Spark Ads Licensing:          $${wl.toLocaleString()}
+  3. Extended Organic Brand Repost Rights:             $${org.toLocaleString()}
+  4. Category Exclusivity Lockup:                      $${exc.toLocaleString()}
+  5. Raw Footage / Rush Add-Ons:                       $${(raw+rush).toLocaleString()}
+  ------------------------------------------------------------------
+  TOTAL PACKAGE INVESTMENT:                            $${grand.toLocaleString()} USD
+
+LICENSING CLAUSE: Paid whitelisting/allowlisting is granted strictly for the licensed window above and capped at $15,000 paid media spend per 30 days. Renewal available at 25% of base rate per additional 30-day block.`;
+  }
+  root.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Brand Quote',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

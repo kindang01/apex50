@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>2026 1099 Quarterly Tax &amp; S-Corp Breakeven Calculator</title>
+<style>
+:root{--bg:#f6faf8;--surface:#ffffff;--surface-2:#eef6f2;--ink:#0f241c;--muted:#4b665b;--border:#d4e6dd;--accent:#059669;--accent-2:#047857;--accent-soft:#d1fae5}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="tax-1099">
+  <div class="tw-presets">
+    <span class="tw-plabel">2026 Scenarios:</span>
+    <button type="button" class="tw-chip" data-p="solo90">$90k Solo Designer</button>
+    <button type="button" class="tw-chip" data-p="dev150">$150k Freelance Dev (S-Corp Check)</button>
+    <button type="button" class="tw-chip" data-p="con240">$240k Consultant (Above $184.5k Cap)</button>
+  </div>
+  <div class="tw-grid">
+    <label>2026 Gross 1099 Revenue ($)<input id="gross" type="number" value="150000" step="1000"></label>
+    <label>Business Deductions ($)<input id="ded" type="number" value="18000" step="500"></label>
+    <label>Other W-2 Wages ($)<input id="w2" type="number" value="0" step="1000"></label>
+    <label>Filing Status
+      <select id="fs">
+        <option value="single" selected>Single ($200k Add'l Med)</option>
+        <option value="mfj">Married Filing Jointly ($250k)</option>
+      </select>
+    </label>
+    <label>Eff. Federal Income Tax (%)<input id="fed" type="number" value="16" step="0.5"></label>
+    <label>State Income Tax (%)<input id="st" type="number" value="5" step="0.5"></label>
+    <label>Proposed S-Corp W-2 Salary ($)<input id="sal" type="number" value="72000" step="1000"></label>
+    <label>Annual S-Corp Payroll + CPA Cost ($)<input id="adm" type="number" value="2400" step="100"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>2026 1040-ES Quarterly Voucher &amp; S-Corp Verdict</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Summary</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="tax-1099"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    solo90:{gross:90000,ded:12000,w2:0,fs:'single',fed:12,st:4.5,sal:52000,adm:2200},
+    dev150:{gross:150000,ded:18000,w2:0,fs:'single',fed:16,st:5,sal:72000,adm:2400},
+    con240:{gross:240000,ded:24000,w2:0,fs:'single',fed:21,st:6,sal:105000,adm:2800}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const SS_CAP = 184500; // Verified 2026 OASDI Wage Base
+    const gross=+$('gross').value||0, ded=+$('ded').value||0, w2=+$('w2').value||0,
+          fs=$('fs').value, fed=(+$('fed').value||0)/100, st=(+$('st').value||0)/100,
+          sal=+$('sal').value||0, adm=+$('adm').value||0;
+    const netC = Math.max(0, gross - ded);
+    const seBase = netC * 0.9235;
+    const ssTaxable = Math.max(0, Math.min(seBase, SS_CAP - w2));
+    const addMedThresh = fs==='mfj' ? 250000 : 200000;
+    const addMed = Math.max(0, (seBase + w2) - addMedThresh) * 0.009;
+    const seTax = ssTaxable * 0.124 + seBase * 0.029 + addMed;
+    const halfSE = seTax * 0.5;
+    const taxableBase = Math.max(0, netC - halfSE);
+    const fedTax = taxableBase * fed, stTax = taxableBase * st;
+    const totalTax = seTax + fedTax + stTax;
+    const qVoucher = totalTax / 4;
+    const keepPct = netC > 0 ? ((netC - totalTax)/netC)*100 : 0;
+    // S-Corp FICA comparison
+    const scSal = Math.min(netC, Math.max(0, sal));
+    const scSS = Math.min(scSal, Math.max(0, SS_CAP - w2));
+    const scFica = scSS * 0.124 + scSal * 0.029 + Math.max(0, (scSal + w2) - addMedThresh) * 0.009;
+    const scNetBenefit = (seTax - scFica) - adm;
+    $('kpis').innerHTML = `
+      <div class="tw-kpi tw-warn"><span>Quarterly 1040-ES Reserve</span><strong>$${qVoucher.toLocaleString(undefined,{maximumFractionDigits:0})}/qtr</strong><em>Set aside ${((totalTax/(gross||1))*100).toFixed(1)}% of every invoice</em></div>
+      <div class="tw-kpi"><span>2026 Self-Employment Tax</span><strong>$${seTax.toLocaleString(undefined,{maximumFractionDigits:0})}</strong><em>1/2 SE Deduction: $${halfSE.toFixed(0)}</em></div>
+      <div class="tw-kpi ${scNetBenefit>1500?'tw-ok':'tw-danger'}"><span>S-Corp Net Annual Savings</span><strong>${scNetBenefit>=0?'+':''}$${scNetBenefit.toLocaleString(undefined,{maximumFractionDigits:0})}/yr</strong><em>${scNetBenefit>1500?'✓ S-Corp Clears Breakeven':'✗ Stay Sole Prop / LLC for now'}</em></div>
+      <div class="tw-kpi"><span>Estimated Take-Home</span><strong>$${(netC-totalTax).toLocaleString(undefined,{maximumFractionDigits:0})}</strong><em>${keepPct.toFixed(1)}% net keep rate</em></div>`;
+    $('bar').style.width = Math.min(100, Math.max(5, keepPct)) + '%';
+    $('out').textContent =
+`2026 CONTRACTOR TAX RESERVE PLAN (SS Cap: $184,500)
+Schedule C Net Profit:     $${netC.toLocaleString()} (SE Base 92.35%: $${seBase.toLocaleString(undefined,{maximumFractionDigits:0})})
+Self-Employment Tax:       $${seTax.toFixed(2)} (OASDI 12.4% on $${ssTaxable.toFixed(0)} + Medicare 2.9%)
+Est. Federal + State Tax:  $${(fedTax+stTax).toFixed(2)}
+Total Annual Tax Reserve:  $${totalTax.toFixed(2)} -> Quarterly Vouchers: $${qVoucher.toFixed(2)} (Apr 15, Jun 15, Sep 15, Jan 15)
+--------------------------------------------------------
+S-CORP BREAKEVEN CHECK (W-2 Salary $${scSal.toLocaleString()} / Distribution $${Math.max(0,netC-scSal).toLocaleString()}):
+Gross Payroll Tax Savings: $${(seTax-scFica).toFixed(2)} - Admin/CPA $${adm.toFixed(0)} = ${scNetBenefit>=0?'+':''}$${scNetBenefit.toFixed(2)}/yr
+Verdict: ${scNetBenefit>1500?'STRONG CANDIDATE — discuss Form 2553 with CPA.':'BELOW BREAKEVEN — payroll overhead eats savings.'}`;
+  }
+  root.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Summary',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Indie Podcast Baked-In vs. Dynamic Ad (DAI) Sponsorship Calculator</title>
+<style>
+:root{--bg:#f9f8ff;--surface:#ffffff;--surface-2:#f1edff;--ink:#18122b;--muted:#5c5475;--border:#dfd8f7;--accent:#7c3aed;--accent-2:#6d28d9;--accent-soft:#ede9fe}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="podcast-dai">
+  <div class="tw-presets">
+    <span class="tw-plabel">Show Profiles:</span>
+    <button type="button" class="tw-chip" data-p="b2b">B2B SaaS Show (6.5k New + 19k Back)</button>
+    <button type="button" class="tw-chip" data-p="indie">Small Niche Show (2k New + 7k Back)</button>
+    <button type="button" class="tw-chip" data-p="big">Scaling Tech Pod (18k New + 55k Back)</button>
+  </div>
+  <div class="tw-grid">
+    <label>New Episode 30d IAB Downloads<input id="n30" type="number" value="6500" step="500"></label>
+    <label>Monthly Back-Catalog Downloads<input id="back" type="number" value="19000" step="1000"></label>
+    <label>Host-Read Mid-Roll CPM ($)<input id="mcpm" type="number" value="60" step="5"></label>
+    <label>Pre-Roll CPM ($)<input id="pcpm" type="number" value="30" step="5"></label>
+    <label>DAI Back-Catalog CPM ($)<input id="dcpm" type="number" value="28" step="2"></label>
+    <label>Episodes / Month<input id="eps" type="number" value="4" min="1" max="12"></label>
+    <label>YouTube Video Avg Views / Ep<input id="yt" type="number" value="2400" step="200"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>3-Episode Minimum &amp; 30-Day DAI Takeover Quote</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Podcast Quote</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="podcast-dai"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    b2b:{n30:6500,back:19000,mcpm:60,pcpm:30,dcpm:28,eps:4,yt:2400},
+    indie:{n30:2000,back:7000,mcpm:55,pcpm:28,dcpm:24,eps:4,yt:800},
+    big:{n30:18000,back:55000,mcpm:65,pcpm:32,dcpm:30,eps:4,yt:6000}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const n30=+$('n30').value||0, back=+$('back').value||0, mcpm=+$('mcpm').value||50,
+          pcpm=+$('pcpm').value||25, dcpm=+$('dcpm').value||25, eps=+$('eps').value||4, yt=+$('yt').value||0;
+    const perEpBaked = ((n30+yt)/1000)*(mcpm + pcpm);
+    const arc3 = Math.max(400, Math.round(perEpBaked * 3 * 0.90 / 10) * 10);
+    const daiMo = Math.round((back/1000)*dcpm);
+    const fullMo = Math.round(perEpBaked * eps + daiMo);
+    $('kpis').innerHTML = `
+      <div class="tw-kpi"><span>Baked-In Value / Episode</span><strong>$${perEpBaked.toFixed(0)}</strong><em>Audio ${n30.toLocaleString()} + YT ${yt.toLocaleString()} views</em></div>
+      <div class="tw-kpi tw-ok"><span>3-Episode Minimum Package</span><strong>$${arc3.toLocaleString()}</strong><em>10% multi-ep recall bundle</em></div>
+      <div class="tw-kpi tw-ok"><span>30-Day DAI Back-Catalog</span><strong>+$${daiMo.toLocaleString()}/mo</strong><em>Resellable every 30 days (${back.toLocaleString()} dls)</em></div>
+      <div class="tw-kpi tw-warn"><span>Full Monthly Inventory Cap</span><strong>$${fullMo.toLocaleString()}/mo</strong><em>${eps} eps baked-in + DAI takeover</em></div>`;
+    $('bar').style.width = Math.min(100, Math.max(12, (daiMo/Math.max(1,fullMo))*100))+'%';
+    $('out').textContent =
+`INDIE PODCAST SPONSORSHIP RATE CARD
+  Audience: ${n30.toLocaleString()} 30-day IAB downloads/ep + ${yt.toLocaleString()} YouTube video views + ${back.toLocaleString()} monthly archive downloads
+  • 3-Episode Host-Read Arc (Mid + Pre-Roll + Show Notes): $${arc3.toLocaleString()}
+  • 30-Day Dynamic Ad (DAI) Back-Catalog Takeover:         $${daiMo.toLocaleString()}/month
+  • Full Monthly Category Ownership (${eps} eps + DAI):        $${fullMo.toLocaleString()}/month`;
+  }
+  root.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Podcast Quote',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Retainer Capacity, Rollover Cap &amp; Overage Calculator</title>
+<style>
+:root{--bg:#f6faf8;--surface:#ffffff;--surface-2:#eef6f2;--ink:#0f241c;--muted:#4b665b;--border:#d4e6dd;--accent:#059669;--accent-2:#047857;--accent-soft:#d1fae5}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="retainer-cap">
+  <div class="tw-presets">
+    <span class="tw-plabel">Quick presets:</span>
+    <button type="button" class="tw-chip" data-p="burn">Hot Burn Warning (Day 18 / 28h used)</button>
+    <button type="button" class="tw-chip" data-p="roll">Under-Used Rollover Cap Check</button>
+    <button type="button" class="tw-chip" data-p="over">Heavy Month-End Overage (+9h)</button>
+  </div>
+  <div class="tw-grid">
+    <label>Standard Hourly Rate ($)<input id="rate" type="number" value="125" min="10"></label>
+    <label>Reserved Monthly Hours<input id="res" type="number" value="30" min="1"></label>
+    <label>Retainer Commitment Discount (%)<input id="disc" type="number" value="10" min="0" max="40"></label>
+    <label>Overage Multiplier
+      <select id="omult">
+        <option value="1.25">1.25x Priority Overage</option>
+        <option value="1.35" selected>1.35x Standard Protection</option>
+        <option value="1.5">1.50x Urgent Crunch Rate</option>
+      </select>
+    </label>
+    <label>Current Billing Day (1–30)<input id="day" type="number" value="18" min="1" max="30"></label>
+    <label>Hours Consumed So Far<input id="used" type="number" value="24" min="0" step="0.5"></label>
+    <label>Max Allowed Rollover Cap (%)<input id="rcap" type="number" value="15" min="0" max="100"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Ready-to-Send Client Burn / Overage Update</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Email</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="retainer-cap"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    burn:{rate:125,res:30,disc:10,omult:'1.35',day:18,used:24,rcap:15},
+    roll:{rate:150,res:25,disc:10,omult:'1.25',day:30,used:16,rcap:20},
+    over:{rate:110,res:20,disc:10,omult:'1.5',day:27,used:29,rcap:10}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const rate=+$('rate').value||0, res=Math.max(1,+$('res').value||1), disc=(+$('disc').value||0)/100,
+          omult=+$('omult').value||1.35, day=Math.min(30,Math.max(1,+$('day').value||1)),
+          used=Math.max(0,+$('used').value||0), rcap=(+$('rcap').value||0)/100;
+    const monthly = res * rate * (1 - disc);
+    const effRate = monthly / res;
+    const overRate = rate * omult;
+    const projHrs = (used / day) * 30;
+    const projOverHrs = Math.max(0, projHrs - res);
+    const actualOverHrs = Math.max(0, used - res);
+    const overInv = (actualOverHrs || projOverHrs) * overRate;
+    const unused = Math.max(0, res - used);
+    const allowedRoll = Math.min(unused, res * rcap);
+    const expired = Math.max(0, unused - allowedRoll);
+    const burnWarn = projHrs > res * 0.85;
+    $('kpis').innerHTML = `
+      <div class="tw-kpi"><span>Monthly Retainer</span><strong>$${monthly.toLocaleString(undefined,{maximumFractionDigits:0})}</strong><em>Effective $${effRate.toFixed(2)}/hr</em></div>
+      <div class="tw-kpi ${burnWarn?'tw-danger':'tw-ok'}"><span>Projected Month-End</span><strong>${projHrs.toFixed(1)}h / ${res}h</strong><em>${burnWarn?'⚠ Early Burn Warning (>85%)':'✓ Healthy Pace'}</em></div>
+      <div class="tw-kpi tw-warn"><span>Overage Rate (${omult}x)</span><strong>$${overRate.toFixed(0)}/hr</strong><em>${actualOverHrs>0?`Current overage: +$${(actualOverHrs*overRate).toFixed(0)}`:`Projected extra: +$${overInv.toFixed(0)}`}</em></div>
+      <div class="tw-kpi"><span>Rollover Cap (${Math.round(rcap*100)}%)</span><strong>${allowedRoll.toFixed(1)}h max</strong><em>${expired>0?`${expired.toFixed(1)}h expires end of cycle`:`Next-mo cap load: ${(res+allowedRoll).toFixed(1)}h`}</em></div>`;
+    $('bar').style.width = Math.min(100,(used/res)*100)+'%';
+    $('out').textContent = burnWarn
+      ? `Subject: Retainer Capacity Update — Day ${day} (${used}h of ${res}h used)\n\nHi team,\n\nQuick pacing update: we have logged ${used}h of your ${res}h monthly retainer by Day ${day} (projecting ~${projHrs.toFixed(1)}h by month-end).\n\nPlease let me know which option you prefer for remaining requests this cycle:\n  1. Authorize overage hours at $${overRate.toFixed(0)}/hr (${omult}x priority rate) — est. +$${overInv.toFixed(0)}.\n  2. Re-prioritize the current backlog to stay strictly inside the remaining ${Math.max(0,res-used).toFixed(1)}h.\n  3. Queue lower-priority tasks for Day 1 of next month's fresh ${res}h cycle.\n\nReply with Option 1, 2, or 3 so we keep delivery smooth.`
+      : `Subject: Monthly Retainer Summary — ${used}h / ${res}h Utilized\n\nHi team,\n\nWe are on a healthy pace at ${used}h of ${res}h used (${unused.toFixed(1)}h remaining).\nPer our retainer rollover policy (${Math.round(rcap*100)}% cap, valid 1 cycle), up to ${allowedRoll.toFixed(1)}h can carry into next month (next-cycle max load: ${(res+allowedRoll).toFixed(1)}h). Send any priority tickets before Day 28 to maximize this month's allocation!`;
+  }
+  root.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Email',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

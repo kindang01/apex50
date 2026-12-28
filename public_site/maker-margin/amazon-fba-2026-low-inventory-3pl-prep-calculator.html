@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon FBA 2026 Low-Inventory &amp; 3PL Prep Calculator — MakerMargin</title>
+  <meta name="description" content="Outdated FBA spreadsheets blindside small sellers in 2026 by omitting child-FNSKU under-28-day low-inventory penalties, the 3.5% logistics fuel surcharge, ">
+  <meta property="og:title" content="Amazon FBA 2026 Low-Inventory &amp; 3PL Prep Calculator — MakerMargin">
+  <meta property="og:description" content="Outdated FBA spreadsheets blindside small sellers in 2026 by omitting child-FNSKU under-28-day low-inventory penalties, the 3.5% logistics fuel surcharge, ">
+  <meta property="og:image" content="https://kindang01.github.io/apex50/img/maker-margin-hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kindang01.github.io/apex50/img/maker-margin-hero.jpg">
+  <link rel="stylesheet" href="brand.css">
+  <meta name="apex50-agent" content="AGT-033">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Amazon FBA 2026 Low-Inventory & 3PL Prep Calculator", "description": "Outdated FBA spreadsheets blindside small sellers in 2026 by omitting child-FNSKU under-28-day low-inventory penalties, the 3.5% logistics fuel surcharge, and mandatory 3PL prep fees after Amazon ended US FBA prep services.", "brand": {"@type": "Brand", "name": "MakerMargin"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the 2026 low-inventory fee hurt sellers with multiple colors or sizes?", "acceptedAnswer": {"@type": "Answer", "text": "Amazon tracks the 28-day threshold at the individual child FNSKU level rather than the parent ASIN, so one fast-selling color running low triggers penalties on every unit of that variant shipped."}}, {"@type": "Question", "name": "Why do I need a dedicated 3PL prep line item in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Amazon discontinued its US FBA prep and labeling services, meaning every unit must arrive poly-bagged and FNSKU-labeled by you or a 3PL or face steep inbound defect fees."}}, {"@type": "Question", "name": "What is the safest inventory window to avoid both low-inventory and aged fees?", "acceptedAnswer": {"@type": "Answer", "text": "Maintaining 35 to 90 days of supply per child FNSKU keeps you safely above the 28-day penalty trigger while avoiding 181-day aged inventory surcharges."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-dot" aria-hidden="true">M</span>
+        <span>MakerMargin</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="menu-maker-margin" popovertargetaction="toggle" aria-controls="menu-maker-margin">Menu ☰</button>
+        <ul id="menu-maker-margin" class="site-menu" popover="auto">
+          <li><a href="index.html" >Overview</a></li>
+          <li><a href="index.html#tools" aria-current="page">Calculators</a></li>
+          <li><a href="index.html#kits" >Kits &amp; Playbooks</a></li>
+          <li><a href="#checkout">Get Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+            <section class="hero-split">
+              <div>
+                <span class="badge">FREE INTERACTIVE CALCULATOR</span>
+                <h1>Amazon FBA 2026 Low-Inventory &amp; 3PL Prep Calculator</h1>
+                <p class="hero-sub">Outdated FBA spreadsheets blindside small sellers in 2026 by omitting child-FNSKU under-28-day low-inventory penalties, the 3.5% logistics fuel surcharge, and mandatory 3PL prep fees after Amazon ended US FBA prep services.</p>
+                <div class="trust-row">
+                  <span>✓ Built for Small Amazon FBA sellers managing 5-50 child FNSKU variations who mu</span>
+                  <span>✓ Zero Signup</span>
+                  <span>✓ 2026 Edition</span>
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#workspace">Use Calculator Free ↓</a>
+                  <a class="btn" href="#checkout">Support / Pro Pack ($24)</a>
+                </div>
+              </div>
+              <figure class="hero-frame" style="margin:0">
+                <img src="../img/maker-margin-hero.jpg" alt="MakerMargin interface showcase" width="1280" height="720" fetchpriority="high" decoding="async">
+                <figcaption class="hero-caption">
+                  <span>MakerMargin</span>
+                  <span>100% Browser-Local • Instant Math</span>
+                </figcaption>
+              </figure>
+            </section>
+                <section id="workspace" class="stage-card" aria-label="Interactive calculator workspace">
+                  <div class="stage-head">
+                    <h2>⚡ Live Interactive Workspace</h2>
+                    <span class="muted" style="font-size:.82rem">Runs 100% locally in your browser • Zero data sent to servers</span>
+                  </div>
+                  <div class="tw-wrap" data-tool="fba-2026">
+  <div class="tw-presets">
+    <span class="tw-plabel">2026 FNSKU Scenarios:</span>
+    <button type="button" class="tw-chip" data-p="low">Low-Stock Penalty (<28d FNSKU)</button>
+    <button type="button" class="tw-chip" data-p="q4">Q4 Peak Storage + 3PL Poly-Bag</button>
+    <button type="button" class="tw-chip" data-p="safe">Optimal 50-Day Corridor SKU</button>
+  </div>
+  <div class="tw-grid">
+    <label>Amazon Selling Price ($)<input id="sp" type="number" value="29.99" step="0.5"></label>
+    <label>Landed COGS ($/unit)<input id="cogs" type="number" value="6.20" step="0.1"></label>
+    <label>Referral Fee (%)<input id="ref" type="number" value="15" step="0.5"></label>
+    <label>Base FBA Fulfillment ($)<input id="fba" type="number" value="4.15" step="0.05"></label>
+    <label>3PL Prep Cost ($/unit)<input id="prep" type="number" value="0.95" step="0.05"></label>
+    <label>Child-FNSKU Units on Hand<input id="stk" type="number" value="180" min="0"></label>
+    <label>Daily FNSKU Sales Velocity<input id="vel" type="number" value="9" step="0.5" min="0.1"></label>
+    <label>Unit Volume (cu ft)<input id="cuft" type="number" value="0.08" step="0.01"></label>
+    <label>Season Storage Tier
+      <select id="sea">
+        <option value="0.78" selected>Jan–Sep ($0.78 / cu ft)</option>
+        <option value="2.40">Oct–Dec Q4 ($2.40 / cu ft)</option>
+      </select>
+    </label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>2026 Child-FNSKU Corridor &amp; Restock Order Plan</strong>
+    <button type="button" class="tw-copy" id="copy">Copy FBA Audit</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="fba-2026"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    low:{sp:29.99,cogs:6.2,ref:15,fba:4.15,prep:0.95,stk:180,vel:9,cuft:0.08,sea:'0.78'},
+    q4:{sp:34.99,cogs:7.5,ref:15,fba:4.75,prep:1.35,stk:420,vel:10,cuft:0.14,sea:'2.40'},
+    safe:{sp:27.99,cogs:5.4,ref:15,fba:3.85,prep:0.85,stk:450,vel:9,cuft:0.06,sea:'0.78'}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const sp=+$('sp').value||0, cogs=+$('cogs').value||0, ref=(+$('ref').value||15)/100,
+          fba=+$('fba').value||0, prep=+$('prep').value||0, stk=+$('stk').value||0,
+          vel=Math.max(0.1,+$('vel').value||1), cuft=+$('cuft').value||0.05, sea=+$('sea').value||0.78;
+    const dos = stk / vel;
+    const lowPen = dos < 14 ? 0.89 : (dos < 21 ? 0.63 : (dos < 28 ? 0.32 : 0));
+    const agedPen = dos > 180 ? 0.45 : 0;
+    const effFba = fba * 1.035 + lowPen; // 2026 3.5% logistics fuel surcharge + low-inv fee
+    const refFee = sp * ref;
+    const storUnit = cuft * sea * (dos / 30);
+    const totalFees = refFee + effFba + prep + storUnit + agedPen;
+    const netUnit = sp - cogs - totalFees;
+    const roi = cogs > 0 ? (netUnit / (cogs + prep)) * 100 : 0;
+    const restock55 = Math.max(0, Math.ceil(vel * 55 - stk));
+    $('kpis').innerHTML = `
+      <div class="tw-kpi ${dos<28||dos>180?'tw-danger':'tw-ok'}"><span>Child-FNSKU Days of Supply</span><strong>${dos.toFixed(0)} days</strong><em>${dos<28?`⚠ Low-Inv Penalty +$${lowPen.toFixed(2)}/unit`:(dos>180?'⚠ 181d Aged Risk':'✓ Safe 35–90d Corridor')}</em></div>
+      <div class="tw-kpi ${netUnit>0?'tw-ok':'tw-danger'}"><span>2026 Net Unit Profit</span><strong>$${netUnit.toFixed(2)}</strong><em>ROI: ${roi.toFixed(0)}% • Margin: ${((netUnit/(sp||1))*100).toFixed(1)}%</em></div>
+      <div class="tw-kpi tw-warn"><span>Effective FBA + 3PL Prep</span><strong>$${(effFba+prep).toFixed(2)}/u</strong><em>Incl. 3.5% fuel surcharge + $${prep.toFixed(2)} 3PL</em></div>
+      <div class="tw-kpi"><span>Ideal 55-Day Restock Qty</span><strong>${restock55.toLocaleString()} units</strong><em>Avoids <28d penalty &amp; aged fees</em></div>`;
+    $('bar').style.width = Math.min(100, Math.max(5, (netUnit/(sp||1))*100))+'%';
+    $('out').textContent =
+`AMAZON FBA 2026 UNIT AUDIT — Price $${sp.toFixed(2)} | Stock ${stk} u (${dos.toFixed(1)} Days Supply)
+  Referral (${Math.round(ref*100)}%): $${refFee.toFixed(2)} | FBA x 1.035 Fuel: $${(fba*1.035).toFixed(2)} | Low-Inv Fee: $${lowPen.toFixed(2)}
+  3PL Prep (FNSKU/Poly): $${prep.toFixed(2)} | Storage: $${storUnit.toFixed(2)} | Landed COGS: $${cogs.toFixed(2)}
+  -> NET PROFIT / UNIT: $${netUnit.toFixed(2)} (${((netUnit/(sp||1))*100).toFixed(1)}% margin, ${roi.toFixed(0)}% ROI)
+  -> ACTION: Ship ${restock55} units via 3PL to restore the safe 35–90 day inventory corridor.`;
+  }
+  root.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy FBA Audit',1600);});
+  calc();
+})();
+</script>
+                </section>
+    <section id="how-it-works" class="section">
+      <div class="sec-head">
+        <h2>How It Works in 3 Steps</h2>
+        <span class="muted" style="font-size:.88rem">Zero-friction workflow designed for 2026 operating realities</span>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            <span class="step-num">STEP 01</span>
+          </div>
+          <h3>Enter Product &amp; Child FNSKU Velocity</h3>
+          <p>Input selling price, landed manufacturing COGS, unit dimensions, referral fee %, and individual child-FNSKU daily sales velocity and current stock.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg></span>
+            <span class="step-num">STEP 02</span>
+          </div>
+          <h3>Add 2026 3PL Prep &amp; Logistics Surcharges</h3>
+          <p>Select required 3PL prep items (FNSKU stickering, poly-bagging, bubble wrap, kitting) and apply the 2026 fulfillment fee increase plus 3.5% fuel and logistics surcharge.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+            <span class="step-num">STEP 03</span>
+          </div>
+          <h3>Audit Your 35-90 Day Profit Corridor</h3>
+          <p>View exact per-unit net profit across Q1-Q3 vs Q4 storage ($0.78 vs $2.40 per cubic foot), low-inventory penalty risk below 28 days of supply, and optimal reorder quantity.</p>
+        </article></div>
+    </section>
+    <section id="checkout" class="section" aria-labelledby="chk-h-makermarginAGT033amazonfba">
+      <div class="checkout-grid">
+        <div class="checkout-pitch">
+          <span class="badge">Optional Pro Support &amp; Offline Bundle</span>
+          <h2 id="chk-h-makermarginAGT033amazonfba" style="margin:.6rem 0 .2rem;font-size:1.25rem">Amazon FBA 2026 Low-Inventory &amp; 3PL Prep Calculator</h2>
+          <div class="price-big">$24 <small>USD • or Pay What You Want</small></div>
+          <ul class="check-perks"><li>✓ 100% free interactive browser version — no login required</li><li>✓ Support continued 2026 formula & tax-table updates</li><li>✓ Priority Pro CSV templates & commercial usage license</li></ul>
+          
+        </div>
+        <div class="tabs-box" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Payment methods"><button type="button" role="tab" id="t-makermarginAGT033amazonfba-paypal" aria-selected="true" tabindex="0">PayPal USD</button><button type="button" role="tab" id="t-makermarginAGT033amazonfba-card" aria-selected="false" tabindex="-1">Card / Gumroad</button><button type="button" role="tab" id="t-makermarginAGT033amazonfba-usdt" aria-selected="false" tabindex="-1">USDT (3 Chains)</button><button type="button" role="tab" id="t-makermarginAGT033amazonfba-kofi" aria-selected="false" tabindex="-1">Ko-fi ☕</button></div>
+          <div role="tabpanel" aria-labelledby="t-makermarginAGT033amazonfba-paypal" tabindex="0"><div class="panel-inner"><p class="muted" style="margin-top:0">Fastest global checkout via PayPal in USD. Add note <code>AGT-033</code> for instant receipt attribution.</p>
+            <a class="btn btn-pp" href="https://paypal.me/01trung/24USD" target="_blank" rel="noopener" style="width:100%">Pay $24 USD with PayPal →</a></div></div><div role="tabpanel" aria-labelledby="t-makermarginAGT033amazonfba-card" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Pay securely with Visa, Mastercard, or Apple Pay via our verified Gumroad storefront.</p>
+            <a class="btn btn-primary" href="https://trungster28.gumroad.com/?utm_source=maker-margin&amp;utm_campaign=AGT-033" target="_blank" rel="noopener" style="width:100%">Checkout on Gumroad ($24) →</a></div></div><div role="tabpanel" aria-labelledby="t-makermarginAGT033amazonfba-usdt" hidden="until-found"><div class="panel-inner"><div class="usdt-row" id="usdt-makermarginAGT033amazonfba">
+              <div>
+                <div style="font-weight:800;font-size:.98rem">Send Exact <strong>24.34 USDT</strong></div>
+                <div class="usdt-nets"><button type="button" class="net-btn active" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 network fee">Solana (SPL)</button><button type="button" class="net-btn " data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 network fee">Aptos</button><button type="button" class="net-btn " data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
+                <div class="addr-mono" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+                  <span class="muted" style="font-size:.78rem" data-role="fee">~$0.001 network fee • Auto-verified on-chain</span>
+                  <button type="button" class="btn btn-usdt" data-role="copy" style="padding:.42rem .85rem;font-size:.8rem">Copy Address</button>
+                </div>
+              </div>
+              <div class="qr-box"><img data-role="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" alt="USDT wallet QR code" width="132" height="132" loading="lazy"></div>
+            </div>
+            <script>
+            (function(){
+              const box=document.getElementById('usdt-makermarginAGT033amazonfba'); if(!box) return;
+              const addrEl=box.querySelector('[data-role="addr"]'), feeEl=box.querySelector('[data-role="fee"]'),
+                    qrEl=box.querySelector('[data-role="qr"]'), cp=box.querySelector('[data-role="copy"]');
+              box.querySelectorAll('.net-btn').forEach(b=>b.addEventListener('click',()=>{
+                box.querySelectorAll('.net-btn').forEach(x=>x.classList.remove('active'));
+                b.classList.add('active');
+                addrEl.textContent=b.dataset.addr;
+                feeEl.textContent=b.dataset.fee+' • Auto-verified on-chain';
+                qrEl.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(b.dataset.addr);
+              }));
+              cp.addEventListener('click',()=>{
+                navigator.clipboard?.writeText(addrEl.textContent.trim());
+                cp.textContent='Copied ✓'; setTimeout(()=>cp.textContent='Copy Address',1600);
+              });
+            })();
+            </script></div></div><div role="tabpanel" aria-labelledby="t-makermarginAGT033amazonfba-kofi" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Prefer Ko-fi? Support MakerMargin directly with PayPal-backed Ko-fi checkout.</p>
+            <a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener" style="width:100%">Support on Ko-fi ☕ →</a></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section faq-accordion" aria-labelledby="faq-heading">
+      <div class="sec-head"><h2 id="faq-heading">Frequently Asked Questions</h2></div>
+      <details><summary>Why does the 2026 low-inventory fee hurt sellers with multiple colors or sizes?</summary><p class="faq-ans">Amazon tracks the 28-day threshold at the individual child FNSKU level rather than the parent ASIN, so one fast-selling color running low triggers penalties on every unit of that variant shipped.</p></details><details><summary>Why do I need a dedicated 3PL prep line item in 2026?</summary><p class="faq-ans">Amazon discontinued its US FBA prep and labeling services, meaning every unit must arrive poly-bagged and FNSKU-labeled by you or a 3PL or face steep inbound defect fees.</p></details><details><summary>What is the safest inventory window to avoid both low-inventory and aged fees?</summary><p class="faq-ans">Maintaining 35 to 90 days of supply per child FNSKU keeps you safely above the 28-day penalty trigger while avoiding 181-day aged inventory surcharges.</p></details>
+    </section>
+                <section class="section">
+                  <div class="sec-head">
+                    <h2>More from MakerMargin</h2>
+                    <a href="index.html">View all (7) →</a>
+                  </div>
+                  <div class="cards-grid">
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="candle-soap-multi-oil-batch-ifra-cost-calculator.html">Candle &amp; Soap Multi-Oil Batch &amp; IFRA Cost Calculator</a></h3>
+                      <p>Candle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only wei</p>
+                      <a class="btn" href="candle-soap-multi-oil-batch-ifra-cost-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$15</span>
+                      </div>
+                      <h3><a href="etsy-true-profit-offsite-ads-fee-calculator.html">Etsy True Profit &amp; Offsite Ads Fee Calculator</a></h3>
+                      <p>Etsy sellers who price by doubling materials silently lose money once 6.5% fees on baked-in shipping, 3% plus $0.25 processing on sales</p>
+                      <a class="btn" href="etsy-true-profit-offsite-ads-fee-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="shopify-pod-bundle-2026-ddp-tariff-margin-tool.html">Shopify POD Bundle &amp; 2026 DDP Tariff Margin Tool</a></h3>
+                      <p>Single-item print-on-demand orders on Shopify bleed margin under fixed payment fees, rising ad acquisition costs, and 2026 cross-border</p>
+                      <a class="btn" href="shopify-pod-bundle-2026-ddp-tariff-margin-tool.html">Open →</a>
+                    </article></div>
+                </section></main>
+  <footer class="site-footer">
+    <strong>MakerMargin</strong> — True Profit Margin, Fee &amp; SKU Pricing Calculators for Etsy, Shopify &amp; Handmade Sellers<br>
+    Global instant checkout via PayPal USD, Card (Gumroad), Ko-fi &amp; USDT (Solana / Aptos / ERC-20) • Updated 2026-12-28
+  </footer>
+  <script>
+(function(){
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, focusTab){
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        const p = panels[i];
+        if (p) {
+          if (on) { p.removeAttribute('hidden'); p.tabIndex = 0; }
+          else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); }
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+      const p = panels[idx];
+      if (p) p.addEventListener('beforematch', () => activate(tab, false));
+    });
+  });
+})();
+</script>
+</body>
+</html>

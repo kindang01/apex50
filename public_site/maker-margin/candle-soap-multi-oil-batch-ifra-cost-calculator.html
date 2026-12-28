@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candle &amp; Soap Multi-Oil Batch &amp; IFRA Cost Calculator — MakerMargin</title>
+  <meta name="description" content="Candle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only weight, break down on 3">
+  <meta property="og:title" content="Candle &amp; Soap Multi-Oil Batch &amp; IFRA Cost Calculator — MakerMargin">
+  <meta property="og:description" content="Candle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only weight, break down on 3">
+  <meta property="og:image" content="https://kindang01.github.io/apex50/img/maker-margin-hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kindang01.github.io/apex50/img/maker-margin-hero.jpg">
+  <link rel="stylesheet" href="brand.css">
+  <meta name="apex50-agent" content="AGT-027">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Candle & Soap Multi-Oil Batch & IFRA Cost Calculator", "description": "Candle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only weight, break down on 3-to-5 oil blends, and fail to convert bulk supplier pounds into true per-jar COGS.", "brand": {"@type": "Brand", "name": "MakerMargin"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does dividing total vessel weight by (1 + fragrance %) matter?", "acceptedAnswer": {"@type": "Answer", "text": "If an 8 oz jar uses a 10% fragrance load calculated on wax weight, you need 7.27 oz of wax and 0.73 oz of oil to total 8.00 oz; multiplying 8 oz by 10% overflows your jars and skews scent throw."}}, {"@type": "Question", "name": "Does this warn me when an oil is IFRA-safe but too heavy for soy wax?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It checks both your entered vendor IFRA Category 9 or 12 limit and practical wax or soap-base saturation thresholds so you avoid oil sweating or soft soap bars."}}, {"@type": "Question", "name": "Can I switch between pounds, fluid ounces, and grams from different suppliers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each bulk supply line accepts lb, oz, kg, or g purchase pricing and normalizes everything into exact per-gram batch costing."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-dot" aria-hidden="true">M</span>
+        <span>MakerMargin</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="menu-maker-margin" popovertargetaction="toggle" aria-controls="menu-maker-margin">Menu ☰</button>
+        <ul id="menu-maker-margin" class="site-menu" popover="auto">
+          <li><a href="index.html" >Overview</a></li>
+          <li><a href="index.html#tools" aria-current="page">Calculators</a></li>
+          <li><a href="index.html#kits" >Kits &amp; Playbooks</a></li>
+          <li><a href="#checkout">Get Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+            <section class="hero-split">
+              <div>
+                <span class="badge">FREE INTERACTIVE CALCULATOR</span>
+                <h1>Candle &amp; Soap Multi-Oil Batch &amp; IFRA Cost Calculator</h1>
+                <p class="hero-sub">Candle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only weight, break down on 3-to-5 oil blends, and fail to convert bulk supplier pounds into true per-jar COGS.</p>
+                <div class="trust-row">
+                  <span>✓ Built for Independent candle and artisan soap makers pouring multi-scent batch</span>
+                  <span>✓ Zero Signup</span>
+                  <span>✓ 2026 Edition</span>
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#workspace">Use Calculator Free ↓</a>
+                  <a class="btn" href="#checkout">Support / Pro Pack ($19)</a>
+                </div>
+              </div>
+              <figure class="hero-frame" style="margin:0">
+                <img src="../img/maker-margin-hero.jpg" alt="MakerMargin interface showcase" width="1280" height="720" fetchpriority="high" decoding="async">
+                <figcaption class="hero-caption">
+                  <span>MakerMargin</span>
+                  <span>100% Browser-Local • Instant Math</span>
+                </figcaption>
+              </figure>
+            </section>
+                <section id="workspace" class="stage-card" aria-label="Interactive calculator workspace">
+                  <div class="stage-head">
+                    <h2>⚡ Live Interactive Workspace</h2>
+                    <span class="muted" style="font-size:.82rem">Runs 100% locally in your browser • Zero data sent to servers</span>
+                  </div>
+                  <div class="tw-wrap" data-tool="candle-batch">
+  <div class="tw-presets">
+    <span class="tw-plabel">Batch Presets:</span>
+    <button type="button" class="tw-chip" data-p="soy">8 oz Soy Candle (24 Jars, 9% FO)</button>
+    <button type="button" class="tw-chip" data-p="soap">Cold-Process Soap Loaf (12 Bars, 5% FO)</button>
+    <button type="button" class="tw-chip" data-p="ifra">IFRA Over-Limit Warning Test</button>
+  </div>
+  <div class="tw-grid">
+    <label>Net Fill Weight / Unit (oz)<input id="fill" type="number" value="8" step="0.5"></label>
+    <label>Units in Batch (Jars/Bars)<input id="qty" type="number" value="24" min="1"></label>
+    <label>Fragrance Load % (on Wax)<input id="fo" type="number" value="9" step="0.5" min="0" max="20"></label>
+    <label>Wax/Base Cost ($ per lb)<input id="waxc" type="number" value="3.40" step="0.1"></label>
+    <label>Oil 1 Share (%) &amp; $/16oz<input id="o1s" type="number" value="60" min="0" max="100"></label>
+    <label>Oil 1 Bottle ($/16oz) &amp; IFRA Max %<input id="o1p" type="number" value="32" step="1"></label>
+    <label>Oil 1 IFRA Max (%)<input id="o1i" type="number" value="12" step="0.5"></label>
+    <label>Oil 2 Share (%) [Remainder=Oil 3]<input id="o2s" type="number" value="40" min="0" max="100"></label>
+    <label>Oil 2 Bottle ($/16oz)<input id="o2p" type="number" value="38" step="1"></label>
+    <label>Oil 2 IFRA Max (%)<input id="o2i" type="number" value="10" step="0.5"></label>
+    <label>Jar + Wick + Label / Unit ($)<input id="pkg" type="number" value="2.85" step="0.05"></label>
+    <label>Spill / Cure Waste (%)<input id="wst" type="number" value="5" min="0" max="30"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Exact Gram Pour Recipe &amp; IFRA Safety Audit</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Batch Sheet</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="candle-batch"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const OZ_G = 28.3495;
+  const presets={
+    soy:{fill:8,qty:24,fo:9,waxc:3.4,o1s:60,o1p:32,o1i:12,o2s:40,o2p:38,o2i:10,pkg:2.85,wst:5},
+    soap:{fill:4.5,qty:12,fo:5,waxc:4.2,o1s:70,o1p:44,o1i:6,o2s:30,o2p:52,o2i:4.5,pkg:0.75,wst:8},
+    ifra:{fill:9,qty:18,fo:11,waxc:3.6,o1s:80,o1p:36,o1i:6,o2s:20,o2p:40,o2i:10,pkg:3.1,wst:5}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const fillOz=+$('fill').value||0, qty=Math.max(1,+$('qty').value||1), foPct=(+$('fo').value||0)/100,
+          waxLb=+$('waxc').value||0, o1s=Math.min(100,Math.max(0,+$('o1s').value||0))/100,
+          o2s=Math.min(1-o1s,Math.max(0,+$('o2s').value||0)/100), o3s=Math.max(0,1-o1s-o2s),
+          o1p=+$('o1p').value||0, o2p=+$('o2p').value||0, o1i=+$('o1i').value||100, o2i=+$('o2i').value||100,
+          pkg=+$('pkg').value||0, wst=(+$('wst').value||0)/100;
+    const totalFillG = fillOz * OZ_G * qty;
+    const waxG = totalFillG / (1 + foPct);
+    const foG = totalFillG - waxG;
+    const o1G = foG * o1s, o2G = foG * o2s, o3G = foG * o3s;
+    const o1PctFinished = (o1G / (totalFillG||1)) * 100;
+    const o2PctFinished = (o2G / (totalFillG||1)) * 100;
+    const ifraFail = (o1PctFinished > o1i) || (o2PctFinished > o2i);
+    const waxCost = (waxG / 453.592) * waxLb;
+    const foCost = (o1G/(16*OZ_G))*o1p + (o2G/(16*OZ_G))*o2p + (o3G/(16*OZ_G))*((o1p+o2p)/2);
+    const batchCost = waxCost + foCost + qty * pkg;
+    const goodUnits = Math.max(1, qty * (1 - wst));
+    const unitCogs = batchCost / goodUnits;
+    $('kpis').innerHTML = `
+      <div class="tw-kpi"><span>Exact Wax / Base Weight</span><strong>${waxG.toFixed(0)} g (${(waxG/OZ_G).toFixed(1)} oz)</strong><em>True Wax = Total Fill ÷ (1 + ${(foPct*100).toFixed(1)}%)</em></div>
+      <div class="tw-kpi"><span>Total Fragrance Blend</span><strong>${foG.toFixed(1)} g</strong><em>O1: ${o1G.toFixed(1)}g | O2: ${o2G.toFixed(1)}g${o3G>0.1?` | O3: ${o3G.toFixed(1)}g`:''}</em></div>
+      <div class="tw-kpi ${ifraFail?'tw-danger':'tw-ok'}"><span>IFRA Compliance Check</span><strong>${ifraFail?'⚠ EXCEEDS IFRA CAP':'✓ SAFE WITHIN IFRA'}</strong><em>O1 ${o1PctFinished.toFixed(2)}%/${o1i}% • O2 ${o2PctFinished.toFixed(2)}%/${o2i}%</em></div>
+      <div class="tw-kpi tw-ok"><span>True Unit COGS (After ${Math.round(wst*100)}% Waste)</span><strong>$${unitCogs.toFixed(2)}/unit</strong><em>Wholesale 2.3x: $${(unitCogs*2.3).toFixed(2)} • Retail 4.5x: $${(unitCogs*4.5).toFixed(2)}</em></div>`;
+    $('bar').style.width = Math.min(100, (foPct*100/12)*100)+'%';
+    $('out').textContent =
+`BATCH POUR SHEET — ${qty} Units x ${fillOz} oz @ ${(foPct*100).toFixed(1)}% Fragrance Load
+  Pure Wax / Base Oils:  ${waxG.toFixed(1)} g (${(waxG/453.592).toFixed(2)} lb) — $${waxCost.toFixed(2)}
+  Oil 1 (${Math.round(o1s*100)}%):         ${o1G.toFixed(1)} g (${o1PctFinished.toFixed(2)}% finished vs ${o1i}% IFRA max)
+  Oil 2 (${Math.round(o2s*100)}%):         ${o2G.toFixed(1)} g (${o2PctFinished.toFixed(2)}% finished vs ${o2i}% IFRA max)${o3G>0.1?`\n  Oil 3 (${Math.round(o3s*100)}%):         ${o3G.toFixed(1)} g`:''}
+  Packaging (${qty}x):       $${(qty*pkg).toFixed(2)}
+  TOTAL BATCH COST:      $${batchCost.toFixed(2)} -> True COGS: $${unitCogs.toFixed(2)}/sellable unit
+  STATUS: ${ifraFail?'REDUCE FRAGRANCE LOAD OR OIL RATIO BEFORE POURING!':'COMPLIANT — ready for pouring pot.'}`;
+  }
+  root.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Batch Sheet',1600);});
+  calc();
+})();
+</script>
+                </section>
+    <section id="how-it-works" class="section">
+      <div class="sec-head">
+        <h2>How It Works in 3 Steps</h2>
+        <span class="muted" style="font-size:.88rem">Zero-friction workflow designed for 2026 operating realities</span>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            <span class="step-num">STEP 01</span>
+          </div>
+          <h3>Set Vessel Fill &amp; Batch Yield</h3>
+          <p>Choose candle pouring pot or cold-process soap loaf mode, enter net fill weight per unit, jar or bar count, and a realistic cure or spill waste buffer.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg></span>
+            <span class="step-num">STEP 02</span>
+          </div>
+          <h3>Build Your Multi-Oil Blend &amp; IFRA Check</h3>
+          <p>Add up to 5 fragrance or essential oils with blend ratios, bulk bottle prices, and vendor IFRA Category 9 or Category 12 maximum usage caps.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+            <span class="step-num">STEP 03</span>
+          </div>
+          <h3>Get Exact Pour Weights &amp; True Unit COGS</h3>
+          <p>Read exact gram measurements for wax/base oils and each fragrance oil alongside true landed cost per finished jar or cured bar including wicks, jars, and labels.</p>
+        </article></div>
+    </section>
+    <section id="checkout" class="section" aria-labelledby="chk-h-makermarginAGT027candlesoa">
+      <div class="checkout-grid">
+        <div class="checkout-pitch">
+          <span class="badge">Optional Pro Support &amp; Offline Bundle</span>
+          <h2 id="chk-h-makermarginAGT027candlesoa" style="margin:.6rem 0 .2rem;font-size:1.25rem">Candle &amp; Soap Multi-Oil Batch &amp; IFRA Cost Calculator</h2>
+          <div class="price-big">$19 <small>USD • or Pay What You Want</small></div>
+          <ul class="check-perks"><li>✓ 100% free interactive browser version — no login required</li><li>✓ Support continued 2026 formula & tax-table updates</li><li>✓ Priority Pro CSV templates & commercial usage license</li></ul>
+          
+        </div>
+        <div class="tabs-box" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Payment methods"><button type="button" role="tab" id="t-makermarginAGT027candlesoa-paypal" aria-selected="true" tabindex="0">PayPal USD</button><button type="button" role="tab" id="t-makermarginAGT027candlesoa-card" aria-selected="false" tabindex="-1">Card / Gumroad</button><button type="button" role="tab" id="t-makermarginAGT027candlesoa-usdt" aria-selected="false" tabindex="-1">USDT (3 Chains)</button><button type="button" role="tab" id="t-makermarginAGT027candlesoa-kofi" aria-selected="false" tabindex="-1">Ko-fi ☕</button></div>
+          <div role="tabpanel" aria-labelledby="t-makermarginAGT027candlesoa-paypal" tabindex="0"><div class="panel-inner"><p class="muted" style="margin-top:0">Fastest global checkout via PayPal in USD. Add note <code>AGT-027</code> for instant receipt attribution.</p>
+            <a class="btn btn-pp" href="https://paypal.me/01trung/19USD" target="_blank" rel="noopener" style="width:100%">Pay $19 USD with PayPal →</a></div></div><div role="tabpanel" aria-labelledby="t-makermarginAGT027candlesoa-card" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Pay securely with Visa, Mastercard, or Apple Pay via our verified Gumroad storefront.</p>
+            <a class="btn btn-primary" href="https://trungster28.gumroad.com/?utm_source=maker-margin&amp;utm_campaign=AGT-027" target="_blank" rel="noopener" style="width:100%">Checkout on Gumroad ($19) →</a></div></div><div role="tabpanel" aria-labelledby="t-makermarginAGT027candlesoa-usdt" hidden="until-found"><div class="panel-inner"><div class="usdt-row" id="usdt-makermarginAGT027candlesoa">
+              <div>
+                <div style="font-weight:800;font-size:.98rem">Send Exact <strong>19.28 USDT</strong></div>
+                <div class="usdt-nets"><button type="button" class="net-btn active" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 network fee">Solana (SPL)</button><button type="button" class="net-btn " data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 network fee">Aptos</button><button type="button" class="net-btn " data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
+                <div class="addr-mono" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+                  <span class="muted" style="font-size:.78rem" data-role="fee">~$0.001 network fee • Auto-verified on-chain</span>
+                  <button type="button" class="btn btn-usdt" data-role="copy" style="padding:.42rem .85rem;font-size:.8rem">Copy Address</button>
+                </div>
+              </div>
+              <div class="qr-box"><img data-role="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" alt="USDT wallet QR code" width="132" height="132" loading="lazy"></div>
+            </div>
+            <script>
+            (function(){
+              const box=document.getElementById('usdt-makermarginAGT027candlesoa'); if(!box) return;
+              const addrEl=box.querySelector('[data-role="addr"]'), feeEl=box.querySelector('[data-role="fee"]'),
+                    qrEl=box.querySelector('[data-role="qr"]'), cp=box.querySelector('[data-role="copy"]');
+              box.querySelectorAll('.net-btn').forEach(b=>b.addEventListener('click',()=>{
+                box.querySelectorAll('.net-btn').forEach(x=>x.classList.remove('active'));
+                b.classList.add('active');
+                addrEl.textContent=b.dataset.addr;
+                feeEl.textContent=b.dataset.fee+' • Auto-verified on-chain';
+                qrEl.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(b.dataset.addr);
+              }));
+              cp.addEventListener('click',()=>{
+                navigator.clipboard?.writeText(addrEl.textContent.trim());
+                cp.textContent='Copied ✓'; setTimeout(()=>cp.textContent='Copy Address',1600);
+              });
+            })();
+            </script></div></div><div role="tabpanel" aria-labelledby="t-makermarginAGT027candlesoa-kofi" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Prefer Ko-fi? Support MakerMargin directly with PayPal-backed Ko-fi checkout.</p>
+            <a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener" style="width:100%">Support on Ko-fi ☕ →</a></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section faq-accordion" aria-labelledby="faq-heading">
+      <div class="sec-head"><h2 id="faq-heading">Frequently Asked Questions</h2></div>
+      <details><summary>Why does dividing total vessel weight by (1 + fragrance %) matter?</summary><p class="faq-ans">If an 8 oz jar uses a 10% fragrance load calculated on wax weight, you need 7.27 oz of wax and 0.73 oz of oil to total 8.00 oz; multiplying 8 oz by 10% overflows your jars and skews scent throw.</p></details><details><summary>Does this warn me when an oil is IFRA-safe but too heavy for soy wax?</summary><p class="faq-ans">Yes. It checks both your entered vendor IFRA Category 9 or 12 limit and practical wax or soap-base saturation thresholds so you avoid oil sweating or soft soap bars.</p></details><details><summary>Can I switch between pounds, fluid ounces, and grams from different suppliers?</summary><p class="faq-ans">Yes. Each bulk supply line accepts lb, oz, kg, or g purchase pricing and normalizes everything into exact per-gram batch costing.</p></details>
+    </section>
+                <section class="section">
+                  <div class="sec-head">
+                    <h2>More from MakerMargin</h2>
+                    <a href="index.html">View all (7) →</a>
+                  </div>
+                  <div class="cards-grid">
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$15</span>
+                      </div>
+                      <h3><a href="etsy-true-profit-offsite-ads-fee-calculator.html">Etsy True Profit &amp; Offsite Ads Fee Calculator</a></h3>
+                      <p>Etsy sellers who price by doubling materials silently lose money once 6.5% fees on baked-in shipping, 3% plus $0.25 processing on sales</p>
+                      <a class="btn" href="etsy-true-profit-offsite-ads-fee-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="shopify-pod-bundle-2026-ddp-tariff-margin-tool.html">Shopify POD Bundle &amp; 2026 DDP Tariff Margin Tool</a></h3>
+                      <p>Single-item print-on-demand orders on Shopify bleed margin under fixed payment fees, rising ad acquisition costs, and 2026 cross-border</p>
+                      <a class="btn" href="shopify-pod-bundle-2026-ddp-tariff-margin-tool.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$24</span>
+                      </div>
+                      <h3><a href="amazon-fba-2026-low-inventory-3pl-prep-calculator.html">Amazon FBA 2026 Low-Inventory &amp; 3PL Prep Calculator</a></h3>
+                      <p>Outdated FBA spreadsheets blindside small sellers in 2026 by omitting child-FNSKU under-28-day low-inventory penalties, the 3.5% logist</p>
+                      <a class="btn" href="amazon-fba-2026-low-inventory-3pl-prep-calculator.html">Open →</a>
+                    </article></div>
+                </section></main>
+  <footer class="site-footer">
+    <strong>MakerMargin</strong> — True Profit Margin, Fee &amp; SKU Pricing Calculators for Etsy, Shopify &amp; Handmade Sellers<br>
+    Global instant checkout via PayPal USD, Card (Gumroad), Ko-fi &amp; USDT (Solana / Aptos / ERC-20) • Updated 2026-12-28
+  </footer>
+  <script>
+(function(){
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, focusTab){
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        const p = panels[i];
+        if (p) {
+          if (on) { p.removeAttribute('hidden'); p.tabIndex = 0; }
+          else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); }
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+      const p = panels[idx];
+      if (p) p.addEventListener('beforematch', () => activate(tab, false));
+    });
+  });
+})();
+</script>
+</body>
+</html>

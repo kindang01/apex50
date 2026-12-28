@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Amazon FBA 2026 Low-Inventory &amp; 3PL Prep Calculator</title>
+<style>
+:root{--bg:#fffaf7;--surface:#ffffff;--surface-2:#fff0e9;--ink:#231917;--muted:#6b554e;--border:#f3dcd1;--accent:#e11d48;--accent-2:#be123c;--accent-soft:#ffe4e6}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="fba-2026">
+  <div class="tw-presets">
+    <span class="tw-plabel">2026 FNSKU Scenarios:</span>
+    <button type="button" class="tw-chip" data-p="low">Low-Stock Penalty (<28d FNSKU)</button>
+    <button type="button" class="tw-chip" data-p="q4">Q4 Peak Storage + 3PL Poly-Bag</button>
+    <button type="button" class="tw-chip" data-p="safe">Optimal 50-Day Corridor SKU</button>
+  </div>
+  <div class="tw-grid">
+    <label>Amazon Selling Price ($)<input id="sp" type="number" value="29.99" step="0.5"></label>
+    <label>Landed COGS ($/unit)<input id="cogs" type="number" value="6.20" step="0.1"></label>
+    <label>Referral Fee (%)<input id="ref" type="number" value="15" step="0.5"></label>
+    <label>Base FBA Fulfillment ($)<input id="fba" type="number" value="4.15" step="0.05"></label>
+    <label>3PL Prep Cost ($/unit)<input id="prep" type="number" value="0.95" step="0.05"></label>
+    <label>Child-FNSKU Units on Hand<input id="stk" type="number" value="180" min="0"></label>
+    <label>Daily FNSKU Sales Velocity<input id="vel" type="number" value="9" step="0.5" min="0.1"></label>
+    <label>Unit Volume (cu ft)<input id="cuft" type="number" value="0.08" step="0.01"></label>
+    <label>Season Storage Tier
+      <select id="sea">
+        <option value="0.78" selected>Jan–Sep ($0.78 / cu ft)</option>
+        <option value="2.40">Oct–Dec Q4 ($2.40 / cu ft)</option>
+      </select>
+    </label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>2026 Child-FNSKU Corridor &amp; Restock Order Plan</strong>
+    <button type="button" class="tw-copy" id="copy">Copy FBA Audit</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="fba-2026"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    low:{sp:29.99,cogs:6.2,ref:15,fba:4.15,prep:0.95,stk:180,vel:9,cuft:0.08,sea:'0.78'},
+    q4:{sp:34.99,cogs:7.5,ref:15,fba:4.75,prep:1.35,stk:420,vel:10,cuft:0.14,sea:'2.40'},
+    safe:{sp:27.99,cogs:5.4,ref:15,fba:3.85,prep:0.85,stk:450,vel:9,cuft:0.06,sea:'0.78'}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const sp=+$('sp').value||0, cogs=+$('cogs').value||0, ref=(+$('ref').value||15)/100,
+          fba=+$('fba').value||0, prep=+$('prep').value||0, stk=+$('stk').value||0,
+          vel=Math.max(0.1,+$('vel').value||1), cuft=+$('cuft').value||0.05, sea=+$('sea').value||0.78;
+    const dos = stk / vel;
+    const lowPen = dos < 14 ? 0.89 : (dos < 21 ? 0.63 : (dos < 28 ? 0.32 : 0));
+    const agedPen = dos > 180 ? 0.45 : 0;
+    const effFba = fba * 1.035 + lowPen; // 2026 3.5% logistics fuel surcharge + low-inv fee
+    const refFee = sp * ref;
+    const storUnit = cuft * sea * (dos / 30);
+    const totalFees = refFee + effFba + prep + storUnit + agedPen;
+    const netUnit = sp - cogs - totalFees;
+    const roi = cogs > 0 ? (netUnit / (cogs + prep)) * 100 : 0;
+    const restock55 = Math.max(0, Math.ceil(vel * 55 - stk));
+    $('kpis').innerHTML = `
+      <div class="tw-kpi ${dos<28||dos>180?'tw-danger':'tw-ok'}"><span>Child-FNSKU Days of Supply</span><strong>${dos.toFixed(0)} days</strong><em>${dos<28?`⚠ Low-Inv Penalty +$${lowPen.toFixed(2)}/unit`:(dos>180?'⚠ 181d Aged Risk':'✓ Safe 35–90d Corridor')}</em></div>
+      <div class="tw-kpi ${netUnit>0?'tw-ok':'tw-danger'}"><span>2026 Net Unit Profit</span><strong>$${netUnit.toFixed(2)}</strong><em>ROI: ${roi.toFixed(0)}% • Margin: ${((netUnit/(sp||1))*100).toFixed(1)}%</em></div>
+      <div class="tw-kpi tw-warn"><span>Effective FBA + 3PL Prep</span><strong>$${(effFba+prep).toFixed(2)}/u</strong><em>Incl. 3.5% fuel surcharge + $${prep.toFixed(2)} 3PL</em></div>
+      <div class="tw-kpi"><span>Ideal 55-Day Restock Qty</span><strong>${restock55.toLocaleString()} units</strong><em>Avoids <28d penalty &amp; aged fees</em></div>`;
+    $('bar').style.width = Math.min(100, Math.max(5, (netUnit/(sp||1))*100))+'%';
+    $('out').textContent =
+`AMAZON FBA 2026 UNIT AUDIT — Price $${sp.toFixed(2)} | Stock ${stk} u (${dos.toFixed(1)} Days Supply)
+  Referral (${Math.round(ref*100)}%): $${refFee.toFixed(2)} | FBA x 1.035 Fuel: $${(fba*1.035).toFixed(2)} | Low-Inv Fee: $${lowPen.toFixed(2)}
+  3PL Prep (FNSKU/Poly): $${prep.toFixed(2)} | Storage: $${storUnit.toFixed(2)} | Landed COGS: $${cogs.toFixed(2)}
+  -> NET PROFIT / UNIT: $${netUnit.toFixed(2)} (${((netUnit/(sp||1))*100).toFixed(1)}% margin, ${roi.toFixed(0)}% ROI)
+  -> ACTION: Ship ${restock55} units via 3PL to restore the safe 35–90 day inventory corridor.`;
+  }
+  root.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy FBA Audit',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

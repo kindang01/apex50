@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Subcontractor Markup vs. Margin &amp; Bid Estimator</title>
+<style>
+:root{--bg:#f6faf8;--surface:#ffffff;--surface-2:#eef6f2;--ink:#0f241c;--muted:#4b665b;--border:#d4e6dd;--accent:#059669;--accent-2:#047857;--accent-soft:#d1fae5}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="sub-margin">
+  <div class="tw-presets">
+    <span class="tw-plabel">Quick presets:</span>
+    <button type="button" class="tw-chip" data-p="wl">White-Label Dev Sub ($6,500)</button>
+    <button type="button" class="tw-chip" data-p="trade">Electrical Sub Bid ($14,000)</button>
+    <button type="button" class="tw-chip" data-p="thin">Thin-Margin Trap Stress Test</button>
+  </div>
+  <div class="tw-grid">
+    <label>Subcontractor Base Quote ($)<input id="sub" type="number" value="6500" step="100"></label>
+    <label>Internal PM / QA Hours<input id="pmh" type="number" value="12" min="0" step="0.5"></label>
+    <label>Internal Loaded Cost ($/hr)<input id="pmr" type="number" value="75" min="0"></label>
+    <label>Company Overhead Load (%)<input id="ovh" type="number" value="12" min="0" max="50"></label>
+    <label>Scope Contingency Buffer (%)<input id="cnt" type="number" value="8" min="0" max="30"></label>
+    <label>Target True Gross Margin (%)<input id="tm" type="number" value="35" min="5" max="75"></label>
+    <label>Sub Overrun Stress Test (%)<input id="ovr" type="number" value="15" min="0" max="50"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Bundled vs. Transparent Client Quote Breakdown</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Bid Breakdown</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="sub-margin"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    wl:{sub:6500,pmh:12,pmr:75,ovh:12,cnt:8,tm:35,ovr:15},
+    trade:{sub:14000,pmh:16,pmr:85,ovh:15,cnt:10,tm:30,ovr:10},
+    thin:{sub:10000,pmh:20,pmr:90,ovh:14,cnt:5,tm:20,ovr:20}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const sub=+$('sub').value||0, pmh=+$('pmh').value||0, pmr=+$('pmr').value||0,
+          ovh=(+$('ovh').value||0)/100, cnt=(+$('cnt').value||0)/100,
+          tm=Math.min(0.85,Math.max(0.01,(+$('tm').value||35)/100)), ovr=(+$('ovr').value||0)/100;
+    const direct = sub + pmh*pmr;
+    const breakeven = direct * (1+ovh) * (1+cnt);
+    const markupFactor = 1 / (1 - tm);
+    const bid = breakeven * markupFactor;
+    const effMarkupPct = (markupFactor - 1) * 100;
+    const netProfit = bid - breakeven;
+    const stressedCost = (sub*(1+ovr) + pmh*pmr) * (1+ovh);
+    const stressedProfit = bid - stressedCost;
+    const stressedMargin = bid > 0 ? (stressedProfit/bid)*100 : 0;
+    $('kpis').innerHTML = `
+      <div class="tw-kpi tw-ok"><span>Required Client Bid</span><strong>$${bid.toLocaleString(undefined,{maximumFractionDigits:0})}</strong><em>Required markup on cost: +${effMarkupPct.toFixed(1)}%</em></div>
+      <div class="tw-kpi"><span>True Net Profit</span><strong>$${netProfit.toLocaleString(undefined,{maximumFractionDigits:0})}</strong><em>Breakeven cost: $${breakeven.toLocaleString(undefined,{maximumFractionDigits:0})}</em></div>
+      <div class="tw-kpi ${stressedMargin<15?'tw-danger':'tw-warn'}"><span>Stressed Margin (+${Math.round(ovr*100)}% Overrun)</span><strong>${stressedMargin.toFixed(1)}% ($${stressedProfit.toFixed(0)})</strong><em>${stressedMargin<15?'⚠ RED ALERT: Margin < 15%':'✓ Survives Overrun'}</em></div>`;
+    $('bar').style.width = Math.min(100, Math.max(5, tm*100)) + '%';
+    $('out').textContent =
+`OPTION A — BUNDLED WHITE-LABEL QUOTE (Recommended)
+  Fixed Turnkey Delivery (incl. Architecture, QA & PM): $${bid.toFixed(2)}
+
+OPTION B — TRANSPARENT PASS-THROUGH + COORDINATION
+  Specialist Execution Pass-Through:                    $${sub.toFixed(2)}
+  PM Oversight, QA Gate & Risk Coordination Fee:        $${(bid-sub).toFixed(2)}
+  Total Client Bid:                                     $${bid.toFixed(2)}
+
+INTERNAL AUDIT: Direct $${direct.toFixed(0)} | Breakeven $${breakeven.toFixed(0)} | True Margin ${(tm*100).toFixed(1)}% (requires ${effMarkupPct.toFixed(1)}% markup, NOT ${(tm*100).toFixed(0)}%!)`;
+  }
+  root.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Bid Breakdown',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

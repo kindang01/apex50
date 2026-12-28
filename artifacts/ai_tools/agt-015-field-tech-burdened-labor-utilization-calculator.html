@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Field Tech Burdened Labor &amp; Utilization Calculator</title>
+<style>
+:root{--bg:#faf8f4;--surface:#ffffff;--surface-2:#f3efe6;--ink:#1c1917;--muted:#57534e;--border:#e7e0d3;--accent:#b45309;--accent-2:#92400e;--accent-soft:#fef3c7}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="tech-labor">
+  <div class="tw-presets">
+    <span class="tw-plabel">Trade Presets:</span>
+    <button type="button" class="tw-chip" data-p="hvac">Residential HVAC (6 Vans)</button>
+    <button type="button" class="tw-chip" data-p="plumb">Service Plumbing (4 Vans)</button>
+    <button type="button" class="tw-chip" data-p="bleed">High-Callback Bleed Audit</button>
+  </div>
+  <div class="tw-grid">
+    <label>Tech Base Hourly Wage ($)<input id="wage" type="number" value="34" step="1"></label>
+    <label>Payroll/Workers-Comp Burden (%)<input id="bur" type="number" value="28" step="1"></label>
+    <label>Paid Hours / Week<input id="ph" type="number" value="40"></label>
+    <label>Billable Hours / Week<input id="bh" type="number" value="28"></label>
+    <label>Monthly Shop Overhead ($)<input id="ovh" type="number" value="28000" step="500"></label>
+    <label>Active Service Techs<input id="techs" type="number" value="6" min="1"></label>
+    <label>Target Gross Margin (%)<input id="gm" type="number" value="52" min="10" max="80"></label>
+    <label>Monthly Callbacks (#)<input id="cbs" type="number" value="5" min="0"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Flat-Rate Pricebook Floor &amp; RPTD Target</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Pricebook Floor</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="tech-labor"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    hvac:{wage:34,bur:28,ph:40,bh:28,ovh:28000,techs:6,gm:52,cbs:4},
+    plumb:{wage:38,bur:30,ph:40,bh:30,ovh:22000,techs:4,gm:55,cbs:3},
+    bleed:{wage:32,bur:26,ph:40,bh:23,ovh:26000,techs:5,gm:50,cbs:14}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const wage=+$('wage').value||0, bur=(+$('bur').value||0)/100, ph=Math.max(1,+$('ph').value||40),
+          bh=Math.max(1,+$('bh').value||28), ovh=+$('ovh').value||0, techs=Math.max(1,+$('techs').value||1),
+          gm=Math.min(0.85,Math.max(0.1,(+$('gm').value||50)/100)), cbs=Math.max(0,+$('cbs').value||0);
+    const loaded = wage * (1 + bur);
+    const util = Math.min(1, bh / ph);
+    const effLabor = loaded / util;
+    const fleetBillMo = techs * bh * 4.33;
+    const ovhPerHr = ovh / fleetBillMo;
+    const breakevenHr = effLabor + ovhPerHr;
+    const billableRate = breakevenHr / (1 - gm);
+    const rptd = billableRate * (bh / 5);
+    const jobsMo = fleetBillMo / 2;
+    const cbRate = jobsMo > 0 ? (cbs / jobsMo) * 100 : 0;
+    const cbLoss = cbs * (2 * breakevenHr + 28 + 185);
+    $('kpis').innerHTML = `
+      <div class="tw-kpi"><span>Break-Even Billable Cost</span><strong>$${breakevenHr.toFixed(2)}/hr</strong><em>Loaded $${loaded.toFixed(2)} ÷ ${(util*100).toFixed(0)}% util + $${ovhPerHr.toFixed(0)} ovh</em></div>
+      <div class="tw-kpi tw-ok"><span>Flat-Rate Labor Price (${Math.round(gm*100)}% GM)</span><strong>$${billableRate.toFixed(0)}/hr</strong><em>2-hr task labor floor: $${(billableRate*2).toFixed(0)}</em></div>
+      <div class="tw-kpi tw-warn"><span>Required RPTD / Tech</span><strong>$${rptd.toFixed(0)}/day</strong><em>Utilization: ${(util*100).toFixed(1)}% (Target 70–80%)</em></div>
+      <div class="tw-kpi ${cbRate>3?'tw-danger':'tw-ok'}"><span>Monthly Callback Bleed</span><strong>-$${cbLoss.toLocaleString(undefined,{maximumFractionDigits:0})}</strong><em>Callback rate: ${cbRate.toFixed(1)}% ${cbRate>3?'⚠ >3% RED ALERT':'✓ Controlled'}</em></div>`;
+    $('bar').style.width = Math.min(100, util*100)+'%';
+    $('out').textContent =
+`FLAT-RATE PRICEBOOK BENCHMARK (${techs} Techs | ${(util*100).toFixed(1)}% Billable Utilization)
+Base Wage $${wage}/hr -> Loaded Wage $${loaded.toFixed(2)}/hr -> Productive Labor Cost $${effLabor.toFixed(2)}/hr
+Shop Overhead per Billable Hour: $${ovhPerHr.toFixed(2)}/hr
+TRUE BREAK-EVEN RATE:            $${breakevenHr.toFixed(2)}/hr
+TARGET SELLING RATE (${Math.round(gm*100)}% GM):   $${billableRate.toFixed(2)}/hr | Daily RPTD Target: $${rptd.toFixed(0)}/tech/day
+Callback Audit (${cbs}/mo, ${cbRate.toFixed(1)}%): Est. $${cbLoss.toFixed(0)}/mo lost in re-roll labor, fuel & displaced revenue.`;
+  }
+  root.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Pricebook Floor',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

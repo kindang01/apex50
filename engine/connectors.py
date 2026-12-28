@@ -333,7 +333,7 @@ def send_owner_telegram_report(kind: str = "daily") -> dict[str, Any]:
         wk_live = conn.execute("SELECT COALESCE(SUM(weekly_traffic),0) AS tr, COALESCE(SUM(weekly_orders),0) AS od, COALESCE(SUM(weekly_real_usd),0) AS ru FROM agents WHERE status='ACTIVE'").fetchone()
         biz_cnt = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='ACTIVE' AND archetype NOT IN ('QUANT_MOMENTUM','QUANT_MEAN_REV')").fetchone()["c"]
         quant_cnt = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='ACTIVE' AND archetype IN ('QUANT_MOMENTUM','QUANT_MEAN_REV')").fetchone()["c"]
-        ai_cnt = conn.execute("SELECT COUNT(*) AS c FROM deliverables WHERE id LIKE 'AI-%'").fetchone()["c"]
+        ai_cnt = conn.execute("SELECT COUNT(*) AS c FROM deliverables WHERE id LIKE 'AI-%' OR id LIKE 'V4-%'").fetchone()["c"]
         last_cyc = conn.execute("SELECT * FROM weekly_cycles ORDER BY week_number DESC LIMIT 1").fetchone()
         top3 = conn.execute(
             "SELECT id, archetype, weekly_traffic, weekly_orders, weekly_real_usd, reproduction_index FROM agents WHERE status='ACTIVE' AND archetype NOT IN ('QUANT_MOMENTUM','QUANT_MEAN_REV') ORDER BY weekly_fitness_usd DESC LIMIT 3"
@@ -341,7 +341,7 @@ def send_owner_telegram_report(kind: str = "daily") -> dict[str, Any]:
 
     bonus = int(math.floor(max(0.0, float(real_t["r"])) / cfg.usd_per_new_agent))
     target_biz = min(cfg.max_population_size - cfg.trading_sandbox_population, cfg.base_business_population + bonus)
-    title = "📊 BÁO CÁO TUẦN APEX-50 v3 (THANH LỌC SINH TỒN)" if kind == "weekly" else "⚡ BÁO CÁO 24/7 APEX-50 v3"
+    title = "📊 BÁO CÁO TUẦN APEX-50 v4 (THANH LỌC SINH TỒN)" if kind == "weekly" else "⚡ BÁO CÁO 24/7 APEX-50 v4 (6 THƯƠNG HIỆU)"
     top_lines = "\n".join(
         f"  • <code>{r['id']}</code> ({r['archetype']}): {r['weekly_traffic']} traffic | {r['weekly_orders']} đơn | ${r['weekly_real_usd']:.2f} | CSNB {r['reproduction_index']:.1f}"
         for r in top3
@@ -356,7 +356,7 @@ def send_owner_telegram_report(kind: str = "daily") -> dict[str, Any]:
         f"💵 Tổng Tiền Thật (PayPal+Gumroad+USDT): <b>${real_t['g']:,.2f}</b>\n"
         f"🏦 Quỹ 70% tái đầu tư: <b>${real_t['r']:,.2f}</b> | 👤 Trích chủ nhân 30%: <b>${real_t['o']:,.2f}</b>\n"
         f"🤖 Quy mô: <b>{biz_cnt}</b> Kinh Doanh (mục tiêu {target_biz}, +{bonus} suất từ quỹ 70%) + <b>{quant_cnt}</b> Trading Ảo\n"
-        f"🧠 Sản phẩm AI tự nghiên cứu: <b>{ai_cnt}</b> | 📈 Tuần này: <b>{wk_live['tr']:,}</b> traffic • <b>{wk_live['od']}</b> đơn"
+        f"🧠 Sản phẩm thương mại Live: <b>{ai_cnt}</b> (6 thương hiệu độc lập) | 📈 Tuần này: <b>{wk_live['tr']:,}</b> traffic • <b>{wk_live['od']}</b> đơn"
         f"{cyc_line}\n\n"
         f"🏆 Top 3 Kinh Doanh hiện tại:\n{top_lines}\n"
         + (f"\n🌐 Dashboard 24/7: {base_url}/dashboard/index.html" if base_url else "")
@@ -398,10 +398,12 @@ def run_autopilot_cycle(prefer_live_market: bool = True, send_report: bool = Tru
     daily = run_daily_cycle(prefer_live_market=prefer_live_market, materialize_top_assets=5, rebuild_site=False)
     site = build_public_site()
 
+    from .marketing_engine import run_multi_channel_marketing
+
+    mkt = run_multi_channel_marketing()
     publishes = {
         "indexnow": ping_indexnow(site.get("urls", [])),
-        "devto": publish_to_devto(max_posts=1),
-        "telegram_channel": publish_to_telegram_channel(max_posts=2),
+        **mkt,
     }
     report_res = send_owner_telegram_report(kind="daily") if send_report else {"status": "SKIPPED"}
 

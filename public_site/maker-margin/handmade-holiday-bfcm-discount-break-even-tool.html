@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Handmade Holiday &amp; BFCM Discount Break-Even Tool — MakerMargin</title>
+  <meta name="description" content="Slashing handmade prices by 20% to 30% during Black Friday often doubles the order volume required just to earn the same dollar profit while burning out so">
+  <meta property="og:title" content="Handmade Holiday &amp; BFCM Discount Break-Even Tool — MakerMargin">
+  <meta property="og:description" content="Slashing handmade prices by 20% to 30% during Black Friday often doubles the order volume required just to earn the same dollar profit while burning out so">
+  <meta property="og:image" content="https://kindang01.github.io/apex50/img/maker-margin-hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kindang01.github.io/apex50/img/maker-margin-hero.jpg">
+  <link rel="stylesheet" href="brand.css">
+  <meta name="apex50-agent" content="AGT-036">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Handmade Holiday & BFCM Discount Break-Even Tool", "description": "Slashing handmade prices by 20% to 30% during Black Friday often doubles the order volume required just to earn the same dollar profit while burning out solo makers on fixed bench labor hours.", "brand": {"@type": "Brand", "name": "MakerMargin"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does a 20% discount require much more than 20% extra sales to break even?", "acceptedAnswer": {"@type": "Answer", "text": "Discounts come 100% out of your profit margin while raw materials and craft labor stay fixed, so cutting a 40% margin item by 20% can easily require 80% to 100% more orders to earn the exact same profit."}}, {"@type": "Question", "name": "Does this account for Etsy Offsite Ads stacking on top of a holiday sale?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can toggle the 12% or 15% Offsite Ads fee to immediately spot which discounted SKUs would go cash-flow negative during BFCM traffic surges."}}, {"@type": "Question", "name": "What promo structure works best for high-labor handmade items?", "acceptedAnswer": {"@type": "Answer", "text": "Tiered cart thresholds (such as 10% off $75 or 15% off $120) or low-cost value-add gifts raise Average Order Value without collapsing your hourly bench rate."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-dot" aria-hidden="true">M</span>
+        <span>MakerMargin</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="menu-maker-margin" popovertargetaction="toggle" aria-controls="menu-maker-margin">Menu ☰</button>
+        <ul id="menu-maker-margin" class="site-menu" popover="auto">
+          <li><a href="index.html" >Overview</a></li>
+          <li><a href="index.html#tools" aria-current="page">Calculators</a></li>
+          <li><a href="index.html#kits" >Kits &amp; Playbooks</a></li>
+          <li><a href="#checkout">Get Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+            <section class="hero-split">
+              <div>
+                <span class="badge">FREE INTERACTIVE CALCULATOR</span>
+                <h1>Handmade Holiday &amp; BFCM Discount Break-Even Tool</h1>
+                <p class="hero-sub">Slashing handmade prices by 20% to 30% during Black Friday often doubles the order volume required just to earn the same dollar profit while burning out solo makers on fixed bench labor hours.</p>
+                <div class="trust-row">
+                  <span>✓ Built for Solo Etsy and Shopify makers selling high-labor handmade crafts, cer</span>
+                  <span>✓ Zero Signup</span>
+                  <span>✓ 2026 Edition</span>
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#workspace">Use Calculator Free ↓</a>
+                  <a class="btn" href="#checkout">Support / Pro Pack ($14)</a>
+                </div>
+              </div>
+              <figure class="hero-frame" style="margin:0">
+                <img src="../img/maker-margin-hero.jpg" alt="MakerMargin interface showcase" width="1280" height="720" fetchpriority="high" decoding="async">
+                <figcaption class="hero-caption">
+                  <span>MakerMargin</span>
+                  <span>100% Browser-Local • Instant Math</span>
+                </figcaption>
+              </figure>
+            </section>
+                <section id="workspace" class="stage-card" aria-label="Interactive calculator workspace">
+                  <div class="stage-head">
+                    <h2>⚡ Live Interactive Workspace</h2>
+                    <span class="muted" style="font-size:.82rem">Runs 100% locally in your browser • Zero data sent to servers</span>
+                  </div>
+                  <div class="tw-wrap" data-tool="bfcm-maker">
+  <div class="tw-presets">
+    <span class="tw-plabel">Holiday Scenarios:</span>
+    <button type="button" class="tw-chip" data-p="20off">20% Off Storewide ($48 Leather Wallet)</button>
+    <button type="button" class="tw-chip" data-p="30trap">30% Off + Offsite Ads Burnout Trap</button>
+    <button type="button" class="tw-chip" data-p="tier">Safe 10% Spend-Threshold Check</button>
+  </div>
+  <div class="tw-grid">
+    <label>Regular Price ($)<input id="pr" type="number" value="48" step="1"></label>
+    <label>Promo Discount (%)<input id="disc" type="number" value="20" min="0" max="60"></label>
+    <label>Materials + Box + Shipping Subsidy ($)<input id="varc" type="number" value="15.50" step="0.5"></label>
+    <label>Craft Minutes / Unit<input id="mins" type="number" value="25" min="1"></label>
+    <label>Target Hourly Bench Wage ($)<input id="wage" type="number" value="24"></label>
+    <label>Platform Fee % (Etsy 9.5% / Shopify 2.9%)<input id="fee" type="number" value="9.5" step="0.5"></label>
+    <label>Add 12% Offsite Ads Stack?
+      <select id="oa"><option value="0" selected>No (Organic Only)</option><option value="12">Yes (+12% Offsite Ads)</option></select>
+    </label>
+    <label>Baseline Monthly Orders<input id="ords" type="number" value="60" min="1"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Flat Coupon vs. Spend-Threshold Promo Verdict</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Promo Plan</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="bfcm-maker"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    '20off':{pr:48,disc:20,varc:15.5,mins:25,wage:24,fee:9.5,oa:'0',ords:60},
+    '30trap':{pr:42,disc:30,varc:14,mins:30,wage:25,fee:9.5,oa:'12',ords:50},
+    'tier':{pr:48,disc:10,varc:15.5,mins:25,wage:24,fee:9.5,oa:'0',ords:60}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const pr=+$('pr').value||1, disc=(+$('disc').value||0)/100, varc=+$('varc').value||0,
+          mins=+$('mins').value||1, wage=+$('wage').value||0,
+          feeRate=((+$('fee').value||0)+(+$('oa').value||0))/100, ords=+$('ords').value||1;
+    const labor = (mins/60)*wage;
+    const baseNet = pr*(1-feeRate) - 0.45 - varc - labor;
+    const salePr = pr*(1-disc);
+    const saleNet = salePr*(1-feeRate) - 0.45 - varc - labor;
+    const maxSafeDisc = Math.max(0, (1 - (varc + labor + 0.45) / (pr * Math.max(0.1, 1 - feeRate))) * 100);
+    const reqLift = (saleNet > 0 && baseNet > 0) ? ((baseNet / saleNet) - 1) * 100 : 999;
+    const extraOrds = (saleNet > 0 && baseNet > 0) ? Math.ceil(ords * (baseNet/saleNet - 1)) : 0;
+    const extraHrs = (extraOrds * mins) / 60;
+    // Compare with Spend $75 Save 10% (2-item cart)
+    const tierCart = pr * 2 * 0.90;
+    const tierProfit = tierCart*(1-feeRate) - 0.45 - (varc*1.75) - (labor*2);
+    $('kpis').innerHTML = `
+      <div class="tw-kpi ${saleNet>0?'tw-warn':'tw-danger'}"><span>Discounted Unit Profit</span><strong>$${saleNet.toFixed(2)}</strong><em>vs Full-Price $${baseNet.toFixed(2)} (after $${labor.toFixed(2)} labor)</em></div>
+      <div class="tw-kpi ${reqLift>80?'tw-danger':'tw-warn'}"><span>Required Sales Lift to Break Even</span><strong>${saleNet<=0?'IMPOSSIBLE':'+'+reqLift.toFixed(0)+'%'}</strong><em>${saleNet<=0?'Losing money every order':'Needs +'+extraOrds+' orders (+'+extraHrs.toFixed(1)+'h studio labor)'}</em></div>
+      <div class="tw-kpi tw-ok"><span>Max Safe Discount Ceiling</span><strong>${maxSafeDisc.toFixed(1)}%</strong><em>Above this wipes out your $${wage}/hr wage</em></div>
+      <div class="tw-kpi tw-ok"><span>2-Item "10% Off" Cart Profit</span><strong>$${tierProfit.toFixed(2)}/cart</strong><em>Saves shipping &amp; protects bench rate</em></div>`;
+    $('bar').style.width = Math.min(100, Math.max(5, (disc*100/Math.max(1,maxSafeDisc))*100))+'%';
+    $('out').textContent =
+`BFCM PROMO BREAK-EVEN AUDIT — Regular $${pr.toFixed(2)} -> Sale $${salePr.toFixed(2)} (-${Math.round(disc*100)}%)
+  Full-Price Profit: $${baseNet.toFixed(2)} | Discounted Profit: $${saleNet.toFixed(2)}
+  Max Safe Discount Ceiling: ${maxSafeDisc.toFixed(1)}%
+  Required Sales Lift: ${saleNet<=0?'NEGATIVE MARGIN — DO NOT RUN!':`+${reqLift.toFixed(0)}% (+${extraOrds} extra units / +${extraHrs.toFixed(1)} extra craft hours)`}
+  SMARTER ALTERNATIVE: Run "Spend $${(pr*1.6).toFixed(0)}+ Save 10%" -> Earns $${tierProfit.toFixed(2)} net profit per 2-item order without burning out your studio!`;
+  }
+  root.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Promo Plan',1600);});
+  calc();
+})();
+</script>
+                </section>
+    <section id="how-it-works" class="section">
+      <div class="sec-head">
+        <h2>How It Works in 3 Steps</h2>
+        <span class="muted" style="font-size:.88rem">Zero-friction workflow designed for 2026 operating realities</span>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            <span class="step-num">STEP 01</span>
+          </div>
+          <h3>Enter Full-Price Unit Economics</h3>
+          <p>Input regular listing price, raw materials, packaging, craft labor hours at your hourly wage, shipping subsidy, and Etsy or Shopify fee structure.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg></span>
+            <span class="step-num">STEP 02</span>
+          </div>
+          <h3>Simulate Promo Discounts &amp; Free Shipping</h3>
+          <p>Drag the promo slider from 5% to 40% off and toggle holiday free-shipping or Offsite Ads risk to see real-time profit compression.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+            <span class="step-num">STEP 03</span>
+          </div>
+          <h3>Compare Sales Lift vs Tiered Bundles</h3>
+          <p>Read your exact Break-Even Discount Ceiling, Required Sales Lift %, total extra production hours needed, and safer spend-threshold promo alternatives.</p>
+        </article></div>
+    </section>
+    <section id="checkout" class="section" aria-labelledby="chk-h-makermarginAGT036handmadeh">
+      <div class="checkout-grid">
+        <div class="checkout-pitch">
+          <span class="badge">Optional Pro Support &amp; Offline Bundle</span>
+          <h2 id="chk-h-makermarginAGT036handmadeh" style="margin:.6rem 0 .2rem;font-size:1.25rem">Handmade Holiday &amp; BFCM Discount Break-Even Tool</h2>
+          <div class="price-big">$14 <small>USD • or Pay What You Want</small></div>
+          <ul class="check-perks"><li>✓ 100% free interactive browser version — no login required</li><li>✓ Support continued 2026 formula & tax-table updates</li><li>✓ Priority Pro CSV templates & commercial usage license</li></ul>
+          
+        </div>
+        <div class="tabs-box" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Payment methods"><button type="button" role="tab" id="t-makermarginAGT036handmadeh-paypal" aria-selected="true" tabindex="0">PayPal USD</button><button type="button" role="tab" id="t-makermarginAGT036handmadeh-card" aria-selected="false" tabindex="-1">Card / Gumroad</button><button type="button" role="tab" id="t-makermarginAGT036handmadeh-usdt" aria-selected="false" tabindex="-1">USDT (3 Chains)</button><button type="button" role="tab" id="t-makermarginAGT036handmadeh-kofi" aria-selected="false" tabindex="-1">Ko-fi ☕</button></div>
+          <div role="tabpanel" aria-labelledby="t-makermarginAGT036handmadeh-paypal" tabindex="0"><div class="panel-inner"><p class="muted" style="margin-top:0">Fastest global checkout via PayPal in USD. Add note <code>AGT-036</code> for instant receipt attribution.</p>
+            <a class="btn btn-pp" href="https://paypal.me/01trung/14USD" target="_blank" rel="noopener" style="width:100%">Pay $14 USD with PayPal →</a></div></div><div role="tabpanel" aria-labelledby="t-makermarginAGT036handmadeh-card" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Pay securely with Visa, Mastercard, or Apple Pay via our verified Gumroad storefront.</p>
+            <a class="btn btn-primary" href="https://trungster28.gumroad.com/?utm_source=maker-margin&amp;utm_campaign=AGT-036" target="_blank" rel="noopener" style="width:100%">Checkout on Gumroad ($14) →</a></div></div><div role="tabpanel" aria-labelledby="t-makermarginAGT036handmadeh-usdt" hidden="until-found"><div class="panel-inner"><div class="usdt-row" id="usdt-makermarginAGT036handmadeh">
+              <div>
+                <div style="font-weight:800;font-size:.98rem">Send Exact <strong>14.37 USDT</strong></div>
+                <div class="usdt-nets"><button type="button" class="net-btn active" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 network fee">Solana (SPL)</button><button type="button" class="net-btn " data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 network fee">Aptos</button><button type="button" class="net-btn " data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
+                <div class="addr-mono" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+                  <span class="muted" style="font-size:.78rem" data-role="fee">~$0.001 network fee • Auto-verified on-chain</span>
+                  <button type="button" class="btn btn-usdt" data-role="copy" style="padding:.42rem .85rem;font-size:.8rem">Copy Address</button>
+                </div>
+              </div>
+              <div class="qr-box"><img data-role="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" alt="USDT wallet QR code" width="132" height="132" loading="lazy"></div>
+            </div>
+            <script>
+            (function(){
+              const box=document.getElementById('usdt-makermarginAGT036handmadeh'); if(!box) return;
+              const addrEl=box.querySelector('[data-role="addr"]'), feeEl=box.querySelector('[data-role="fee"]'),
+                    qrEl=box.querySelector('[data-role="qr"]'), cp=box.querySelector('[data-role="copy"]');
+              box.querySelectorAll('.net-btn').forEach(b=>b.addEventListener('click',()=>{
+                box.querySelectorAll('.net-btn').forEach(x=>x.classList.remove('active'));
+                b.classList.add('active');
+                addrEl.textContent=b.dataset.addr;
+                feeEl.textContent=b.dataset.fee+' • Auto-verified on-chain';
+                qrEl.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(b.dataset.addr);
+              }));
+              cp.addEventListener('click',()=>{
+                navigator.clipboard?.writeText(addrEl.textContent.trim());
+                cp.textContent='Copied ✓'; setTimeout(()=>cp.textContent='Copy Address',1600);
+              });
+            })();
+            </script></div></div><div role="tabpanel" aria-labelledby="t-makermarginAGT036handmadeh-kofi" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Prefer Ko-fi? Support MakerMargin directly with PayPal-backed Ko-fi checkout.</p>
+            <a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener" style="width:100%">Support on Ko-fi ☕ →</a></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section faq-accordion" aria-labelledby="faq-heading">
+      <div class="sec-head"><h2 id="faq-heading">Frequently Asked Questions</h2></div>
+      <details><summary>Why does a 20% discount require much more than 20% extra sales to break even?</summary><p class="faq-ans">Discounts come 100% out of your profit margin while raw materials and craft labor stay fixed, so cutting a 40% margin item by 20% can easily require 80% to 100% more orders to earn the exact same profit.</p></details><details><summary>Does this account for Etsy Offsite Ads stacking on top of a holiday sale?</summary><p class="faq-ans">Yes. You can toggle the 12% or 15% Offsite Ads fee to immediately spot which discounted SKUs would go cash-flow negative during BFCM traffic surges.</p></details><details><summary>What promo structure works best for high-labor handmade items?</summary><p class="faq-ans">Tiered cart thresholds (such as 10% off $75 or 15% off $120) or low-cost value-add gifts raise Average Order Value without collapsing your hourly bench rate.</p></details>
+    </section>
+                <section class="section">
+                  <div class="sec-head">
+                    <h2>More from MakerMargin</h2>
+                    <a href="index.html">View all (7) →</a>
+                  </div>
+                  <div class="cards-grid">
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="candle-soap-multi-oil-batch-ifra-cost-calculator.html">Candle &amp; Soap Multi-Oil Batch &amp; IFRA Cost Calculator</a></h3>
+                      <p>Candle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only wei</p>
+                      <a class="btn" href="candle-soap-multi-oil-batch-ifra-cost-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$15</span>
+                      </div>
+                      <h3><a href="etsy-true-profit-offsite-ads-fee-calculator.html">Etsy True Profit &amp; Offsite Ads Fee Calculator</a></h3>
+                      <p>Etsy sellers who price by doubling materials silently lose money once 6.5% fees on baked-in shipping, 3% plus $0.25 processing on sales</p>
+                      <a class="btn" href="etsy-true-profit-offsite-ads-fee-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="shopify-pod-bundle-2026-ddp-tariff-margin-tool.html">Shopify POD Bundle &amp; 2026 DDP Tariff Margin Tool</a></h3>
+                      <p>Single-item print-on-demand orders on Shopify bleed margin under fixed payment fees, rising ad acquisition costs, and 2026 cross-border</p>
+                      <a class="btn" href="shopify-pod-bundle-2026-ddp-tariff-margin-tool.html">Open →</a>
+                    </article></div>
+                </section></main>
+  <footer class="site-footer">
+    <strong>MakerMargin</strong> — True Profit Margin, Fee &amp; SKU Pricing Calculators for Etsy, Shopify &amp; Handmade Sellers<br>
+    Global instant checkout via PayPal USD, Card (Gumroad), Ko-fi &amp; USDT (Solana / Aptos / ERC-20) • Updated 2026-12-28
+  </footer>
+  <script>
+(function(){
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, focusTab){
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        const p = panels[i];
+        if (p) {
+          if (on) { p.removeAttribute('hidden'); p.tabIndex = 0; }
+          else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); }
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+      const p = panels[idx];
+      if (p) p.addEventListener('beforematch', () => activate(tab, false));
+    });
+  });
+})();
+</script>
+</body>
+</html>

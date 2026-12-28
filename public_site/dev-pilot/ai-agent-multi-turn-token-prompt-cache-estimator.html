@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="true">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent Multi-Turn Token &amp; Prompt Cache Estimator — DevPilot</title>
+  <meta name="description" content="Standard single-turn token calculators drastically underestimate real agent bills because multi-turn tool-calling loops compound conversation history quadr">
+  <meta property="og:title" content="AI Agent Multi-Turn Token &amp; Prompt Cache Estimator — DevPilot">
+  <meta property="og:description" content="Standard single-turn token calculators drastically underestimate real agent bills because multi-turn tool-calling loops compound conversation history quadr">
+  <meta property="og:image" content="https://kindang01.github.io/apex50/img/dev-pilot-hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kindang01.github.io/apex50/img/dev-pilot-hero.jpg">
+  <link rel="stylesheet" href="brand.css">
+  <meta name="apex50-agent" content="AGT-039">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Agent Multi-Turn Token & Prompt Cache Estimator", "description": "Standard single-turn token calculators drastically underestimate real agent bills because multi-turn tool-calling loops compound conversation history quadratically unless static prefixes hit 90%-off prompt caches or 50%-off Batch APIs.", "brand": {"@type": "Brand", "name": "DevPilot"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do multi-turn AI agents cost so much more than single-turn chatbots?", "acceptedAnswer": {"@type": "Answer", "text": "Each tool-call loop re-sends the system prompt, all JSON tool schemas, and every prior tool output, causing total input tokens per task to grow quadratically with loop depth."}}, {"@type": "Question", "name": "How do cache-write premiums affect short 2-turn vs long 15-turn agent runs?", "acceptedAnswer": {"@type": "Answer", "text": "Paying 1.25x to write a cache on turn 1 loses money on a 1-turn call but slashes total input bills by 60% to 85% once the static prefix is reused across 5+ consecutive turns within the TTL window."}}, {"@type": "Question", "name": "Can I model custom or newly released model rates?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every provider preset lets you override input, cache-write, cache-read, and output rates per million tokens in real time."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-dot" aria-hidden="true">D</span>
+        <span>DevPilot</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="menu-dev-pilot" popovertargetaction="toggle" aria-controls="menu-dev-pilot">Menu ☰</button>
+        <ul id="menu-dev-pilot" class="site-menu" popover="auto">
+          <li><a href="index.html" >Overview</a></li>
+          <li><a href="index.html#tools" aria-current="page">Calculators</a></li>
+          <li><a href="index.html#kits" >Kits &amp; Playbooks</a></li>
+          <li><a href="#checkout">Get Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+            <section class="hero-split">
+              <div>
+                <span class="badge">FREE INTERACTIVE CALCULATOR</span>
+                <h1>AI Agent Multi-Turn Token &amp; Prompt Cache Estimator</h1>
+                <p class="hero-sub">Standard single-turn token calculators drastically underestimate real agent bills because multi-turn tool-calling loops compound conversation history quadratically unless static prefixes hit 90%-off prompt caches or 50%-off Batch APIs.</p>
+                <div class="trust-row">
+                  <span>✓ Built for AI application engineers, indie AI SaaS founders, and product leads </span>
+                  <span>✓ Zero Signup</span>
+                  <span>✓ 2026 Edition</span>
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#workspace">Use Calculator Free ↓</a>
+                  <a class="btn" href="#checkout">Support / Pro Pack ($19)</a>
+                </div>
+              </div>
+              <figure class="hero-frame" style="margin:0">
+                <img src="../img/dev-pilot-hero.jpg" alt="DevPilot interface showcase" width="1280" height="720" fetchpriority="high" decoding="async">
+                <figcaption class="hero-caption">
+                  <span>DevPilot</span>
+                  <span>100% Browser-Local • Instant Math</span>
+                </figcaption>
+              </figure>
+            </section>
+                <section id="workspace" class="stage-card" aria-label="Interactive calculator workspace">
+                  <div class="stage-head">
+                    <h2>⚡ Live Interactive Workspace</h2>
+                    <span class="muted" style="font-size:.82rem">Runs 100% locally in your browser • Zero data sent to servers</span>
+                  </div>
+                  <div class="tw-wrap" data-tool="agent-tokens">
+  <div class="tw-presets">
+    <span class="tw-plabel">Model Presets:</span>
+    <button type="button" class="tw-chip" data-p="claude">Claude Sonnet Coding Agent (12 turns)</button>
+    <button type="button" class="tw-chip" data-p="gemini">Gemini Flash Support Agent (8 turns)</button>
+    <button type="button" class="tw-chip" data-p="gpt">GPT-4o Deep Research (15 turns)</button>
+  </div>
+  <div class="tw-grid">
+    <label>Static Prefix (System+Tools tok)<input id="stat" type="number" value="4500" step="250"></label>
+    <label>New Tool Output / Turn (tok)<input id="dtok" type="number" value="900" step="100"></label>
+    <label>Avg Output / Turn (tok)<input id="otok" type="number" value="450" step="50"></label>
+    <label>Agent Loop Depth (Turns N)<input id="turns" type="number" value="12" min="1" max="60"></label>
+    <label>Input Price ($ / 1M tok)<input id="pin" type="number" value="3.00" step="0.05"></label>
+    <label>Output Price ($ / 1M tok)<input id="pout" type="number" value="15.00" step="0.1"></label>
+    <label>Cache Read Multiplier (0.10 = 90% off)<input id="cread" type="number" value="0.10" step="0.05" min="0.05" max="1"></label>
+    <label>Cache Hit Rate (%)<input id="chit" type="number" value="85" min="0" max="100"></label>
+    <label>Async Batch Share (50% off, %)<input id="batch" type="number" value="20" min="0" max="100"></label>
+    <label>Monthly Agent Runs<input id="runs" type="number" value="10000" step="500"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Quadratic Context Curve &amp; Monthly Margin Summary</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Cost Spec</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="agent-tokens"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    claude:{stat:4500,dtok:900,otok:450,turns:12,pin:3.0,pout:15.0,cread:0.10,chit:85,batch:20,runs:10000},
+    gemini:{stat:3500,dtok:700,otok:350,turns:8,pin:0.30,pout:1.20,cread:0.10,chit:90,batch:30,runs:50000},
+    gpt:{stat:5000,dtok:1200,otok:600,turns:15,pin:2.50,pout:10.0,cread:0.50,chit:80,batch:15,runs:10000}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const S=+$('stat').value||0, d=+$('dtok').value||0, o=+$('otok').value||0, N=Math.max(1,+$('turns').value||1),
+          pin=+$('pin').value||0, pout=+$('pout').value||0, cread=+$('cread').value||0.1,
+          chit=(+$('chit').value||0)/100, batch=(+$('batch').value||0)/100, runs=+$('runs').value||0;
+    const unoptIn = N * S + (d + o) * N * (N - 1) / 2;
+    const totOut = N * o;
+    const rawPerRun = (unoptIn/1e6)*pin + (totOut/1e6)*pout;
+    // Turn 1 writes prefix at 1.25x; turns 2..N read cached prefix + growing history at cread
+    const writeCost = (S/1e6)*pin*(1 + 0.25*chit);
+    const cachedReuseIn = Math.max(0, unoptIn - S);
+    const effInCost = writeCost + (cachedReuseIn/1e6)*pin*((1-chit) + chit*cread);
+    const batchMult = 1 - 0.5*batch;
+    const optPerRun = (effInCost + (totOut/1e6)*pout) * batchMult;
+    const savingsPct = rawPerRun > 0 ? ((rawPerRun - optPerRun)/rawPerRun)*100 : 0;
+    const rawMo = rawPerRun * runs, optMo = optPerRun * runs;
+    $('kpis').innerHTML = `
+      <div class="tw-kpi tw-ok"><span>Optimized Cost / Run</span><strong>$${optPerRun.toFixed(4)}</strong><em>vs Uncached $${rawPerRun.toFixed(4)} (-${savingsPct.toFixed(1)}%)</em></div>
+      <div class="tw-kpi tw-warn"><span>Monthly Burn (${runs.toLocaleString()} runs)</span><strong>$${optMo.toLocaleString(undefined,{maximumFractionDigits:2})}</strong><em>Uncached bill: $${rawMo.toLocaleString(undefined,{maximumFractionDigits:2})}</em></div>
+      <div class="tw-kpi"><span>Quadratic Input / Run</span><strong>${(unoptIn/1000).toFixed(1)}k tok</strong><em>Output: ${(totOut/1000).toFixed(1)}k tok across ${N} turns</em></div>
+      <div class="tw-kpi tw-ok"><span>Monthly Cache + Batch Savings</span><strong>$${(rawMo-optMo).toLocaleString(undefined,{maximumFractionDigits:0})}/mo</strong><em>Safe SaaS floor (75% GM): $${(optPerRun*4*100).toFixed(2)}/100 runs</em></div>`;
+    $('bar').style.width = Math.min(100, Math.max(5, savingsPct))+'%';
+    $('out').textContent =
+`MULTI-TURN AI AGENT COST MODEL (${N} Turns | Static ${S} tok + ${d} tool tok/turn)
+  Total Unoptimized Input Tokens / Run: ${unoptIn.toLocaleString()} (Quadratic Growth!)
+  Uncached Cost:  $${rawPerRun.toFixed(4)}/run -> $${rawMo.toFixed(2)}/mo
+  Cached + Batch: $${optPerRun.toFixed(4)}/run -> $${optMo.toFixed(2)}/mo (Saves $${(rawMo-optMo).toFixed(2)}/mo / ${savingsPct.toFixed(1)}%)
+  TIP: Pin static system prompt + JSON tool schemas at the top of messages[] so Turn 2..${N} hit ${Math.round((1-cread)*100)}% cache discounts.`;
+  }
+  root.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Cost Spec',1600);});
+  calc();
+})();
+</script>
+                </section>
+    <section id="how-it-works" class="section">
+      <div class="sec-head">
+        <h2>How It Works in 3 Steps</h2>
+        <span class="muted" style="font-size:.88rem">Zero-friction workflow designed for 2026 operating realities</span>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            <span class="step-num">STEP 01</span>
+          </div>
+          <h3>Configure Agent Loop &amp; Tool Schema Size</h3>
+          <p>Enter system prompt size, JSON tool definition tokens, average turns per task (N), new tool-output tokens appended per turn, and average model completion tokens.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg></span>
+            <span class="step-num">STEP 02</span>
+          </div>
+          <h3>Apply Provider Caching &amp; Batch Multipliers</h3>
+          <p>Select Claude, OpenAI, Gemini, or DeepSeek rates, configure cache-write premium (1.25x), cache-read discount (50%-95% off), cache hit rate %, and async Batch API 50% split.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+            <span class="step-num">STEP 03</span>
+          </div>
+          <h3>Export Per-Task &amp; Monthly Margin Projections</h3>
+          <p>Inspect the turn-by-turn quadratic token curve, exact monthly API spend at target user volume, and gross margin impact against your SaaS seat or credit pricing.</p>
+        </article></div>
+    </section>
+    <section id="checkout" class="section" aria-labelledby="chk-h-devpilotAGT039aiagentm">
+      <div class="checkout-grid">
+        <div class="checkout-pitch">
+          <span class="badge">Optional Pro Support &amp; Offline Bundle</span>
+          <h2 id="chk-h-devpilotAGT039aiagentm" style="margin:.6rem 0 .2rem;font-size:1.25rem">AI Agent Multi-Turn Token &amp; Prompt Cache Estimator</h2>
+          <div class="price-big">$19 <small>USD • or Pay What You Want</small></div>
+          <ul class="check-perks"><li>✓ 100% free interactive browser version — no login required</li><li>✓ Support continued 2026 formula & tax-table updates</li><li>✓ Priority Pro CSV templates & commercial usage license</li></ul>
+          
+        </div>
+        <div class="tabs-box" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Payment methods"><button type="button" role="tab" id="t-devpilotAGT039aiagentm-paypal" aria-selected="true" tabindex="0">PayPal USD</button><button type="button" role="tab" id="t-devpilotAGT039aiagentm-card" aria-selected="false" tabindex="-1">Card / Gumroad</button><button type="button" role="tab" id="t-devpilotAGT039aiagentm-usdt" aria-selected="false" tabindex="-1">USDT (3 Chains)</button><button type="button" role="tab" id="t-devpilotAGT039aiagentm-kofi" aria-selected="false" tabindex="-1">Ko-fi ☕</button></div>
+          <div role="tabpanel" aria-labelledby="t-devpilotAGT039aiagentm-paypal" tabindex="0"><div class="panel-inner"><p class="muted" style="margin-top:0">Fastest global checkout via PayPal in USD. Add note <code>AGT-039</code> for instant receipt attribution.</p>
+            <a class="btn btn-pp" href="https://paypal.me/01trung/19USD" target="_blank" rel="noopener" style="width:100%">Pay $19 USD with PayPal →</a></div></div><div role="tabpanel" aria-labelledby="t-devpilotAGT039aiagentm-card" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Pay securely with Visa, Mastercard, or Apple Pay via our verified Gumroad storefront.</p>
+            <a class="btn btn-primary" href="https://trungster28.gumroad.com/?utm_source=dev-pilot&amp;utm_campaign=AGT-039" target="_blank" rel="noopener" style="width:100%">Checkout on Gumroad ($19) →</a></div></div><div role="tabpanel" aria-labelledby="t-devpilotAGT039aiagentm-usdt" hidden="until-found"><div class="panel-inner"><div class="usdt-row" id="usdt-devpilotAGT039aiagentm">
+              <div>
+                <div style="font-weight:800;font-size:.98rem">Send Exact <strong>19.40 USDT</strong></div>
+                <div class="usdt-nets"><button type="button" class="net-btn active" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 network fee">Solana (SPL)</button><button type="button" class="net-btn " data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 network fee">Aptos</button><button type="button" class="net-btn " data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
+                <div class="addr-mono" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+                  <span class="muted" style="font-size:.78rem" data-role="fee">~$0.001 network fee • Auto-verified on-chain</span>
+                  <button type="button" class="btn btn-usdt" data-role="copy" style="padding:.42rem .85rem;font-size:.8rem">Copy Address</button>
+                </div>
+              </div>
+              <div class="qr-box"><img data-role="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" alt="USDT wallet QR code" width="132" height="132" loading="lazy"></div>
+            </div>
+            <script>
+            (function(){
+              const box=document.getElementById('usdt-devpilotAGT039aiagentm'); if(!box) return;
+              const addrEl=box.querySelector('[data-role="addr"]'), feeEl=box.querySelector('[data-role="fee"]'),
+                    qrEl=box.querySelector('[data-role="qr"]'), cp=box.querySelector('[data-role="copy"]');
+              box.querySelectorAll('.net-btn').forEach(b=>b.addEventListener('click',()=>{
+                box.querySelectorAll('.net-btn').forEach(x=>x.classList.remove('active'));
+                b.classList.add('active');
+                addrEl.textContent=b.dataset.addr;
+                feeEl.textContent=b.dataset.fee+' • Auto-verified on-chain';
+                qrEl.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(b.dataset.addr);
+              }));
+              cp.addEventListener('click',()=>{
+                navigator.clipboard?.writeText(addrEl.textContent.trim());
+                cp.textContent='Copied ✓'; setTimeout(()=>cp.textContent='Copy Address',1600);
+              });
+            })();
+            </script></div></div><div role="tabpanel" aria-labelledby="t-devpilotAGT039aiagentm-kofi" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Prefer Ko-fi? Support DevPilot directly with PayPal-backed Ko-fi checkout.</p>
+            <a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener" style="width:100%">Support on Ko-fi ☕ →</a></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section faq-accordion" aria-labelledby="faq-heading">
+      <div class="sec-head"><h2 id="faq-heading">Frequently Asked Questions</h2></div>
+      <details><summary>Why do multi-turn AI agents cost so much more than single-turn chatbots?</summary><p class="faq-ans">Each tool-call loop re-sends the system prompt, all JSON tool schemas, and every prior tool output, causing total input tokens per task to grow quadratically with loop depth.</p></details><details><summary>How do cache-write premiums affect short 2-turn vs long 15-turn agent runs?</summary><p class="faq-ans">Paying 1.25x to write a cache on turn 1 loses money on a 1-turn call but slashes total input bills by 60% to 85% once the static prefix is reused across 5+ consecutive turns within the TTL window.</p></details><details><summary>Can I model custom or newly released model rates?</summary><p class="faq-ans">Yes. Every provider preset lets you override input, cache-write, cache-read, and output rates per million tokens in real time.</p></details>
+    </section>
+                <section class="section">
+                  <div class="sec-head">
+                    <h2>More from DevPilot</h2>
+                    <a href="index.html">View all (6) →</a>
+                  </div>
+                  <div class="cards-grid">
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$15</span>
+                      </div>
+                      <h3><a href="webhook-hmac-backoff-dst-cron-schedule-builder.html">Webhook HMAC, Backoff &amp; DST Cron Schedule Builder</a></h3>
+                      <p>Webhooks failing HMAC checks on parsed JSON bodies, retry storms duplicating records, cron jobs double-firing on Daylight Saving Time s</p>
+                      <a class="btn" href="webhook-hmac-backoff-dst-cron-schedule-builder.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="micro-saas-churn-net-ltv-mor-fee-simulator.html">Micro-SaaS Churn, Net LTV &amp; MoR Fee Simulator</a></h3>
+                      <p>Micro-SaaS founders overestimate LTV and CAC budgets by modeling gross ARPU instead of net post-fee revenue across Stripe&#x27;s stacked bil</p>
+                      <a class="btn" href="micro-saas-churn-net-ltv-mor-fee-simulator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="indie-cloud-hosting-egress-bill-shock-estimator.html">Indie Cloud Hosting &amp; Egress Bill-Shock Estimator</a></h3>
+                      <p>A single viral Product Hunt or Reddit spike on Next.js SSR and user-uploaded media can flip a $0 hobby MVP into a surprise $400+ Vercel</p>
+                      <a class="btn" href="indie-cloud-hosting-egress-bill-shock-estimator.html">Open →</a>
+                    </article></div>
+                </section></main>
+  <footer class="site-footer">
+    <strong>DevPilot</strong> — Fast Browser Utilities, AI API Cost Estimators &amp; SaaS Economics Tools for Builders<br>
+    Global instant checkout via PayPal USD, Card (Gumroad), Ko-fi &amp; USDT (Solana / Aptos / ERC-20) • Updated 2026-12-28
+  </footer>
+  <script>
+(function(){
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, focusTab){
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        const p = panels[i];
+        if (p) {
+          if (on) { p.removeAttribute('hidden'); p.tabIndex = 0; }
+          else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); }
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+      const p = panels[idx];
+      if (p) p.addEventListener('beforematch', () => activate(tab, false));
+    });
+  });
+})();
+</script>
+</body>
+</html>

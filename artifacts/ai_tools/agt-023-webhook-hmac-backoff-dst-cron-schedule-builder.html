@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="true">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Webhook HMAC, Backoff &amp; DST Cron Schedule Builder</title>
+<style>
+:root{--bg:#0b0e17;--surface:#121726;--surface-2:#1a2236;--ink:#eef2ff;--muted:#94a3b8;--border:#26324d;--accent:#6366f1;--accent-2:#4f46e5;--accent-soft:rgba(99,102,241,.22)}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="webhook-hmac">
+  <div class="tw-presets">
+    <span class="tw-plabel">Debug Presets:</span>
+    <button type="button" class="tw-chip" data-p="stripe">Stripe Webhook HMAC + Retry Storm</button>
+    <button type="button" class="tw-chip" data-p="dst">2:30 AM DST Cron Danger Check</button>
+    <button type="button" class="tw-chip" data-p="redos">ReDoS Nested Quantifier Alert</button>
+  </div>
+  <div class="tw-grid">
+    <label>Shared Webhook Secret<input id="sec" type="text" value="whsec_test_9a8f7e6d5c4b"></label>
+    <label>Unix Timestamp<input id="ts" type="text" value="1767225600"></label>
+    <label>Raw JSON Payload<input id="pay" type="text" value='{"id":"evt_123","amount":2900,"currency":"usd"}'></label>
+    <label>Max Retries &amp; Base Delay (s)<input id="ret" type="number" value="5" min="1" max="10"></label>
+    <label>Provider Timeout (s) vs Handler (s)<input id="to" type="number" value="5" min="1"></label>
+    <label>Your Handler Latency (s)<input id="lat" type="number" value="7" min="1"></label>
+    <label>5-Field Cron Expression<input id="cron" type="text" value="30 2 * * *"></label>
+    <label>Regex Pattern (ReDoS Check)<input id="rgx" type="text" value="^(a+)+$"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-out-head">
+    <strong>Live Web Crypto HMAC-SHA256, Retry Schedule &amp; Diagnostics</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Debug Output</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="webhook-hmac"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    stripe:{sec:'whsec_live_9a8f7e6d',ts:'1767225600',pay:'{"id":"evt_901","type":"invoice.paid","amount":4900}',ret:5,to:5,lat:7,cron:'15 9 * * 1-5',rgx:'^evt_[a-zA-Z0-9]+$'},
+    dst:{sec:'whsec_cron_sync',ts:'1767225600',pay:'{"job":"billing_sweep"}',ret:4,to:10,lat:3,cron:'30 2 * * *',rgx:'^[a-z0-9_-]{3,32}$'},
+    redos:{sec:'whsec_regex_audit',ts:'1767225600',pay:'{"log":"aaaaaaaaaaaaaaaaaaaa!"}',ret:3,to:5,lat:2,cron:'0 */6 * * *',rgx:'^(a+)+$'}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  async function hmacSha256(secret, msg){
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey('raw', enc.encode(secret), {name:'HMAC', hash:'SHA-256'}, false, ['sign']);
+    const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(msg)));
+    const hex = Array.from(sig).map(b=>b.toString(16).padStart(2,'0')).join('');
+    const b64 = btoa(String.fromCharCode(...sig));
+    return {hex, b64};
+  }
+  async function calc(){
+    const sec=$('sec').value||'', ts=$('ts').value||'', pay=$('pay').value||'',
+          ret=Math.min(10,Math.max(1,+$('ret').value||5)), to=+$('to').value||5, lat=+$('lat').value||2,
+          cron=$('cron').value.trim(), rgx=$('rgx').value.trim();
+    const signedInput = `${ts}.${pay}`;
+    let hex='(WebCrypto unavailable)', b64='';
+    try { const h = await hmacSha256(sec, signedInput); hex=h.hex; b64=h.b64; } catch(e){}
+    // Retry schedule
+    let cum=0, rows=[];
+    for(let i=1;i<=ret;i++){ const d = Math.pow(2, i-1) * 5; cum += d; rows.push(`  Attempt #${i}: +${d}s (T+${cum}s)`); }
+    const storm = lat > to;
+    // DST check on hour field
+    const parts = cron.split(/\s+/);
+    const hr = parts[1] || '*';
+    const dstRisk = hr === '2' || hr === '02' || (hr.includes('-') && hr.includes('2'));
+    // ReDoS heuristic (nested quantifiers)
+    const redosRisk = /(\([^)]*[+*][^)]*\)[+*]|\(\?[^)]*[+*][^)]*\)[+*])/.test(rgx);
+    $('kpis').innerHTML = `
+      <div class="tw-kpi ${storm?'tw-danger':'tw-ok'}"><span>Retry Storm Risk</span><strong>${storm?'⚠ DUPLICATE OVERLAP':'✓ Safe Timeout Margin'}</strong><em>Handler ${lat}s vs Timeout ${to}s</em></div>
+      <div class="tw-kpi ${dstRisk?'tw-danger':'tw-ok'}"><span>DST Cron Transition Audit</span><strong>${dstRisk?'⚠ 2AM DST SKIP/DOUBLE-FIRE':'✓ DST-Safe Hour'}</strong><em>Cron: ${cron}</em></div>
+      <div class="tw-kpi ${redosRisk?'tw-danger':'tw-ok'}"><span>ReDoS Backtracking Scan</span><strong>${redosRisk?'⚠ NESTED QUANTIFIER':'✓ Linear-Safe Pattern'}</strong><em>Pattern: ${rgx.slice(0,24)}</em></div>`;
+    $('out').textContent =
+`STRIPE-STYLE SIGNATURE HEADER (Computed 100% locally via Web Crypto):
+  Stripe-Signature: t=${ts},v1=${hex}
+  Base64 (Standard Webhooks): v1,${b64}
+  NOTE: Always hash raw req.body bytes (never JSON.stringify(parsed)) and use crypto.timingSafeEqual().
+
+EXPONENTIAL BACKOFF SCHEDULE (${ret} Retries, Total Window ${cum}s):
+${rows.join('\n')}
+${storm?'\nWARNING: Handler latency ('+lat+'s) > provider timeout ('+to+'s)! Store event_id with UNIQUE DB constraint for idempotency.':''}
+${dstRisk?'\nDST ALERT: Cron fires in the 02:00-02:59 window (skipped in Spring Forward, double-fired in Fall Back). Anchor cron in UTC!':''}
+${redosRisk?'\nREDOS ALERT: Nested quantifier detected in /'+rgx+'/ — malicious input can freeze Node/Python event loop!':''}`;
+  }
+  root.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Debug Output',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

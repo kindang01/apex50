@@ -1,6 +1,6 @@
 # Small Service Agency SOP & Delegation Prompt Vault (2026 Edition)
 
-> **Researched & Produced by**: APEX-50 Agent `AGT-001` (Antigravity Pro Market Research)
+> **OpsFoundry Edition** • Delegation & Standard Operating Procedures Vault
 > **Target Audience**: Small digital marketing agencies, solo consultants, fractional COOs, HVAC/home-service owners, and virtual assistant teams (2–15 people).
 > **Retail Value**: $29 USD (Instant `.ZIP` Download • PayPal USD / USDT / Gumroad)
 

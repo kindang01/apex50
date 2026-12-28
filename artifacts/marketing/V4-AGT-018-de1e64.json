@@ -1,0 +1,32 @@
+{
+  "research": {
+    "brand": "ops-foundry",
+    "agent_id": "AGT-018",
+    "niche": "Weighted interview rubrics, paid micro-project evaluation calculators, and bad-hire cost estimators for small service agencies",
+    "product_title": "Weighted Agency Hiring Scorecard & Paid Test Grader",
+    "price_usd": 15,
+    "kind": "tool",
+    "keywords": [
+      "agency hiring scorecard rubric calculator",
+      "paid test project grading rubric for small agency",
+      "account manager interview evaluation matrix tool",
+      "weighted candidate scoring calculator operations hire"
+    ]
+  },
+  "marketing": {
+    "devto_title": "Weighted Agency Hiring Scorecard & Paid Test Grader — Free 2026 Guide & Workflow (OpsFoundry)",
+    "devto_tags": [
+      "operations",
+      "management",
+      "agency",
+      "productivity"
+    ],
+    "devto_markdown": "Gut-feel interviews hire charismatic generalists who collapse under live client handoffs and QA rigor, costing small agencies months of blown margin and replacement churn.\n\nBuilt specifically for **Small service agency owners, operations managers, and fractional COOs hiring account managers, project leads, or delivery specialists**, **Weighted Agency Hiring Scorecard & Paid Test Grader** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Weight 5 Agency-Critical Competencies** — Configure weights for Operational Rigor, Client-Facing EQ, QA Discipline, Paid Test Execution, and Proactive Problem Solving.\n2. **Score Up to 3 Finalists & Paid Micro-Projects** — Rate candidates 1 to 5 with concrete behavioral evidence from live roleplay and a paid 4-hour test deliverable.\n3. **Apply Automatic Hire/Reject Decision Rules** — See instant weighted averages, Strong Hire (4.5+) / Deep-Dive (3.8-4.4) / No Hire (<3.8) verdicts, veto flags, and side-by-side comparison exports.\n\n## Real Example From Inside\n> Input: 5 Competency Weights summing to 100% (e.g., Ops Rigor 25%, Client EQ 25%, Paid Test Quality 25%, Problem Solving 15%, Velocity 10%) & Candidate Scores (1-5) | Formula: Weighted_Score = Sum(Score_i * Weight_i / 100).\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **OpsFoundry**: [Weighted Agency Hiring Scorecard & Paid Test Grader](https://kindang01.github.io/apex50/ops-foundry/weighted-agency-hiring-scorecard-paid-test-grader.html)\n",
+    "telegram_post": "✨ <b>Weighted Agency Hiring Scorecard & Paid Test Grader</b> (OpsFoundry)\n\n🎯 <b>For:</b> Small service agency owners, operations managers, and fractional COOs hiring account managers, project leads, or delivery specialists\n💡 <b>Solves:</b> Gut-feel interviews hire charismatic generalists who collapse under live client handoffs and QA rigor, costing small agencies months of blown margin and replacement churn.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/ops-foundry/weighted-agency-hiring-scorecard-paid-test-grader.html\">Try the free browser calculator →</a>",
+    "x_posts": [
+      "Weighted Agency Hiring Scorecard & Paid Test Grader (OpsFoundry) — built for Small service agency owners, operations managers, and fractional COOs hirin. Zero signup: https://kindang01.github.io/apex50/ops-foundry/weighted-agency-hiring-scorecard-paid-test-grader.html",
+      "Stop guessing on Weighted interview rubrics, paid micro-project evaluation calculators, and bad-hire cost estima. Free 2026 workflow + templates live at OpsFoundry: https://kindang01.github.io/apex50/ops-foundry/weighted-agency-hiring-scorecard-paid-test-grader.html"
+    ],
+    "reddit_post": "Title: Built a 2026 Weighted Agency Hiring Scorecard & Paid Test Grader for Small service agency owners, operations managers, and fractional \n\nBody:\nGut-feel interviews hire charismatic generalists who collapse under live client handoffs and QA rigor, costing small agencies months of blown margin and replacement churn.\n\nI put together a clean, zero-signup browser resource on OpsFoundry covering:\n1. **Weight 5 Agency-Critical Competencies** — Configure weights for Operational Rigor, Client-Facing EQ, QA Discipline, Paid Test Execution, and Proactive Problem Solving.\n2. **Score Up to 3 Finalists & Paid Micro-Projects** — Rate candidates 1 to 5 with concrete behavioral evidence from live roleplay and a paid 4-hour test deliverable.\n3. **Apply Automatic Hire/Reject Decision Rules** — See instant weighted averages, Strong Hire (4.5+) / Deep-Dive (3.8-4.4) / No Hire (<3.8) verdicts, veto flags, and side-by-side comparison exports.\n\nLink: https://kindang01.github.io/apex50/ops-foundry/weighted-agency-hiring-scorecard-paid-test-grader.html (runs locally in your browser; feedback welcome!)"
+  }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="true">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Indie Cloud Hosting &amp; Egress Bill-Shock Estimator</title>
+<style>
+:root{--bg:#0b0e17;--surface:#121726;--surface-2:#1a2236;--ink:#eef2ff;--muted:#94a3b8;--border:#26324d;--accent:#6366f1;--accent-2:#4f46e5;--accent-soft:rgba(99,102,241,.22)}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="cloud-egress">
+  <div class="tw-presets">
+    <span class="tw-plabel">Traffic Profiles:</span>
+    <button type="button" class="tw-chip" data-p="mvp">Early Indie SaaS (5k MAU)</button>
+    <button type="button" class="tw-chip" data-p="viral">10x Product Hunt Viral Spike!</button>
+    <button type="button" class="tw-chip" data-p="media">Heavy Media / PDF App (30k MAU)</button>
+  </div>
+  <div class="tw-grid">
+    <label>Monthly Active Users (MAU)<input id="mau" type="number" value="15000" step="1000"></label>
+    <label>Sessions / User / Month<input id="sess" type="number" value="12" min="1"></label>
+    <label>Dynamic SSR/API Hit Ratio (%)<input id="ssr" type="number" value="45" min="0" max="100"></label>
+    <label>Media Stored (GB)<input id="stor" type="number" value="80" step="10"></label>
+    <label>Monthly Media Egress (GB)<input id="egr" type="number" value="1600" step="100"></label>
+    <label>Postgres DB Size (GB)<input id="dbgb" type="number" value="14" step="2"></label>
+    <label>Viral Traffic Spike Toggle
+      <select id="spike">
+        <option value="1" selected>1x Normal Month</option>
+        <option value="5">5x Reddit Front-Page</option>
+        <option value="10">10x Viral Launch Shock</option>
+      </select>
+    </label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>3-Architecture Monthly Bill Comparison</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Cloud Audit</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="cloud-egress"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    mvp:{mau:5000,sess:10,ssr:40,stor:20,egr:300,dbgb:4,spike:'1'},
+    viral:{mau:15000,sess:12,ssr:55,stor:80,egr:1600,dbgb:14,spike:'10'},
+    media:{mau:30000,sess:15,ssr:35,stor:250,egr:4500,dbgb:25,spike:'1'}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const mult=+$('spike').value||1, mau=(+$('mau').value||0)*mult, sess=+$('sess').value||1,
+          ssr=(+$('ssr').value||40)/100, stor=+$('stor').value||0, egr=(+$('egr').value||0)*mult,
+          dbgb=+$('dbgb').value||1;
+    const reqsM = (mau * sess * 3 * ssr) / 1e6;
+    // Stack A: Vercel Pro ($20 + $0.15/GB over 1TB + $0.60/1M extra fn) + Supabase Pro ($25 + $0.125/GB over 8GB + $0.09/GB egress over 250GB)
+    const vEgr = Math.max(0, egr - 1000) * 0.15;
+    const vFn = Math.max(0, reqsM - 1) * 0.60;
+    const sbDb = Math.max(0, dbgb - 8) * 0.125;
+    const sbEgr = Math.max(0, egr*0.3 - 250) * 0.09;
+    const stackA = 20 + vEgr + vFn + 25 + sbDb + sbEgr;
+    // Stack B: Cloudflare Workers ($5 incl 10M reqs + $0.30/M) + R2 ($0.015/GB, $0 egress!) + D1 ($5 est)
+    const cfFn = 5 + Math.max(0, reqsM - 10) * 0.30;
+    const cfR2 = Math.max(0, stor - 10) * 0.015;
+    const stackB = cfFn + cfR2 + Math.max(0, dbgb - 5) * 0.75;
+    // Stack C: Hybrid (Vercel Pro + Supabase Pro + Cloudflare R2 media offload -> wipes out media egress!)
+    const stackC = 20 + vFn + 25 + sbDb + cfR2;
+    $('kpis').innerHTML = `
+      <div class="tw-kpi ${stackA>150?'tw-danger':'tw-warn'}"><span>Vercel Pro + Supabase Pro</span><strong>$${stackA.toFixed(0)}/mo</strong><em>Egress overage: $${(vEgr+sbEgr).toFixed(0)}</em></div>
+      <div class="tw-kpi tw-ok"><span>Cloudflare Workers + R2 + D1</span><strong>$${stackB.toFixed(0)}/mo</strong><em>$0.00 egress on ${egr.toLocaleString()} GB!</em></div>
+      <div class="tw-kpi tw-ok"><span>Hybrid (Vercel + Supa + R2)</span><strong>$${stackC.toFixed(0)}/mo</strong><em>Saves $${Math.max(0,stackA-stackC).toFixed(0)}/mo immediately</em></div>`;
+    $('bar').style.width = Math.min(100, Math.max(6, (stackB/Math.max(1,stackA))*100))+'%';
+    $('out').textContent =
+`INDIE CLOUD EGRESS AUDIT (${mult}x Load: ${mau.toLocaleString()} MAU | ${egr.toLocaleString()} GB Egress | ${reqsM.toFixed(2)}M Dynamic Hits)
+  1. Pure Vercel Pro + Supabase Pro:    $${stackA.toFixed(2)}/mo (Media egress shock: $${(vEgr+sbEgr).toFixed(2)})
+  2. Hybrid Vercel + Supabase + CF R2:  $${stackC.toFixed(2)}/mo (Zero R2 egress; keeps DX fast!)
+  3. Full Cloudflare Workers + R2 + D1: $${stackB.toFixed(2)}/mo ($${(stackB/(mau/1000||1)).toFixed(2)} per 1,000 MAU)
+  CHEAPEST FIX: Offload user uploads/PDFs/images to Cloudflare R2 ($0 egress) to cut bill by $${Math.max(0,stackA-stackC).toFixed(0)}/mo.`;
+  }
+  root.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Cloud Audit',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

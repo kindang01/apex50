@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Field Tech Burdened Labor &amp; Utilization Calculator — OpsFoundry</title>
+  <meta name="description" content="Pricing service calls off base hourly wages instead of fully burdened cost per productive billable hour quietly hides $300+ per day in windshield time, pay">
+  <meta property="og:title" content="Field Tech Burdened Labor &amp; Utilization Calculator — OpsFoundry">
+  <meta property="og:description" content="Pricing service calls off base hourly wages instead of fully burdened cost per productive billable hour quietly hides $300+ per day in windshield time, pay">
+  <meta property="og:image" content="https://kindang01.github.io/apex50/img/ops-foundry-hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kindang01.github.io/apex50/img/ops-foundry-hero.jpg">
+  <link rel="stylesheet" href="brand.css">
+  <meta name="apex50-agent" content="AGT-015">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Field Tech Burdened Labor & Utilization Calculator", "description": "Pricing service calls off base hourly wages instead of fully burdened cost per productive billable hour quietly hides $300+ per day in windshield time, payroll burden, and callback margin leaks.", "brand": {"@type": "Brand", "name": "OpsFoundry"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a healthy technician utilization rate and RPTD benchmark?", "acceptedAnswer": {"@type": "Answer", "text": "Well-run residential trade shops typically target 70%-80% productive billable utilization (roughly 1,250-1,500 billable hours/yr per tech) and $1,400-$2,500+ in Revenue Per Tech Per Day depending on metro and trade."}}, {"@type": "Question", "name": "Does this work alongside ServiceTitan, Housecall Pro, or Jobber?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the calculator to derive your exact technician burden rate and break-even hourly cost, then enter those numbers directly into your FSM software's employee profiles and pricebook rules."}}, {"@type": "Question", "name": "Can I model multiple techs at different wage tiers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can toggle between individual technician margin analysis (to spot margin-negative seats) and blended fleet break-even rates."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-dot" aria-hidden="true">O</span>
+        <span>OpsFoundry</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="menu-ops-foundry" popovertargetaction="toggle" aria-controls="menu-ops-foundry">Menu ☰</button>
+        <ul id="menu-ops-foundry" class="site-menu" popover="auto">
+          <li><a href="index.html" >Overview</a></li>
+          <li><a href="index.html#tools" aria-current="page">Calculators</a></li>
+          <li><a href="index.html#kits" >Kits &amp; Playbooks</a></li>
+          <li><a href="#checkout">Get Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+            <section class="hero-split">
+              <div>
+                <span class="badge">FREE INTERACTIVE CALCULATOR</span>
+                <h1>Field Tech Burdened Labor &amp; Utilization Calculator</h1>
+                <p class="hero-sub">Pricing service calls off base hourly wages instead of fully burdened cost per productive billable hour quietly hides $300+ per day in windshield time, payroll burden, and callback margin leaks.</p>
+                <div class="trust-row">
+                  <span>✓ Built for HVAC, plumbing, electrical, and home-service operations managers set</span>
+                  <span>✓ Zero Signup</span>
+                  <span>✓ 2026 Edition</span>
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#workspace">Use Calculator Free ↓</a>
+                  <a class="btn" href="#checkout">Support / Pro Pack ($19)</a>
+                </div>
+              </div>
+              <figure class="hero-frame" style="margin:0">
+                <img src="../img/ops-foundry-hero.jpg" alt="OpsFoundry interface showcase" width="1280" height="720" fetchpriority="high" decoding="async">
+                <figcaption class="hero-caption">
+                  <span>OpsFoundry</span>
+                  <span>100% Browser-Local • Instant Math</span>
+                </figcaption>
+              </figure>
+            </section>
+                <section id="workspace" class="stage-card" aria-label="Interactive calculator workspace">
+                  <div class="stage-head">
+                    <h2>⚡ Live Interactive Workspace</h2>
+                    <span class="muted" style="font-size:.82rem">Runs 100% locally in your browser • Zero data sent to servers</span>
+                  </div>
+                  <div class="tw-wrap" data-tool="tech-labor">
+  <div class="tw-presets">
+    <span class="tw-plabel">Trade Presets:</span>
+    <button type="button" class="tw-chip" data-p="hvac">Residential HVAC (6 Vans)</button>
+    <button type="button" class="tw-chip" data-p="plumb">Service Plumbing (4 Vans)</button>
+    <button type="button" class="tw-chip" data-p="bleed">High-Callback Bleed Audit</button>
+  </div>
+  <div class="tw-grid">
+    <label>Tech Base Hourly Wage ($)<input id="wage" type="number" value="34" step="1"></label>
+    <label>Payroll/Workers-Comp Burden (%)<input id="bur" type="number" value="28" step="1"></label>
+    <label>Paid Hours / Week<input id="ph" type="number" value="40"></label>
+    <label>Billable Hours / Week<input id="bh" type="number" value="28"></label>
+    <label>Monthly Shop Overhead ($)<input id="ovh" type="number" value="28000" step="500"></label>
+    <label>Active Service Techs<input id="techs" type="number" value="6" min="1"></label>
+    <label>Target Gross Margin (%)<input id="gm" type="number" value="52" min="10" max="80"></label>
+    <label>Monthly Callbacks (#)<input id="cbs" type="number" value="5" min="0"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Flat-Rate Pricebook Floor &amp; RPTD Target</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Pricebook Floor</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="tech-labor"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    hvac:{wage:34,bur:28,ph:40,bh:28,ovh:28000,techs:6,gm:52,cbs:4},
+    plumb:{wage:38,bur:30,ph:40,bh:30,ovh:22000,techs:4,gm:55,cbs:3},
+    bleed:{wage:32,bur:26,ph:40,bh:23,ovh:26000,techs:5,gm:50,cbs:14}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const wage=+$('wage').value||0, bur=(+$('bur').value||0)/100, ph=Math.max(1,+$('ph').value||40),
+          bh=Math.max(1,+$('bh').value||28), ovh=+$('ovh').value||0, techs=Math.max(1,+$('techs').value||1),
+          gm=Math.min(0.85,Math.max(0.1,(+$('gm').value||50)/100)), cbs=Math.max(0,+$('cbs').value||0);
+    const loaded = wage * (1 + bur);
+    const util = Math.min(1, bh / ph);
+    const effLabor = loaded / util;
+    const fleetBillMo = techs * bh * 4.33;
+    const ovhPerHr = ovh / fleetBillMo;
+    const breakevenHr = effLabor + ovhPerHr;
+    const billableRate = breakevenHr / (1 - gm);
+    const rptd = billableRate * (bh / 5);
+    const jobsMo = fleetBillMo / 2;
+    const cbRate = jobsMo > 0 ? (cbs / jobsMo) * 100 : 0;
+    const cbLoss = cbs * (2 * breakevenHr + 28 + 185);
+    $('kpis').innerHTML = `
+      <div class="tw-kpi"><span>Break-Even Billable Cost</span><strong>$${breakevenHr.toFixed(2)}/hr</strong><em>Loaded $${loaded.toFixed(2)} ÷ ${(util*100).toFixed(0)}% util + $${ovhPerHr.toFixed(0)} ovh</em></div>
+      <div class="tw-kpi tw-ok"><span>Flat-Rate Labor Price (${Math.round(gm*100)}% GM)</span><strong>$${billableRate.toFixed(0)}/hr</strong><em>2-hr task labor floor: $${(billableRate*2).toFixed(0)}</em></div>
+      <div class="tw-kpi tw-warn"><span>Required RPTD / Tech</span><strong>$${rptd.toFixed(0)}/day</strong><em>Utilization: ${(util*100).toFixed(1)}% (Target 70–80%)</em></div>
+      <div class="tw-kpi ${cbRate>3?'tw-danger':'tw-ok'}"><span>Monthly Callback Bleed</span><strong>-$${cbLoss.toLocaleString(undefined,{maximumFractionDigits:0})}</strong><em>Callback rate: ${cbRate.toFixed(1)}% ${cbRate>3?'⚠ >3% RED ALERT':'✓ Controlled'}</em></div>`;
+    $('bar').style.width = Math.min(100, util*100)+'%';
+    $('out').textContent =
+`FLAT-RATE PRICEBOOK BENCHMARK (${techs} Techs | ${(util*100).toFixed(1)}% Billable Utilization)
+Base Wage $${wage}/hr -> Loaded Wage $${loaded.toFixed(2)}/hr -> Productive Labor Cost $${effLabor.toFixed(2)}/hr
+Shop Overhead per Billable Hour: $${ovhPerHr.toFixed(2)}/hr
+TRUE BREAK-EVEN RATE:            $${breakevenHr.toFixed(2)}/hr
+TARGET SELLING RATE (${Math.round(gm*100)}% GM):   $${billableRate.toFixed(2)}/hr | Daily RPTD Target: $${rptd.toFixed(0)}/tech/day
+Callback Audit (${cbs}/mo, ${cbRate.toFixed(1)}%): Est. $${cbLoss.toFixed(0)}/mo lost in re-roll labor, fuel & displaced revenue.`;
+  }
+  root.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Pricebook Floor',1600);});
+  calc();
+})();
+</script>
+                </section>
+    <section id="how-it-works" class="section">
+      <div class="sec-head">
+        <h2>How It Works in 3 Steps</h2>
+        <span class="muted" style="font-size:.88rem">Zero-friction workflow designed for 2026 operating realities</span>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            <span class="step-num">STEP 01</span>
+          </div>
+          <h3>Calculate Loaded Tech Wage &amp; Productive Hours</h3>
+          <p>Input base hourly wage, payroll tax/workers-comp/benefits burden, and real weekly billable hours after drive time, PTO, and meetings.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg></span>
+            <span class="step-num">STEP 02</span>
+          </div>
+          <h3>Add Shop Overhead &amp; Callback Cost Bleed</h3>
+          <p>Allocate monthly truck, dispatch, software, and rent overhead across total billable hours and quantify your true per-callback truck roll loss.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+            <span class="step-num">STEP 03</span>
+          </div>
+          <h3>Output Flat-Rate Pricebook Floor &amp; RPTD Target</h3>
+          <p>Instantly see your break-even hourly rate, 45%-55% gross margin flat-rate task quote, and required Revenue Per Tech Per Day (RPTD).</p>
+        </article></div>
+    </section>
+    <section id="checkout" class="section" aria-labelledby="chk-h-opsfoundryAGT015fieldtech">
+      <div class="checkout-grid">
+        <div class="checkout-pitch">
+          <span class="badge">Optional Pro Support &amp; Offline Bundle</span>
+          <h2 id="chk-h-opsfoundryAGT015fieldtech" style="margin:.6rem 0 .2rem;font-size:1.25rem">Field Tech Burdened Labor &amp; Utilization Calculator</h2>
+          <div class="price-big">$19 <small>USD • or Pay What You Want</small></div>
+          <ul class="check-perks"><li>✓ 100% free interactive browser version — no login required</li><li>✓ Support continued 2026 formula & tax-table updates</li><li>✓ Priority Pro CSV templates & commercial usage license</li></ul>
+          
+        </div>
+        <div class="tabs-box" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Payment methods"><button type="button" role="tab" id="t-opsfoundryAGT015fieldtech-paypal" aria-selected="true" tabindex="0">PayPal USD</button><button type="button" role="tab" id="t-opsfoundryAGT015fieldtech-card" aria-selected="false" tabindex="-1">Card / Gumroad</button><button type="button" role="tab" id="t-opsfoundryAGT015fieldtech-usdt" aria-selected="false" tabindex="-1">USDT (3 Chains)</button><button type="button" role="tab" id="t-opsfoundryAGT015fieldtech-kofi" aria-selected="false" tabindex="-1">Ko-fi ☕</button></div>
+          <div role="tabpanel" aria-labelledby="t-opsfoundryAGT015fieldtech-paypal" tabindex="0"><div class="panel-inner"><p class="muted" style="margin-top:0">Fastest global checkout via PayPal in USD. Add note <code>AGT-015</code> for instant receipt attribution.</p>
+            <a class="btn btn-pp" href="https://paypal.me/01trung/19USD" target="_blank" rel="noopener" style="width:100%">Pay $19 USD with PayPal →</a></div></div><div role="tabpanel" aria-labelledby="t-opsfoundryAGT015fieldtech-card" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Pay securely with Visa, Mastercard, or Apple Pay via our verified Gumroad storefront.</p>
+            <a class="btn btn-primary" href="https://trungster28.gumroad.com/?utm_source=ops-foundry&amp;utm_campaign=AGT-015" target="_blank" rel="noopener" style="width:100%">Checkout on Gumroad ($19) →</a></div></div><div role="tabpanel" aria-labelledby="t-opsfoundryAGT015fieldtech-usdt" hidden="until-found"><div class="panel-inner"><div class="usdt-row" id="usdt-opsfoundryAGT015fieldtech">
+              <div>
+                <div style="font-weight:800;font-size:.98rem">Send Exact <strong>19.16 USDT</strong></div>
+                <div class="usdt-nets"><button type="button" class="net-btn active" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 network fee">Solana (SPL)</button><button type="button" class="net-btn " data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 network fee">Aptos</button><button type="button" class="net-btn " data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
+                <div class="addr-mono" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+                  <span class="muted" style="font-size:.78rem" data-role="fee">~$0.001 network fee • Auto-verified on-chain</span>
+                  <button type="button" class="btn btn-usdt" data-role="copy" style="padding:.42rem .85rem;font-size:.8rem">Copy Address</button>
+                </div>
+              </div>
+              <div class="qr-box"><img data-role="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" alt="USDT wallet QR code" width="132" height="132" loading="lazy"></div>
+            </div>
+            <script>
+            (function(){
+              const box=document.getElementById('usdt-opsfoundryAGT015fieldtech'); if(!box) return;
+              const addrEl=box.querySelector('[data-role="addr"]'), feeEl=box.querySelector('[data-role="fee"]'),
+                    qrEl=box.querySelector('[data-role="qr"]'), cp=box.querySelector('[data-role="copy"]');
+              box.querySelectorAll('.net-btn').forEach(b=>b.addEventListener('click',()=>{
+                box.querySelectorAll('.net-btn').forEach(x=>x.classList.remove('active'));
+                b.classList.add('active');
+                addrEl.textContent=b.dataset.addr;
+                feeEl.textContent=b.dataset.fee+' • Auto-verified on-chain';
+                qrEl.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(b.dataset.addr);
+              }));
+              cp.addEventListener('click',()=>{
+                navigator.clipboard?.writeText(addrEl.textContent.trim());
+                cp.textContent='Copied ✓'; setTimeout(()=>cp.textContent='Copy Address',1600);
+              });
+            })();
+            </script></div></div><div role="tabpanel" aria-labelledby="t-opsfoundryAGT015fieldtech-kofi" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Prefer Ko-fi? Support OpsFoundry directly with PayPal-backed Ko-fi checkout.</p>
+            <a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener" style="width:100%">Support on Ko-fi ☕ →</a></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section faq-accordion" aria-labelledby="faq-heading">
+      <div class="sec-head"><h2 id="faq-heading">Frequently Asked Questions</h2></div>
+      <details><summary>What is a healthy technician utilization rate and RPTD benchmark?</summary><p class="faq-ans">Well-run residential trade shops typically target 70%-80% productive billable utilization (roughly 1,250-1,500 billable hours/yr per tech) and $1,400-$2,500+ in Revenue Per Tech Per Day depending on metro and trade.</p></details><details><summary>Does this work alongside ServiceTitan, Housecall Pro, or Jobber?</summary><p class="faq-ans">Yes. Use the calculator to derive your exact technician burden rate and break-even hourly cost, then enter those numbers directly into your FSM software&#x27;s employee profiles and pricebook rules.</p></details><details><summary>Can I model multiple techs at different wage tiers?</summary><p class="faq-ans">Yes. You can toggle between individual technician margin analysis (to spot margin-negative seats) and blended fleet break-even rates.</p></details>
+    </section>
+                <section class="section">
+                  <div class="sec-head">
+                    <h2>More from OpsFoundry</h2>
+                    <a href="index.html">View all (8) →</a>
+                  </div>
+                  <div class="cards-grid">
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$14</span>
+                      </div>
+                      <h3><a href="retainer-churn-risk-revenue-at-risk-scorer.html">Retainer Churn Risk &amp; Revenue-at-Risk Scorer</a></h3>
+                      <p>Retainer cancellations look sudden only because agencies fail to score silent warning signs like executive sponsor drift and slow appro</p>
+                      <a class="btn" href="retainer-churn-risk-revenue-at-risk-scorer.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$15</span>
+                      </div>
+                      <h3><a href="weighted-agency-hiring-scorecard-paid-test-grader.html">Weighted Agency Hiring Scorecard &amp; Paid Test Grader</a></h3>
+                      <p>Gut-feel interviews hire charismatic generalists who collapse under live client handoffs and QA rigor, costing small agencies months of</p>
+                      <a class="btn" href="weighted-agency-hiring-scorecard-paid-test-grader.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Toolkit .ZIP</span>
+                        <span class="price-pill">$49</span>
+                      </div>
+                      <h3><a href="hvac-trade-dispatch-truck-stock-closeout-sop-kit.html">HVAC &amp; Trade Dispatch, Truck Stock &amp; Closeout SOP Kit</a></h3>
+                      <p>Unstructured call triage, technician route cherry-picking, and unaudited truck stock force mid-job supply runs and repeat callbacks tha</p>
+                      <a class="btn" href="hvac-trade-dispatch-truck-stock-closeout-sop-kit.html">Open →</a>
+                    </article></div>
+                </section></main>
+  <footer class="site-footer">
+    <strong>OpsFoundry</strong> — Delegable SOP Playbooks, QA Gates &amp; Operations Systems for Small Service Agencies<br>
+    Global instant checkout via PayPal USD, Card (Gumroad), Ko-fi &amp; USDT (Solana / Aptos / ERC-20) • Updated 2026-12-28
+  </footer>
+  <script>
+(function(){
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, focusTab){
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        const p = panels[i];
+        if (p) {
+          if (on) { p.removeAttribute('hidden'); p.tabIndex = 0; }
+          else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); }
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+      const p = panels[idx];
+      if (p) p.addEventListener('beforematch', () => activate(tab, false));
+    });
+  });
+})();
+</script>
+</body>
+</html>

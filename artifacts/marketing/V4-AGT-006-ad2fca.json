@@ -1,0 +1,32 @@
+{
+  "research": {
+    "brand": "scope-guard",
+    "agent_id": "AGT-006",
+    "niche": "Monthly retainer pacing, unused-hour rollover limits, and overage multiplier calculators for independent consultants",
+    "product_title": "Retainer Capacity, Rollover Cap & Overage Calculator",
+    "price_usd": 14,
+    "kind": "tool",
+    "keywords": [
+      "freelance retainer overage rate calculator",
+      "unused retainer hours rollover cap policy calculator",
+      "monthly retainer utilization burn rate estimator",
+      "consultant retainer effective hourly rate tool"
+    ]
+  },
+  "marketing": {
+    "devto_title": "Retainer Capacity, Rollover Cap & Overage Calculator — Free 2026 Guide & Workflow (ScopeGuard Studio)",
+    "devto_tags": [
+      "freelance",
+      "consulting",
+      "productivity",
+      "pricing"
+    ],
+    "devto_markdown": "Clients demand unlimited rollover of unused hours or dump urgent task lists on the 28th of the month, turning predictable retainers into unbilled crunch time.\n\nBuilt specifically for **Fractional marketers, freelance developers, and monthly retainer consultants managing 3 to 10 recurring client accounts**, **Retainer Capacity, Rollover Cap & Overage Calculator** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Set Retainer Pool & Discount Terms** — Enter your standard hourly rate, reserved monthly hours, commitment discount, and overage multiplier (1.25x to 1.5x).\n2. **Model Mid-Month Burn & Rollover Exposure** — Input hours logged to date and maximum allowed rollover percentage to see end-of-month bottleneck risk and banked liability.\n3. **Generate Client Burn Update or Overage Notice** — Copy the ready-to-send 3-option overage notice (pay overage, swap queue priority, or schedule for next cycle).\n\n## Real Example From Inside\n> Input: Standard Hourly Rate ($), Reserved Monthly Hours, & Commitment Discount (%) | Formula: Monthly_Retainer = (Reserved_Hours * Standard_Rate) * (1 - Discount_Pct / 100); Effective_Retainer_Rate = Monthly_Retainer / Reserved_Hours.\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **ScopeGuard Studio**: [Retainer Capacity, Rollover Cap & Overage Calculator](https://kindang01.github.io/apex50/scope-guard/retainer-capacity-rollover-cap-overage-calculator.html)\n",
+    "telegram_post": "✨ <b>Retainer Capacity, Rollover Cap & Overage Calculator</b> (ScopeGuard Studio)\n\n🎯 <b>For:</b> Fractional marketers, freelance developers, and monthly retainer consultants managing 3 to 10 recurring client accounts\n💡 <b>Solves:</b> Clients demand unlimited rollover of unused hours or dump urgent task lists on the 28th of the month, turning predictable retainers into unbilled crunch time.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/scope-guard/retainer-capacity-rollover-cap-overage-calculator.html\">Try the free browser calculator →</a>",
+    "x_posts": [
+      "Retainer Capacity, Rollover Cap & Overage Calculator (ScopeGuard Studio) — built for Fractional marketers, freelance developers, and monthly retainer consultant. Zero signup: https://kindang01.github.io/apex50/scope-guard/retainer-capacity-rollover-cap-overage-calculator.html",
+      "Stop guessing on Monthly retainer pacing, unused-hour rollover limits, and overage multiplier calculators for in. Free 2026 workflow + templates live at ScopeGuard Studio: https://kindang01.github.io/apex50/scope-guard/retainer-capacity-rollover-cap-overage-calculator.html"
+    ],
+    "reddit_post": "Title: Built a 2026 Retainer Capacity, Rollover Cap & Overage Calculator for Fractional marketers, freelance developers, and monthly retainer \n\nBody:\nClients demand unlimited rollover of unused hours or dump urgent task lists on the 28th of the month, turning predictable retainers into unbilled crunch time.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Set Retainer Pool & Discount Terms** — Enter your standard hourly rate, reserved monthly hours, commitment discount, and overage multiplier (1.25x to 1.5x).\n2. **Model Mid-Month Burn & Rollover Exposure** — Input hours logged to date and maximum allowed rollover percentage to see end-of-month bottleneck risk and banked liability.\n3. **Generate Client Burn Update or Overage Notice** — Copy the ready-to-send 3-option overage notice (pay overage, swap queue priority, or schedule for next cycle).\n\nLink: https://kindang01.github.io/apex50/scope-guard/retainer-capacity-rollover-cap-overage-calculator.html (runs locally in your browser; feedback welcome!)"
+  }
+}

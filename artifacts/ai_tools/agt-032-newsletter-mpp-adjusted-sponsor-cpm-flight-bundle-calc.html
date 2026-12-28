@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Newsletter MPP-Adjusted Sponsor CPM &amp; Flight Bundle Calculator</title>
+<style>
+:root{--bg:#f9f8ff;--surface:#ffffff;--surface-2:#f1edff;--ink:#18122b;--muted:#5c5475;--border:#dfd8f7;--accent:#7c3aed;--accent-2:#6d28d9;--accent-soft:#ede9fe}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="news-mpp">
+  <div class="tw-presets">
+    <span class="tw-plabel">Newsletter Presets:</span>
+    <button type="button" class="tw-chip" data-p="b2b">14.5k B2B SaaS (52% Apple MPP)</button>
+    <button type="button" class="tw-chip" data-p="small">3.2k Niche Founder List (Flat-Rate)</button>
+    <button type="button" class="tw-chip" data-p="big">45k AI Engineering Daily</button>
+  </div>
+  <div class="tw-grid">
+    <label>Active Subscribers<input id="subs" type="number" value="14500" step="500"></label>
+    <label>Reported Open Rate (%)<input id="rop" type="number" value="48" min="5" max="95"></label>
+    <label>Apple Mail (MPP) Share (%)<input id="mpp" type="number" value="52" min="0" max="90"></label>
+    <label>Verified Sponsor CTR (%)<input id="ctr" type="number" value="3.4" step="0.2"></label>
+    <label>Target Primary Slot CPM ($)<input id="cpm" type="number" value="65" step="5"></label>
+    <label>Target Verified CPC ($)<input id="cpc" type="number" value="3.25" step="0.25"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>MPP-Transparent Sponsor Rate Card (1x / 4x / 8x Flights)</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Rate Card</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="news-mpp"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    b2b:{subs:14500,rop:48,mpp:52,ctr:3.4,cpm:65,cpc:3.25},
+    small:{subs:3200,rop:54,mpp:45,ctr:4.2,cpm:80,cpc:3.50},
+    big:{subs:45000,rop:44,mpp:58,ctr:2.8,cpm:55,cpc:3.00}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const subs=+$('subs').value||1, rop=(+$('rop').value||40)/100, mpp=(+$('mpp').value||50)/100,
+          ctr=(+$('ctr').value||2)/100, cpm=+$('cpm').value||50, cpc=+$('cpc').value||3;
+    const trueOpenRate = rop * (1 - mpp * 0.42);
+    const trueOpens = Math.round(subs * trueOpenRate);
+    const clicks = Math.round(trueOpens * ctr);
+    const cpmPrice = Math.max(150, Math.round((trueOpens / 1000) * cpm / 10) * 10);
+    const cpcPrice = Math.max(150, Math.round((clicks * cpc) / 10) * 10);
+    const recSingle = Math.round((cpmPrice + cpcPrice) / 2 / 5) * 5;
+    const f4 = Math.round(recSingle * 4 * 0.85);
+    const f8 = Math.round(recSingle * 8 * 0.82);
+    $('kpis').innerHTML = `
+      <div class="tw-kpi"><span>MPP-Adjusted Human Opens</span><strong>${trueOpens.toLocaleString()} (${(trueOpenRate*100).toFixed(1)}%)</strong><em>vs ${Math.round(subs*rop).toLocaleString()} inflated raw opens</em></div>
+      <div class="tw-kpi tw-ok"><span>Verified Sponsor Clicks</span><strong>~${clicks} clicks/send</strong><em>CPC valuation: $${cpcPrice} • Eff. CPC: $${(recSingle/Math.max(1,clicks)).toFixed(2)}</em></div>
+      <div class="tw-kpi tw-ok"><span>Primary Slot Rate</span><strong>$${recSingle.toLocaleString()}/issue</strong><em>4-Flight (-15%): $${f4.toLocaleString()} • 8-Flight (-18%): $${f8.toLocaleString()}</em></div>`;
+    $('bar').style.width = Math.min(100, trueOpenRate*100)+'%';
+    $('out').textContent =
+`NEWSLETTER DIRECT SPONSOR RATE CARD (${subs.toLocaleString()} Subscribers)
+  Verified Transparency: ${(trueOpenRate*100).toFixed(1)}% MPP-adjusted human opens (~${trueOpens.toLocaleString()} readers) | ~${clicks} unique clicks/send
+  • Single Primary Placement:       $${recSingle.toLocaleString()} (Eff. $${(recSingle/Math.max(1,clicks)).toFixed(2)} CPC)
+  • 4-Issue Flight Bundle (-15%):   $${f4.toLocaleString()} ($${Math.round(f4/4)}/issue) — Recommended for recall
+  • 8-Issue Quarterly Pack (-18%):  $${f8.toLocaleString()} ($${Math.round(f8/8)}/issue)
+  • Footer Classified Slot:         $${Math.round(recSingle*0.35)}/issue`;
+  }
+  root.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Rate Card',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

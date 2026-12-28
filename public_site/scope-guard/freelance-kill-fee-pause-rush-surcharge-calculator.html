@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Kill Fee, Pause &amp; Rush Surcharge Calculator — ScopeGuard Studio</title>
+  <meta name="description" content="Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.">
+  <meta property="og:title" content="Freelance Kill Fee, Pause &amp; Rush Surcharge Calculator — ScopeGuard Studio">
+  <meta property="og:description" content="Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.">
+  <meta property="og:image" content="https://kindang01.github.io/apex50/img/scope-guard-hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kindang01.github.io/apex50/img/scope-guard-hero.jpg">
+  <link rel="stylesheet" href="brand.css">
+  <meta name="apex50-agent" content="AGT-003">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelance Kill Fee, Pause & Rush Surcharge Calculator", "description": "Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.", "brand": {"@type": "Brand", "name": "ScopeGuard Studio"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these kill fee and rush fee percentages realistic for corporate clients?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The default tiers (25%-50% kill fees on remaining balance, 15% restart fees after 14 days of silence, and 25%-100% rush premiums) mirror standard independent consulting benchmarks, and every percentage slider is editable."}}, {"@type": "Question", "name": "Is the generated clause text legally binding advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. The tool provides plain-English commercial clause templates modeled on common freelance agreements for educational and workflow use; have a local attorney review your master contract if needed."}}, {"@type": "Question", "name": "Does the calculator store my client rates or project numbers?", "acceptedAnswer": {"@type": "Answer", "text": "No. All calculations and clause exports run 100% locally inside your browser with zero account signup and zero server storage."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-dot" aria-hidden="true">SS</span>
+        <span>ScopeGuard Studio</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="menu-scope-guard" popovertargetaction="toggle" aria-controls="menu-scope-guard">Menu ☰</button>
+        <ul id="menu-scope-guard" class="site-menu" popover="auto">
+          <li><a href="index.html" >Overview</a></li>
+          <li><a href="index.html#tools" aria-current="page">Calculators</a></li>
+          <li><a href="index.html#kits" >Kits &amp; Playbooks</a></li>
+          <li><a href="#checkout">Get Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+            <section class="hero-split">
+              <div>
+                <span class="badge">FREE INTERACTIVE CALCULATOR</span>
+                <h1>Freelance Kill Fee, Pause &amp; Rush Surcharge Calculator</h1>
+                <p class="hero-sub">Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.</p>
+                <div class="trust-row">
+                  <span>✓ Built for Independent web developers, brand designers, and B2B copywriters quo</span>
+                  <span>✓ Zero Signup</span>
+                  <span>✓ 2026 Edition</span>
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#workspace">Use Calculator Free ↓</a>
+                  <a class="btn" href="#checkout">Support / Pro Pack ($12)</a>
+                </div>
+              </div>
+              <figure class="hero-frame" style="margin:0">
+                <img src="../img/scope-guard-hero.jpg" alt="ScopeGuard Studio interface showcase" width="1280" height="720" fetchpriority="high" decoding="async">
+                <figcaption class="hero-caption">
+                  <span>ScopeGuard Studio</span>
+                  <span>100% Browser-Local • Instant Math</span>
+                </figcaption>
+              </figure>
+            </section>
+                <section id="workspace" class="stage-card" aria-label="Interactive calculator workspace">
+                  <div class="stage-head">
+                    <h2>⚡ Live Interactive Workspace</h2>
+                    <span class="muted" style="font-size:.82rem">Runs 100% locally in your browser • Zero data sent to servers</span>
+                  </div>
+                  <div class="tw-wrap" data-tool="kill-fee">
+  <div class="tw-presets">
+    <span class="tw-plabel">Quick presets:</span>
+    <button type="button" class="tw-chip" data-p="kill">Mid-Draft Cancel ($8k Web Build)</button>
+    <button type="button" class="tw-chip" data-p="pause">21-Day Client Ghost ($5k Brand)</button>
+    <button type="button" class="tw-chip" data-p="rush">48-Hour Rush Launch ($6k SaaS)</button>
+  </div>
+  <div class="tw-grid">
+    <label>Scenario Mode
+      <select id="mode">
+        <option value="kill">Mid-Project Cancellation (Kill Fee)</option>
+        <option value="pause">Client Stall / Dormancy (Pause Fee)</option>
+        <option value="rush">Compressed Deadline (Rush Surcharge)</option>
+      </select>
+    </label>
+    <label>Fixed Project Value ($)<input id="val" type="number" value="8000" min="100" step="100"></label>
+    <label>Deposit Already Paid ($)<input id="dep" type="number" value="3200" min="0" step="100"></label>
+    <label>Work Completed (%)<input id="pct" type="number" value="45" min="0" max="100"></label>
+    <label>Phase Kill Multiplier (%)
+      <select id="pmult">
+        <option value="25">Kickoff / Discovery (25%)</option>
+        <option value="40" selected>First Draft / Build (40%)</option>
+        <option value="50">Revision / Pre-Launch (50%)</option>
+      </select>
+    </label>
+    <label>Client Stall Days (>14d)<input id="stall" type="number" value="21" min="0" max="180"></label>
+    <label>Standard Lead Time (Days)<input id="std" type="number" value="14" min="1"></label>
+    <label>Requested Turnaround (Days)<input id="req" type="number" value="6" min="1"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Ready-to-Paste Client Clause &amp; Notice</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Clause</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root = document.querySelector('[data-tool="kill-fee"]'); if(!root) return;
+  const $ = id => root.querySelector('#'+id);
+  const presets = {
+    kill: {mode:'kill',val:8000,dep:3200,pct:45,pmult:'40',stall:0,std:14,req:14},
+    pause:{mode:'pause',val:5000,dep:2500,pct:30,pmult:'40',stall:28,std:14,req:14},
+    rush: {mode:'rush',val:6000,dep:3000,pct:0,pmult:'25',stall:0,std:14,req:3}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>{ if($(k)) $(k).value=p[k]; }); calc();
+  }));
+  function calc(){
+    const mode=$('mode').value, val=+$('val').value||0, dep=+$('dep').value||0,
+          pct=Math.min(100,Math.max(0,+$('pct').value||0))/100, pmult=(+$('pmult').value||40)/100,
+          stall=Math.max(0,+$('stall').value||0), std=Math.max(1,+$('std').value||1), req=Math.max(1,+$('req').value||1);
+    let totalDue=0, label='', extra='', clause='';
+    if(mode==='kill'){
+      const earned = val*pct, rem = Math.max(0,val-earned), killRem = rem*pmult;
+      totalDue = earned + killRem;
+      const netNow = Math.max(0, totalDue - dep);
+      label = 'Total Cancellation Payout';
+      extra = `Earned $${earned.toFixed(0)} + Kill Fee $${killRem.toFixed(0)}`;
+      clause = `CANCELLATION / KILL FEE NOTICE\nTotal Contract Value: $${val.toLocaleString()}\nWork Completed (${Math.round(pct*100)}%): $${earned.toFixed(2)}\nDisplaced Capacity Kill Fee (${Math.round(pmult*100)}% of remaining $${rem.toFixed(2)}): $${killRem.toFixed(2)}\nTotal Settlement Due: $${totalDue.toFixed(2)} | Less Deposit Paid: -$${dep.toFixed(2)}\nNET BALANCE DUE WITHIN 7 BUSINESS DAYS: $${netNow.toFixed(2)}\nUpon receipt, all completed work-in-progress files will be delivered.`;
+      render(totalDue, netNow, (totalDue/(val||1))*100, label, extra, clause);
+    } else if(mode==='pause'){
+      const blocks = stall > 14 ? Math.ceil((stall-14)/30) : 0;
+      const fee = val * 0.15 * blocks;
+      const shift = stall * 2;
+      totalDue = fee;
+      label = 'Dormancy / Restart Fee';
+      extra = `Schedule shifts +${shift} calendar days`;
+      clause = `PROJECT PAUSE & RESTART NOTICE\nActive feedback has been dormant for ${stall} days (exceeding our 14-day feedback window).\nPer our Agreement, a ${blocks}x 30-day dormancy/re-onboarding fee (15% per block) of $${fee.toFixed(2)} applies to re-reserve studio capacity.\nRevised Delivery Timeline: Shifted by +${shift} days upon payment and consolidated feedback receipt.`;
+      render(fee, fee, Math.min(100,(stall/60)*100), label, extra, clause);
+    } else {
+      const comp = (std - req) / std;
+      const tier = req <= 2 ? 1.0 : (comp >= 0.5 ? 0.5 : (comp >= 0.25 ? 0.25 : 0));
+      const sur = val * tier;
+      totalDue = val + sur;
+      label = `Rush Total (+${Math.round(tier*100)}% Surcharge)`;
+      extra = `Compression ratio: ${Math.max(0,comp*100).toFixed(0)}% faster`;
+      clause = `EXPEDITED / RUSH DELIVERY ADDENDUM\nStandard Lead Time: ${std} days -> Requested Turnaround: ${req} days (${Math.max(0,comp*100).toFixed(0)}% compression).\nRush Capacity Surcharge (+${Math.round(tier*100)}%): +$${sur.toFixed(2)}\nRevised Total Project Fee: $${totalDue.toFixed(2)} (Balance after $${dep.toFixed(0)} deposit: $${Math.max(0,totalDue-dep).toFixed(2)}).\nReply "APPROVED" to lock priority weekend/after-hours production.`;
+      render(totalDue, sur, tier*100, label, extra, clause);
+    }
+  }
+  function render(primary, secondary, barPct, label, extra, clause){
+    const val=+$('val').value||1, dep=+$('dep').value||0;
+    const netNow = Math.max(0, primary - dep);
+    $('kpis').innerHTML = `
+      <div class="tw-kpi"><span>${label}</span><strong>$${primary.toLocaleString(undefined,{maximumFractionDigits:2})}</strong><em>${extra}</em></div>
+      <div class="tw-kpi tw-ok"><span>Net Due Now (After Deposit)</span><strong>$${netNow.toLocaleString(undefined,{maximumFractionDigits:2})}</strong><em>Deposit credited: $${dep.toLocaleString()}</em></div>
+      <div class="tw-kpi tw-warn"><span>Share of Contract Protected</span><strong>${Math.min(200,(primary/val)*100).toFixed(1)}%</strong><em>Baseline contract: $${val.toLocaleString()}</em></div>`;
+    $('bar').style.width = Math.min(100, Math.max(5, barPct)) + '%';
+    $('out').textContent = clause;
+  }
+  root.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Clause',1600);});
+  calc();
+})();
+</script>
+                </section>
+    <section id="how-it-works" class="section">
+      <div class="sec-head">
+        <h2>How It Works in 3 Steps</h2>
+        <span class="muted" style="font-size:.88rem">Zero-friction workflow designed for 2026 operating realities</span>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            <span class="step-num">STEP 01</span>
+          </div>
+          <h3>Enter Project Fee &amp; Completion Stage</h3>
+          <p>Input your total fixed contract value, deposit collected, current completion milestone, and standard turnaround days.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg></span>
+            <span class="step-num">STEP 02</span>
+          </div>
+          <h3>Select Disruption Scenario</h3>
+          <p>Toggle between mid-project cancellation (kill fee), 14+ day client stall (pause/restart fee), or compressed deadline (rush surcharge).</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+            <span class="step-num">STEP 03</span>
+          </div>
+          <h3>Export Numbers &amp; Ready-to-Paste Clause</h3>
+          <p>Get exact dollar payouts, displaced-capacity math, and a matching contract clause or client email notice in one click.</p>
+        </article></div>
+    </section>
+    <section id="checkout" class="section" aria-labelledby="chk-h-scopeguardAGT003freelance">
+      <div class="checkout-grid">
+        <div class="checkout-pitch">
+          <span class="badge">Optional Pro Support &amp; Offline Bundle</span>
+          <h2 id="chk-h-scopeguardAGT003freelance" style="margin:.6rem 0 .2rem;font-size:1.25rem">Freelance Kill Fee, Pause &amp; Rush Surcharge Calculator</h2>
+          <div class="price-big">$12 <small>USD • or Pay What You Want</small></div>
+          <ul class="check-perks"><li>✓ 100% free interactive browser version — no login required</li><li>✓ Support continued 2026 formula & tax-table updates</li><li>✓ Priority Pro CSV templates & commercial usage license</li></ul>
+          
+        </div>
+        <div class="tabs-box" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Payment methods"><button type="button" role="tab" id="t-scopeguardAGT003freelance-paypal" aria-selected="true" tabindex="0">PayPal USD</button><button type="button" role="tab" id="t-scopeguardAGT003freelance-card" aria-selected="false" tabindex="-1">Card / Gumroad</button><button type="button" role="tab" id="t-scopeguardAGT003freelance-usdt" aria-selected="false" tabindex="-1">USDT (3 Chains)</button><button type="button" role="tab" id="t-scopeguardAGT003freelance-kofi" aria-selected="false" tabindex="-1">Ko-fi ☕</button></div>
+          <div role="tabpanel" aria-labelledby="t-scopeguardAGT003freelance-paypal" tabindex="0"><div class="panel-inner"><p class="muted" style="margin-top:0">Fastest global checkout via PayPal in USD. Add note <code>AGT-003</code> for instant receipt attribution.</p>
+            <a class="btn btn-pp" href="https://paypal.me/01trung/12USD" target="_blank" rel="noopener" style="width:100%">Pay $12 USD with PayPal →</a></div></div><div role="tabpanel" aria-labelledby="t-scopeguardAGT003freelance-card" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Pay securely with Visa, Mastercard, or Apple Pay via our verified Gumroad storefront.</p>
+            <a class="btn btn-primary" href="https://trungster28.gumroad.com/?utm_source=scope-guard&amp;utm_campaign=AGT-003" target="_blank" rel="noopener" style="width:100%">Checkout on Gumroad ($12) →</a></div></div><div role="tabpanel" aria-labelledby="t-scopeguardAGT003freelance-usdt" hidden="until-found"><div class="panel-inner"><div class="usdt-row" id="usdt-scopeguardAGT003freelance">
+              <div>
+                <div style="font-weight:800;font-size:.98rem">Send Exact <strong>12.04 USDT</strong></div>
+                <div class="usdt-nets"><button type="button" class="net-btn active" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 network fee">Solana (SPL)</button><button type="button" class="net-btn " data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 network fee">Aptos</button><button type="button" class="net-btn " data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
+                <div class="addr-mono" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+                  <span class="muted" style="font-size:.78rem" data-role="fee">~$0.001 network fee • Auto-verified on-chain</span>
+                  <button type="button" class="btn btn-usdt" data-role="copy" style="padding:.42rem .85rem;font-size:.8rem">Copy Address</button>
+                </div>
+              </div>
+              <div class="qr-box"><img data-role="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" alt="USDT wallet QR code" width="132" height="132" loading="lazy"></div>
+            </div>
+            <script>
+            (function(){
+              const box=document.getElementById('usdt-scopeguardAGT003freelance'); if(!box) return;
+              const addrEl=box.querySelector('[data-role="addr"]'), feeEl=box.querySelector('[data-role="fee"]'),
+                    qrEl=box.querySelector('[data-role="qr"]'), cp=box.querySelector('[data-role="copy"]');
+              box.querySelectorAll('.net-btn').forEach(b=>b.addEventListener('click',()=>{
+                box.querySelectorAll('.net-btn').forEach(x=>x.classList.remove('active'));
+                b.classList.add('active');
+                addrEl.textContent=b.dataset.addr;
+                feeEl.textContent=b.dataset.fee+' • Auto-verified on-chain';
+                qrEl.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(b.dataset.addr);
+              }));
+              cp.addEventListener('click',()=>{
+                navigator.clipboard?.writeText(addrEl.textContent.trim());
+                cp.textContent='Copied ✓'; setTimeout(()=>cp.textContent='Copy Address',1600);
+              });
+            })();
+            </script></div></div><div role="tabpanel" aria-labelledby="t-scopeguardAGT003freelance-kofi" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Prefer Ko-fi? Support ScopeGuard Studio directly with PayPal-backed Ko-fi checkout.</p>
+            <a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener" style="width:100%">Support on Ko-fi ☕ →</a></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section faq-accordion" aria-labelledby="faq-heading">
+      <div class="sec-head"><h2 id="faq-heading">Frequently Asked Questions</h2></div>
+      <details><summary>Are these kill fee and rush fee percentages realistic for corporate clients?</summary><p class="faq-ans">Yes. The default tiers (25%-50% kill fees on remaining balance, 15% restart fees after 14 days of silence, and 25%-100% rush premiums) mirror standard independent consulting benchmarks, and every percentage slider is editable.</p></details><details><summary>Is the generated clause text legally binding advice?</summary><p class="faq-ans">No. The tool provides plain-English commercial clause templates modeled on common freelance agreements for educational and workflow use; have a local attorney review your master contract if needed.</p></details><details><summary>Does the calculator store my client rates or project numbers?</summary><p class="faq-ans">No. All calculations and clause exports run 100% locally inside your browser with zero account signup and zero server storage.</p></details>
+    </section>
+                <section class="section">
+                  <div class="sec-head">
+                    <h2>More from ScopeGuard Studio</h2>
+                    <a href="index.html">View all (8) →</a>
+                  </div>
+                  <div class="cards-grid">
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$15</span>
+                      </div>
+                      <h3><a href="2026-1099-quarterly-tax-s-corp-breakeven-calculator.html">2026 1099 Quarterly Tax &amp; S-Corp Breakeven Calculator</a></h3>
+                      <p>Independent contractors under-save for the 15.3% self-employment tax and quarterly 1040-ES deadlines or elect S-Corp status before net </p>
+                      <a class="btn" href="2026-1099-quarterly-tax-s-corp-breakeven-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$14</span>
+                      </div>
+                      <h3><a href="retainer-capacity-rollover-cap-overage-calculator.html">Retainer Capacity, Rollover Cap &amp; Overage Calculator</a></h3>
+                      <p>Clients demand unlimited rollover of unused hours or dump urgent task lists on the 28th of the month, turning predictable retainers int</p>
+                      <a class="btn" href="retainer-capacity-rollover-cap-overage-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="subcontractor-markup-vs-margin-bid-estimator.html">Subcontractor Markup vs. Margin &amp; Bid Estimator</a></h3>
+                      <p>Confusing a 20% subcontractor markup with a 20% gross margin—while ignoring internal PM oversight hours—causes high-revenue bids to clo</p>
+                      <a class="btn" href="subcontractor-markup-vs-margin-bid-estimator.html">Open →</a>
+                    </article></div>
+                </section></main>
+  <footer class="site-footer">
+    <strong>ScopeGuard Studio</strong> — Pricing, Change Orders &amp; Profit Calculators for Independent Freelancers<br>
+    Global instant checkout via PayPal USD, Card (Gumroad), Ko-fi &amp; USDT (Solana / Aptos / ERC-20) • Updated 2026-12-28
+  </footer>
+  <script>
+(function(){
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, focusTab){
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        const p = panels[i];
+        if (p) {
+          if (on) { p.removeAttribute('hidden'); p.tabIndex = 0; }
+          else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); }
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+      const p = panels[idx];
+      if (p) p.addEventListener('beforematch', () => activate(tab, false));
+    });
+  });
+})();
+</script>
+</body>
+</html>

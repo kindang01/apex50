@@ -1,0 +1,2053 @@
+{
+  "AI-W01-AGT-001-f890c4": {
+    "brand": "ops-foundry",
+    "kind": "product",
+    "title": "Small Service Agency SOP & Delegation Prompt Vault",
+    "niche": "6-part delegable SOP architecture and 15 role-specific AI prompt chains for small service agencies",
+    "target_buyer": "Founders of 2–15 person digital agencies, fractional COOs, and home-service operations leads",
+    "pain_point": "Every onboarding, QA check, and billing follow-up lives inside the founder's head, creating bottlenecks and inconsistent client delivery.",
+    "price_usd": 29,
+    "keywords": [
+      "small agency SOP template",
+      "delegation prompt vault",
+      "service business SOP playbook"
+    ],
+    "steps": [
+      {
+        "title": "Pick Your Recurring Bottleneck",
+        "description": "Start with onboarding, QA sign-off, or weekly client reporting — any workflow repeated 2+ times per month."
+      },
+      {
+        "title": "Generate a 6-Part Zero-Guesswork SOP",
+        "description": "Feed a 3-minute voice transcript into Prompt 01 to output Trigger, Definition of Done, Micro-Steps, and Escalation Rules."
+      },
+      {
+        "title": "Stress-Test & Delegate Cleanly",
+        "description": "Run Prompt 15 as a Day-1 hire audit to remove vague acronyms before handing the SOP to your team."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Prompt 01 (Raw Notes -> Formal SOP): Convert messy bullet notes into a 6-part SOP (Trigger, Definition of Done, Prerequisites, Max 10 Numbered Steps, Failure Modes, Time Budget).",
+      "Prompt 04 (12-Point Pre-Delivery QA Gate): Generate a pass/fail inspection checklist grouped into Accuracy, Formatting, Brand Alignment, and Conversion Readiness.",
+      "Prompt 10 (Overdue Invoice Ladder): Draft a calm 4-stage recovery sequence for Day +1, Day +5, Day +10, and Day +15 service pause.",
+      "Prompt 15 (SOP Stress-Test Auditor): Audit any SOP as a Day-1 contractor to catch every hidden assumption before delegation."
+    ],
+    "faq": [
+      {
+        "q": "How long does it take to document one agency workflow with this vault?",
+        "a": "Under 15 minutes from a quick voice note or bullet outline to a Notion/ClickUp-ready 6-part SOP."
+      },
+      {
+        "q": "What file formats come inside the .ZIP?",
+        "a": "Complete Markdown playbook, 15-prompt CSV library ready for Notion/Sheets, and the 12-point Delegation Readiness Checklist."
+      },
+      {
+        "q": "Does this work for non-tech service businesses too?",
+        "a": "Yes — the 6-part framework is built for digital agencies, home-service trade shops, consultancies, and VA teams."
+      }
+    ]
+  },
+  "AI-W01-AGT-003-38401a": {
+    "brand": "scope-guard",
+    "kind": "tool",
+    "title": "Freelance Scope Creep & Change Order Cost Calculator",
+    "niche": "Line-item scope creep pricing, QA buffer modeling, and client change-order email generator",
+    "target_buyer": "Independent web developers, UX/UI designers, and freelance consultants protecting fixed-price project margins",
+    "pain_point": "Unpriced 'quick tweaks' and extra integrations quietly add 15+ unbilled hours and push launch dates back without formal client sign-off.",
+    "price_usd": 19,
+    "keywords": [
+      "freelance scope creep calculator",
+      "change order email generator",
+      "fixed price addendum calculator"
+    ],
+    "steps": [
+      {
+        "title": "Set Base Rate, QA Buffer & Urgency",
+        "description": "Enter your hourly rate, original contract value, context-switch QA buffer %, and rush multiplier."
+      },
+      {
+        "title": "Add Every Out-of-Scope Request",
+        "description": "List each added feature, integration, or extra revision round with estimated hours and QA risk tier."
+      },
+      {
+        "title": "Copy the Client Change Order Email",
+        "description": "Generate an itemized, polite approval email showing exact dollar cost and business-day timeline impact."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Extra landing page section + mobile polish (4 hrs, Normal)",
+      "Custom Zapier / CRM webhook integration (6 hrs, High QA)",
+      "Additional revision round beyond contract limit (3 hrs, Normal)"
+    ],
+    "faq": [
+      {
+        "q": "Why include a 20% context-switch and QA buffer?",
+        "a": "Mid-project additions require re-testing adjacent features and breaking flow state; without a buffer, raw hour estimates routinely underbill real time spent."
+      },
+      {
+        "q": "Is my client project data saved to any server?",
+        "a": "Never — your line items persist strictly in your own browser localStorage and never leave your device."
+      }
+    ]
+  },
+  "V4-AGT-003-3cfc56": {
+    "brand": "scope-guard",
+    "kind": "tool",
+    "title": "Freelance Kill Fee, Pause & Rush Surcharge Calculator",
+    "niche": "Contract cancellation, client stalling, and expedited deadline fee calculators for fixed-scope freelancers",
+    "target_buyer": "Independent web developers, brand designers, and B2B copywriters quoting $2,500 to $25,000 fixed-price projects",
+    "pain_point": "Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.",
+    "price_usd": 12,
+    "keywords": [
+      "freelance kill fee calculator by project phase",
+      "client project pause dormancy fee clause calculator",
+      "freelance rush fee percentage surcharge estimator",
+      "fixed price contract cancellation fee generator"
+    ],
+    "steps": [
+      {
+        "title": "Enter Project Fee & Completion Stage",
+        "description": "Input your total fixed contract value, deposit collected, current completion milestone, and standard turnaround days."
+      },
+      {
+        "title": "Select Disruption Scenario",
+        "description": "Toggle between mid-project cancellation (kill fee), 14+ day client stall (pause/restart fee), or compressed deadline (rush surcharge)."
+      },
+      {
+        "title": "Export Numbers & Ready-to-Paste Clause",
+        "description": "Get exact dollar payouts, displaced-capacity math, and a matching contract clause or client email notice in one click."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Total Fixed Project Value ($) & Percent Completed (%) | Formula: Kill_Fee = (Project_Value * Completed_Pct) + (Remaining_Balance * Phase_Multiplier), where Phase_Multiplier defaults to 0.25 at kickoff, 0.40 at draft, and 0.50 at revision stage.",
+      "Input: Client Stall Duration (Days > 14) & Restart Surcharge (%) | Formula: Pause_Fee = Project_Value * (Restart_Pct / 100) per 30-day dormancy block, plus Delivery_Shift_Days = Client_Delay_Days * 2.",
+      "Input: Standard Lead Time (Days) vs. Requested Turnaround (Days) | Formula: Compression_Ratio = (Standard_Days - Requested_Days) / Standard_Days; triggers +25% rush tier at >=25%, +50% at >=50%, and +100% for sub-48h/weekend delivery.",
+      "Input: Non-Refundable Deposit Already Paid ($) | Formula: Net_Balance_Due_Now = max(0, Calculated_Fee - Deposit_Paid), with auto-populated clause text reflecting exact dollar amounts and payment due window."
+    ],
+    "faq": [
+      {
+        "q": "Are these kill fee and rush fee percentages realistic for corporate clients?",
+        "a": "Yes. The default tiers (25%-50% kill fees on remaining balance, 15% restart fees after 14 days of silence, and 25%-100% rush premiums) mirror standard independent consulting benchmarks, and every percentage slider is editable."
+      },
+      {
+        "q": "Is the generated clause text legally binding advice?",
+        "a": "No. The tool provides plain-English commercial clause templates modeled on common freelance agreements for educational and workflow use; have a local attorney review your master contract if needed."
+      },
+      {
+        "q": "Does the calculator store my client rates or project numbers?",
+        "a": "No. All calculations and clause exports run 100% locally inside your browser with zero account signup and zero server storage."
+      }
+    ]
+  },
+  "V4-AGT-006-ad2fca": {
+    "brand": "scope-guard",
+    "kind": "tool",
+    "title": "Retainer Capacity, Rollover Cap & Overage Calculator",
+    "niche": "Monthly retainer pacing, unused-hour rollover limits, and overage multiplier calculators for independent consultants",
+    "target_buyer": "Fractional marketers, freelance developers, and monthly retainer consultants managing 3 to 10 recurring client accounts",
+    "pain_point": "Clients demand unlimited rollover of unused hours or dump urgent task lists on the 28th of the month, turning predictable retainers into unbilled crunch time.",
+    "price_usd": 14,
+    "keywords": [
+      "freelance retainer overage rate calculator",
+      "unused retainer hours rollover cap policy calculator",
+      "monthly retainer utilization burn rate estimator",
+      "consultant retainer effective hourly rate tool"
+    ],
+    "steps": [
+      {
+        "title": "Set Retainer Pool & Discount Terms",
+        "description": "Enter your standard hourly rate, reserved monthly hours, commitment discount, and overage multiplier (1.25x to 1.5x)."
+      },
+      {
+        "title": "Model Mid-Month Burn & Rollover Exposure",
+        "description": "Input hours logged to date and maximum allowed rollover percentage to see end-of-month bottleneck risk and banked liability."
+      },
+      {
+        "title": "Generate Client Burn Update or Overage Notice",
+        "description": "Copy the ready-to-send 3-option overage notice (pay overage, swap queue priority, or schedule for next cycle)."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Standard Hourly Rate ($), Reserved Monthly Hours, & Commitment Discount (%) | Formula: Monthly_Retainer = (Reserved_Hours * Standard_Rate) * (1 - Discount_Pct / 100); Effective_Retainer_Rate = Monthly_Retainer / Reserved_Hours.",
+      "Input: Overage Multiplier (1.25x-1.5x) & Excess Hours Projected | Formula: Overage_Rate = Standard_Rate * Overage_Multiplier; Overage_Invoice = max(0, Actual_Hours - Reserved_Hours) * Overage_Rate.",
+      "Input: Unused Hours Remaining & Max Rollover Cap (%) | Formula: Allowed_Rollover = min(Unused_Hours, Reserved_Hours * (Rollover_Cap_Pct / 100)); Expired_Hours = Unused_Hours - Allowed_Rollover; Next_Month_Capacity_Load = Reserved_Hours + Allowed_Rollover.",
+      "Input: Current Day of Billing Cycle (1-30) & Hours Consumed | Formula: Projected_Month_End_Hours = (Hours_Consumed / Current_Day) * 30; triggers Early Burn Warning when Projected_Month_End_Hours > Reserved_Hours * 0.85."
+    ],
+    "faq": [
+      {
+        "q": "Should my retainer hours roll over month to month?",
+        "a": "Industry standard is use-it-or-lose-it because clients pay for reserved availability; if you offer flexibility for VIP clients, the calculator lets you cap rollover at 10%-25% expiring after one cycle."
+      },
+      {
+        "q": "Why charge a 1.25x to 1.5x multiplier for overage hours?",
+        "a": "An elevated overage rate prevents clients from under-buying a tiny retainer and casually spilling into your evenings or other clients' booked slots every month."
+      },
+      {
+        "q": "Does this work for deliverable-based retainers instead of hourly pools?",
+        "a": "Yes. You can map each standard deliverable to its internal hour equivalent so you still track true capacity burn and trigger overage notices before margin erodes."
+      }
+    ]
+  },
+  "V4-AGT-009-9801e2": {
+    "brand": "scope-guard",
+    "kind": "tool",
+    "title": "2026 1099 Quarterly Tax & S-Corp Breakeven Calculator",
+    "niche": "2026 US self-employment tax, quarterly 1040-ES voucher reserve, and S-Corp reasonable-salary breakeven calculators for contractors",
+    "target_buyer": "US 1099 independent contractors, freelance developers, and single-member LLC consultants netting $65,000 to $250,000 per year",
+    "pain_point": "Independent contractors under-save for the 15.3% self-employment tax and quarterly 1040-ES deadlines or elect S-Corp status before net tax savings exceed payroll and CPA overhead.",
+    "price_usd": 15,
+    "keywords": [
+      "2026 1099 quarterly estimated tax calculator",
+      "2026 self employment tax calculator 184500 cap",
+      "s corp vs llc breakeven calculator 2026 freelancer",
+      "independent contractor effective net margin tax estimator"
+    ],
+    "steps": [
+      {
+        "title": "Input 2026 Gross Revenue & Deductible Expenses",
+        "description": "Enter projected 1099 revenue, business expenses, filing status, and estimated state tax rate to compute Schedule C net profit."
+      },
+      {
+        "title": "Calculate Exact 2026 SE Tax & Quarterly Vouchers",
+        "description": "See your 92.35% SE taxable base, $184,500 Social Security cap math, half-SE deduction, and April/June/Sept/Jan 1040-ES reserve amounts."
+      },
+      {
+        "title": "Stress-Test S-Corp Salary vs. Compliance Overhead",
+        "description": "Adjust W-2 reasonable salary and annual payroll/CPA fees ($1,500-$3,000) to see true net dollar savings before electing Form 2553."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Projected 2026 Gross 1099 Income ($) & Business Deductions ($) | Formula: Net_Schedule_C = max(0, Gross_Income - Deductions); SE_Tax_Base = Net_Schedule_C * 0.9235.",
+      "Input: Filing Status & Other W-2 Wages ($) | Formula: SS_Taxable = max(0, min(SE_Tax_Base, 184500 - W2_Wages)); SE_Tax = (SS_Taxable * 0.124) + (SE_Tax_Base * 0.029) + Additional_Medicare_0.9%_Over_Threshold; Half_SE_Deduction = SE_Tax * 0.5.",
+      "Input: Effective Federal/State Income Tax Rate (%) & Prior Year Tax Paid ($) | Formula: Quarterly_1040ES = (Federal_Income_Tax + SE_Tax + State_Tax) / 4; compares against 100%/110% Safe Harbor threshold.",
+      "Input: Proposed S-Corp Reasonable W-2 Salary ($) & Annual S-Corp Admin Cost ($) | Formula: Distribution = max(0, Net_Schedule_C - Reasonable_Salary); Gross_FICA_Savings = Distribution * 0.153 (capped at SS limit); Net_SCorp_Benefit = Gross_FICA_Savings - Admin_Cost."
+    ],
+    "faq": [
+      {
+        "q": "Is the 2026 Social Security wage base limit updated in this calculator?",
+        "a": "Yes. It uses the verified 2026 Social Security wage base cap of $184,500, the 92.35% net-earnings multiplier, the 12.4% OASDI + 2.9% Medicare split, and the 0.9% Additional Medicare threshold."
+      },
+      {
+        "q": "At what net profit does an S-Corp usually break even?",
+        "a": "Once you factor in payroll software, Form 1120-S prep, and state franchise fees ($1,500-$3,000/yr), most solo consultants break even between $80,000 and $100,000 in net profit—which this tool lets you verify with your exact local costs."
+      },
+      {
+        "q": "Does this replace a licensed CPA?",
+        "a": "No. It is a fast scenario-planning and cash-reserve estimator so you set aside the right percentage every invoice and walk into your CPA meeting with clean numbers."
+      }
+    ]
+  },
+  "V4-AGT-012-ac6783": {
+    "brand": "scope-guard",
+    "kind": "tool",
+    "title": "Subcontractor Markup vs. Margin & Bid Estimator",
+    "niche": "Pass-through subcontractor markup, PM oversight burden, and blended team margin calculators for lead contractors and micro-agencies",
+    "target_buyer": "Independent prime contractors, boutique agency founders, and technical consultants subcontracting white-label specialists on fixed bids",
+    "pain_point": "Confusing a 20% subcontractor markup with a 20% gross margin—while ignoring internal PM oversight hours—causes high-revenue bids to close at breakeven or a net loss.",
+    "price_usd": 19,
+    "keywords": [
+      "subcontractor markup vs gross margin calculator",
+      "white label contractor bid profitability estimator",
+      "agency blended team margin calculator freelancers",
+      "pass through management fee pricing calculator"
+    ],
+    "steps": [
+      {
+        "title": "Enter Subcontractor Quotes & Internal Hours",
+        "description": "Add external specialist bids, your internal PM/QA oversight hours, and overhead allocation percentage for the engagement."
+      },
+      {
+        "title": "Set True Net Margin Target (Not Arbitrary Markup)",
+        "description": "Use the exact margin-to-markup conversion formula so your final client bid preserves true gross profit after overhead and risk buffer."
+      },
+      {
+        "title": "Compare White-Label Bundle vs. Transparent Fee",
+        "description": "Preview side-by-side client quote breakdowns, margin dilution alerts, and safe max-subcontractor-overrun limits before sending your bid."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Subcontractor Base Quote ($), Internal PM/QA Oversight Hours, & Internal Loaded Hourly Cost ($) | Formula: Direct_Job_Cost = Sub_Quote + (PM_Hours * Internal_Cost_Hr).",
+      "Input: Company Overhead Load (%) & Scope Contingency Buffer (%) | Formula: Breakeven_Bid = Direct_Job_Cost * (1 + Overhead_Pct / 100) * (1 + Contingency_Pct / 100).",
+      "Input: Target True Gross Margin (%) | Formula: Required_Markup_Factor = 1 / (1 - Target_Margin_Pct / 100); Final_Client_Bid = Breakeven_Bid * Required_Markup_Factor; Effective_Markup_Pct = (Required_Markup_Factor - 1) * 100.",
+      "Input: Subcontractor Rate Hike / Overrun Stress Test (%) | Formula: Stressed_Net_Profit = Final_Client_Bid - (Sub_Quote * (1 + Overrun_Pct / 100)) - Internal_Cost - Overhead; flags Red Alert when Stressed_Margin < 15%."
+    ],
+    "faq": [
+      {
+        "q": "Why does a 20% markup only give me a 16.7% gross margin?",
+        "a": "Markup is calculated on cost ($2,000 / $10,000 = 20%), whereas margin is calculated on the final selling price ($2,000 / $12,000 = 16.7%). This tool automatically applies the 1/(1 - margin) divisor so you never underbid."
+      },
+      {
+        "q": "Does this work for both digital white-label agencies and trade subcontractors?",
+        "a": "Yes. You can add unlimited line items for creative/dev freelancers or trade subs, assign separate PM oversight hours, and export a clean client-facing summary."
+      },
+      {
+        "q": "Should I itemize my management markup or bundle it into a fixed quote?",
+        "a": "The calculator outputs both views—a bundled white-label line item and a transparent pass-through + coordination fee—along with margin impact notes so you can pick the format that fits your client."
+      }
+    ]
+  },
+  "V4-AGT-015-5e7bb1": {
+    "brand": "ops-foundry",
+    "kind": "tool",
+    "title": "Field Tech Burdened Labor & Utilization Calculator",
+    "niche": "Fully burdened technician hourly cost, productive billable utilization, callback bleed, and flat-rate floor calculators for trade shops",
+    "target_buyer": "HVAC, plumbing, electrical, and home-service operations managers setting flat-rate pricebooks and technician daily revenue targets",
+    "pain_point": "Pricing service calls off base hourly wages instead of fully burdened cost per productive billable hour quietly hides $300+ per day in windshield time, payroll burden, and callback margin leaks.",
+    "price_usd": 19,
+    "keywords": [
+      "HVAC fully burdened labor rate calculator",
+      "field technician utilization rate calculator flat rate",
+      "home service truck roll callback cost calculator",
+      "plumbing electrical break even billable hour calculator"
+    ],
+    "steps": [
+      {
+        "title": "Calculate Loaded Tech Wage & Productive Hours",
+        "description": "Input base hourly wage, payroll tax/workers-comp/benefits burden, and real weekly billable hours after drive time, PTO, and meetings."
+      },
+      {
+        "title": "Add Shop Overhead & Callback Cost Bleed",
+        "description": "Allocate monthly truck, dispatch, software, and rent overhead across total billable hours and quantify your true per-callback truck roll loss."
+      },
+      {
+        "title": "Output Flat-Rate Pricebook Floor & RPTD Target",
+        "description": "Instantly see your break-even hourly rate, 45%-55% gross margin flat-rate task quote, and required Revenue Per Tech Per Day (RPTD)."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Base Hourly Wage ($), Labor Burden (%) [FICA/Workers Comp/Benefits], & Annual Paid vs. Billable Hours | Formula: Loaded_Wage = Base_Wage * (1 + Burden_Pct / 100); Utilization_Rate = Billable_Hours / Paid_Hours; Effective_Labor_Cost = Loaded_Wage / Utilization_Rate.",
+      "Input: Total Monthly Shop Overhead ($) & Total Fleet Billable Hours/Month | Formula: Overhead_Per_Billable_Hr = Monthly_Overhead / Fleet_Billable_Hours; Break_Even_Rate = Effective_Labor_Cost + Overhead_Per_Billable_Hr.",
+      "Input: Target Service Gross Margin (%), Estimated Task Hours, & Direct Part Cost ($) + Part Markup (%) | Formula: Flat_Rate_Quote = ((Break_Even_Rate / (1 - Target_Margin_Pct / 100)) * Task_Hours) + (Part_Cost * (1 + Part_Markup_Pct / 100)).",
+      "Input: Monthly Callbacks Count, Avg Callback Hours, Round-Trip Mileage, & Avg Lost Billable Job Profit ($) | Formula: True_Callback_Cost = (Callback_Hours * Break_Even_Rate) + (Mileage * Cost_Per_Mile) + Lost_Job_Margin; flags Red Alert when Callback_Rate > 3%."
+    ],
+    "faq": [
+      {
+        "q": "What is a healthy technician utilization rate and RPTD benchmark?",
+        "a": "Well-run residential trade shops typically target 70%-80% productive billable utilization (roughly 1,250-1,500 billable hours/yr per tech) and $1,400-$2,500+ in Revenue Per Tech Per Day depending on metro and trade."
+      },
+      {
+        "q": "Does this work alongside ServiceTitan, Housecall Pro, or Jobber?",
+        "a": "Yes. Use the calculator to derive your exact technician burden rate and break-even hourly cost, then enter those numbers directly into your FSM software's employee profiles and pricebook rules."
+      },
+      {
+        "q": "Can I model multiple techs at different wage tiers?",
+        "a": "Yes. You can toggle between individual technician margin analysis (to spot margin-negative seats) and blended fleet break-even rates."
+      }
+    ]
+  },
+  "V4-AGT-018-de1e64": {
+    "brand": "ops-foundry",
+    "kind": "tool",
+    "title": "Weighted Agency Hiring Scorecard & Paid Test Grader",
+    "niche": "Weighted interview rubrics, paid micro-project evaluation calculators, and bad-hire cost estimators for small service agencies",
+    "target_buyer": "Small service agency owners, operations managers, and fractional COOs hiring account managers, project leads, or delivery specialists",
+    "pain_point": "Gut-feel interviews hire charismatic generalists who collapse under live client handoffs and QA rigor, costing small agencies months of blown margin and replacement churn.",
+    "price_usd": 15,
+    "keywords": [
+      "agency hiring scorecard rubric calculator",
+      "paid test project grading rubric for small agency",
+      "account manager interview evaluation matrix tool",
+      "weighted candidate scoring calculator operations hire"
+    ],
+    "steps": [
+      {
+        "title": "Weight 5 Agency-Critical Competencies",
+        "description": "Configure weights for Operational Rigor, Client-Facing EQ, QA Discipline, Paid Test Execution, and Proactive Problem Solving."
+      },
+      {
+        "title": "Score Up to 3 Finalists & Paid Micro-Projects",
+        "description": "Rate candidates 1 to 5 with concrete behavioral evidence from live roleplay and a paid 4-hour test deliverable."
+      },
+      {
+        "title": "Apply Automatic Hire/Reject Decision Rules",
+        "description": "See instant weighted averages, Strong Hire (4.5+) / Deep-Dive (3.8-4.4) / No Hire (<3.8) verdicts, veto flags, and side-by-side comparison exports."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: 5 Competency Weights summing to 100% (e.g., Ops Rigor 25%, Client EQ 25%, Paid Test Quality 25%, Problem Solving 15%, Velocity 10%) & Candidate Scores (1-5) | Formula: Weighted_Score = Sum(Score_i * Weight_i / 100).",
+      "Input: Minimum Disqualifier Floor (default: any single score <= 2) | Formula: Decision_Status = 'No Hire' if (Weighted_Score < 3.8 or Min_Score <= 2) else ('Strong Hire' if Weighted_Score >= 4.5 else 'Conditional Deep-Dive').",
+      "Input: Paid Test Project Budget ($), Target Role Salary ($), & Estimated Bad-Hire Ramp Months | Formula: Bad_Hire_Risk_Cost = (Annual_Salary * 1.25 / 12) * Ramp_Months + Recruiting_Cost; Test_ROI_Ratio = Bad_Hire_Risk_Cost / Paid_Test_Budget.",
+      "Input: Multi-Interviewer Scores (Panelist A, B, C) | Formula: Score_Spread = Max_Panel_Score - Min_Panel_Score; flags Calibration Conflict whenever Spread >= 1.5 points on a core competency."
+    ],
+    "faq": [
+      {
+        "q": "Why include a paid test project instead of a free homework assignment?",
+        "a": "Short paid micro-projects (3-5 hours auditing a mock handoff or building a sample QA sheet) attract senior A-players, test real deadline ownership, and cost a tiny fraction of a bad full-time hire."
+      },
+      {
+        "q": "Can I customize the competencies for technical vs. account management roles?",
+        "a": "Yes. Built-in presets cover Account Manager, Project Lead, Delivery Specialist, and Ops Coordinator, and every label and percentage weight is editable."
+      },
+      {
+        "q": "Can I export the scored comparison sheet for my co-founder?",
+        "a": "Yes. Export a clean printable PDF or Markdown hiring summary with evidence notes and decision thresholds directly from your browser."
+      }
+    ]
+  },
+  "V4-AGT-021-74d4ee": {
+    "brand": "ops-foundry",
+    "kind": "tool",
+    "title": "Retainer Churn Risk & Revenue-at-Risk Scorer",
+    "niche": "Monthly client health scorecards, early-warning churn diagnostics, and retainer rescue play calculators for agencies and fractional COOs",
+    "target_buyer": "Fractional COOs, agency founders, and client success leads overseeing $15,000 to $150,000/month in recurring client retainers",
+    "pain_point": "Retainer cancellations look sudden only because agencies fail to score silent warning signs like executive sponsor drift and slow approval velocity 45 days before notice arrives.",
+    "price_usd": 14,
+    "keywords": [
+      "agency client churn risk scorecard calculator",
+      "retainer health score early warning calculator",
+      "fractional COO client retention revenue at risk tool",
+      "how to predict and save churning agency retainer clients"
+    ],
+    "steps": [
+      {
+        "title": "Score Each Account Across 5 Leading Signals",
+        "description": "Rate Executive Engagement, Approval Velocity, ROI Perception, Support Friction, and Stakeholder Stability from 1 (Red) to 3 (Green)."
+      },
+      {
+        "title": "Quantify Annualized Revenue-at-Risk",
+        "description": "Input monthly retainer fee and remaining contract months to calculate total MRR and 12-month LTV exposed across your portfolio."
+      },
+      {
+        "title": "Trigger the Matched COO Rescue Protocol",
+        "description": "Accounts scoring under 12 receive a specific intervention checklist—executive alignment call, quick-win scope pivot, or step-down maintenance tier."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: 5 Leading Dimension Scores (1=Red, 2=Yellow, 3=Green) for Engagement, Velocity, ROI Perception, Friction, and Champion Stability | Formula: Health_Score = Sum(S1..S5) on a 5-15 scale; Risk_Band = 'Critical' (<10), 'Watch/Intervene' (10-11), 'Healthy' (12-15).",
+      "Input: Client Monthly Retainer ($), Gross Margin (%), & Expected Remaining Tenure (Months) | Formula: Churn_Probability = 0.70 if Critical, 0.35 if Watch, 0.08 if Healthy; Expected_MRR_At_Risk = Retainer * Churn_Probability; Gross_Profit_At_Risk = Expected_MRR_At_Risk * (Margin_Pct / 100) * Remaining_Months.",
+      "Input: Proposed Step-Down Maintenance Retainer ($) vs. Full Cancellation | Formula: Retained_Annual_LTV = Step_Down_Retainer * 12; Net_Save_Value = Retained_Annual_LTV - Reacquisition_CAC.",
+      "Input: Portfolio List (up to 15 Retainer Accounts) | Formula: Portfolio_Health_Index = Weighted_Avg(Health_Score by Retainer_Value); highlights top 3 highest-dollar rescue priorities for the next 7 days."
+    ],
+    "faq": [
+      {
+        "q": "How often should an agency run this churn risk check?",
+        "a": "Once a month takes under 10 minutes for a 10-client roster and catches silent drift 30 to 60 days before a client sends a formal 30-day cancellation notice."
+      },
+      {
+        "q": "What is a step-down maintenance tier?",
+        "a": "When a client hits genuine budget pressure, migrating a $5,000/mo execution retainer to a $1,500/mo light maintenance tier preserves cash flow, institutional context, and easy re-expansion next quarter."
+      },
+      {
+        "q": "Is my client revenue data uploaded anywhere?",
+        "a": "Never. Everything calculates inside your browser tab, with optional local JSON/CSV save so you can track month-over-month trends privately."
+      }
+    ]
+  },
+  "V4-AGT-024-dabc25": {
+    "brand": "maker-margin",
+    "kind": "tool",
+    "title": "Etsy True Profit & Offsite Ads Fee Calculator",
+    "niche": "Etsy handmade shops crossing the $10k mandatory Offsite Ads threshold",
+    "target_buyer": "Full-time and growing Etsy handmade shop owners earning $8k-$100k per year who offer free shipping and get hit by mandatory 12% Offsite Ads fees",
+    "pain_point": "Etsy sellers who price by doubling materials silently lose money once 6.5% fees on baked-in shipping, 3% plus $0.25 processing on sales-tax-inclusive totals, and mandatory 12%-15% Offsite Ads stack on top of unpaid craft labor.",
+    "price_usd": 15,
+    "keywords": [
+      "etsy offsite ads 12 percent profit margin calculator",
+      "etsy free shipping fee trap calculator handmade",
+      "etsy true net profit calculator with labor and overhead",
+      "etsy reverse retail price target margin calculator 2026"
+    ],
+    "steps": [
+      {
+        "title": "Enter SKU & Production Costs",
+        "description": "Input raw materials, packaging supplies, minutes of craft labor at your target hourly wage, and monthly studio overhead per unit."
+      },
+      {
+        "title": "Toggle 2026 Etsy Fee Rules",
+        "description": "Select domestic or regional processing rates, buyer sales tax estimate, free-shipping bake-in vs charged shipping, and optional 12% or 15% Offsite Ads attribution."
+      },
+      {
+        "title": "Lock Your Target-Margin Price",
+        "description": "Compare organic vs Offsite Ads net profit side by side and read the exact reverse-calculated listing price that protects your hourly wage."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Listing Price + Buyer Shipping + Est Sales Tax % — Formula calculates $0.20 renewal + 6.5% * (price + shipping) + (3% * (price + shipping + sales_tax) + $0.25).",
+      "Input: Offsite Ads Tier (0%, 12% over $10k, 15% under $10k) & Blended Ad Share % — Formula computes worst-case Offsite Ads order profit and blended shop margin.",
+      "Input: Materials + Packaging + (Craft Minutes / 60 * Hourly Wage) + Overhead — Formula derives True Direct COGS so makers stop underpaying their own bench time.",
+      "Input: Target Net Margin % — Reverse pricing formula: Recommended Price = (Direct COGS + Shipping Cost + $0.45) / (1 - Total Fee Rate - Target Margin %)."
+    ],
+    "faq": [
+      {
+        "q": "Does Etsy really charge payment processing on buyer sales tax?",
+        "a": "Yes. Etsy Payments calculates its percentage fee (3% + $0.25 in the US) on the total order amount including item price, shipping, gift wrap, and buyer sales tax, which this calculator explicitly models."
+      },
+      {
+        "q": "Why does offering free shipping raise my Etsy fees?",
+        "a": "Rolling shipping into your item price keeps the 6.5% transaction fee identical on the combined total, but if you also underestimate shipping zones or run percentage-off sales, your net margin shrinks faster than with calculated shipping."
+      },
+      {
+        "q": "How should I price once my shop passes $10,000 in annual sales?",
+        "a": "At $10,000 in trailing 12-month revenue, Offsite Ads become mandatory at 12% on attributed orders; use the blended Offsite Ads slider to build a 3%-5% price buffer across your catalog."
+      }
+    ]
+  },
+  "V4-AGT-027-65fb34": {
+    "brand": "maker-margin",
+    "kind": "tool",
+    "title": "Candle & Soap Multi-Oil Batch & IFRA Cost Calculator",
+    "niche": "Small-batch candle pourers and cold-process soap makers mixing custom fragrance oil blends",
+    "target_buyer": "Independent candle and artisan soap makers pouring multi-scent batches who struggle with wax-only vs total-fill weight math, IFRA safety ceilings, and bulk-to-gram COGS",
+    "pain_point": "Candle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only weight, break down on 3-to-5 oil blends, and fail to convert bulk supplier pounds into true per-jar COGS.",
+    "price_usd": 19,
+    "keywords": [
+      "candle fragrance load wax weight vs total weight calculator",
+      "multi fragrance oil blend batch costing calculator candle",
+      "cold process soap loaf batch cogs and ifra calculator",
+      "bulk candle supply lb to gram unit cost calculator"
+    ],
+    "steps": [
+      {
+        "title": "Set Vessel Fill & Batch Yield",
+        "description": "Choose candle pouring pot or cold-process soap loaf mode, enter net fill weight per unit, jar or bar count, and a realistic cure or spill waste buffer."
+      },
+      {
+        "title": "Build Your Multi-Oil Blend & IFRA Check",
+        "description": "Add up to 5 fragrance or essential oils with blend ratios, bulk bottle prices, and vendor IFRA Category 9 or Category 12 maximum usage caps."
+      },
+      {
+        "title": "Get Exact Pour Weights & True Unit COGS",
+        "description": "Read exact gram measurements for wax/base oils and each fragrance oil alongside true landed cost per finished jar or cured bar including wicks, jars, and labels."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Net Vessel Fill Weight (oz or g) & Target Fragrance Load % — Formula separates pure wax via Wax Weight = Total Fill / (1 + FO%) and Fragrance Weight = Total Fill - Wax Weight.",
+      "Input: Multi-Oil Blend Table (Oil 1-5 Ratio %, Bulk Bottle Price & Weight, Supplier IFRA Max %) — Formula computes exact grams per oil and flags any oil exceeding IFRA Cat 9/12 or functional wax-saturation limits.",
+      "Input: Container, Wick, Sticker, Warning Label, Box & Inbound Shipping Allocation — Formula converts bulk lb/kg/case purchases into per-gram and per-unit landed material costs.",
+      "Input: Batch Yield & Cure/Test-Burn Waste % + Pouring/Packaging Labor — Formula outputs True Unit COGS = (Batch Materials + Packaging + Labor) / (Units * (1 - Waste %))."
+    ],
+    "faq": [
+      {
+        "q": "Why does dividing total vessel weight by (1 + fragrance %) matter?",
+        "a": "If an 8 oz jar uses a 10% fragrance load calculated on wax weight, you need 7.27 oz of wax and 0.73 oz of oil to total 8.00 oz; multiplying 8 oz by 10% overflows your jars and skews scent throw."
+      },
+      {
+        "q": "Does this warn me when an oil is IFRA-safe but too heavy for soy wax?",
+        "a": "Yes. It checks both your entered vendor IFRA Category 9 or 12 limit and practical wax or soap-base saturation thresholds so you avoid oil sweating or soft soap bars."
+      },
+      {
+        "q": "Can I switch between pounds, fluid ounces, and grams from different suppliers?",
+        "a": "Yes. Each bulk supply line accepts lb, oz, kg, or g purchase pricing and normalizes everything into exact per-gram batch costing."
+      }
+    ]
+  },
+  "V4-AGT-030-eb5095": {
+    "brand": "maker-margin",
+    "kind": "tool",
+    "title": "Shopify POD Bundle & 2026 DDP Tariff Margin Tool",
+    "niche": "Shopify print-on-demand micro-brands navigating 2026 de minimis tariff changes and rising ad CAC",
+    "target_buyer": "Shopify print-on-demand apparel, mug, and homeware store owners using Printify or Printful who need higher AOV bundles and cross-border DDP duty buffers to stay profitable on paid ads",
+    "pain_point": "Single-item print-on-demand orders on Shopify bleed margin under fixed payment fees, rising ad acquisition costs, and 2026 cross-border tariff and duty shocks that cause package refusals and chargebacks.",
+    "price_usd": 19,
+    "keywords": [
+      "shopify print on demand bundle profit margin calculator",
+      "pod cross border ddp tariff customs cost calculator 2026",
+      "shopify pod aov bundle discount break even calculator",
+      "printify printful shopify net margin after ads calculator"
+    ],
+    "steps": [
+      {
+        "title": "Enter Single-Item POD Baseline",
+        "description": "Input Printify or Printful base production cost, standalone shipping, retail price, Shopify Payments plan rate (2.9% to 2.5% + $0.30), and average ad CPA."
+      },
+      {
+        "title": "Add Cross-Border DDP & Tariff Buffer",
+        "description": "Enter destination share, country-of-origin tariff rate, and DDP checkout duty handling fee to compare local routing vs cross-border fulfillment."
+      },
+      {
+        "title": "Optimize 2-Pack & 3-Pack Bundle Discounts",
+        "description": "Test 10%-25% bundle discounts using discounted additional-item POD shipping rates to pinpoint the exact bundle price that maximizes net dollars per order after ad spend."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Single POD Base Cost + First-Item Shipping + Additional-Item Combined Shipping — Formula models incremental fulfillment savings across 1-pack, 2-pack, and 3-pack bundles.",
+      "Input: Shopify Plan Fee Tier (Basic 2.9%+$0.30, Grow 2.7%+$0.30, Advanced 2.5%+$0.30) & Bundle Discount % — Formula spreads the fixed $0.30 gateway fee and ad CPA across higher AOV.",
+      "Input: Cross-Border Order Share %, Origin Tariff/Duty %, & DDP Handling Buffer — Formula exposes hidden margin loss from de minimis duty changes vs local POD supplier routing.",
+      "Input: Paid Ad Acquisition Cost (Meta/TikTok CPA) — Formula outputs Pre-Ad Margin, Post-Ad Net Profit per Order, and Maximum Allowable CPA for each bundle tier."
+    ],
+    "faq": [
+      {
+        "q": "Why do POD 2-pack bundles increase net profit even with a 10% discount?",
+        "a": "POD providers charge much lower shipping on additional items in the same package, and you only pay your ad acquisition cost and fixed payment fee once per checkout instead of twice."
+      },
+      {
+        "q": "What is the difference between DDU and DDP for cross-border POD orders?",
+        "a": "DDU bills the shopper customs duties on delivery, causing refusals and chargebacks, whereas DDP collects duties upfront at Shopify checkout so your landed margin stays predictable."
+      },
+      {
+        "q": "Can I compare local Printify routing against cheaper overseas blanks?",
+        "a": "Yes. Run both scenarios side by side by entering the lower blank cost with a cross-border tariff buffer against a domestic blank with zero customs duty."
+      }
+    ]
+  },
+  "V4-AGT-033-5784e9": {
+    "brand": "maker-margin",
+    "kind": "tool",
+    "title": "Amazon FBA 2026 Low-Inventory & 3PL Prep Calculator",
+    "niche": "Small Amazon FBA private-label and handmade sellers hit by 2026 FNSKU-level fees and prep discontinuation",
+    "target_buyer": "Small Amazon FBA sellers managing 5-50 child FNSKU variations who must outsource FNSKU labeling and poly-bagging to 3PL prep centers while staying inside the 35-90 day inventory corridor",
+    "pain_point": "Outdated FBA spreadsheets blindside small sellers in 2026 by omitting child-FNSKU under-28-day low-inventory penalties, the 3.5% logistics fuel surcharge, and mandatory 3PL prep fees after Amazon ended US FBA prep services.",
+    "price_usd": 24,
+    "keywords": [
+      "amazon fba 2026 low inventory fee fnsku calculator",
+      "amazon fba 3pl prep center cost per unit calculator 2026",
+      "amazon fba 3.5 percent fuel surcharge profit calculator",
+      "amazon fba 28 day inventory corridor margin calculator"
+    ],
+    "steps": [
+      {
+        "title": "Enter Product & Child FNSKU Velocity",
+        "description": "Input selling price, landed manufacturing COGS, unit dimensions, referral fee %, and individual child-FNSKU daily sales velocity and current stock."
+      },
+      {
+        "title": "Add 2026 3PL Prep & Logistics Surcharges",
+        "description": "Select required 3PL prep items (FNSKU stickering, poly-bagging, bubble wrap, kitting) and apply the 2026 fulfillment fee increase plus 3.5% fuel and logistics surcharge."
+      },
+      {
+        "title": "Audit Your 35-90 Day Profit Corridor",
+        "description": "View exact per-unit net profit across Q1-Q3 vs Q4 storage ($0.78 vs $2.40 per cubic foot), low-inventory penalty risk below 28 days of supply, and optimal reorder quantity."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Child-FNSKU Units on Hand & Trailing 30/90-Day Daily Sales — Formula computes Historical Days of Supply and triggers the per-unit low-inventory surcharge whenever stock dips below 28 days.",
+      "Input: Base FBA Fulfillment Fee & 3.5% Logistics Surcharge Toggle — Formula calculates Effective Fulfillment Fee = Base Fee * 1.035 + Low-Inventory Penalty (if triggered).",
+      "Input: 3PL Prep Checklist (FNSKU Sticker $0.10-$0.30, Poly-Bag $0.35-$0.75, Bubble Wrap $0.50-$1.00, Inbound Receiving) — Formula adds true Amazon-ready prep cost to prevent $0.32-$5.72 inbound defect fines.",
+      "Input: Unit Cubic Feet & Season (Jan-Sep $0.78/cu ft vs Oct-Dec $2.40/cu ft + 181-Day Aged Surcharge) — Formula outputs net unit profit, ROI %, and ideal 45-to-60 day restock shipment size."
+    ],
+    "faq": [
+      {
+        "q": "Why does the 2026 low-inventory fee hurt sellers with multiple colors or sizes?",
+        "a": "Amazon tracks the 28-day threshold at the individual child FNSKU level rather than the parent ASIN, so one fast-selling color running low triggers penalties on every unit of that variant shipped."
+      },
+      {
+        "q": "Why do I need a dedicated 3PL prep line item in 2026?",
+        "a": "Amazon discontinued its US FBA prep and labeling services, meaning every unit must arrive poly-bagged and FNSKU-labeled by you or a 3PL or face steep inbound defect fees."
+      },
+      {
+        "q": "What is the safest inventory window to avoid both low-inventory and aged fees?",
+        "a": "Maintaining 35 to 90 days of supply per child FNSKU keeps you safely above the 28-day penalty trigger while avoiding 181-day aged inventory surcharges."
+      }
+    ]
+  },
+  "V4-AGT-036-2c3aeb": {
+    "brand": "maker-margin",
+    "kind": "tool",
+    "title": "Handmade Holiday & BFCM Discount Break-Even Tool",
+    "niche": "Etsy and Shopify handmade artisans running Q4 Black Friday, Cyber Monday, and seasonal sales",
+    "target_buyer": "Solo Etsy and Shopify makers selling high-labor handmade crafts, ceramics, leather goods, or custom gifts who want to run competitive Q4 promos without working overtime for negative profit",
+    "pain_point": "Slashing handmade prices by 20% to 30% during Black Friday often doubles the order volume required just to earn the same dollar profit while burning out solo makers on fixed bench labor hours.",
+    "price_usd": 14,
+    "keywords": [
+      "etsy black friday discount break even calculator handmade",
+      "bfcm required sales lift margin calculator shopify",
+      "handmade holiday sale maximum safe discount calculator",
+      "etsy tiered spend threshold vs flat discount calculator"
+    ],
+    "steps": [
+      {
+        "title": "Enter Full-Price Unit Economics",
+        "description": "Input regular listing price, raw materials, packaging, craft labor hours at your hourly wage, shipping subsidy, and Etsy or Shopify fee structure."
+      },
+      {
+        "title": "Simulate Promo Discounts & Free Shipping",
+        "description": "Drag the promo slider from 5% to 40% off and toggle holiday free-shipping or Offsite Ads risk to see real-time profit compression."
+      },
+      {
+        "title": "Compare Sales Lift vs Tiered Bundles",
+        "description": "Read your exact Break-Even Discount Ceiling, Required Sales Lift %, total extra production hours needed, and safer spend-threshold promo alternatives."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Regular Listing Price, Discount %, & Platform Fee Rate — Formula calculates Sale Price = Price * (1 - Discount %) and Fee-Adjusted Net Profit per Discounted Order.",
+      "Input: Materials + Packaging + Labor Cost + Free Shipping Subsidy — Formula calculates Maximum Safe Discount % = 1 - ((Variable Costs + Fixed Fees) / (Original Price * (1 - Fee Rate))).",
+      "Input: Baseline Monthly Order Count & Craft Minutes per Unit — Formula outputs Required Sales Lift % = (Baseline Unit Profit / Discounted Unit Profit) - 1 and Extra Studio Hours Required.",
+      "Input: Tiered Threshold Alternative (Spend $75 Save 10% / Free Gift Wrap Value-Add) — Formula compares total Q4 profit and effective hourly wage vs a flat storewide coupon."
+    ],
+    "faq": [
+      {
+        "q": "Why does a 20% discount require much more than 20% extra sales to break even?",
+        "a": "Discounts come 100% out of your profit margin while raw materials and craft labor stay fixed, so cutting a 40% margin item by 20% can easily require 80% to 100% more orders to earn the exact same profit."
+      },
+      {
+        "q": "Does this account for Etsy Offsite Ads stacking on top of a holiday sale?",
+        "a": "Yes. You can toggle the 12% or 15% Offsite Ads fee to immediately spot which discounted SKUs would go cash-flow negative during BFCM traffic surges."
+      },
+      {
+        "q": "What promo structure works best for high-labor handmade items?",
+        "a": "Tiered cart thresholds (such as 10% off $75 or 15% off $120) or low-cost value-add gifts raise Average Order Value without collapsing your hourly bench rate."
+      }
+    ]
+  },
+  "V4-AGT-039-daaeef": {
+    "brand": "dev-pilot",
+    "kind": "tool",
+    "title": "AI Agent Multi-Turn Token & Prompt Cache Estimator",
+    "niche": "AI engineers budgeting multi-step tool-calling LLM agents across Claude, OpenAI, and Gemini",
+    "target_buyer": "AI application engineers, indie AI SaaS founders, and product leads deploying autonomous coding, RAG, or support agents that run 5-30 LLM loops per user task",
+    "pain_point": "Standard single-turn token calculators drastically underestimate real agent bills because multi-turn tool-calling loops compound conversation history quadratically unless static prefixes hit 90%-off prompt caches or 50%-off Batch APIs.",
+    "price_usd": 19,
+    "keywords": [
+      "ai agent multi turn token cost calculator prompt caching",
+      "claude openai gemini prompt cache roi calculator 2026",
+      "llm tool calling quadratic context cost estimator",
+      "batch api 50 percent plus prompt caching cost calculator"
+    ],
+    "steps": [
+      {
+        "title": "Configure Agent Loop & Tool Schema Size",
+        "description": "Enter system prompt size, JSON tool definition tokens, average turns per task (N), new tool-output tokens appended per turn, and average model completion tokens."
+      },
+      {
+        "title": "Apply Provider Caching & Batch Multipliers",
+        "description": "Select Claude, OpenAI, Gemini, or DeepSeek rates, configure cache-write premium (1.25x), cache-read discount (50%-95% off), cache hit rate %, and async Batch API 50% split."
+      },
+      {
+        "title": "Export Per-Task & Monthly Margin Projections",
+        "description": "Inspect the turn-by-turn quadratic token curve, exact monthly API spend at target user volume, and gross margin impact against your SaaS seat or credit pricing."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Static Prefix Tokens (System + Tool Schemas), Dynamic Tokens Added per Turn (d), & Agent Loop Depth (N) — Formula sums quadratic history growth: Unoptimized Input = N * Static + d * N * (N - 1) / 2.",
+      "Input: Cache Hit Rate %, Cache Write Multiplier (1.25x), & Cache Read Discount (0.10x Claude/Gemini, 0.20x-0.50x OpenAI) — Formula models Turn-1 cache creation plus Turn 2..N discounted prefix reads.",
+      "Input: Async Batch Workload Share % (50% off input & output) & Provider Batch+Cache Stacking Toggle — Formula quantifies stacked savings for background ingestion, evals, and labeling agents.",
+      "Input: Monthly Active Tasks & SaaS Plan Price per User — Formula calculates Cost per Agent Run, Monthly Burn Rate, and AI Gross Margin % so founders spot unprofitable power-user tiers."
+    ],
+    "faq": [
+      {
+        "q": "Why do multi-turn AI agents cost so much more than single-turn chatbots?",
+        "a": "Each tool-call loop re-sends the system prompt, all JSON tool schemas, and every prior tool output, causing total input tokens per task to grow quadratically with loop depth."
+      },
+      {
+        "q": "How do cache-write premiums affect short 2-turn vs long 15-turn agent runs?",
+        "a": "Paying 1.25x to write a cache on turn 1 loses money on a 1-turn call but slashes total input bills by 60% to 85% once the static prefix is reused across 5+ consecutive turns within the TTL window."
+      },
+      {
+        "q": "Can I model custom or newly released model rates?",
+        "a": "Yes. Every provider preset lets you override input, cache-write, cache-read, and output rates per million tokens in real time."
+      }
+    ]
+  },
+  "V4-AGT-001-e1f398": {
+    "brand": "scope-guard",
+    "kind": "product",
+    "title": "Scope Creep Change Order & SOW Exclusions Playbook",
+    "niche": "Boundary-enforcing change order templates, revision-cap scripts, and explicit SOW exclusion libraries for fixed-fee contractors",
+    "target_buyer": "Freelance software engineers, UX/UI designers, and conversion consultants tired of unpaid revision loops on fixed-price builds",
+    "pain_point": "Vague statements of work invite endless quick tweaks and extra revision rounds that cut a freelancer's effective hourly rate in half without triggering a paid change order.",
+    "price_usd": 29,
+    "keywords": [
+      "freelance scope creep change order email template",
+      "statement of work exclusions checklist for designers",
+      "how to charge client for extra revision rounds script",
+      "fixed price project boundary response playbook"
+    ],
+    "steps": [
+      {
+        "title": "Lock SOW Exclusions Before Kickoff",
+        "description": "Drop the discipline-specific 'Explicitly Excluded' table and 2-round revision cap into your proposal before work starts."
+      },
+      {
+        "title": "Apply the 60-Minute Buffer Rule",
+        "description": "Use the included decision tree to separate quick goodwill fixes from formal out-of-scope additions that require a quote."
+      },
+      {
+        "title": "Send a Frictionless 'Yes, And' Change Order",
+        "description": "Copy the matching email script and one-page addendum tying approval delays day-for-day to the final launch date."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Draft a polite 'Yes, And...' scope-creep response email for [CLIENT_NAME] who requested [EXTRA_FEATURE] outside our SOW dated [SOW_DATE]; state the flat change-order price of [$AMOUNT], an added timeline of [X] business days, and a single-line 'Reply Approved' sign-off.",
+      "Generate an Explicit Exclusions section for a fixed-price [SERVICE_TYPE] SOW priced at [$BUDGET], listing 8 high-risk assumptions (copywriting, third-party API fees, browser legacy support, extra revision rounds beyond 2, post-launch training) that require a separate change order.",
+      "Rewrite this vague client Slack message '[PASTE_CLIENT_MESSAGE]' into a neutral, objective 1-page Change Order Addendum detailing Added Deliverables, Excluded Items, Schedule Impact, and a day-for-day approval delay clause.",
+      "Create a revision-round boundary script for when [CLIENT_NAME] sends fragmented feedback across 4 emails after Round 2 is closed, proposing either a consolidated final polish within scope or an hourly overage block at [$RATE]/hr."
+    ],
+    "faq": [
+      {
+        "q": "What file formats come inside the .ZIP download?",
+        "a": "You get editable Markdown, Word (.docx), Google Docs-ready templates, a CSV library of 25 scenario scripts, and a printable PDF quick-reference card."
+      },
+      {
+        "q": "Will sending a change order upset good clients?",
+        "a": "No. Every script uses the non-confrontational 'Yes, And' framing—confirming you can build the request while giving the client a clear choice between paying for the addition, swapping an existing deliverable, or deferring to Phase 2."
+      },
+      {
+        "q": "Which freelance specialties does this kit cover?",
+        "a": "It includes tailored exclusion clauses and examples for web/app development, brand & UX design, copywriting/content, paid media, and workflow automation projects."
+      }
+    ]
+  },
+  "V4-AGT-004-ff30d3": {
+    "brand": "scope-guard",
+    "kind": "product",
+    "title": "3-Tier Value Proposal & Fixed-Scope Pricing Kit",
+    "niche": "Good/Better/Best price-anchoring proposal templates and discovery diagnostic scripts for high-ticket solo consultants",
+    "target_buyer": "Senior independent consultants, web agencies-of-one, and freelance strategists moving from hourly rates to $5,000+ project proposals",
+    "pain_point": "Single-price proposals force prospects into a binary yes-or-no sticker-shock decision and routinely leave 30% to 50% of available client budget on the table.",
+    "price_usd": 39,
+    "keywords": [
+      "3 tier freelance proposal template value based pricing",
+      "good better best consulting proposal anchoring kit",
+      "discovery call ROI scoping questions for freelancers",
+      "outcome based fixed scope proposal playbook"
+    ],
+    "steps": [
+      {
+        "title": "Run the 20-Minute Value Discovery Diagnostic",
+        "description": "Use the 12 ROI-anchoring discovery questions to quantify the client's revenue leak or operational cost before quoting."
+      },
+      {
+        "title": "Build Distinct Baseline, Target & Anchor Tiers",
+        "description": "Map your scope into Tier 1 (MVP), Tier 2 (Recommended 1.6x target), and Tier 3 (Comprehensive 2.8x anchor) with clear boundaries."
+      },
+      {
+        "title": "Present Live & Lock Milestone Payments",
+        "description": "Walk the client through the side-by-side comparison matrix and close on a 40/30/30 milestone schedule without discounting."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Turn these discovery call notes '[PASTE_NOTES]' for [CLIENT_INDUSTRY] into a 3-tier Good/Better/Best proposal table where Tier 1 solves the baseline request at [$BASE_PRICE], Tier 2 delivers the recommended outcome at 1.6x, and Tier 3 anchors comprehensive speed/support at 2.8x.",
+      "Write 10 non-salesy discovery call questions tailored to a [BUYER_ROLE] experiencing [CORE_PROBLEM] that quantify annual cost of inaction in dollars without asking 'What is your budget?' first.",
+      "Rewrite this deliverable-heavy scope list '[PASTE_DELIVERABLES]' into outcome-based executive summaries tied to measurable business metrics (conversion lift, hours saved, risk reduced) rather than hours worked.",
+      "Draft a calm price-objection response when a prospect asks to strip Tier 2 features down to Tier 1 pricing, showing exact scope trade-offs and preserving full margin on both options."
+    ],
+    "faq": [
+      {
+        "q": "When should I avoid sending a 3-tier proposal?",
+        "a": "The playbook includes a qualification filter: if a prospect already published a rigid, non-negotiable RFP cap, stick to a single locked-scope option rather than anchoring 3x above their stated ceiling."
+      },
+      {
+        "q": "Are Google Slides, Notion, and Docx proposal layouts included?",
+        "a": "Yes. The .ZIP bundle ships with clean Markdown, editable Docx, Notion import templates, and a pricing-tier spreadsheet calculator so you can customize and export PDFs in minutes."
+      },
+      {
+        "q": "Does this work if I have never charged over $3,000 before?",
+        "a": "Yes. It includes worked before-and-after examples showing how freelancers transition $1,500-$2,500 hourly estimates into structured $4,000-$12,000 tiered engagements."
+      }
+    ]
+  },
+  "V4-AGT-007-84fdb6": {
+    "brand": "scope-guard",
+    "kind": "product",
+    "title": "Overdue Invoice Escalation & Late-Fee Recovery Kit",
+    "niche": "Accounts-payable verification checklists, 4-stage overdue invoice email sequences, and work-pause notices for B2B contractors",
+    "target_buyer": "Independent B2B contractors, freelance designers, and solo technical consultants dealing with slow Net-30 and Net-60 corporate payers",
+    "pain_point": "Polite ad-hoc reminder emails sit ignored in corporate accounts payable queues for 45+ days because freelancers lack structured work-pause triggers and enforceable late-fee follow-ups.",
+    "price_usd": 24,
+    "keywords": [
+      "freelance late invoice follow up email sequence",
+      "work pause notice template overdue client payment",
+      "contract late fee clause 1.5 percent monthly template",
+      "how to collect unpaid B2B contractor invoice without burning bridges"
+    ],
+    "steps": [
+      {
+        "title": "Run the Pre-Invoice AP Clearance Check",
+        "description": "Confirm PO numbers, W-9 receipt, and the direct Accounts Payable contact before issuing Invoice #1 so bills never stall in intake."
+      },
+      {
+        "title": "Deploy the 4-Stage Escalation Cadence",
+        "description": "Send calibrated, relationship-safe messages at Day -3 (pre-due nudge), Day +1 (queue check), Day +7 (milestone pause), and Day +14 (late-fee applied)."
+      },
+      {
+        "title": "Escalate Chronic Non-Payers Cleanly",
+        "description": "Use the Day +30 formal demand notice, IP-transfer hold reminder, and installment settlement agreement to recover cash without attorney retainers."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Write a Day +7 overdue invoice escalation email to [CLIENT_CONTACT] (CC [AP_EMAIL]) for Invoice #[INV_NUM] ($[AMOUNT], due [DUE_DATE]) that remains professional while clearly stating active deliverables on [PROJECT_NAME] are paused until payment clears.",
+      "Generate a Day +14 late-fee assessment notice applying the contractual [LATE_FEE_PCT]% monthly late charge to Invoice #[INV_NUM], showing the updated balance of $[NEW_TOTAL], wire/ACH links, and a 5-business-day resolution deadline.",
+      "Create a Pre-Kickoff Accounts Payable Intake email to ask a new enterprise client for their vendor portal instructions, PO requirement, Net terms, and AP billing email before sending the deposit invoice.",
+      "Draft a formal Day +30 Final Demand Letter for an unpaid B2B consulting invoice of $[AMOUNT] referencing the signed agreement dated [DATE], withholding final IP usage transfer until settled, and offering a 2-part payment plan option."
+    ],
+    "faq": [
+      {
+        "q": "Will enforcing a Day +7 work pause ruin my relationship with a good client?",
+        "a": "No. The Day +7 template assumes an administrative bottleneck rather than bad faith, giving your client sponsor exact language they can forward to finance to fast-track your payout."
+      },
+      {
+        "q": "What if I forgot to put a late-fee clause in my original contract?",
+        "a": "The kit includes a dedicated 'No Late-Fee Clause' track that relies on milestone holds, final asset/IP delivery gating, and prompt-pay negotiation scripts instead of unenforceable penalties."
+      },
+      {
+        "q": "Can I load these templates into Bonsai, Dubsado, HoneyBook, or Gmail?",
+        "a": "Yes. Every script is delivered in plain-text, CSV, and Docx formats with clean merge tags ready for any invoicing app or CRM."
+      }
+    ]
+  },
+  "V4-AGT-010-660fc7": {
+    "brand": "ops-foundry",
+    "kind": "product",
+    "title": "HVAC & Trade Dispatch, Truck Stock & Closeout SOP Kit",
+    "niche": "Field-ready dispatch triage, van par-level inventory, and callback-prevention SOP manuals for small home-service trade shops",
+    "target_buyer": "Residential HVAC, plumbing, and electrical service business owners managing 3 to 20 field technicians on ServiceTitan, Jobber, or Housecall Pro",
+    "pain_point": "Unstructured call triage, technician route cherry-picking, and unaudited truck stock force mid-job supply runs and repeat callbacks that drain $150 to $1,000 per incident.",
+    "price_usd": 49,
+    "keywords": [
+      "HVAC dispatch SOP template ServiceTitan Jobber",
+      "home service truck stock par level checklist",
+      "plumbing electrical technician callback reduction SOP",
+      "field service CSR call triage script and closeout kit"
+    ],
+    "steps": [
+      {
+        "title": "Deploy Skill-Based CSR Triage & Geo-Routing",
+        "description": "Train dispatchers with 1-page decision trees that match senior techs to complex diagnostics (including A2L/R-454B units) and route tune-ups by zip zone."
+      },
+      {
+        "title": "Lock Weekly Van Par Levels & Replenishment",
+        "description": "Roll out standardized truck-stock SKU sheets and daily scan-out wrap-up rules to eliminate 45-minute supply-house runs."
+      },
+      {
+        "title": "Enforce On-Site Closeout & Maintenance Renewals",
+        "description": "Use the 10-point job closeout checklist to prevent callbacks, collect payment on-site, and secure maintenance agreement renewals before pulling away."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Customize a 1-page CSR Emergency Triage & Dispatch SOP for a [TRADE_TYPE] shop running [NUM_TRUCKS] trucks in [SERVICE_AREA] using [FSM_SOFTWARE], separating senior diagnostic calls from junior maintenance calls and eliminating tech cherry-picking.",
+      "Generate a Master Truck Stock Par-Level & Weekly Cycle Count sheet for [NUM_TRUCKS] residential [HVAC/PLUMBING/ELECTRICAL] vans, setting a 25% peak-season safety buffer and a 2% shrinkage variance audit threshold.",
+      "Write a Technician On-Site Job Closeout & Zero-Callback SOP covering photo verification, equipment-history logging, Good/Better/Best option presentation, maintenance plan renewal pitch, and same-day payment capture.",
+      "Draft a 'Broken Record' Owner Delegation Guide with clear dollar decision boundaries (e.g., dispatcher/lead tech can resolve customer recovery credits up to $[LIMIT] without calling the owner)."
+    ],
+    "faq": [
+      {
+        "q": "Will field technicians actually read and follow these SOPs?",
+        "a": "Yes. Every SOP is built as a scannable 1-page field card (Trigger, Tools, Step-by-Step Actions, Definition of Done) rather than a bloated corporate manual, making it easy to load into Jobber, Housecall Pro, or ServiceTitan mobile checklists."
+      },
+      {
+        "q": "Are maintenance agreement renewal touchpoints included?",
+        "a": "Yes. The kit includes a 45-day pre-expiration SMS/email cadence plus an on-site technician renewal script to stop the 20%-30% annual membership churn leak."
+      },
+      {
+        "q": "Can I customize the SOPs for plumbing or electrical instead of HVAC?",
+        "a": "Yes. The .ZIP includes modular trade sections and editable Word, Google Docs, and Notion templates so you can tailor part lists and diagnostic codes to your trade in under 30 minutes."
+      }
+    ]
+  },
+  "V4-AGT-013-7f5c54": {
+    "brand": "ops-foundry",
+    "kind": "product",
+    "title": "Hard-Stop Client Onboarding System for Small Agencies",
+    "niche": "Sales-to-delivery handoff briefs, centralized asset-intake gates, and Day 1-7 onboarding SOPs for small service agencies",
+    "target_buyer": "Founders and account managers of 2 to 15 person digital marketing, web design, and creative service agencies",
+    "pain_point": "Agency teams burn unbilled weeks chasing scattered client logins and brand assets while inheriting overpromised timelines from chaotic sales-to-delivery handoffs.",
+    "price_usd": 34,
+    "keywords": [
+      "small agency client onboarding SOP checklist template",
+      "sales to delivery handoff document marketing agency",
+      "client asset collection hard stop clause template",
+      "30 60 90 day agency kickoff meeting agenda kit"
+    ],
+    "steps": [
+      {
+        "title": "Gate Kickoff Behind Legal, Deposit & Access",
+        "description": "Enforce the Phase 1-2 hard-stop gate so production hours are never scheduled until the deposit clears and 100% of credentials are verified."
+      },
+      {
+        "title": "Run the Internal Sales-to-Delivery Handoff",
+        "description": "Use the structured 1-page handoff brief to expose custom promises, red flags, and SOW boundaries before the delivery team meets the client."
+      },
+      {
+        "title": "Align 30/60/90-Day Wins & Communication Rules",
+        "description": "Lead a tight 45-minute kickoff call with written first-value milestones, Slack response SLAs, and ClickUp/Asana task templates."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Create a 4-Phase Hard-Stop Client Onboarding Checklist for a [AGENCY_TYPE] onboarding a [$RETAINER]/mo client, ensuring the delivery clock does not start until SOW, deposit, and all [LIST_PLATFORMS] credentials are verified.",
+      "Generate an Internal Sales-to-Delivery Handoff Brief template capturing Deal Scope, Explicit Exclusions, Decision-Maker Quirks, First-30-Day Quick Win, and Budgeted Onboarding Hours.",
+      "Write a polite Automated Asset-Chase Email Sequence (Day 1, Day 3, Day 6 Timeline-Freeze Notice) when a new client has not submitted brand files or CMS/ad-account access.",
+      "Draft a 45-minute Client Kickoff Call Agenda & Follow-Up Recap Email locking in primary decision-maker sign-off authority, weekly reporting cadence, and revision turnaround expectations."
+    ],
+    "faq": [
+      {
+        "q": "Which project management tools work with these templates?",
+        "a": "All checklists are provided as importable CSVs for Asana, ClickUp, and Monday.com, alongside Notion, Google Docs, and Markdown files."
+      },
+      {
+        "q": "How do I enforce a 'Hard-Stop' gate without sounding rigid to a new client?",
+        "a": "The welcome email frames the intake gate around protecting the client's launch date—explaining that starting production with missing access causes avoidable rework and delays."
+      },
+      {
+        "q": "Does this include a client offboarding checklist too?",
+        "a": "Yes. A bonus 17-step Client Offboarding & License Reclamation checklist is bundled so you never keep paying for ex-client software seats or leave orphaned logins active."
+      }
+    ]
+  },
+  "V4-AGT-016-ea4ad3": {
+    "brand": "ops-foundry",
+    "kind": "product",
+    "title": "Pre-Delivery QA Gate & Sign-Off Kit for Solo Operators",
+    "niche": "Mandatory pre-launch quality assurance checklists, staging sign-off gates, and defect-log systems for one-person B2B studios",
+    "target_buyer": "Solo B2B service operators, fractional specialists, and 1 to 3 person boutique studios shipping websites, ad campaigns, automations, or analytics builds",
+    "pain_point": "Skipping formal pre-delivery QA under deadline pressure lets clients spot broken links, misconfigured tracking, or brand typos, triggering unpaid rework loops that erode trust.",
+    "price_usd": 24,
+    "keywords": [
+      "pre launch QA checklist for freelance web agencies",
+      "client deliverable quality assurance gate template",
+      "solo operator project handoff sign off checklist",
+      "marketing campaign pre flight QA audit pack"
+    ],
+    "steps": [
+      {
+        "title": "Attach the Right Pre-Flight QA Gate to Every Deliverable",
+        "description": "Pick from specialized QA gates for web launches, paid media/pixels, copy/brand packs, and CRM automations before sending any staging link."
+      },
+      {
+        "title": "Execute the Zero-Defect Hard-Stop Inspection",
+        "description": "Verify SOW alignment, mobile responsiveness, tracking pixels, permissions, and spelling in a focused 15-minute final sweep."
+      },
+      {
+        "title": "Send the Client Acceptance & Root-Cause Log",
+        "description": "Collect formal milestone sign-off with a 1-page acceptance artifact and log recurring glitches so the same mistake never repeats."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Build a mandatory 20-point Pre-Delivery QA Gate Checklist for shipping a [DELIVERABLE_TYPE] to a B2B client, split into SOW Alignment, Technical/Tracking Verification, Brand Polish, and Staging Sign-Off.",
+      "Write a concise Client Milestone Acceptance & Sign-Off Email for [DELIVERABLE_NAME] that includes a Loom walkthrough summary, a 48-hour feedback window, and confirmation that post-approval edits move to a new scope block.",
+      "Create a 5-column Defect Root-Cause Log (Error Type, Where Caught, Unbilled Hours Lost, Preventive Gate Added, Owner) to audit why client revisions happen on [SERVICE_LINE] projects.",
+      "Generate a 10-minute Contractor Pre-Submission QA Gate that my part-time subcontractors must check off and sign before handing work back to me for client review."
+    ],
+    "faq": [
+      {
+        "q": "Why do I need a QA gate kit if I work solo?",
+        "a": "Without a peer reviewer, solo operators suffer from blind spots on work they stared at for 10 hours. A structured 15-minute gate catches 90% of embarrassing errors before the client ever clicks the link."
+      },
+      {
+        "q": "Can I hand these checklists to freelance helpers or VAs?",
+        "a": "Yes. The kit includes a contractor submission gate that makes passing every check a requirement before their milestone invoice is approved."
+      },
+      {
+        "q": "What deliverables are covered out of the box?",
+        "a": "Websites and landing pages, Google/Meta ad launches and conversion tracking, email/CRM automations, brand/design assets, and monthly executive reports."
+      }
+    ]
+  },
+  "V4-AGT-019-8dfdf0": {
+    "brand": "ops-foundry",
+    "kind": "product",
+    "title": "Fractional COO Quarterly Business Review (QBR) Kit",
+    "niche": "Executive QBR presentation blueprints, RAG KPI variance scorecards, and renewal decision logs for fractional COOs and agency leads",
+    "target_buyer": "Fractional COOs, boutique consulting partners, and senior agency account directors leading quarterly executive renewal meetings",
+    "pain_point": "Status-recap QBRs packed with vanity metrics bore C-suite sponsors and fail to anchor delivered ROI, turning renewal meetings into discount negotiations instead of expansion commitments.",
+    "price_usd": 39,
+    "keywords": [
+      "fractional COO quarterly business review QBR template",
+      "agency executive QBR slide deck outline and scorecard",
+      "RAG KPI variance scorecard template client renewal",
+      "90 day strategic roadmap QBR decision log kit"
+    ],
+    "steps": [
+      {
+        "title": "Build the 6-Slide Executive Narrative",
+        "description": "Replace 30-slide task dumps with a crisp 45-minute flow: 3-Sentence Story, RAG Outcome Scorecard, ROI Value Delivered, Blockers, 90-Day Roadmap, and Decisions."
+      },
+      {
+        "title": "Surface Friction & Variance Transparently",
+        "description": "Use the RAG Variance Table to explain missed targets alongside concrete mitigation owners—building executive credibility before asking for budget."
+      },
+      {
+        "title": "Close With Named Decisions & Expansion Scope",
+        "description": "End every QBR on Slide 6 by locking next-quarter priorities, client accountability dates, and approved Phase 2 upsells in writing."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Turn these quarterly metrics '[PASTE_KPIS]' for [CLIENT_NAME] into a Slide 1 Executive Summary (The 3-Sentence Story: RAG Status, Biggest Revenue/Ops Win, Single Primary 90-Day Focus) written for a busy CEO/COO.",
+      "Format this raw performance data '[PASTE_DATA]' into a Slide 2 Strategic RAG Scorecard (Metric, Q Target, Q Actual, Red/Amber/Green Status, Root-Cause Variance Context) removing vanity metrics and anchoring on pipeline, margin, or cycle-time outcomes.",
+      "Write a non-defensive Slide 4 Friction & Blocker Review addressing [CLIENT_BOTTLENECK, e.g., slow legal approvals] with exact timeline impact and a joint 2-step mitigation protocol for next quarter.",
+      "Draft a Slide 6 Decisions & Expansion Agenda proposing a [$UPSELL_AMOUNT] next-quarter initiative tied to Q1 ROI, complete with Decision Needed Today, Named Owner, and Target Date columns."
+    ],
+    "faq": [
+      {
+        "q": "How long should an executive QBR last using this framework?",
+        "a": "45 to 60 minutes maximum. The 6-slide structure reserves 20 minutes for backward-looking ROI proof and 25+ minutes for forward-looking roadmap alignment and decisions."
+      },
+      {
+        "q": "What templates are included in the download?",
+        "a": "You receive editable slide blueprints (PowerPoint/Google Slides structure), a Notion QBR workspace, Excel/Sheets RAG scorecard calculators, pre-meeting prep checklists, and post-QBR executive recap emails."
+      },
+      {
+        "q": "Can I use this for both fractional COO engagements and agency retainers?",
+        "a": "Yes. It includes two dedicated KPI scorecard variants—one for internal fractional COO operational engagements (margin, utilization, cycle time) and one for B2B service agencies (pipeline, ROAS, CAC, retention)."
+      }
+    ]
+  },
+  "V4-AGT-022-93e04c": {
+    "brand": "maker-margin",
+    "kind": "product",
+    "title": "Etsy 2026 Semantic SEO & 13-Tag Listing Kit",
+    "niche": "Etsy handmade, jewelry, and POD sellers rebuilding listings for Etsy's 2026 NLP semantic search",
+    "target_buyer": "Etsy shop owners with 15-300 listings whose impressions dropped after Etsy penalized comma-stuffed keyword titles and shifted to natural-language semantic intent matching",
+    "pain_point": "Legacy comma-separated Etsy titles and repetitive single-word tags now lose organic visibility under Etsy's 2026 semantic NLP algorithm, leaving handmade sellers unsure how to fill 13 tags and attributes without cannibalizing slots.",
+    "price_usd": 29,
+    "keywords": [
+      "etsy 2026 semantic search seo listing optimization kit",
+      "etsy 13 tag strategy 20 character phrase templates",
+      "etsy natural language title under 15 words prompt pack",
+      "etsy attribute vs tag deduplication audit checklist 2026"
+    ],
+    "steps": [
+      {
+        "title": "Audit Existing Listings Against 2026 Rules",
+        "description": "Run your top 20 listings through the included Semantic Health Scorecard to flag keyword stuffing, attribute-tag duplicates, and shipping-price search downgrades."
+      },
+      {
+        "title": "Generate Human-First Titles & 13 Intent Tags",
+        "description": "Use the fill-in-the-blank prompt library and 20-character phrase matrix to write concise sub-15-word mobile titles and 13 distinct aesthetic, occasion, and recipient tags."
+      },
+      {
+        "title": "Optimize Descriptions & Under-$6 Shipping Tiers",
+        "description": "Rewrite opening description paragraphs for AI context parsing and structure domestic shipping under Etsy's $6 search-ranking sweet spot without eroding profit."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Prompt 1 — Sub-15-Word Semantic Title Rewriter: Convert a comma-stuffed legacy Etsy title into 3 natural, buyer-friendly mobile titles under 15 words that lead with the core handmade product and primary benefit.",
+      "Prompt 2 — Non-Repeating 13-Tag Matrix Generator: Given product attributes (color, material, occasion) and title, output 13 unique multi-word phrases strictly under 20 characters split across broad category (3), physical traits (6), and gift/aesthetic intent (4).",
+      "Prompt 3 — Sensory AI-Narrative Description Builder: Draft the first 160-character meta hook and 3 sensory storytelling bullets covering texture, craftsmanship, dimensions, and gifting context for Etsy NLP indexing.",
+      "Deliverable 4 — Etsy Attribute-vs-Tag Deduplication Sheet & Under-$6 Shipping Pricing Guide: Interactive audit spreadsheet plus 25 niche aesthetic/intent tag banks for jewelry, candles, ceramics, apparel, and digital prints."
+    ],
+    "faq": [
+      {
+        "q": "Should I still use all 13 tags now that Etsy uses AI semantic search?",
+        "a": "Yes. Using all 13 tags remains essential for query discovery, but each 20-character slot should add fresh lifestyle, gift, or aesthetic context instead of repeating words already in your title or attributes."
+      },
+      {
+        "q": "Why does the kit cap Etsy titles under 15 words?",
+        "a": "Etsy's 2026 guidance favors clear, scannable natural-language titles that read cleanly on mobile search cards rather than 140-character robotic keyword chains."
+      },
+      {
+        "q": "Do I need paid Etsy SEO software to use this kit?",
+        "a": "No. Everything runs with the included spreadsheets, tag matrices, and copy-paste prompts compatible with any free or paid LLM."
+      }
+    ]
+  },
+  "V4-AGT-025-6c30b6": {
+    "brand": "maker-margin",
+    "kind": "product",
+    "title": "Jewelry & Handmade Faire Wholesale Pricing Kit",
+    "niche": "Handmade jewelry, candle, and soap micro-brands launching boutique wholesale on Faire",
+    "target_buyer": "Independent sterling silver, gold-fill jewelry makers, candle studios, and artisan skincare founders transitioning from Etsy DTC into B2B boutique wholesale on Faire and Faire Direct",
+    "pain_point": "Makers launching on Faire routinely underprice wholesale lines because they omit 5%-15% precious-metal casting loss, bench labor, Faire's 15% plus $10 opening order fee, and next-day vs 60-day payout deductions.",
+    "price_usd": 34,
+    "keywords": [
+      "faire wholesale pricing spreadsheet 15 percent commission",
+      "handmade jewelry gold silver casting loss wholesale pricing kit",
+      "faire direct 0 percent commission boutique outreach templates",
+      "maker wholesale line sheet and case pack moq template 2026"
+    ],
+    "steps": [
+      {
+        "title": "Calculate True Precious-Metal & Batch COGS",
+        "description": "Use the modular Google Sheets and Excel pricing workbooks to compute purity-adjusted gold/silver weight with 5%-15% casting loss, or batch candle/soap COGS plus bench labor."
+      },
+      {
+        "title": "Build a Fee-Proof Wholesale & MSRP Ladder",
+        "description": "Price SKUs at a sustainable 2.2x-2.5x COGS wholesale floor and 2x retail MSRP while modeling Faire Marketplace (15% + $10), Reorders (15%), Faire Direct (0%), and payout speed fees (1.9%-3.5%)."
+      },
+      {
+        "title": "Launch Line Sheets & Faire Direct Outreach",
+        "description": "Customize the boutique line sheet, case-pack MOQ table, and 12 cold-pitch and reorder email templates to steer stockists through your 0%-commission Faire Direct link."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Deliverable 1 — Jewelry Spot-Metal & Casting Loss Workbook: Auto-computes purity-adjusted 925 silver, 14K (58.3%), and 18K (75%) gold gram costs with configurable 5%-15% fabrication waste, findings, gemstones, and bench labor.",
+      "Deliverable 2 — Faire Commission & Payout Cash-Flow Model: Compares net cash payout across Marketplace Opening Orders (15% + $10), Reorders (15%), Faire Direct (0%), and 60-day (1.9%+$0.30), 30-day (2.4%+$0.30), or Next-Day (3.5%+$0.30) payouts.",
+      "Deliverable 3 — Boutique Wholesale Line Sheet & Case-Pack MOQ Builder: Plug-and-play Notion, Canva, and PDF catalog templates structuring minimum opening orders ($150-$300), case packs of 4-6 units, and realistic cure/production lead times.",
+      "Prompt & Script Pack 4 — 12 Faire Direct 0%-Commission Pitch & Reorder Emails: Proven outreach, follow-up, and seasonal restock scripts designed to convert local boutiques via your zero-commission Faire Direct link."
+    ],
+    "faq": [
+      {
+        "q": "Does this kit work for non-jewelry makers like candle and soap studios?",
+        "a": "Yes. It includes both a precious-metal jewelry costing tab (with spot purity and casting loss) and a general batch-craft COGS tab for candles, soaps, ceramics, and stationery."
+      },
+      {
+        "q": "How does Faire Direct save me 15% + $10 on opening orders?",
+        "a": "When you pitch a boutique yourself and they order through your Faire Direct link, Faire waives the 15% marketplace commission and $10 new-customer fee, leaving only payment processing."
+      },
+      {
+        "q": "What wholesale markup prevents margin collapse on handmade goods?",
+        "a": "The workbook enforces a 2.2x to 2.5x COGS wholesale baseline (with 2x MSRP above wholesale) so opening marketplace fees still leave positive contribution margin."
+      }
+    ]
+  },
+  "V4-AGT-028-e12841": {
+    "brand": "dev-pilot",
+    "kind": "product",
+    "title": "Python FastMCP Production Server Boilerplate Kit",
+    "niche": "Python developers and indie AI founders shipping hosted commercial MCP servers for Claude and Cursor",
+    "target_buyer": "Python backend developers, AI automation consultants, and indie hackers turning SaaS APIs or internal tools into secure, monetizable Streamable HTTP Model Context Protocol servers",
+    "pain_point": "Almost every MCP tutorial stops at a local stdio toy script, leaving Python builders to spend weeks hand-rolling Streamable HTTP ASGI routing, API-key auth, rate limiting, stderr logging, and containerized cloud deploys.",
+    "price_usd": 39,
+    "keywords": [
+      "python fastmcp production server boilerplate template 2026",
+      "fastmcp streamable http asgi auth rate limit starter kit",
+      "deploy python mcp server railway flyio docker uv template",
+      "commercial mcp server stripe webhook idempotency boilerplate"
+    ],
+    "steps": [
+      {
+        "title": "Clone Modular FastMCP ASGI Repo",
+        "description": "Unzip the clean Python 3.12 + uv project skeleton featuring FastMCP 3.x Streamable HTTP export (`mcp.http_app()`), Pydantic settings, and strict stderr structured logging."
+      },
+      {
+        "title": "Wire Auth, Rate Limits & Custom Tools",
+        "description": "Drop your business logic into typed `@mcp.tool()` modules protected by ready-made bearer API-key auth, per-tenant sliding-window rate limits, and idempotent webhook handlers."
+      },
+      {
+        "title": "Test Locally & Deploy in 5 Minutes",
+        "description": "Run the included async pytest suite, build the multi-stage uv Dockerfile, and deploy straight to Railway, Render, or Fly.io with pre-tested Claude Desktop and Cursor client configs."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Deliverable 1 — Production FastMCP ASGI Core (`src/server.py` + `src/middleware.py`): Streamable HTTP `/mcp` export over Uvicorn, bearer-token auth, per-key rate limiting, structured stderr JSON logs, and graceful error schemas.",
+      "Deliverable 2 — Modular Typed Tool Pack (`src/tools/`): 4 battle-tested example tool modules (SQL/Supabase read-only metrics query, HMAC-signed outbound webhook dispatcher, idempotent Stripe billing sync, and ReDoS-safe log parser).",
+      "Deliverable 3 — Zero-Bloat `uv` Multi-Stage Dockerfile & Deploy Configs: Ready-to-push `pyproject.toml`, `Dockerfile`, `railway.toml`, `fly.toml`, and GitHub Actions CI running Ruff + async pytest.",
+      "Deliverable 4 — Client Onboarding & Monetization Playbook: Copy-paste `claude_desktop_config.json` and Cursor HTTP/SSE setup snippets plus a metered API-key provisioning guide for charging B2B users."
+    ],
+    "faq": [
+      {
+        "q": "Why does this boilerplate use Streamable HTTP ASGI instead of stdio?",
+        "a": "Local stdio scripts only run on one developer laptop; exporting FastMCP via ASGI Streamable HTTP lets you host your MCP server remotely on Railway, Fly.io, or Render and sell access via API keys."
+      },
+      {
+        "q": "Why is strict stderr logging built into the template?",
+        "a": "Writing stray print statements or logs to stdout corrupts MCP JSON-RPC transport frames, so all structured logs are pre-routed safely to stderr."
+      },
+      {
+        "q": "Can I use this starter kit for unlimited commercial SaaS or client projects?",
+        "a": "Yes. Your one-time purchase includes a permissive commercial license to ship unlimited client integrations and paid micro-SaaS MCP products."
+      }
+    ]
+  },
+  "V4-AGT-031-8094ec": {
+    "brand": "growth-desk",
+    "kind": "product",
+    "title": "Faceless YouTube Shorts Originality-Safe Hook & Loop Vault",
+    "niche": "Policy-compliant faceless short-form script and retention frameworks",
+    "target_buyer": "Faceless YouTube Shorts and TikTok Reels channel operators running hybrid AI-assisted explainer, finance, or story channels",
+    "pain_point": "YouTube's 2026 Inauthentic Content and Originality crackdowns demonetize repetitive AI stock-footage templates while generic openings tank 2-second swipe-away retention on faceless Shorts channels.",
+    "price_usd": 27,
+    "keywords": [
+      "faceless youtube shorts originality policy safe script templates",
+      "2 second pattern interrupt hooks for faceless shorts 2026",
+      "seamless loop short form video script vault",
+      "youtube inauthentic content compliance checklist faceless channel"
+    ],
+    "steps": [
+      {
+        "title": "Select Niche Angle & Human POV Frame",
+        "description": "Choose from 60 commentary, teardown, and counter-intuitive storytelling structures engineered to pass YouTube's channel-level originality review."
+      },
+      {
+        "title": "Plug In 2-Second Hook & 3-Second Pacing Beats",
+        "description": "Map visual shifts, kinetic caption bursts, and SFX risers every 3 to 4 seconds to minimize swipe-away drops on muted mobile feeds."
+      },
+      {
+        "title": "Close With Seamless Loop or Long-Form Bridge",
+        "description": "Finish with an infinite-loop sentence splice for replay velocity or a curiosity handoff into your monetized Related Video."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "2-Second Contrarian Hook: 'Every chart you saw about [Topic] hides one number — watch what happens in row three...'",
+      "3-Second Visual Beat Sheet: [00:00 Kinetic stat zoom + whoosh] -> [00:03 Masked cutout overlay] -> [00:06 Highlighted primary source]",
+      "Originality Compliance Rewrite Prompt: 'Transform this neutral Wikipedia summary into a sharp 130-word first-person analyst teardown with 2 original visual callouts.'",
+      "Seamless Loop Ending Template: '...which explains why the biggest mistake starts right here -> [cuts cleanly into opening word].'"
+    ],
+    "faq": [
+      {
+        "q": "Will faceless YouTube Shorts channels still get monetized in 2026?",
+        "a": "Yes, provided they follow a hybrid directed workflow with distinct editorial commentary, custom visual identity, and original pacing rather than mass-produced stock-footage slideshows."
+      },
+      {
+        "q": "How long should each visual beat last in a high-retention faceless Short?",
+        "a": "Top-performing faceless Shorts introduce a visual cut, zoom, graphic overlay, or kinetic caption transition every 3 to 4 seconds paired with clean sound design."
+      },
+      {
+        "q": "Can I use these hook and loop scripts for TikTok Creator Rewards 60-second+ videos?",
+        "a": "Yes; the vault includes extended 65- to 85-second multi-open-loop script skeletons specifically structured to qualify for TikTok's higher-RPM 1-minute+ Creator Rewards tier."
+      }
+    ]
+  },
+  "V4-AGT-034-dc9013": {
+    "brand": "growth-desk",
+    "kind": "product",
+    "title": "B2B Newsletter Sponsor Pitch Deck, Cold Emails & Rate Card Kit",
+    "niche": "Direct-to-brand newsletter sponsorship sales assets",
+    "target_buyer": "Solo Beehiiv, Substack, and Ghost newsletter publishers (1,500-40,000 subscribers) replacing low-fill ad networks with direct sponsors",
+    "pain_point": "Independent newsletter publishers struggle to land recurring direct sponsors because generic media kits flaunt vanity subscriber totals instead of reader job titles, verified click benchmarks, and bundled flight ROI.",
+    "price_usd": 29,
+    "keywords": [
+      "newsletter sponsor media kit template beehiiv substack 2026",
+      "cold email scripts to pitch newsletter sponsors",
+      "b2b newsletter 1 page rate card and renewal report kit",
+      "how to sell direct sponsorships with 3000 subscribers"
+    ],
+    "steps": [
+      {
+        "title": "Populate the 1-Page Buyer-First Media Kit",
+        "description": "Replace vanity numbers with verified audience demographics, MPP-transparent click benchmarks, ad specs, and 3-tier flight pricing."
+      },
+      {
+        "title": "Send Targeted Sponsor Cold Pitch Sequences",
+        "description": "Use 12 battle-tested cold emails and follow-ups tailored to SaaS marketing managers already sponsoring competing newsletters."
+      },
+      {
+        "title": "Deliver Post-Send Proof & Close Renewals",
+        "description": "Send the included 1-page campaign recap report with click heatmaps and UTM metrics to convert one-off tests into 4- or 8-issue contracts."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Cold Pitch Opener: 'Saw [Brand] sponsoring [Peer Newsletter] last week — 64% of our 8,200 readers are SaaS RevOps leads clicking 3.8% on workflow tools.'",
+      "1-Page Media Kit Spec Block: Primary Slot (150 words + 1200x628 image + 2 UTM CTAs) | Classified Slot (45 words + 1 inline link)",
+      "Objection Handler Email (Small List): Reframing a 3,500-reader niche B2B list around decision-maker density and flat-rate $225 test pricing",
+      "Post-Campaign Renewal Recap Template: Verified unique clicks, effective CPC vs. LinkedIn Ads benchmark, and 15%-off 4-flight booking link"
+    ],
+    "faq": [
+      {
+        "q": "Can I sell direct sponsorships if my newsletter has fewer than 5,000 subscribers?",
+        "a": "Yes; hyper-targeted B2B, tech, and finance newsletters under 5,000 subscribers regularly sell $150 to $300 primary slots when they prove reader seniority and strong click rates."
+      },
+      {
+        "q": "Why does this kit emphasize verified clicks over raw open rates?",
+        "a": "Because Apple Mail Privacy Protection skews open rates upward by 30% to 50%, presenting verified CTR (3%-5% benchmark) and effective CPC immediately builds credibility with experienced media buyers."
+      },
+      {
+        "q": "Does this work alongside Beehiiv Ad Network or Passionfroot storefronts?",
+        "a": "Yes; you can use ad networks to fill unsold inventory while pitching higher-margin direct 4-issue and 8-issue bundles via the media kit and checkout link."
+      }
+    ]
+  },
+  "V4-AGT-037-84ddfa": {
+    "brand": "growth-desk",
+    "kind": "product",
+    "title": "GEO & AI Overview Citation-Ready SEO Content Brief Templates",
+    "niche": "Generative Engine Optimization editorial briefs for niche publishers",
+    "target_buyer": "Niche SEO bloggers, boutique content editors, and freelance B2B writers facing traffic erosion from Google AI Overviews",
+    "pain_point": "Niche SEO bloggers lose up to 60% of informational clicks to Google AI Overviews and Perplexity because legacy keyword-density briefs produce commodity summaries that LLMs absorb without citing or driving clicks.",
+    "price_usd": 24,
+    "keywords": [
+      "geo ai overview citation seo content brief template 2026",
+      "rag optimization blog post outline for niche sites",
+      "how to get cited in perplexity and google ai overviews",
+      "information gain seo editorial brief pack for writers"
+    ],
+    "steps": [
+      {
+        "title": "Run Crawler & AI-Visibility Pre-Check",
+        "description": "Audit raw HTML rendering, Bing Webmaster indexing, and robots.txt rules for Googlebot, OAI-SearchBot, PerplexityBot, and Claude-SearchBot."
+      },
+      {
+        "title": "Structure Extractable Direct-Answer Sections",
+        "description": "Use question-phrased H2s with inverted-pyramid 2-sentence answers, top TL;DR boxes, comparison matrices, and FAQ schema specs."
+      },
+      {
+        "title": "Mandate Un-AI-able Information Gain Blocks",
+        "description": "Assign first-hand test logs, pricing teardown tables, and primary-source citations that force RAG engines to link your page as the authority."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "GEO Direct-Answer Brief Rule: 'Under every question H2, write a 40-to-55-word self-contained factual answer with one concrete benchmark before elaborating.'",
+      "Information Gain Evidence Slot: 'Insert 1 original screenshot, 1 hands-on stress-test metric table, and 2 direct citations to official docs or primary studies.'",
+      "AI Bot Access Audit Snippet: Verify allow rules for OAI-SearchBot, PerplexityBot, and Claude-SearchBot while ensuring core tables render without client-side JS.",
+      "Entity Consistency Checklist: Match product pricing, author credentials, LinkedIn bio links, and schema sameAs URLs identically across site and third-party profiles."
+    ],
+    "faq": [
+      {
+        "q": "How is a GEO content brief different from a traditional Surfer or keyword SEO brief?",
+        "a": "Instead of stuffing NLP word counts, a GEO brief structures inverted-pyramid direct answers, clean HTML comparison tables, and proprietary Information Gain evidence so retrieval-augmented AI systems cite your URL."
+      },
+      {
+        "q": "Why does Bing Webmaster Tools matter for AI search citations in 2026?",
+        "a": "Microsoft Copilot and significant portions of ChatGPT web search rely heavily on Bing's index, so unsubmitted sitemaps can make a Google-ranked blog invisible in AI answers."
+      },
+      {
+        "q": "Can solo niche bloggers produce Information Gain without an expensive research lab?",
+        "a": "Yes; hands-on product tests, cost breakdowns, speed benchmarks, reader micro-surveys, and edge-case troubleshooting logs all provide verifiable primary data that LLMs cannot invent."
+      }
+    ]
+  },
+  "V4-AGT-040-ca191c": {
+    "brand": "growth-desk",
+    "kind": "product",
+    "title": "SaaS Recurring Affiliate Comparison Table & CRO Playbook Kit",
+    "niche": "High-ticket B2B SaaS affiliate comparison and recurring LTV optimization",
+    "target_buyer": "Indie affiliate publishers and niche B2B reviewers moving from low-margin retail links to 20%-40% recurring SaaS programs",
+    "pain_point": "Affiliate review publishers leaving shrinking retail networks waste high-intent SaaS buyer traffic on outdated feature-dump tables that convert under 1% instead of capturing 20%-40% recurring commissions.",
+    "price_usd": 34,
+    "keywords": [
+      "saas affiliate comparison table conversion rate templates",
+      "recurring saas affiliate ltv and churn calculator sheet",
+      "high converting versus page layout for b2b affiliates",
+      "affiliate cro swipe file software review blogs 2026"
+    ],
+    "steps": [
+      {
+        "title": "Score Programs by Churn-Adjusted Referral LTV",
+        "description": "Use the included commission math sheet to compare 20%-40% recurring rates, 12-month vs. lifetime caps, churn curves, and 60-90 day cookie windows."
+      },
+      {
+        "title": "Deploy Anchor-Column Comparison Layouts",
+        "description": "Build credible Tool A vs. Tool B matrices with center-right anchor highlights, nuanced tier indicators, G2 rating badges, and monthly/annual toggles."
+      },
+      {
+        "title": "Replace Generic Buttons With Intent-Driven CTAs",
+        "description": "Swap bland Sign Up links for migration, free-trial, and partner-discount micro-copy engineered to lift visitor-to-trial conversion toward 4%-6%."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Recurring LTV Formula Input: $79/mo SaaS Plan x 30% Commission x Expected Paid Months (12-mo cap at 5% monthly churn = 9.19 mos -> $217.80/referral)",
+      "Credibility Matrix Copy Pattern: Replace red X icons with honest tier notes ('Included on Pro $99/mo' vs. 'Native & unlimited on Starter')",
+      "Anchor Column Micro-Copy: Header badge 'Best for Scaling Agencies' + '4.8/5 on G2' + CTA 'Claim 20% Partner Discount ->'",
+      "Versus-Page Bottom-of-Funnel Angle: 'Switching from [Incumbent] to [Challenger]: 15-Minute Migration Checklist & Real 12-Month Seat Cost'"
+    ],
+    "faq": [
+      {
+        "q": "Why do nuanced comparison tables outperform aggressive red-X competitor takedowns?",
+        "a": "Bottom-of-funnel B2B buyers distrust one-sided sales pitches; honest tier notes and real tradeoff disclosures increase credibility and boost affiliate click-through conversion."
+      },
+      {
+        "q": "What cookie window and payout terms should SaaS affiliates prioritize?",
+        "a": "Target B2B SaaS programs offering 25% to 35% recurring commissions, at least 60- to 90-day cookie windows to match longer software evaluations, and Stripe-native automated renewal tracking."
+      },
+      {
+        "q": "Why add a monthly/annual pricing toggle above an affiliate comparison table?",
+        "a": "Annual plans often trigger a single large upfront commission on gross invoice value while showing buyers clear savings, increasing both conversion rate and immediate cash flow."
+      }
+    ]
+  },
+  "V4-AGT-002-ed1e96": {
+    "brand": "growth-desk",
+    "kind": "guide",
+    "title": "LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook",
+    "niche": "Post-algorithm-drop LinkedIn B2B organic pipeline and newsletter capture",
+    "target_buyer": "B2B LinkedIn creators, founder ghostwriters, and solo consultants whose organic reach dropped 40%-60%",
+    "pain_point": "B2B LinkedIn creators and ghostwriters saw organic reach fall 40% to 60% after LinkedIn's LLM Interest Graph shift penalized comment-for-DM engagement bait and superficial listicles.",
+    "price_usd": 19,
+    "keywords": [
+      "linkedin algorithm reach drop 2026 b2b creator playbook",
+      "linkedin interest graph save worthy carousel strategy",
+      "replace comment for dm lead magnet linkedin funnel",
+      "b2b linkedin newsletter conversion and warm dm workflow"
+    ],
+    "steps": [
+      {
+        "title": "Shift Content From Likes to Saves & Dwell Time",
+        "description": "Replace broad motivational listicles with dense ICP teardowns, step-by-step frameworks, and self-serve PDF carousels engineered for high save rates."
+      },
+      {
+        "title": "Move Capture to Native LinkedIn Newsletters",
+        "description": "Eliminate suppressed 'Comment X for my PDF' traps by routing high-intent readers from your profile landing page into a weekly LinkedIn Newsletter."
+      },
+      {
+        "title": "Run the 3-to-5 Touch Warm-First DM Loop",
+        "description": "Engage insightfully on target buyers' threads before sending context-rich DMs that convert at 20%-30% without risking automation bans."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Save-Worthy PDF Carousel Prompt: 'Turn this B2B client teardown into an 8-slide vertical PDF checklist with 1 hard metric per slide and zero engagement bait.'",
+      "Profile-as-Landing-Page Audit: Headline formula ('Helping [Exact ICP] fix [Costly Metric] via [Mechanism]') + Featured Section native newsletter CTA",
+      "Warm-First Engagement Cadence: 14-day tracker for leaving 3 substantive expert comments on 25 ICP accounts before initiating a contextual DM",
+      "Ghostwriter Pricing & ROI Sheet: Positioning executive retainers ($3,000-$6,000/mo) on qualified pipeline saves and inbound demos instead of vanity impressions"
+    ],
+    "faq": [
+      {
+        "q": "Why did 'Comment GUIDE below and I will DM you' stop working on LinkedIn?",
+        "a": "LinkedIn's semantic ranking models detect engagement-bait comment triggers and restrict distribution outside first-degree connections while cracking down on automated DM tools."
+      },
+      {
+        "q": "What metric matters most under LinkedIn's 2026 Interest Graph?",
+        "a": "Saves, Sends, and Dwell Time among your exact ICP weigh far more heavily than raw likes because they prove lasting professional utility to the embedding model."
+      },
+      {
+        "q": "Is a LinkedIn Newsletter better than sending traffic straight to an external landing page?",
+        "a": "LinkedIn favors on-platform retention, so capturing subscribers natively in a LinkedIn Newsletter first—and gating only specialized calculators or templates off-platform—preserves reach and list growth."
+      }
+    ]
+  },
+  "V4-AGT-005-9f882e": {
+    "brand": "growth-desk",
+    "kind": "guide",
+    "title": "Niche SEO Content Decay Refresh & Orphan Link Rescue Playbook",
+    "niche": "Existing-site traffic recovery and hub-and-spoke internal link audits",
+    "target_buyer": "Established niche website owners and solo SEO bloggers managing 50 to 500 posts with sliding organic clicks",
+    "pain_point": "Established niche bloggers burn months publishing new articles that stall in indexing while decaying top-10 legacy posts and zero-link orphan pages quietly bleed 30% to 50% of recoverable organic traffic.",
+    "price_usd": 17,
+    "keywords": [
+      "niche seo content decay refresh playbook gsc 2026",
+      "orphan page internal link audit checklist for bloggers",
+      "hub and spoke internal linking traffic recovery guide",
+      "how to triage refresh consolidate or prune old blog posts"
+    ],
+    "steps": [
+      {
+        "title": "Run a 12-to-16 Month GSC Decay Triage",
+        "description": "Compare trailing 6-month vs. prior 6-month Search Console clicks and positions to tag every slipping URL as Refresh, Consolidate, or Prune."
+      },
+      {
+        "title": "Cross-Reference Sitemaps to Rescue Orphan Pages",
+        "description": "Match Screaming Frog crawl exports against submitted sitemaps to expose zero-inlink pages and wire them into <=3-click hub-and-spoke clusters."
+      },
+      {
+        "title": "Execute Hygiene Fixes & 4/8/12-Week Tracking",
+        "description": "Clear 4xx internal link rot, flatten redirect chains, inject 2-4 descriptive contextual anchors per refreshed URL, and request GSC re-indexing."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "GSC Triage Filter: Pages with >20% click decline over 6 months, average position 4-15, and >=2 referring domains -> Priority Refresh Queue",
+      "Orphan Page Rescue Rule: Any indexed sitemap URL with 0 internal inlinks gets 3 contextual links from high-authority sibling posts or a 301 consolidation",
+      "Refresh Upgrade Checklist: Replace dated stats, add 2-sentence direct-answer blocks under H2s, embed FAQ schema, and verify 0 broken outbound links",
+      "Anchor Text Audit Prompt: 'Rewrite these 10 generic click-here/read-more internal links into natural, descriptive 3-to-5 word topical anchors.'"
+    ],
+    "faq": [
+      {
+        "q": "How long does it take to see results after refreshing decaying SEO posts and fixing orphan links?",
+        "a": "Most niche sites see initial ranking movement within 4 weeks after GSC URL inspection and measurable click recovery across 8- and 12-week checkpoints."
+      },
+      {
+        "q": "When should I consolidate two decaying posts instead of refreshing both?",
+        "a": "If two thin URLs target overlapping search intent and trade positions back and forth, merge the best sections into the stronger URL and 301 redirect the weaker page."
+      },
+      {
+        "q": "Do I need paid enterprise tools to run the orphan page and internal link audit?",
+        "a": "No; sites under 500 URLs can run the entire workflow using Google Search Console plus the free tier of Screaming Frog SEO Spider."
+      }
+    ]
+  },
+  "V4-AGT-008-81a3a7": {
+    "brand": "growth-desk",
+    "kind": "guide",
+    "title": "TikTok Shop Affiliate Creator EPM & Sample Pitch Playbook",
+    "niche": "Creator-side TikTok Shop offer vetting and private commission negotiation",
+    "target_buyer": "TikTok Shop affiliate creators and UGC product reviewers (5k-100k followers) scaling reliable product commissions",
+    "pain_point": "TikTok Shop affiliate creators waste filming hours on saturated open-marketplace SKUs with 15%-20% refund clawbacks instead of vetting product margins and pitching brands for private 25%-35% commission tiers.",
+    "price_usd": 19,
+    "keywords": [
+      "tiktok shop affiliate creator epm vetting guide 2026",
+      "how to pitch brands for higher tiktok shop commission",
+      "avoid tiktok shop return rate clawbacks affiliate guide",
+      "tiktok shop creator sample request pitch templates"
+    ],
+    "steps": [
+      {
+        "title": "Score Open SKUs on Margin & Return Risk",
+        "description": "Filter out high-return apparel/beauty traps (15%-20% refund clawbacks) and identify $30-$75 problem-solving SKUs with healthy brand commission headroom."
+      },
+      {
+        "title": "Pitch Brands for Private Target-Collab Rates",
+        "description": "Send concise EPM-backed outreach messages offering a 14-day guaranteed posting turnaround in exchange for priority samples and +5%-15% private commission bumps."
+      },
+      {
+        "title": "Scale Winners With Spark Ad Code Licensing",
+        "description": "Track top-converting video hooks by Earnings Per 1,000 Views (EPM) and upsell brands paid Spark Ad authorization codes on proven winning clips."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "SKU Margin Headroom Check: $40 product minus COGS, 6% TikTok fee, shipping & returns leaves ~21.8% ceiling -> target higher-margin bundles for 25%-30% private rates",
+      "Creator Sample & Rate Bump Pitch: 'My last 4 kitchen-gadget videos averaged $18.40 EPM with <4% returns; unlock a 25% target collab link and I will post within 7 days of delivery.'",
+      "14-Day Creator Proof Scorecard: Track views, product-card CTR, GMV, return-adjusted net commission, and EPM per video before renewing a brand",
+      "Spark Ad Upsell Script: Offer 30-day Spark Ad code access on any affiliate video exceeding $500 organic GMV for a flat fee or 5% commission boost"
+    ],
+    "faq": [
+      {
+        "q": "Why should TikTok Shop creators track EPM instead of raw commission percentage?",
+        "a": "A 30% commission on a low-converting or high-return item pays less per 1,000 views than a 15% commission on an impulse-buy problem solver with strong product-card conversion."
+      },
+      {
+        "q": "Why do brands reject most creator free-sample requests on TikTok Shop?",
+        "a": "Brands are flooded with freebie seekers who never post; leading your pitch with niche conversion history and a 7-to-14-day posting guarantee immediately gets samples approved."
+      },
+      {
+        "q": "How do product returns hurt TikTok Shop affiliate earnings?",
+        "a": "Categories like fashion often see 15% to 20% return rates that claw back affiliate commissions, so vetting category return risk protects your real hourly profit."
+      }
+    ]
+  },
+  "V4-AGT-011-6ae7d4": {
+    "brand": "growth-desk",
+    "kind": "guide",
+    "title": "Indie Podcast Sponsor Renewal & Cross-Channel Bundle Playbook",
+    "niche": "Small-audience podcast package bundling and quarterly sponsor renewals",
+    "target_buyer": "Independent B2B and niche podcast hosts under 5,000 downloads per episode targeting $1,000-$3,000/mo in direct deals",
+    "pain_point": "Indie podcasts under 5,000 downloads per episode earn less than $100 on pure CPM math, forcing hosts to churn through tiny one-off sponsors instead of selling high-value audio, clip, and newsletter packages.",
+    "price_usd": 22,
+    "keywords": [
+      "how to monetize a small podcast under 5000 downloads 2026",
+      "indie podcast cross channel sponsor bundle playbook",
+      "podcast sponsor renewal report template for small shows",
+      "package pricing for niche b2b podcasts without big audience"
+    ],
+    "steps": [
+      {
+        "title": "Replace CPM With 3-Episode Value Bundles",
+        "description": "Combine host-read mid-rolls, YouTube video-podcast clips, companion Shorts cutdowns, and newsletter mentions into $450-$1,200 multi-episode arcs."
+      },
+      {
+        "title": "Deploy Frictionless 1-Page Pitch & Scarcity Slots",
+        "description": "Pitch sponsors on exact listener psychographics and limit inventory to 2 monthly partners so brands treat your show as an exclusive niche channel."
+      },
+      {
+        "title": "Close Quarterly Renewals With Attribution Recaps",
+        "description": "Send a structured Day-21 performance recap combining vanity URL clicks, promo-code redemptions, and listener feedback to lock in Q+1 renewals."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "3-Tier Indie Package Menu: Tier 1 Test ($400 / 3 mid-rolls) | Tier 2 Cross-Channel Arc ($850 / 3 mid-rolls + 3 Shorts + newsletter) | Tier 3 Category Owner ($1,800/mo + DAI catalog)",
+      "Listener Survey Proof Prompt: 5-question annual audience survey template capturing job title, software budget authority, and top buying pain points",
+      "Host-Read Mid-Roll Script Formula: 15s personal problem story + 30s specific product proof + 15s spoken vanity URL & promo code repeat",
+      "Day-21 Renewal Pitch Email: Recap episode downloads, YouTube clip views, vanity link clicks, and offer first right of refusal on next quarter's 2 open slots"
+    ],
+    "faq": [
+      {
+        "q": "How many downloads do I actually need to land direct podcast sponsors?",
+        "a": "Niche B2B and hobby shows regularly close $400 to $1,500 bundled campaigns with 1,000 to 3,000 downloads per episode when they package audio, clips, and email together."
+      },
+      {
+        "q": "Why is a 3-episode minimum campaign better for both the host and the sponsor?",
+        "a": "Podcast listeners typically need 2 to 3 repeated host mentions before acting on a URL or promo code, which raises sponsor conversions and eliminates constant one-off sales churn."
+      },
+      {
+        "q": "How do I justify higher package pricing if I do not have a huge YouTube channel yet?",
+        "a": "Even modest video-podcast clips and show-notes newsletter links multiply touchpoints for the sponsor and let them repurpose your native endorsement across their own social feeds."
+      }
+    ]
+  },
+  "V4-AGT-014-5c9663": {
+    "brand": "dev-pilot",
+    "kind": "tool",
+    "title": "GPU Self-Hosting vs. LLM API Break-Even Calculator",
+    "niche": "MLOps engineers and AI startups deciding between rented H100/L40S GPUs and managed LLM APIs",
+    "target_buyer": "AI engineering leads, indie MLOps builders, and seed-stage SaaS CTOs comparing vLLM self-hosted open-weight models on RunPod, Lambda, or AWS against managed flagship or budget APIs",
+    "pain_point": "Teams prematurely migrate to rented cloud GPUs and burn thousands monthly because naive per-token spreadsheets ignore the idle GPU utilization tax, peak traffic headroom, and 10%-20% senior engineering ops overhead.",
+    "price_usd": 24,
+    "keywords": [
+      "gpu self hosting vs llm api break even calculator 2026",
+      "h100 vllm inference cost per million tokens calculator",
+      "idle gpu utilization tax vs managed llm api calculator",
+      "open weight model self host tco calculator startups"
+    ],
+    "steps": [
+      {
+        "title": "Define Token Volume & Traffic Spikiness",
+        "description": "Enter monthly input/output token volume, peak-to-average concurrency ratio, and your effective blended API cost after prompt caching and batch discounts."
+      },
+      {
+        "title": "Size Your Self-Hosted GPU Cluster",
+        "description": "Pick GPU type (H100, A100, L40S, or RTX 4090), hourly rental rate, throughput in tokens/sec under vLLM, required redundancy replicas, and average utilization %."
+      },
+      {
+        "title": "Reveal the True TCO Crossover Point",
+        "description": "Add monthly DevOps/MLOps maintenance hours and egress/storage to visualize exact break-even monthly tokens and the 12-month savings or loss curve."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Monthly Token Volume (Millions) & Blended Managed API Rate ($/1M after caching/batch) — Formula computes Monthly Managed API Spend = (Tokens_M) * Effective_API_Rate.",
+      "Input: GPU Hourly Rate (for example $3.50/hr H100), GPU Count, & Effective Utilization % — Formula exposes Idle GPU Tax and True Self-Hosted $/1M Tokens = Monthly_GPU_Cost / (Capacity_Tokens * Utilization %).",
+      "Input: MLOps Engineering Maintenance Hours/Month * Fully Loaded Hourly Rate + Storage/Networking — Formula calculates Full Self-Hosted TCO = (GPU_Rate * 730 * GPUs) + Infra + Ops_Labor.",
+      "Input: Target API Benchmark (Flagship $3-$15/1M vs Budget $0.20-$1/1M) — Formula solves exact Break-Even Monthly Token Volume where Self-Hosted TCO drops below Managed API Spend."
+    ],
+    "faq": [
+      {
+        "q": "At what token volume does self-hosting an H100 typically beat flagship LLM APIs?",
+        "a": "When competing against flagship APIs priced at $3-$10 per million tokens, a single dedicated H100 (~$2,500-$3,000/month plus ops) typically breaks even around 80M to 150M steady monthly tokens."
+      },
+      {
+        "q": "Why does spiky traffic ruin self-hosted GPU economics?",
+        "a": "A rented GPU bills 24/7 even at 5% overnight load, and sizing for daytime peak concurrency forces you to pay for idle replicas unless your workload tolerates serverless cold starts."
+      },
+      {
+        "q": "Does this include engineering time for vLLM upgrades and monitoring?",
+        "a": "Yes. An adjustable monthly MLOps hours slider ensures hidden platform maintenance costs are factored into the break-even threshold."
+      }
+    ]
+  },
+  "V4-AGT-017-eb117a": {
+    "brand": "dev-pilot",
+    "kind": "tool",
+    "title": "Micro-SaaS Churn, Net LTV & MoR Fee Simulator",
+    "niche": "Bootstrapped micro-SaaS founders modeling Stripe vs Paddle/MoR fees, global tax drag, and churn",
+    "target_buyer": "Solo and bootstrapped micro-SaaS founders selling $9-$99/month subscriptions globally who need accurate Net LTV, CAC payback, and Stripe vs Merchant of Record unit economics",
+    "pain_point": "Micro-SaaS founders overestimate LTV and CAC budgets by modeling gross ARPU instead of net post-fee revenue across Stripe's stacked billing/FX/international fees, Paddle's 5% plus $0.50 MoR rate, and involuntary card churn.",
+    "price_usd": 19,
+    "keywords": [
+      "stripe vs paddle mor net ltv calculator micro saas 2026",
+      "micro saas churn ltv cac payback simulator",
+      "stripe billing international fx fee stack calculator",
+      "merchant of record vs stripe tax break even calculator"
+    ],
+    "steps": [
+      {
+        "title": "Input Pricing, Mix & Payment Layer",
+        "description": "Enter monthly ARPU, international customer share %, and compare Stripe standard + Billing (0.7%) + intl/FX add-ons against Paddle or Lemon Squeezy MoR (5% + $0.50)."
+      },
+      {
+        "title": "Model Voluntary & Involuntary Churn",
+        "description": "Set baseline monthly logo churn, failed-payment involuntary churn %, dunning recovery rate, and annual-plan upgrade share."
+      },
+      {
+        "title": "Compare Net LTV, Payback & Tax Hours",
+        "description": "See exact Net ARPU, Net LTV, LTV:CAC ratio, months to recover CAC, and your break-even revenue where hiring tax compliance beats paying an MoR's ~2% spread."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Monthly ARPU ($), International Buyer Share %, & Processor Stack — Formula compares Stripe Effective Rate (2.9%+$0.30 + 0.7% Billing + Intl_Share*(1.5% + 1.0% FX)) vs MoR (5% + $0.50).",
+      "Input: Voluntary Monthly Churn %, Involuntary Failed-Card Churn %, & Dunning Recovery % — Formula computes Effective Monthly Churn = Voluntary + Involuntary * (1 - Recovery %) and Lifetime = 1 / Effective Churn.",
+      "Input: Direct Variable COGS/User (AI/Cloud) & Customer Acquisition Cost (CAC) — Formula outputs Net LTV = (Net_ARPU - Variable_COGS) / Effective_Churn and CAC Payback Months.",
+      "Input: Annual Tax Filing / VAT Compliance Cost ($) & Founder Admin Hours/Month — Formula calculates exact MRR threshold where switching from MoR to direct Stripe + Tax saves net money."
+    ],
+    "faq": [
+      {
+        "q": "Why is Stripe's real effective fee on global micro-SaaS higher than 2.9% + $0.30?",
+        "a": "Adding Stripe Billing (0.7%), international card fees (1.5%), currency conversion (1%), and Stripe Tax quickly pushes effective costs on cross-border invoices above 5% before tax-filing overhead."
+      },
+      {
+        "q": "How much can reducing involuntary churn improve Micro-SaaS LTV?",
+        "a": "Recovering just 1.5% monthly failed-card churn on a 6% churn SaaS extends average customer lifetime from 16.7 months to 22.2 months, boosting Net LTV by 33%."
+      },
+      {
+        "q": "When does a solo founder come out ahead with a Merchant of Record like Paddle?",
+        "a": "For global micro-SaaS under ~$20k-$40k MRR with multi-country buyers, an MoR's 5% + $0.50 fee is usually cheaper than multi-state sales tax and EU/UK VAT registration and accounting."
+      }
+    ]
+  },
+  "V4-AGT-020-8bba19": {
+    "brand": "dev-pilot",
+    "kind": "tool",
+    "title": "Indie Cloud Hosting & Egress Bill-Shock Estimator",
+    "niche": "Solo developers comparing Vercel + Supabase vs Cloudflare Workers/R2/D1 costs from 1k to 100k MAU",
+    "target_buyer": "Indie hackers and full-stack Next.js/TypeScript builders scaling past free tiers who want to predict bandwidth egress, serverless execution, and database storage overages before launch",
+    "pain_point": "A single viral Product Hunt or Reddit spike on Next.js SSR and user-uploaded media can flip a $0 hobby MVP into a surprise $400+ Vercel and Supabase egress invoice overnight.",
+    "price_usd": 19,
+    "keywords": [
+      "vercel vs cloudflare workers supabase cost estimator 2026",
+      "nextjs serverless egress bill shock calculator indie",
+      "cloudflare r2 zero egress vs s3 vercel blob calculator",
+      "micro saas cloud hosting cost calculator 1k to 100k mau"
+    ],
+    "steps": [
+      {
+        "title": "Enter Traffic, SSR & Media Profile",
+        "description": "Input Monthly Active Users, average pageviews per user, percentage of SSR/API dynamic hits, average payload MB, and Postgres database plus user media storage in GB."
+      },
+      {
+        "title": "Compare 3 Real Indie Architectures",
+        "description": "Side-by-side modeling of Vercel Pro ($20) + Supabase Pro ($25), Cloudflare Workers Paid ($5) + R2 ($0 egress) + D1, and Hybrid Vercel + Cloudflare R2 media offloading."
+      },
+      {
+        "title": "Stress-Test a 10x Viral Traffic Spike",
+        "description": "Toggle a 5x or 10x launch-day spike to pinpoint exact overage line items (bandwidth, function duration, DB GB at $0.125/GB) and the single cheapest architectural fix."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Monthly Active Users (MAU), Sessions/MAU, & Dynamic SSR/API Hit Ratio % — Formula projects monthly serverless invocations and GB-hours across Vercel Pro vs Cloudflare Workers ($5 for 10M reqs).",
+      "Input: User Media Storage (GB) & Monthly Download Egress Multiplier — Formula compares standard PaaS/S3 egress overages against Cloudflare R2's $0.015/GB storage and $0 egress fee.",
+      "Input: Postgres Database Size (GB) & Monthly Auth MAU — Formula models Supabase Free (500MB, auto-pause risk) vs Supabase Pro ($25 base + 8GB + $0.125/GB extra) vs Cloudflare D1.",
+      "Input: Viral Spike Multiplier (1x, 5x, 10x) & Team Seat Count — Formula outputs Baseline Monthly Bill, Viral Spike Bill-Shock Risk, and Cost per 1,000 MAU across all three stacks."
+    ],
+    "faq": [
+      {
+        "q": "What causes the biggest unexpected cloud bills for Next.js indie SaaS apps?",
+        "a": "Bandwidth egress on user-uploaded images, PDFs, or videos and uncached Next.js App Router SSR function invocations are the two fastest triggers of Pro-plan overages."
+      },
+      {
+        "q": "Does offloading media to Cloudflare R2 let me keep Vercel and Supabase?",
+        "a": "Yes. The Hybrid preset shows how keeping Vercel + Supabase for rapid development while routing media through zero-egress Cloudflare R2 eliminates 80%+ of egress bill-shock risk."
+      },
+      {
+        "q": "When do I have to leave Supabase's free tier for production?",
+        "a": "Supabase pauses free-tier databases after 7 days of inactivity and caps storage at 500MB, so production revenue apps should budget $25/month for Pro once real users onboard."
+      }
+    ]
+  },
+  "V4-AGT-023-c6c090": {
+    "brand": "dev-pilot",
+    "kind": "tool",
+    "title": "Webhook HMAC, Backoff & DST Cron Schedule Builder",
+    "niche": "Backend and DevOps engineers debugging webhook signatures, retry storms, DST cron bugs, and ReDoS regexes",
+    "target_buyer": "Full-stack, Python, Node.js, and DevOps engineers integrating Stripe, GitHub, or Shopify webhooks and global scheduled jobs who waste hours chasing silent production edge cases",
+    "pain_point": "Webhooks failing HMAC checks on parsed JSON bodies, retry storms duplicating records, cron jobs double-firing on Daylight Saving Time shifts, and backtracking regexes are notoriously painful to verify locally before deploy.",
+    "price_usd": 15,
+    "keywords": [
+      "webhook hmac sha256 raw body signature tester online",
+      "exponential backoff webhook retry timeline simulator",
+      "cron expression timezone dst spring forward fall back tester",
+      "redos catastrophic backtracking regex safety checker browser"
+    ],
+    "steps": [
+      {
+        "title": "Verify Webhook HMAC & Raw-Body Hash",
+        "description": "Paste a raw JSON payload, shared secret, and timestamp to generate or verify Standard Webhooks and Stripe-style HMAC-SHA256 headers plus timing-safe Node/Python code snippets."
+      },
+      {
+        "title": "Simulate Retry Backoff & Duplicate Storms",
+        "description": "Configure provider timeout, endpoint latency, and exponential backoff intervals with jitter to visualize exact retry timestamps and idempotency-key collision windows."
+      },
+      {
+        "title": "Audit DST Cron Transitions & Regex Safety",
+        "description": "Test any 5-field cron schedule across IANA timezones specifically on spring-forward and fall-back DST weekends, and scan extraction regexes for ReDoS nested quantifiers."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Input: Raw Payload String, Shared Secret, Timestamp, & Header Format (Standard Webhooks / Stripe / GitHub) — Client-side Web Crypto computes exact HMAC-SHA256 hex/base64 and compares raw vs whitespace-mutated JSON hashes.",
+      "Input: Max Retries, Base Delay (s), Backoff Multiplier, Jitter %, & Handler Timeout (s) — Formula plots cumulative retry schedule and flags duplicate-processing overlap when handler latency exceeds provider timeout.",
+      "Input: 5-Field Cron Expression & Target IANA Timezone (for example America/New_York, Europe/London) — Schedule engine audits next 20 runs plus explicit DST transition dates to flag skipped or double-fired 2:00-2:59 AM jobs.",
+      "Input: Regular Expression Pattern & Sample Log/Payload Text — Analyzer flags nested quantifiers and catastrophic backtracking risks (ReDoS) while extracting named capture groups locally in-browser."
+    ],
+    "faq": [
+      {
+        "q": "Does this tool send my webhook secrets or payloads to a remote server?",
+        "a": "No. All HMAC-SHA256 signing via Web Crypto API, backoff math, timezone cron simulation, and regex testing execute 100% locally inside your browser."
+      },
+      {
+        "q": "Why do valid webhook secrets suddenly return 401 errors in Express or FastAPI?",
+        "a": "JSON body parsers alter whitespace or key ordering before verification; hashing the exact raw byte buffer and comparing with timingSafeEqual fixes 90% of signature failures."
+      },
+      {
+        "q": "How does Daylight Saving Time break scheduled cron jobs?",
+        "a": "Jobs scheduled between 2:00 AM and 2:59 AM in DST-observing local timezones either get skipped completely on spring-forward nights or fire twice on fall-back nights unless anchored in UTC."
+      }
+    ]
+  },
+  "V4-AGT-026-2ee1c2": {
+    "brand": "growth-desk",
+    "kind": "tool",
+    "title": "YouTube Shorts & TikTok RPM vs. Sponsorship Bridge Calculator",
+    "niche": "Short-form ad revenue vs. brand deal gap modeling",
+    "target_buyer": "YouTube Shorts and TikTok Creator Rewards creators averaging 50k to 2M monthly views seeking predictable income",
+    "pain_point": "Short-form creators hit millions of views yet earn pennies from pooled YouTube Shorts RPM ($0.01-$0.10) or disqualified sub-60-second TikTok clips, without a clear model to price companion brand deals or long-form funnel bridges.",
+    "price_usd": 15,
+    "keywords": [
+      "youtube shorts rpm vs brand sponsorship calculator 2026",
+      "tiktok creator rewards qualified view earnings estimator",
+      "shorts to long form youtube funnel revenue calculator",
+      "companion youtube short sponsor bundle pricing tool"
+    ],
+    "steps": [
+      {
+        "title": "Enter Short-Form View & Eligibility Inputs",
+        "description": "Input monthly Shorts views, TikTok 60-second+ qualified view share, audience Tier-1 percentage, and niche RPM band."
+      },
+      {
+        "title": "Model Bridge Traffic & Sponsor Bundles",
+        "description": "Compare pooled ad payouts against Related Video long-form bridge clicks (2%-5%) and companion Short sponsor add-ons (+25%-35%)."
+      },
+      {
+        "title": "Export Monthly Revenue Target Card",
+        "description": "Generate an itemized monthly income breakdown showing exact sponsor slots needed to hit your full-time revenue target."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Monthly YouTube Shorts Views: 1,500,000 | Audience Tier-1 Share: 68% | Niche: Personal Finance ($0.08 RPM)",
+      "TikTok Creator Rewards 60s+ Qualified Views: 420,000 | Qualified View Ratio: 58% | Avg RPM: $0.65",
+      "Shorts-to-Long-Form Related Video CTR: 3.2% | Long-Form RPM: $11.50 | Avg Long-Form Sponsor CPM: $35",
+      "Companion Sponsored Short Bundle Markup: 30% on $2,200 base long-form integration | Target Monthly Deals: 3"
+    ],
+    "faq": [
+      {
+        "q": "Why does YouTube Shorts RPM stay so much lower than long-form YouTube RPM?",
+        "a": "Shorts ad revenue runs between videos in a monthly pooled fund that first deducts music licensing costs before paying creators a 45% share of engaged views, typically yielding $0.01 to $0.10 per 1,000 views."
+      },
+      {
+        "q": "How does the calculator handle TikTok Creator Rewards qualified views?",
+        "a": "It discounts raw TikTok views by your non-For-You traffic, loops, and sub-60-second clips so your revenue forecast reflects only 1-minute+ original videos eligible for $0.40 to $1.00 RPM payouts."
+      },
+      {
+        "q": "Should I price a sponsored Short at the same CPM as a long-form integration?",
+        "a": "No; standalone Shorts typically price at 0.4x to 0.6x of long-form CPM due to shorter attention windows, or as a +25% to +35% bundle add-on paired with a mid-roll integration."
+      }
+    ]
+  },
+  "V4-AGT-029-c59a5d": {
+    "brand": "growth-desk",
+    "kind": "tool",
+    "title": "Creator Whitelisting, Usage Rights & Exclusivity Rate Calculator",
+    "niche": "Brand deal licensing, Spark Ads allowlisting and exclusivity pricing",
+    "target_buyer": "Micro and mid-tier TikTok, Instagram Reels, and YouTube creators (10k-250k followers) negotiating agency sponsorships",
+    "pain_point": "Mid-tier creators routinely sign away 90-day Spark Ads whitelisting and broad category exclusivity inside a flat video fee, forfeiting 40% to 120% in licensing revenue and blocking competing sponsors.",
+    "price_usd": 19,
+    "keywords": [
+      "creator whitelisting spark ads pricing calculator 2026",
+      "influencer usage rights and exclusivity fee calculator",
+      "how much to charge for 90 day paid social usage rights",
+      "ugc brand deal licensing line item quote generator"
+    ],
+    "steps": [
+      {
+        "title": "Set Base Deliverable & Niche Floor",
+        "description": "Enter your base video creation rate, median 30-day organic views, and deliverable count across TikTok, Reels, or YouTube."
+      },
+      {
+        "title": "Toggle Licensing, Ad-Spend Cap & Exclusivity",
+        "description": "Add 30/60/90-day paid whitelisting (+20%-30% per 30 days), organic repost rights (+15%-20%), and narrow vs. broad exclusivity (+10%-20%)."
+      },
+      {
+        "title": "Copy Itemized Contract Clause & Quote",
+        "description": "Output a clean multi-line rate quote and ready-to-paste licensing clause with ad-spend caps and renewal terms."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Base Deliverable: 1x 60s TikTok Integration ($1,500) | Organic Usage: 30 days included",
+      "Paid Whitelisting (Spark Ads): 60 days at 25% per 30-day block | Ad-Spend Cap Tier: $15,000",
+      "Category Exclusivity: 60 days narrow SKU (acne serum only) at 15% per 30-day block",
+      "Optional Add-Ons: Raw B-Roll Footage (+30%) | 48-Hour Rush Turnaround (+20%) | Perpetual Buyout Alert (800%-1,200%)"
+    ],
+    "faq": [
+      {
+        "q": "What is the difference between organic reuse rights and paid whitelisting?",
+        "a": "Organic reuse lets a brand repost your video on its own feeds or website without ad spend (typically +15% to +20% per 30 days), whereas whitelisting lets them run paid ads through your handle (+20% to +30% per 30 days)."
+      },
+      {
+        "q": "Why should I add an ad-spend cap to Spark Ads or Partnership Ads?",
+        "a": "If a brand puts $50,000 behind your face and handle, a flat 25% percentage of a small base fee dramatically undervalues the conversion lift your social proof creates."
+      },
+      {
+        "q": "How do I avoid losing future sponsors to an exclusivity clause?",
+        "a": "Restrict exclusivity to a narrow product subcategory and exact 30- to 60-day window rather than an entire industry, and bill 10% to 15% of the base fee per 30-day block."
+      }
+    ]
+  },
+  "V4-AGT-032-4401d9": {
+    "brand": "growth-desk",
+    "kind": "tool",
+    "title": "Newsletter MPP-Adjusted Sponsor CPM & Flight Bundle Calculator",
+    "niche": "Apple MPP-corrected newsletter ad valuation and multi-flight bundling",
+    "target_buyer": "Independent Beehiiv, Substack, and Kit newsletter operators with 2,500 to 75,000 subscribers selling direct sponsorships",
+    "pain_point": "Apple Mail Privacy Protection inflates newsletter open rates by 30% to 50%, causing informed B2B sponsors to reject open-based CPM rate cards unless publishers price on verified clicks and multi-issue flight bundles.",
+    "price_usd": 17,
+    "keywords": [
+      "newsletter sponsorship pricing calculator apple mpp adjusted",
+      "beehiiv substack direct sponsor cpm and cpc estimator",
+      "newsletter 4 issue flight bundle discount calculator",
+      "b2b email newsletter click based sponsor rate card tool"
+    ],
+    "steps": [
+      {
+        "title": "Input List Size & Apple Mail Share",
+        "description": "Enter active subscribers, reported open rate, estimated Apple MPP share, and verified unique sponsor click-through rate (CTR)."
+      },
+      {
+        "title": "Compare True-Open CPM vs. Verified CPC",
+        "description": "Compute MPP-adjusted effective impressions alongside verified CPC pricing across Primary ($40-$120 B2B CPM) and Classified slots."
+      },
+      {
+        "title": "Build 4-Flight & 8-Flight Package Tiers",
+        "description": "Generate transparent single-send, 4-issue (-15%), and 8-issue (-18%) sponsorship tiers that maximize recurring cash flow."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Active Subscribers: 14,500 | Reported Open Rate: 48% | Apple MPP Share: 52% | Verified CTR: 3.4%",
+      "Newsletter Niche: B2B SaaS & Marketing | Primary Slot CPM Target: $65 | Footer Classified CPM: $25",
+      "Sponsor Click Guarantee Model: Target 180 verified unique clicks at $3.25 CPC vs. $600 flat slot",
+      "Multi-Issue Flight Discounts: 4-Issue Bundle (15% off) | 8-Issue Quarterly Ownership (18% off)"
+    ],
+    "faq": [
+      {
+        "q": "How much does Apple Mail Privacy Protection inflate newsletter open rates?",
+        "a": "Because Apple proxy servers preload tracking pixels automatically across iOS and macOS, consumer and B2B newsletters commonly see reported open rates inflated by 30% to 50%."
+      },
+      {
+        "q": "When should a smaller newsletter use flat-rate pricing instead of CPM?",
+        "a": "Lists under 3,000 to 5,000 subscribers convert more direct deals using clear flat-rate packages ($100 to $250 per primary placement) backed by verified clicks and audience job titles."
+      },
+      {
+        "q": "Why bundle 4-issue or 8-issue sponsorship flights instead of single sends?",
+        "a": "Sponsors rarely see full conversion payback from a single mention; multi-issue bundles with a 15% to 18% discount improve advertiser recall while locking in predictable recurring revenue."
+      }
+    ]
+  },
+  "V4-AGT-035-824613": {
+    "brand": "growth-desk",
+    "kind": "tool",
+    "title": "Indie Podcast Baked-In vs. Dynamic Ad (DAI) Sponsorship Calculator",
+    "niche": "Niche podcast direct sponsor and back-catalog DAI pricing",
+    "target_buyer": "Independent B2B, tech, and specialty podcast hosts pulling 1,000 to 25,000 30-day downloads per episode",
+    "pain_point": "Independent podcasters undercharge by quoting generic $20 CPM single-episode ads instead of pricing high-trust B2B host-read mid-rolls ($45-$80 CPM) and 30-day Dynamic Ad Insertion across their back catalog.",
+    "price_usd": 15,
+    "keywords": [
+      "b2b podcast sponsorship rate calculator dynamic ad insertion",
+      "podcast baked in vs dai back catalog pricing calculator",
+      "host read mid roll podcast cpm estimator 2026",
+      "small podcast 3 episode sponsor package pricing tool"
+    ],
+    "steps": [
+      {
+        "title": "Enter IAB 30-Day & Back-Catalog Downloads",
+        "description": "Input average first-30-day downloads per new episode plus total monthly downloads across your evergreen back catalog."
+      },
+      {
+        "title": "Select Placement & Ad Delivery Method",
+        "description": "Compare baked-in pre-roll ($25-$40), host-read mid-roll ($45-$80 B2B), and 30-day DAI catalog takeover pricing."
+      },
+      {
+        "title": "Generate 3-Episode Minimum Rate Card",
+        "description": "Export a ready-to-send campaign quote bundling host reads, show-notes links, and optional YouTube video-podcast placements."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "New Episode 30-Day IAB Downloads: 6,500 | Monthly Back-Catalog Downloads: 19,000 | Niche: B2B SaaS",
+      "Placement Mix: 1x 60s Host-Read Mid-Roll ($60 CPM) + 1x 30s Pre-Roll ($30 CPM)",
+      "Campaign Term: 3-Episode Minimum Arc (10% bundle discount) + 30-Day DAI Back-Catalog Run",
+      "Cross-Platform Bonus: YouTube Video Podcast Mid-Roll (2,400 avg views) + Show Notes Vanity Link"
+    ],
+    "faq": [
+      {
+        "q": "What is the revenue difference between baked-in ads and Dynamic Ad Insertion (DAI)?",
+        "a": "Baked-in ads stay permanently in one episode file forever, whereas DAI lets you monetize your entire archive of past episodes for 30-day time-bound campaigns and resell those impressions every month."
+      },
+      {
+        "q": "Why do B2B podcasts command $45 to $80 CPMs compared to $20 general shows?",
+        "a": "B2B and technical shows concentrate software buyers, founders, and senior decision-makers with high customer lifetime value, justifying premium host-read mid-roll rates."
+      },
+      {
+        "q": "How should a podcast with 2,000 downloads avoid awkward $60 per-episode quotes?",
+        "a": "Switch from single-episode CPM math to a 3-episode minimum package ($300 to $500 flat) that combines host-read mid-rolls, show notes links, and newsletter or social shoutouts."
+      }
+    ]
+  },
+  "V4-AGT-038-0c5e4e": {
+    "brand": "growth-desk",
+    "kind": "tool",
+    "title": "Creator Dark-Social UTM & Vanity Redirect Attribution Builder",
+    "niche": "Podcast, newsletter and LinkedIn creator multi-touch attribution",
+    "target_buyer": "B2B LinkedIn creators, podcast hosts, newsletter publishers, and creator-partnership managers proving sponsor ROI",
+    "pain_point": "Spoken podcast URLs, LinkedIn in-app browsers, and forwarded emails strip referral data into unattributed Direct traffic, leaving creators unable to prove sponsor ROI and secure quarterly renewals.",
+    "price_usd": 14,
+    "keywords": [
+      "podcast dark social vanity url utm redirect builder",
+      "b2b linkedin creator sponsor utm taxonomy generator",
+      "newsletter sponsor attribution link and promo code tracker",
+      "creator campaign ga4 hubspot utm naming convention tool"
+    ],
+    "steps": [
+      {
+        "title": "Pick Creator Channel & Placement Taxonomy",
+        "description": "Select podcast mid-roll, LinkedIn ghostwritten post, newsletter primary slot, or YouTube description with locked lowercase naming rules."
+      },
+      {
+        "title": "Pair Vanity Redirect Slug & Promo Code",
+        "description": "Generate a memorable spoken vanity slug (domain.com/show) mapped via 301 redirect to full UTM parameters plus an offline coupon code."
+      },
+      {
+        "title": "Export Sponsor Proof Sheet & Redirect Rules",
+        "description": "Copy Cloudflare/Netlify/WordPress 301 redirect snippets and a GA4 campaign filter table to share post-campaign sponsor results."
+      }
+    ],
+    "sample_prompts_or_inputs": [
+      "Destination URL: https://acmecloud.io/demo | Source: podcast | Medium: host-midroll | Campaign: q2-pipeline | Content: ep-48-cto-interview",
+      "Vanity Redirect Pair: acmecloud.io/stacktalk -> 301 full UTM URL | Spoken Promo Code: STACK20",
+      "LinkedIn Creator Track: utm_source=linkedin | utm_medium=creator-carousel | utm_content=pdf-slide-9-cta",
+      "Newsletter Track: utm_source=beehiiv-aiweekly | utm_medium=primary-slot | utm_campaign=may-flight-2 | utm_content=hero-cta-btn"
+    ],
+    "faq": [
+      {
+        "q": "How does a vanity 301 redirect solve podcast and dark-social attribution loss?",
+        "a": "Listeners who hear a short URL while driving type domain.com/yourshow later, and the 301 redirect automatically appends clean UTM tags before GA4 or HubSpot logs the session."
+      },
+      {
+        "q": "Why should creators avoid inconsistent capitalization in UTM parameters?",
+        "a": "Analytics tools treat LinkedIn and linkedin as separate sources, fragmenting your sponsor performance report and underreporting total conversions."
+      },
+      {
+        "q": "Should I still ask sponsors for a unique promo code if we use UTM links?",
+        "a": "Yes; pairing a clean UTM redirect with a creator-specific promo code captures listeners who search the brand on Google instead of clicking your direct link."
+      }
+    ]
+  }
+}

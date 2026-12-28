@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>YouTube Shorts &amp; TikTok RPM vs. Sponsorship Bridge Calculator</title>
+<style>
+:root{--bg:#f9f8ff;--surface:#ffffff;--surface-2:#f1edff;--ink:#18122b;--muted:#5c5475;--border:#dfd8f7;--accent:#7c3aed;--accent-2:#6d28d9;--accent-soft:#ede9fe}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="shorts-bridge">
+  <div class="tw-presets">
+    <span class="tw-plabel">Creator Tiers:</span>
+    <button type="button" class="tw-chip" data-p="fin">Personal Finance (1.5M Shorts + 420k TT)</button>
+    <button type="button" class="tw-chip" data-p="tech">AI / Tech Explainer (800k Shorts)</button>
+    <button type="button" class="tw-chip" data-p="ent">Entertainment Viral (5M Shorts)</button>
+  </div>
+  <div class="tw-grid">
+    <label>Monthly YT Shorts Views<input id="ytv" type="number" value="1500000" step="100000"></label>
+    <label>YT Shorts RPM ($ / 1k)<input id="ytr" type="number" value="0.08" step="0.01"></label>
+    <label>Monthly TikTok 60s+ Views<input id="ttv" type="number" value="420000" step="20000"></label>
+    <label>TikTok Qualified Share (%)<input id="ttq" type="number" value="58" min="10" max="100"></label>
+    <label>TikTok Creator Rewards RPM ($)<input id="ttr" type="number" value="0.65" step="0.05"></label>
+    <label>Related Video Bridge CTR (%)<input id="ctr" type="number" value="3.2" step="0.2"></label>
+    <label>Long-Form RPM ($ / 1k)<input id="lfr" type="number" value="11.50" step="0.5"></label>
+    <label>Companion Short Sponsor Rate ($)<input id="spon" type="number" value="750" step="50"></label>
+    <label>Target Monthly Income ($)<input id="goal" type="number" value="5000" step="250"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Monthly Short-Form Revenue &amp; Sponsorship Bridge Plan</strong>
+    <button type="button" class="tw-copy" id="copy">Copy Revenue Plan</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="shorts-bridge"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    fin:{ytv:1500000,ytr:0.08,ttv:420000,ttq:58,ttr:0.65,ctr:3.2,lfr:11.5,spon:750,goal:5000},
+    tech:{ytv:800000,ytr:0.07,ttv:250000,ttq:62,ttr:0.75,ctr:4.0,lfr:10.0,spon:900,goal:4500},
+    ent:{ytv:5000000,ytr:0.03,ttv:1800000,ttq:42,ttr:0.35,ctr:1.8,lfr:3.5,spon:650,goal:4000}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const ytv=+$('ytv').value||0, ytr=+$('ytr').value||0, ttv=+$('ttv').value||0, ttq=(+$('ttq').value||50)/100,
+          ttr=+$('ttr').value||0, ctr=(+$('ctr').value||0)/100, lfr=+$('lfr').value||0,
+          spon=Math.max(1,+$('spon').value||500), goal=+$('goal').value||5000;
+    const ytAds = (ytv/1000)*ytr;
+    const ttAds = ((ttv*ttq)/1000)*ttr;
+    const bridgeViews = ytv * ctr;
+    const bridgeAds = (bridgeViews/1000)*lfr;
+    const totalAds = ytAds + ttAds + bridgeAds;
+    const gap = Math.max(0, goal - totalAds);
+    const dealsNeeded = Math.ceil(gap / spon);
+    $('kpis').innerHTML = `
+      <div class="tw-kpi"><span>Shorts + TikTok Direct Ads</span><strong>$${(ytAds+ttAds).toFixed(0)}/mo</strong><em>YT $${ytAds.toFixed(0)} + TT $${ttAds.toFixed(0)}</em></div>
+      <div class="tw-kpi tw-ok"><span>Long-Form Bridge Bonus</span><strong>+$${bridgeAds.toFixed(0)}/mo</strong><em>${bridgeViews.toLocaleString(undefined,{maximumFractionDigits:0})} bridged clicks @ $${lfr}/1k</em></div>
+      <div class="tw-kpi tw-warn"><span>Deals Needed for $${goal.toLocaleString()}</span><strong>${dealsNeeded} sponsor slot${dealsNeeded===1?'':'s'}</strong><em>Covers $${gap.toFixed(0)} gap @ $${spon}/deal</em></div>`;
+    $('bar').style.width = Math.min(100, (totalAds/(goal||1))*100)+'%';
+    $('out').textContent =
+`SHORT-FORM MONETIZATION BRIDGE (Goal: $${goal.toLocaleString()}/mo)
+  1. YouTube Shorts Pool (${(ytv/1e6).toFixed(2)}M @ $${ytr} RPM): $${ytAds.toFixed(2)}
+  2. TikTok Creator Rewards (${Math.round(ttv*ttq).toLocaleString()} qual. @ $${ttr}): $${ttAds.toFixed(2)}
+  3. Related-Video Long-Form Funnel (${(ctr*100).toFixed(1)}% CTR): +$${bridgeAds.toFixed(2)}
+  Total Platform Ad Payout: $${totalAds.toFixed(2)} (${((totalAds/(goal||1))*100).toFixed(0)}% of goal)
+  ACTION: Pitch ${dealsNeeded} companion-Short sponsor bundles (+25-35% add-on) at $${spon} each to cross $${goal.toLocaleString()}/mo.`;
+  }
+  root.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy Revenue Plan',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

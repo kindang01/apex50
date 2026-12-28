@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="true">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GPU Self-Hosting vs. LLM API Break-Even Calculator</title>
+<style>
+:root{--bg:#0b0e17;--surface:#121726;--surface-2:#1a2236;--ink:#eef2ff;--muted:#94a3b8;--border:#26324d;--accent:#6366f1;--accent-2:#4f46e5;--accent-soft:rgba(99,102,241,.22)}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="gpu-tco">
+  <div class="tw-presets">
+    <span class="tw-plabel">Infra Presets:</span>
+    <button type="button" class="tw-chip" data-p="h100">1x H100 vs Flagship API ($6/1M)</button>
+    <button type="button" class="tw-chip" data-p="l40">2x L40S vs Budget API ($0.80/1M)</button>
+    <button type="button" class="tw-chip" data-p="scale">4x H100 High-Volume (400M tok/mo)</button>
+  </div>
+  <div class="tw-grid">
+    <label>Monthly Token Volume (Millions)<input id="vol" type="number" value="120" step="10"></label>
+    <label>Managed API Blended ($ / 1M)<input id="api" type="number" value="6.00" step="0.25"></label>
+    <label>GPU Hourly Rate ($/hr)<input id="ghr" type="number" value="3.25" step="0.1"></label>
+    <label>Active GPUs (incl. Replicas)<input id="gcnt" type="number" value="1" min="1"></label>
+    <label>vLLM Throughput (tok/sec/GPU)<input id="tps" type="number" value="180" min="10"></label>
+    <label>Effective Avg Utilization (%)<input id="util" type="number" value="35" min="5" max="95"></label>
+    <label>MLOps Eng Hours / Month<input id="ops" type="number" value="12" min="0"></label>
+    <label>Eng Fully Loaded Rate ($/hr)<input id="engr" type="number" value="110" min="0"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>12-Month TCO Crossover Verdict</strong>
+    <button type="button" class="tw-copy" id="copy">Copy TCO Memo</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="gpu-tco"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const presets={
+    h100:{vol:120,api:6.0,ghr:3.25,gcnt:1,tps:180,util:35,ops:12,engr:110},
+    l40:{vol:80,api:0.8,ghr:1.15,gcnt:2,tps:110,util:30,ops:14,engr:100},
+    scale:{vol:400,api:4.5,ghr:3.10,gcnt:4,tps:200,util:55,ops:20,engr:120}
+  };
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const vol=+$('vol').value||1, api=+$('api').value||0, ghr=+$('ghr').value||0, gcnt=Math.max(1,+$('gcnt').value||1),
+          tps=Math.max(1,+$('tps').value||100), util=Math.max(0.05,(+$('util').value||30)/100),
+          ops=+$('ops').value||0, engr=+$('engr').value||0;
+    const apiMo = vol * api;
+    const gpuMo = ghr * 730 * gcnt;
+    const opsMo = ops * engr + 180; // +storage/networking baseline
+    const selfMo = gpuMo + opsMo;
+    const maxCapM = (tps * gcnt * 2628000 * util) / 1e6;
+    const selfPerM = selfMo / Math.max(1, vol);
+    const beVolM = api > 0 ? selfMo / api : 9999;
+    const diff12 = (apiMo - selfMo) * 12;
+    const winSelf = selfMo < apiMo && vol <= maxCapM;
+    $('kpis').innerHTML = `
+      <div class="tw-kpi ${winSelf?'tw-ok':'tw-danger'}"><span>Recommendation</span><strong>${winSelf?'SELF-HOST GPU WINS':'STAY ON MANAGED API'}</strong><em>${vol>maxCapM?`⚠ Exceeds ${maxCapM.toFixed(0)}M capacity — add GPUs`:`12-mo delta: ${diff12>=0?'+':''}$${diff12.toLocaleString(undefined,{maximumFractionDigits:0})}`}</em></div>
+      <div class="tw-kpi"><span>Managed API vs Self-Host / Mo</span><strong>$${apiMo.toLocaleString(undefined,{maximumFractionDigits:0})} vs $${selfMo.toLocaleString(undefined,{maximumFractionDigits:0})}</strong><em>GPU $${gpuMo.toFixed(0)} + MLOps $${opsMo.toFixed(0)}</em></div>
+      <div class="tw-kpi tw-warn"><span>Break-Even Volume</span><strong>${beVolM.toFixed(0)}M tok/mo</strong><em>True Self-Host Rate: $${selfPerM.toFixed(2)}/1M</em></div>`;
+    $('bar').style.width = Math.min(100, Math.max(5, (vol/Math.max(1,beVolM))*50))+'%';
+    $('out').textContent =
+`GPU SELF-HOSTING VS. MANAGED LLM API — ${vol}M Tokens/Month
+  Managed API Spend (@ $${api.toFixed(2)}/1M):    $${apiMo.toFixed(2)}/mo
+  Self-Hosted GPU (${gcnt}x @ $${ghr}/hr x 730h): $${gpuMo.toFixed(2)}/mo
+  Hidden MLOps Labor + Egress/Storage:   $${opsMo.toFixed(2)}/mo
+  TOTAL SELF-HOSTED TCO:                 $${selfMo.toFixed(2)}/mo ($${selfPerM.toFixed(2)}/1M effective)
+  EXACT BREAK-EVEN THRESHOLD:            ${beVolM.toFixed(1)}M tokens/month (Cluster usable capacity at ${Math.round(util*100)}% util: ${maxCapM.toFixed(0)}M tok/mo)
+  12-MONTH NET IMPACT OF SELF-HOSTING:   ${diff12>=0?'SAVES ':'COSTS EXTRA '}$${Math.abs(diff12).toLocaleString(undefined,{maximumFractionDigits:0})}/yr`;
+  }
+  root.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy TCO Memo',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>
