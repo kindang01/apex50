@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX-50 — Trung Tâm Điều Hành 50 Agent Tự Trị</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">A50</div>
+      <div>
+        <h1 class="brand-title">APEX-50 • Hệ Sinh Thái 50 Agent Tiến Hóa Kiếm Tiền</h1>
+        <p class="brand-sub" id="hero-subtitle">Vốn tiền mặt khởi đầu: $0.00 • Hạ tầng: Google AI Pro + Antigravity Automation • Chế độ khắc nghiệt Bottom 50% / Top 20%</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="pill pill-live" id="week-badge">GĐ0 Ngày --/30 • Tuần --</span>
+      <span class="pill pill-mode" id="mode-badge">PHASE0 TRAFFIC+SALES</span>
+      <a class="btn btn-secondary" href="/site/index.html" target="_blank" rel="noopener">Mở Web Bán Hàng &amp; Micro-Tools ↗</a>
+      <button type="button" class="btn btn-primary" id="btn-run-autopilot">Chạy Autopilot 24/7</button>
+      <button type="button" class="btn btn-danger" id="btn-run-evolve">Tiến Hóa Tuần Ngay</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Toast / Live Status -->
+    <div id="sr-status" role="status" class="visually-hidden"></div>
+    <div id="toast-bar" class="toast-bar" hidden></div>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" aria-label="Chỉ số cốt lõi hệ thống">
+      <article class="kpi-card kpi-real">
+        <div class="kpi-head">
+          <span class="kpi-label">Doanh Thu Thật (Verified Real USD)</span>
+          <span class="badge badge-real">TIỀN THẬT</span>
+        </div>
+        <div class="kpi-value" id="kpi-real-total">$0.00</div>
+        <div class="kpi-sub">
+          <span>Tuần đang chạy: <strong id="kpi-real-week">$0.00</strong></span>
+          <span>• Vốn khởi tạo: <strong>$0.00</strong></span>
+        </div>
+      </article>
+
+      <article class="kpi-card kpi-split">
+        <div class="kpi-head">
+          <span class="kpi-label">Quỹ Tái Cấu Trúc 70% / Chủ Nhân 30%</span>
+          <span class="badge badge-accent">70 / 30</span>
+        </div>
+        <div class="kpi-value">
+          <span id="kpi-reinvest-real">$0.00</span>
+          <span class="kpi-sep">/</span>
+          <span id="kpi-owner-real" class="text-gold">$0.00</span>
+        </div>
+        <div class="kpi-sub">
+          <span>Paper 70/30: <strong id="kpi-paper-split">$0.00 / $0.00</strong></span>
+        </div>
+      </article>
+
+      <article class="kpi-card kpi-paper">
+        <div class="kpi-head">
+          <span class="kpi-label">Traffic Thật &amp; Đơn Đã Bán (GĐ 0 — 30 Ngày)</span>
+          <span class="badge badge-paper" id="market-source-badge">TRAFFIC + ORDERS</span>
+        </div>
+        <div class="kpi-value" id="kpi-traffic-orders">0 lượt • 0 đơn</div>
+        <div class="kpi-sub">
+          <span>Trang Web đang Live: <strong id="kpi-live-pages">0</strong></span>
+          <span>• Kết nối 24/7: <strong id="kpi-connectors-ready">0/9</strong></span>
+        </div>
+      </article>
+
+      <article class="kpi-card kpi-pop">
+        <div class="kpi-head">
+          <span class="kpi-label">Sinh Tồn &amp; Đột Biến Quần Thể</span>
+          <span class="badge badge-warn" id="gen-badge">MAX GEN 1</span>
+        </div>
+        <div class="kpi-value" id="kpi-pop-active">50 <span class="kpi-unit">sống</span></div>
+        <div class="kpi-sub">
+          <span>Đã khai tử: <strong id="kpi-total-killed" class="text-red">0</strong></span>
+          <span>• Đã sản sinh: <strong id="kpi-total-spawned" class="text-green">0</strong></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Live Market Ticker Strip -->
+    <section class="ticker-strip" id="market-ticker" aria-label="Dữ liệu thị trường Crypto dùng cho Quant Agents"></section>
+
+    <!-- Accessible Tabbed Cockpit -->
+    <div class="tabs-shell">
+      <div class="tablist-scroller">
+        <div role="tablist" aria-label="Các phân hệ điều hành APEX-50" class="tablist" id="main-tablist">
+          <button type="button" role="tab" id="tab-overview" aria-selected="true" tabindex="0">Tổng Quan &amp; Tiền Theo Tuần</button>
+          <button type="button" role="tab" id="tab-agents" aria-selected="false" tabindex="-1">50 Agent &amp; Xếp Hạng</button>
+          <button type="button" role="tab" id="tab-lineage" aria-selected="false" tabindex="-1">Phả Hệ Nhân Bản &amp; Đột Biến</button>
+          <button type="button" role="tab" id="tab-assets" aria-selected="false" tabindex="-1">Tài Sản Số 0-Vốn (Artifacts)</button>
+          <button type="button" role="tab" id="tab-command" aria-selected="false" tabindex="-1">Quỹ 70/30 • Ra Lệnh &amp; Tái Cấu Trúc</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: OVERVIEW & WEEKLY EARNINGS -->
+      <section role="tabpanel" aria-labelledby="tab-overview" id="panel-overview" tabindex="0">
+        <div class="panel-inner">
+          <div class="memo-card" id="strategist-memo-box">
+            <div class="memo-head">
+              <strong>Nhận Định Chiến Lược Tuần Mới Nhất (Antigravity Pro Memo)</strong>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-open-latest-report">Đọc Báo Cáo Markdown Đầy Đủ</button>
+            </div>
+            <p id="strategist-memo-text">Chưa có chu kỳ tiến hóa nào hoàn tất.</p>
+          </div>
+
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-head">
+                <h2>Biểu Đồ Doanh Thu &amp; Quỹ 70/30 Theo Tuần</h2>
+                <span class="muted">Đường Thực Thu vs Hiệu Suất Paper/Eval</span>
+              </div>
+              <div id="chart-weekly-earnings" class="chart-box"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Thị Phần &amp; Hiệu Quả 5 Chiến Lược Theo Tuần</h2>
+                <span class="muted">Tiến hóa tự nhiên ưu ái chiến lược sinh lời cao nhất</span>
+              </div>
+              <div id="chart-strategy-share" class="chart-box"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Bảng Chỉ Số Tiền Earn &amp; Biến Động Quần Thể Theo Tuần</h2>
+              <span class="muted">Bấm tiêu đề cột để sắp xếp • Bấm "Báo cáo" để xem chi tiết tuần</span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="weekly-table-caption" class="table-wrapper">
+              <table id="weekly-table">
+                <caption id="weekly-table-caption" class="visually-hidden">Bảng tổng hợp doanh thu, chia quỹ 70/30, số agent mất và sản sinh theo tuần</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-type="number"><button type="button" commandfor="weekly-table" command="--sort" aria-description="Sortable">Tuần</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="weekly-table" command="--sort" aria-description="Sortable">Tiền Thật ($)</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="weekly-table" command="--sort" aria-description="Sortable">Paper/Eval ($)</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="weekly-table" command="--sort" aria-description="Sortable">Tái Đầu Tư 70%</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="weekly-table" command="--sort" aria-description="Sortable">Chủ Nhân 30%</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="weekly-table" command="--sort" aria-description="Sortable">TB / Agent</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="weekly-table" command="--sort" aria-description="Sortable">Ngưỡng Cắt</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="weekly-table" command="--sort" aria-description="Sortable">Khai Tử</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="weekly-table" command="--sort" aria-description="Sortable">Sản Sinh</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="weekly-table" command="--sort" aria-description="Sortable">Chiến Lược Dẫn Đầu</button></th>
+                    <th scope="col">Top Agent / Báo Cáo</th>
+                  </tr>
+                </thead>
+                <tbody id="weekly-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Bảng Hiệu Quả Chiến Lược Tuần Gần Nhất (WoW &amp; Tỷ Lệ Sống Sót)</h2>
+              <span class="muted">Đo lường chiến lược nào đang hiệu quả và chiếm ưu thế</span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="strat-table-caption" class="table-wrapper">
+              <table id="strat-table">
+                <caption id="strat-table-caption" class="visually-hidden">Hiệu quả từng chiến lược trong tuần gần nhất</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Chiến Lược</th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="strat-table" command="--sort" aria-description="Sortable">SL Trước</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="strat-table" command="--sort" aria-description="Sortable">SL Sau</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="strat-table" command="--sort" aria-description="Sortable">Thị Phần (%)</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="strat-table" command="--sort" aria-description="Sortable">TB Fitness ($)</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="strat-table" command="--sort" aria-description="Sortable">Tỷ Lệ Sống (%)</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="strat-table" command="--sort" aria-description="Sortable">Mất / Sinh</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="strat-table" command="--sort" aria-description="Sortable">WoW (%)</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="strat-table" command="--sort" aria-description="Sortable">Điểm Hiệu Quả</button></th>
+                  </tr>
+                </thead>
+                <tbody id="strat-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 50 ACTIVE AGENTS & GRAVEYARD -->
+      <section role="tabpanel" aria-labelledby="tab-agents" id="panel-agents" hidden="until-found">
+        <div class="panel-inner">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <label class="field-inline">
+                  <span>Trạng thái</span>
+                  <select id="filter-agent-status">
+                    <option value="ACTIVE" selected>50 Agent Đang Sống (ACTIVE)</option>
+                    <option value="TERMINATED">Nghĩa Trang Agent Bị Khai Tử</option>
+                    <option value="ALL">Toàn Bộ Lịch Sử</option>
+                  </select>
+                </label>
+                <label class="field-inline">
+                  <span>Chiến lược</span>
+                  <select id="filter-agent-arch">
+                    <option value="ALL">Tất cả 5 chiến lược</option>
+                    <option value="QUANT_MOMENTUM">Quant Theo Xu Hướng</option>
+                    <option value="QUANT_MEAN_REV">Quant Đảo Chiều</option>
+                    <option value="DIGITAL_PRODUCT">Sản Phẩm Số 0-Vốn</option>
+                    <option value="CONTENT_AFFILIATE">Nội Dung &amp; Affiliate</option>
+                    <option value="MICRO_SAAS_FREELANCE">Micro-Tool &amp; Freelance</option>
+                  </select>
+                </label>
+                <label class="field-inline">
+                  <span>Tìm nhanh</span>
+                  <input type="search" id="filter-agent-search" placeholder="Mã AGT, codename, ngách...">
+                </label>
+              </div>
+              <div class="legend-strip">
+                <span class="tag tag-elite">Top 20% Nhân Bản</span>
+                <span class="tag tag-safe">An Toàn (Top 50%)</span>
+                <span class="tag tag-danger">Vùng Khai Tử (Bottom 50%)</span>
+              </div>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="agents-table-caption" class="table-wrapper">
+              <table id="agents-table">
+                <caption id="agents-table-caption" class="visually-hidden">Danh sách 50 agent và thông số bộ gen</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-type="number"><button type="button" commandfor="agents-table" command="--sort" aria-description="Sortable">Hạng</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="agents-table" command="--sort" aria-description="Sortable">Agent ID</button></th>
+                    <th scope="col" data-type="text"><button type="button" commandfor="agents-table" command="--sort" aria-description="Sortable">Chiến Lược</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="agents-table" command="--sort" aria-description="Sortable">Gen</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="agents-table" command="--sort" aria-description="Sortable">Traffic Tuần</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="agents-table" command="--sort" aria-description="Sortable">Đơn Tuần</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="agents-table" command="--sort" aria-description="Sortable">Tiền Thật Tuần</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="agents-table" command="--sort" aria-description="Sortable">Điểm Fitness</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="agents-table" command="--sort" aria-description="Sortable">Tuần Sống</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="agents-table" command="--sort" aria-description="Sortable">Chỉ Số Nhân Bản</button></th>
+                    <th scope="col">Vùng Chọn Lọc / Trạng Thái</th>
+                    <th scope="col">Kiểm Tra</th>
+                  </tr>
+                </thead>
+                <tbody id="agents-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LINEAGE, HIGH REPRODUCTION INDEX & MUTATION DELTAS -->
+      <section role="tabpanel" aria-labelledby="tab-lineage" id="panel-lineage" hidden="until-found">
+        <div class="panel-inner">
+          <div class="kpi-mini-row">
+            <div class="mini-stat">
+              <span class="muted">Tổng ca đột biến đã kiểm chứng</span>
+              <strong id="mut-eval-count">0</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="muted">Tỷ lệ đột biến vượt trội hơn Cha/Mẹ</span>
+              <strong id="mut-win-rate" class="text-green">0%</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="muted">Biến thiên trung bình sau đột biến</span>
+              <strong id="mut-avg-delta">$0.00</strong>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Bảng Vàng Agent Có Chỉ Số Nhân Bản Cao Nhất (Huyết Thống Thống Trị)</h2>
+              <span class="muted">Tính theo số bản sao trực tiếp + hậu duệ còn sống + tổng phả hệ + số tuần sống sót</span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="rep-table-caption" class="table-wrapper">
+              <table id="rep-table">
+                <caption id="rep-table-caption" class="visually-hidden">Top agent có chỉ số nhân bản cao nhất</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Agent</th>
+                    <th scope="col">Chiến Lược</th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="rep-table" command="--sort" aria-description="Sortable">Gen</button></th>
+                    <th scope="col">Trạng Thái</th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="rep-table" command="--sort" aria-description="Sortable">Tuần Sống</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="rep-table" command="--sort" aria-description="Sortable">Con Trực Tiếp</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="rep-table" command="--sort" aria-description="Sortable">Tổng Hậu Duệ</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="rep-table" command="--sort" aria-description="Sortable">Chỉ Số Nhân Bản</button></th>
+                    <th scope="col">Hành Động</th>
+                  </tr>
+                </thead>
+                <tbody id="rep-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Nhật Ký Đột Biến Sai Số &amp; Kiểm Chứng Hiệu Quả (Cha/Mẹ → Con)</h2>
+              <span class="muted">Ghi lại từng tham số gen thay đổi nhỏ và mức chênh lệch thu nhập tuần đầu của thế hệ con</span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="mut-table-caption" class="table-wrapper">
+              <table id="mut-table">
+                <caption id="mut-table-caption" class="visually-hidden">Nhật ký đột biến gen theo tuần</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Tuần</th>
+                    <th scope="col">Cha/Mẹ → Con</th>
+                    <th scope="col">Chiến Lược</th>
+                    <th scope="col">Sai Số Đột Biến Gen</th>
+                    <th scope="col">Tuần Cha ($)</th>
+                    <th scope="col">Tuần Đầu Con ($)</th>
+                    <th scope="col">Hiệu Quả Δ</th>
+                  </tr>
+                </thead>
+                <tbody id="mut-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ZERO-CAPITAL DELIVERABLES -->
+      <section role="tabpanel" aria-labelledby="tab-assets" id="panel-assets" hidden="until-found">
+        <div class="panel-inner">
+          <div class="card">
+            <div class="card-head">
+              <h2>Kho Tài Sản Số &amp; Tín Hiệu 0-Vốn Do 50 Agent Tự Sản Xuất</h2>
+              <span class="muted">Tệp thật trên ổ cứng (artifacts/) — bấm "Xem &amp; Xuất Bản" để kiểm duyệt, bán trên Gumroad/YouTube/Substack và gắn doanh thu thật</span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="assets-table-caption" class="table-wrapper">
+              <table id="assets-table">
+                <caption id="assets-table-caption" class="visually-hidden">Tài sản số 0-vốn đã sản xuất</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Tuần</th>
+                    <th scope="col">Tiêu Đề Tài Sản / Tín Hiệu</th>
+                    <th scope="col">Agent</th>
+                    <th scope="col">Kênh Đề Xuất</th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="assets-table" command="--sort" aria-description="Sortable">Giá Đề Xuất</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="assets-table" command="--sort" aria-description="Sortable">Rubric</button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="assets-table" command="--sort" aria-description="Sortable">Thực Thu ($)</button></th>
+                    <th scope="col">Trạng Thái</th>
+                    <th scope="col">Thao Tác</th>
+                  </tr>
+                </thead>
+                <tbody id="assets-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: TREASURY 70/30, OWNER COMMAND & RESTRUCTURE -->
+      <section role="tabpanel" aria-labelledby="tab-command" id="panel-command" hidden="until-found">
+        <div class="panel-inner">
+          <div class="two-col-grid">
+            <!-- Real Revenue Ingestion -->
+            <div class="card">
+              <div class="card-head">
+                <h2>Ghi Nhận Doanh Thu Thật (Tự Động Chia 70% Hệ Thống / 30% Chủ Nhân)</h2>
+                <span class="badge badge-real">REAL USD</span>
+              </div>
+              <form id="form-revenue" class="stack-form">
+                <div class="form-row">
+                  <label>Số tiền kiếm được (USD)
+                    <input type="number" step="0.01" min="0.01" name="amount_usd" required placeholder="vd: 29.00">
+                  </label>
+                  <label>Agent tạo doanh thu (để trống = Top #1)
+                    <input type="text" name="agent_id" placeholder="vd: AGT-003">
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label>Kênh thu tiền
+                    <select name="channel">
+                      <option value="GUMROAD">Gumroad / LemonSqueezy</option>
+                      <option value="AFFILIATE">Affiliate Commission</option>
+                      <option value="FREELANCE">Freelance / Micro-Tool B2B</option>
+                      <option value="SUBSTACK_SIGNAL">Substack / Telegram Signal</option>
+                      <option value="EXCHANGE_LIVE">Sàn Giao Dịch Thật</option>
+                    </select>
+                  </label>
+                  <label>Mã tài sản (tùy chọn)
+                    <input type="text" name="deliverable_id" placeholder="vd: DLV-W01D7-AGT-003">
+                  </label>
+                </div>
+                <label>Ghi chú giao dịch
+                  <input type="text" name="note" placeholder="vd: Đơn hàng Gumroad #1042">
+                </label>
+                <button type="submit" class="btn btn-primary">Ghi Nhận Tiền Thật &amp; Chia Quỹ 70/30</button>
+              </form>
+              <div class="webhook-hint">
+                <strong>Webhook tự động:</strong> <code>POST http://127.0.0.1:8787/api/revenue/ingest</code>
+                với JSON <code>{"amount_usd": 29, "agent_id": "AGT-003", "channel": "GUMROAD"}</code>
+              </div>
+            </div>
+
+            <!-- Owner Directive Queue -->
+            <div class="card">
+              <div class="card-head">
+                <h2>Trung Tâm Ra Lệnh Chủ Nhân (Owner Directives)</h2>
+                <span class="badge badge-accent">TỰ ĐỘNG ĐỌC</span>
+              </div>
+              <form id="form-directive" class="stack-form">
+                <label>Phân loại mệnh lệnh
+                  <select name="category">
+                    <option value="STRATEGY">Chiến lược &amp; Ngách</option>
+                    <option value="RESTRUCTURE">Tái cấu trúc quần thể</option>
+                    <option value="CAPITAL">Phân bổ quỹ tái đầu tư 70%</option>
+                    <option value="TARGET">Chỉ tiêu doanh thu</option>
+                  </select>
+                </label>
+                <label>Nội dung mệnh lệnh cho Antigravity Automations
+                  <textarea name="command_text" rows="3" required placeholder="vd: Tuần tới tập trung nâng cấp 3 sản phẩm Digital Product tiếng Anh cho thị trường Mỹ..."></textarea>
+                </label>
+                <button type="submit" class="btn btn-primary">Ban Hành Mệnh Lệnh</button>
+              </form>
+              <ul class="directive-list" id="directive-list"></ul>
+            </div>
+          </div>
+
+          <!-- System Restructure Form -->
+          <div class="card">
+            <div class="card-head">
+              <h2>Bảng Tái Cấu Trúc Luật Tiến Hóa &amp; Chia Quỹ (Restructure)</h2>
+              <span class="muted">Mọi thay đổi có hiệu lực ngay cho chu kỳ hàng ngày và phiên tiến hóa Thứ Hai 09:00</span>
+            </div>
+            <form id="form-restructure" class="restructure-grid">
+              <label>Chế độ khai tử hàng tuần
+                <select name="selection_mode" id="cfg-selection_mode">
+                  <option value="PHASE0_HARSH_TRAFFIC_SALES">Giai đoạn 0 (30 ngày): Traffic &amp; Đơn thật — Khai tử Bottom 50%, nhân bản Top 20%</option>
+                  <option value="HARSH_50_TOP_20">Khắc nghiệt (Khai tử Bottom 50% dù có lãi, nhân bản Top 20%)</option>
+                  <option value="BELOW_MEAN">Dưới trung bình toàn hệ thống</option>
+                  <option value="FIXED_THRESHOLD">Ngưỡng sàn cố định (USD/tuần)</option>
+                </select>
+              </label>
+              <label>Tỷ lệ khai tử (0.10 – 0.80)
+                <input type="number" step="0.05" min="0.10" max="0.80" name="cull_ratio" id="cfg-cull_ratio">
+              </label>
+              <label>Tỷ lệ Elite được nhân bản (0.05 – 0.50)
+                <input type="number" step="0.05" min="0.05" max="0.50" name="elite_clone_ratio" id="cfg-elite_clone_ratio">
+              </label>
+              <label>Biên độ sai số đột biến (Mutation Sigma)
+                <input type="number" step="0.01" min="0.01" max="0.45" name="mutation_sigma" id="cfg-mutation_sigma">
+              </label>
+              <label>Sàn doanh thu tuần tối thiểu ($/agent)
+                <input type="number" step="1" min="0" name="min_weekly_target_usd" id="cfg-min_weekly_target_usd">
+              </label>
+              <label>Tỷ lệ Tái Đầu Tư Hệ Thống (mặc định 0.70 = 70%)
+                <input type="number" step="0.05" min="0" max="1" name="reinvest_ratio" id="cfg-reinvest_ratio">
+              </label>
+              <label>Trọng số: Quant Momentum
+                <input type="number" step="0.1" min="0" max="3" name="cw_QUANT_MOMENTUM" id="cfg-cw-QUANT_MOMENTUM">
+              </label>
+              <label>Trọng số: Quant Mean-Rev
+                <input type="number" step="0.1" min="0" max="3" name="cw_QUANT_MEAN_REV" id="cfg-cw-QUANT_MEAN_REV">
+              </label>
+              <label>Trọng số: Digital Product
+                <input type="number" step="0.1" min="0" max="3" name="cw_DIGITAL_PRODUCT" id="cfg-cw-DIGITAL_PRODUCT">
+              </label>
+              <label>Trọng số: Content Affiliate
+                <input type="number" step="0.1" min="0" max="3" name="cw_CONTENT_AFFILIATE" id="cfg-cw-CONTENT_AFFILIATE">
+              </label>
+              <label>Trọng số: Micro-SaaS &amp; Freelance
+                <input type="number" step="0.1" min="0" max="3" name="cw_MICRO_SAAS_FREELANCE" id="cfg-cw-MICRO_SAAS_FREELANCE">
+              </label>
+              <div class="restructure-actions">
+                <button type="submit" class="btn btn-primary">Lưu Tái Cấu Trúc</button>
+                <button type="button" class="btn btn-ghost" id="btn-reset-system">Reset Về 50 Agent G1 Sạch</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 24/7 Connectors Readiness (secrets.env) -->
+          <div class="card">
+            <div class="card-head">
+              <h2>Trạng Thái Đường Ống 24/7 (Điền 1 Lần Trong <code>secrets.env</code>)</h2>
+              <span class="muted">Xem hướng dẫn từng bước tại tệp <code>SETUP_1_LAN.md</code></span>
+            </div>
+            <div class="milestones-grid" id="connectors-grid"></div>
+          </div>
+
+          <!-- Zero-Capital Self-Funding Expansion Ladder -->
+          <div class="card">
+            <div class="card-head">
+              <h2>Lộ Trình Tự Kiếm Tiền &amp; Nhân Rộng Hệ Thống Từ Quỹ Tái Đầu Tư 70%</h2>
+              <span class="muted">Mở khóa tự động khi Quỹ Tái Đầu Tư Thật (Real USD 70%) vượt từng mốc</span>
+            </div>
+            <div class="milestones-grid" id="milestones-grid"></div>
+          </div>
+
+          <!-- Treasury Ledger -->
+          <div class="card">
+            <div class="card-head">
+              <h2>Sổ Cái Quỹ 70% Tái Cấu Trúc / 30% Chủ Nhân</h2>
+              <span class="muted">Tách bạch tuyệt đối sổ Tiền Thật (REAL) và sổ Đánh Giá (PAPER)</span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="treasury-table-caption" class="table-wrapper">
+              <table id="treasury-table">
+                <caption id="treasury-table-caption" class="visually-hidden">Sổ cái hạch toán quỹ 70/30</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Tuần</th>
+                    <th scope="col">Loại Sổ</th>
+                    <th scope="col">Nguồn</th>
+                    <th scope="col">Agent</th>
+                    <th scope="col">Tổng Thu ($)</th>
+                    <th scope="col">Tái Cấu Trúc 70%</th>
+                    <th scope="col">Chủ Nhân 30%</th>
+                    <th scope="col">Ghi Chú</th>
+                  </tr>
+                </thead>
+                <tbody id="treasury-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Native Modal Dialog: Agent Genome & Lineage Inspector -->
+  <dialog id="agent-dialog" closedby="any" aria-labelledby="agent-dialog-title">
+    <div class="dialog-head">
+      <h1 id="agent-dialog-title">Chi Tiết Agent</h1>
+      <form method="dialog"><button type="submit" class="btn btn-ghost btn-sm" aria-label="Đóng hộp thoại">Đóng ✕</button></form>
+    </div>
+    <div class="dialog-body" id="agent-dialog-body"></div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Deliverable / Report Viewer -->
+  <dialog id="doc-dialog" closedby="any" aria-labelledby="doc-dialog-title">
+    <div class="dialog-head">
+      <h1 id="doc-dialog-title">Tài Liệu</h1>
+      <form method="dialog"><button type="submit" class="btn btn-ghost btn-sm" aria-label="Đóng hộp thoại">Đóng ✕</button></form>
+    </div>
+    <div class="dialog-body" id="doc-dialog-body"></div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

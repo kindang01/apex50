@@ -1,0 +1,310 @@
+"""Configuration, secrets.env loader, and Phase-0 30-day self-funding milestones."""
+
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
+
+WORKSPACE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = WORKSPACE_DIR / "data"
+ARTIFACTS_DIR = WORKSPACE_DIR / "artifacts"
+REPORTS_DIR = WORKSPACE_DIR / "reports"
+PUBLIC_SITE_DIR = WORKSPACE_DIR / "public_site"
+LOGS_DIR = WORKSPACE_DIR / "logs"
+DB_PATH = DATA_DIR / "apex50.db"
+CONFIG_PATH = WORKSPACE_DIR / "config.json"
+SECRETS_PATH = WORKSPACE_DIR / "secrets.env"
+SECRETS_EXAMPLE_PATH = WORKSPACE_DIR / "secrets.env.example"
+
+
+SELF_FUNDING_MILESTONES = [
+    {
+        "tier": 0,
+        "name": "Giai Đoạn 0 (30 Ngày): Khởi Nghiệp 0 USD — Micro-Tools, Blog SEO, Sản Phẩm Số & Thu Nhỏ Giọt",
+        "required_reinvest_usd": 0.0,
+        "unlocks": "Tự dựng Web bán hàng + Micro-Tools + Blog SEO deploy 24/7 miễn phí (GitHub Pages/Actions); lấy Traffic & Đơn hàng thật làm chuẩn khai tử Bottom 50%.",
+    },
+    {
+        "tier": 1,
+        "name": "Giai Đoạn 1: Tên Miền Riêng & Tăng Tốc SEO / Email Funnel",
+        "required_reinvest_usd": 25.0,
+        "unlocks": "Mua tên miền .com riêng trỏ về GitHub/Cloudflare Pages, nâng uy tín Google SEO & kích hoạt phễu email bán lại tự động.",
+    },
+    {
+        "tier": 2,
+        "name": "Giai Đoạn 2: VPS 24/7 & API Burst Đa Ngôn Ngữ",
+        "required_reinvest_usd": 100.0,
+        "unlocks": "Thuê VPS riêng + nạp quỹ API bổ trợ ngoài Google AI Pro để nhân bản Micro-Tools sang thị trường Anh / Nhật / Tây Ban Nha.",
+    },
+    {
+        "tier": 3,
+        "name": "Giai Đoạn 3: Mở Khóa Vốn Quant Trading Thật (API Trade-Only)",
+        "required_reinvest_usd": 500.0,
+        "unlocks": "Trích vốn từ Quỹ Tái Đầu Tư 70% cấp cho Top 5 Quant Agent sống sót > 4 tuần với Sharpe cao nhất.",
+    },
+    {
+        "tier": 4,
+        "name": "Giai Đoạn 4: Cụm 100+ Agent & Chạy Quảng Cáo Hoàn Vốn Tự Động",
+        "required_reinvest_usd": 2000.0,
+        "unlocks": "Mở rộng quy mô 100+ agent đa cụm và tái đầu tư quảng cáo cho các sản phẩm số/tool đạt tỷ lệ chuyển đổi cao nhất.",
+    },
+]
+
+
+@dataclass
+class SystemConfig:
+    system_name: str = "APEX-50 Autonomous 24/7 Revenue Swarm"
+    population_size: int = 50
+    starting_cash_usd: float = 0.0
+    infrastructure_stack: str = "Google AI Pro + Antigravity + GitHub Pages/Actions 24/7 ($0 Capital)"
+
+    # Phase 0 (30-Day Traffic + Real Sales Survival Mode)
+    phase_name: str = "PHASE_0_30D_TRAFFIC_SALES"
+    phase0_duration_days: int = 30
+
+    # Selection & Evolution Rules
+    # Modes: PHASE0_HARSH_TRAFFIC_SALES | HARSH_50_TOP_20 | BELOW_MEAN | FIXED_THRESHOLD
+    selection_mode: str = "PHASE0_HARSH_TRAFFIC_SALES"
+    cull_ratio: float = 0.50          # Kill bottom 50% (25 agents) every week even if profitable
+    elite_clone_ratio: float = 0.20   # Clone from top 20% (10 elite agents) to replace culled agents
+    min_weekly_target_usd: float = 0.0
+    min_weekly_traffic_target: int = 0
+    mutation_sigma: float = 0.12
+    archetype_mutation_prob: float = 0.05
+
+    # Treasury Split Rules (70% Reinvest / 30% Owner)
+    reinvest_ratio: float = 0.70
+    owner_payout_ratio: float = 0.30
+
+    # Phase-0 Fitness Formula Weights (Traffic + Orders + Real USD dominate!)
+    real_revenue_weight: float = 10.0
+    order_weight: float = 25.0
+    traffic_weight: float = 0.35
+    outbound_click_weight: float = 1.50
+    paper_tiebreak_weight: float = 0.05  # Used ONLY as gentle cold-start tie-breaker before traffic arrives
+
+    # Schedule Metadata (Asia/Ho_Chi_Minh)
+    timezone: str = "Asia/Ho_Chi_Minh"
+    daily_cron: str = "0 9 * * *"
+    weekly_evolution_cron: str = "0 9 * * 1"
+    daemon_cycle_interval_hours: int = 6
+
+    channel_weights: dict[str, float] = field(
+        default_factory=lambda: {
+            "QUANT_MOMENTUM": 1.0,
+            "QUANT_MEAN_REV": 1.0,
+            "DIGITAL_PRODUCT": 1.2,
+            "CONTENT_AFFILIATE": 1.2,
+            "MICRO_SAAS_FREELANCE": 1.3,
+        }
+    )
+    paper_notional_per_quant_agent_usd: float = 650.0
+    dashboard_host: str = "127.0.0.1"
+    dashboard_port: int = 8787
+
+    def validate(self) -> None:
+        self.population_size = max(10, min(200, int(self.population_size)))
+        self.cull_ratio = max(0.10, min(0.80, float(self.cull_ratio)))
+        self.elite_clone_ratio = max(0.05, min(0.50, float(self.elite_clone_ratio)))
+        self.mutation_sigma = max(0.01, min(0.45, float(self.mutation_sigma)))
+        self.min_weekly_target_usd = max(0.0, float(self.min_weekly_target_usd))
+        self.min_weekly_traffic_target = max(0, int(self.min_weekly_traffic_target))
+        self.phase0_duration_days = max(7, min(365, int(self.phase0_duration_days)))
+        reinvest = max(0.0, min(1.0, float(self.reinvest_ratio)))
+        self.reinvest_ratio = round(reinvest, 4)
+        self.owner_payout_ratio = round(1.0 - self.reinvest_ratio, 4)
+        if self.selection_mode not in (
+            "PHASE0_HARSH_TRAFFIC_SALES",
+            "HARSH_50_TOP_20",
+            "BELOW_MEAN",
+            "FIXED_THRESHOLD",
+        ):
+            self.selection_mode = "PHASE0_HARSH_TRAFFIC_SALES"
+
+
+def ensure_directories() -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    LOGS_DIR.mkdir(parents=True, exist_ok=True)
+    for sub in ("digital_products", "content_affiliate", "micro_saas", "quant_signals"):
+        (ARTIFACTS_DIR / sub).mkdir(parents=True, exist_ok=True)
+    for sub in ("tools", "products", "downloads", "blog", "signals", "dashboard"):
+        (PUBLIC_SITE_DIR / sub).mkdir(parents=True, exist_ok=True)
+    # Auto-create secrets.env from template if user hasn't created it yet
+    if not SECRETS_PATH.exists() and SECRETS_EXAMPLE_PATH.exists():
+        SECRETS_PATH.write_text(SECRETS_EXAMPLE_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+
+
+def load_secrets() -> dict[str, str]:
+    """
+    Load unified configuration from secrets.env AND environment variables
+    (GitHub Actions Secrets override local secrets.env cleanly).
+    """
+    ensure_directories()
+    secrets: dict[str, str] = {}
+    if SECRETS_PATH.exists():
+        for raw_line in SECRETS_PATH.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            secrets[key] = val
+
+    # Environment variables always take precedence (ideal for GitHub Actions 24/7)
+    known_keys = [
+        "MARKET_LOCALE", "SITE_BASE_URL", "SITE_TITLE", "GIT_DEPLOY_BRANCH",
+        "GOATCOUNTER_SITE", "GOATCOUNTER_API_TOKEN", "INDEXNOW_KEY",
+        "PAYPAL_ME_URL",
+        "GUMROAD_ACCESS_TOKEN", "GUMROAD_STORE_URL",
+        "LEMONSQUEEZY_API_KEY", "LEMONSQUEEZY_STORE_ID", "LEMONSQUEEZY_STORE_URL",
+        "VIETQR_BANK_ID", "VIETQR_ACCOUNT_NO", "VIETQR_ACCOUNT_NAME", "SEPAY_API_TOKEN",
+        "ADSENSE_CLIENT_ID", "AADS_UNIT_ID", "TIP_JAR_URL", "BUYMEACOFFEE_URL", "AFFILIATE_LINKS_JSON",
+        "TELEGRAM_BOT_TOKEN", "TELEGRAM_OWNER_CHAT_ID", "TELEGRAM_PUBLIC_CHANNEL_ID",
+        "DEVTO_API_KEY", "BINANCE_API_KEY", "BINANCE_API_SECRET", "LIVE_TRADING_ENABLED",
+    ]
+    for k in known_keys:
+        env_v = os.environ.get(k)
+        if env_v is not None and env_v.strip() != "":
+            secrets[k] = env_v.strip()
+        else:
+            secrets.setdefault(k, "")
+    return secrets
+
+
+def get_connector_readiness() -> list[dict[str, Any]]:
+    """Return safe, redacted readiness status of every 24/7 external connector."""
+    s = load_secrets()
+    return [
+        {
+            "id": "public_site",
+            "name": "Website Công Khai (GitHub Pages / Cloudflare)",
+            "category": "DEPLOY_24X7",
+            "configured": bool(s.get("SITE_BASE_URL")),
+            "detail": s.get("SITE_BASE_URL") or "Chưa điền SITE_BASE_URL (đang build cục bộ vào public_site/)",
+        },
+        {
+            "id": "goatcounter",
+            "name": "Đo Traffic Thật Miễn Phí (GoatCounter)",
+            "category": "TRAFFIC_PHASE0",
+            "configured": bool(s.get("GOATCOUNTER_SITE") and s.get("GOATCOUNTER_API_TOKEN")),
+            "detail": s.get("GOATCOUNTER_SITE") or "Chưa điền GOATCOUNTER_SITE & GOATCOUNTER_API_TOKEN",
+        },
+        {
+            "id": "indexnow",
+            "name": "IndexNow SEO Ping Tự Động (Bing/Yandex)",
+            "category": "TRAFFIC_PHASE0",
+            "configured": bool(s.get("SITE_BASE_URL") and s.get("INDEXNOW_KEY")),
+            "detail": "Sẵn sàng ping khi có SITE_BASE_URL" if s.get("INDEXNOW_KEY") else "Chưa có INDEXNOW_KEY",
+        },
+        {
+            "id": "paypal_global",
+            "name": "Thanh Toán Quốc Tế Ưu Tiên (PayPal.me USD)",
+            "category": "PAYMENTS_REAL",
+            "configured": bool(s.get("PAYPAL_ME_URL")),
+            "detail": s.get("PAYPAL_ME_URL") or "Chưa điền PAYPAL_ME_URL",
+        },
+        {
+            "id": "gumroad",
+            "name": "Thu USD Quốc Tế (Gumroad API)",
+            "category": "PAYMENTS_REAL",
+            "configured": bool(s.get("GUMROAD_ACCESS_TOKEN")),
+            "detail": s.get("GUMROAD_STORE_URL") or ("Đã gắn Token" if s.get("GUMROAD_ACCESS_TOKEN") else "Chưa điền GUMROAD_ACCESS_TOKEN"),
+        },
+        {
+            "id": "lemonsqueezy",
+            "name": "Thu USD Quốc Tế (LemonSqueezy API)",
+            "category": "PAYMENTS_REAL",
+            "configured": bool(s.get("LEMONSQUEEZY_API_KEY") and s.get("LEMONSQUEEZY_STORE_ID")),
+            "detail": s.get("LEMONSQUEEZY_STORE_URL") or ("Đã gắn API Key" if s.get("LEMONSQUEEZY_API_KEY") else "Chưa điền LEMONSQUEEZY_API_KEY"),
+        },
+        {
+            "id": "vietqr_sepay",
+            "name": "Thu VNĐ Tự Động (VietQR Nhận Tiền + SePay)",
+            "category": "PAYMENTS_REAL",
+            "configured": bool(s.get("VIETQR_BANK_ID") and s.get("VIETQR_ACCOUNT_NO")),
+            "detail": (
+                f"{s.get('VIETQR_BANK_ID')} • ***{s.get('VIETQR_ACCOUNT_NO')[-4:]}"
+                + (" (+ SePay Auto-Sync)" if s.get("SEPAY_API_TOKEN") else " (chỉ hiện mã QR, chưa có SePay token)")
+            ) if (s.get("VIETQR_BANK_ID") and s.get("VIETQR_ACCOUNT_NO")) else "Chưa điền VIETQR_BANK_ID & VIETQR_ACCOUNT_NO",
+        },
+        {
+            "id": "trickle_ads_aff",
+            "name": "Thu Nhỏ Giọt (PayPal Tip / Ko-fi / BuyMeACoffee / Ads / Affiliate)",
+            "category": "TRICKLE_MONETIZATION",
+            "configured": bool(s.get("ADSENSE_CLIENT_ID") or s.get("AADS_UNIT_ID") or s.get("TIP_JAR_URL") or s.get("BUYMEACOFFEE_URL")),
+            "detail": ", ".join(
+                label for cond, label in (
+                    (bool(s.get("ADSENSE_CLIENT_ID")), "AdSense"),
+                    (bool(s.get("AADS_UNIT_ID")), "A-Ads"),
+                    (bool(s.get("TIP_JAR_URL")), "Ko-fi"),
+                    (bool(s.get("BUYMEACOFFEE_URL")), "BuyMeACoffee"),
+                ) if cond
+            ) or "Chưa điền mã quảng cáo / Tip Jar (đã chừa sẵn slot trên toàn bộ web)",
+        },
+        {
+            "id": "telegram_owner",
+            "name": "Báo Cáo Tự Động Về Telegram Chủ Nhân",
+            "category": "REPORTING_24X7",
+            "configured": bool(s.get("TELEGRAM_BOT_TOKEN") and s.get("TELEGRAM_OWNER_CHAT_ID")),
+            "detail": "Đang bật báo cáo điện thoại" if (s.get("TELEGRAM_BOT_TOKEN") and s.get("TELEGRAM_OWNER_CHAT_ID")) else "Chưa điền TELEGRAM_BOT_TOKEN & TELEGRAM_OWNER_CHAT_ID",
+        },
+        {
+            "id": "dist_channels",
+            "name": "Tự Đăng Kéo Traffic (Telegram Channel / Dev.to)",
+            "category": "TRAFFIC_PHASE0",
+            "configured": bool(s.get("TELEGRAM_PUBLIC_CHANNEL_ID") or s.get("DEVTO_API_KEY")),
+            "detail": ", ".join(
+                label for cond, label in (
+                    (bool(s.get("TELEGRAM_PUBLIC_CHANNEL_ID")), f"Telegram {s.get('TELEGRAM_PUBLIC_CHANNEL_ID')}"),
+                    (bool(s.get("DEVTO_API_KEY")), "Dev.to API"),
+                ) if cond
+            ) or "Chưa điền kênh phân phối tự động",
+        },
+    ]
+
+
+def load_config() -> SystemConfig:
+    ensure_directories()
+    if not CONFIG_PATH.exists():
+        cfg = SystemConfig()
+        save_config(cfg)
+        return cfg
+    raw = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    valid_fields = SystemConfig.__dataclass_fields__.keys()
+    filtered = {k: v for k, v in raw.items() if k in valid_fields}
+    cfg = SystemConfig(**filtered)
+    cfg.validate()
+    return cfg
+
+
+def save_config(cfg: SystemConfig) -> None:
+    ensure_directories()
+    cfg.validate()
+    CONFIG_PATH.write_text(
+        json.dumps(asdict(cfg), indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+
+def update_config(updates: dict[str, Any]) -> SystemConfig:
+    cfg = load_config()
+    data = asdict(cfg)
+    for key, val in updates.items():
+        if key in data:
+            if key == "channel_weights" and isinstance(val, dict):
+                merged = dict(data["channel_weights"])
+                for ck, cv in val.items():
+                    if ck in merged:
+                        merged[ck] = max(0.0, min(3.0, float(cv)))
+                data[key] = merged
+            else:
+                data[key] = val
+    new_cfg = SystemConfig(**data)
+    new_cfg.validate()
+    save_config(new_cfg)
+    return new_cfg

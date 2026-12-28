@@ -1,0 +1,9 @@
+# Bảo mật tuyệt đối: không bao giờ đẩy secrets.env lên GitHub công khai
+secrets.env
+*.bak
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.db-wal
+data/*.db-shm
+logs/

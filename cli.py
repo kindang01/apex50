@@ -1,0 +1,360 @@
+"""Unified CLI for APEX-50 v2.0 Autonomous 24/7 Revenue Swarm."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from engine.config import get_connector_readiness, load_config, update_config
+from engine.connectors import (
+    run_autopilot_cycle,
+    send_owner_telegram_report,
+    sync_goatcounter_traffic,
+    sync_gumroad_sales,
+    sync_lemonsqueezy_sales,
+    sync_sepay_transactions,
+)
+from engine.db import db_session, get_state, init_db, rows_to_dicts, utc_now_iso
+from engine.evolution import run_weekly_evolution
+from engine.execution import ingest_real_revenue, initialize_population, record_agent_traffic, run_daily_cycle
+from engine.reporting import export_weekly_report, save_strategist_memo
+from engine.site_builder import build_public_site
+
+
+def _print_json(data: object) -> None:
+    print(json.dumps(data, indent=2, ensure_ascii=False))
+
+
+def cmd_init(args: argparse.Namespace) -> None:
+    res = initialize_population(force_reset=args.reset, seed=args.seed)
+    if args.build_site:
+        res["site"] = {k: v for k, v in build_public_site().items() if k != "urls"}
+    _print_json(res)
+
+
+def cmd_daily(args: argparse.Namespace) -> None:
+    res = run_daily_cycle(
+        prefer_live_market=not args.offline,
+        materialize_top_assets=args.assets,
+        rebuild_site=not args.no_site,
+    )
+    _print_json(res)
+
+
+def cmd_autopilot(args: argparse.Namespace) -> None:
+    res = run_autopilot_cycle(
+        prefer_live_market=not args.offline,
+        send_report=not args.no_notify,
+    )
+    _print_json(res)
+
+
+def cmd_build_site(_args: argparse.Namespace) -> None:
+    res = build_public_site()
+    _print_json({k: v for k, v in res.items() if k != "urls"})
+
+
+def cmd_sync(_args: argparse.Namespace) -> None:
+    _print_json({
+        "goatcounter": sync_goatcounter_traffic(),
+        "gumroad": sync_gumroad_sales(),
+        "lemonsqueezy": sync_lemonsqueezy_sales(),
+        "sepay": sync_sepay_transactions(),
+    })
+
+
+def cmd_check_setup(_args: argparse.Namespace) -> None:
+    init_db()
+    connectors = get_connector_readiness()
+    ready = sum(1 for c in connectors if c["configured"])
+    _print_json({
+        "secrets_file": str(Path("secrets.env").resolve()),
+        "ready_connectors": ready,
+        "total_connectors": len(connectors),
+        "connectors": connectors,
+    })
+
+
+def cmd_notify(args: argparse.Namespace) -> None:
+    _print_json(send_owner_telegram_report(kind=args.kind))
+
+
+def cmd_evolve(args: argparse.Namespace) -> None:
+    res = run_weekly_evolution(auto_run_daily_if_empty=not args.no_auto_daily, rebuild_site=True)
+    _print_json(res)
+
+
+def cmd_simulate_weeks(args: argparse.Namespace) -> None:
+    if args.reset:
+        initialize_population(force_reset=True, seed=args.seed)
+    results = []
+    for w in range(args.weeks):
+        for d in range(args.days_per_week):
+            mat = 5 if d == args.days_per_week - 1 else 0
+            run_daily_cycle(
+                prefer_live_market=not args.offline,
+                materialize_top_assets=mat,
+                seed_override=f"calib-w{w+1}-d{d+1}",
+                rebuild_site=False,
+            )
+        ev = run_weekly_evolution(auto_run_daily_if_empty=False, rebuild_site=False)
+        results.append(ev)
+    site = build_public_site()
+    _print_json({
+        "simulated_weeks": len(results),
+        "cycles": results,
+        "site": {k: v for k, v in site.items() if k != "urls"},
+    })
+
+
+def cmd_ingest_revenue(args: argparse.Namespace) -> None:
+    res = ingest_real_revenue(
+        amount_usd=args.amount,
+        agent_id=args.agent,
+        deliverable_id=args.deliverable,
+        channel=args.channel,
+        note=args.note,
+        orders_count=args.orders,
+    )
+    _print_json(res)
+
+
+def cmd_record_traffic(args: argparse.Namespace) -> None:
+    res = record_agent_traffic(
+        agent_id=args.agent,
+        visits=args.visits,
+        outbound_clicks=args.clicks,
+        deliverable_id=args.deliverable,
+        provider="CLI",
+    )
+    _print_json(res)
+
+
+def cmd_directive(args: argparse.Namespace) -> None:
+    init_db()
+    now = utc_now_iso()
+    with db_session() as conn:
+        if args.action == "add":
+            if not args.text:
+                raise SystemExit("Thiếu nội dung lệnh (--text).")
+            cur = conn.execute(
+                "INSERT INTO owner_directives (command_text, category, status, created_at) VALUES (?, ?, 'PENDING', ?)",
+                (args.text.strip(), args.category.upper(), now),
+            )
+            _print_json({"id": cur.lastrowid, "status": "PENDING", "command_text": args.text.strip()})
+        elif args.action == "apply":
+            if not args.id:
+                raise SystemExit("Thiếu --id của lệnh.")
+            conn.execute(
+                "UPDATE owner_directives SET status='APPLIED', response_note=?, applied_at=? WHERE id=?",
+                (args.note or "Đã thực thi trong chu kỳ tự động.", now, args.id),
+            )
+            _print_json({"id": args.id, "status": "APPLIED"})
+        else:
+            rows = conn.execute("SELECT * FROM owner_directives ORDER BY id DESC LIMIT 30").fetchall()
+            _print_json(rows_to_dicts(rows))
+
+
+def cmd_save_memo(args: argparse.Namespace) -> None:
+    text = args.memo
+    if args.file:
+        text = Path(args.file).read_text(encoding="utf-8")
+    if not text:
+        raise SystemExit("Cần truyền --memo hoặc --file.")
+    path = save_strategist_memo(args.week, text)
+    build_public_site()
+    _print_json({"week": args.week, "report_path": str(path), "status": "updated"})
+
+
+def cmd_report(args: argparse.Namespace) -> None:
+    path = export_weekly_report(args.week)
+    _print_json({"week": args.week, "report_path": str(path)})
+
+
+def cmd_restructure(args: argparse.Namespace) -> None:
+    updates = {}
+    if args.mode:
+        updates["selection_mode"] = args.mode
+    if args.cull_ratio is not None:
+        updates["cull_ratio"] = args.cull_ratio
+    if args.elite_ratio is not None:
+        updates["elite_clone_ratio"] = args.elite_ratio
+    if args.mutation_sigma is not None:
+        updates["mutation_sigma"] = args.mutation_sigma
+    if args.min_target is not None:
+        updates["min_weekly_target_usd"] = args.min_target
+    if args.min_traffic is not None:
+        updates["min_weekly_traffic_target"] = args.min_traffic
+    if args.reinvest_ratio is not None:
+        updates["reinvest_ratio"] = args.reinvest_ratio
+    cfg = update_config(updates)
+    _print_json(cfg.__dict__)
+
+
+def cmd_status(_args: argparse.Namespace) -> None:
+    init_db()
+    cfg = load_config()
+    with db_session() as conn:
+        active = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='ACTIVE'").fetchone()["c"]
+        dead = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='TERMINATED'").fetchone()["c"]
+        weeks = conn.execute("SELECT COUNT(*) AS c FROM weekly_cycles").fetchone()["c"]
+        real_row = conn.execute(
+            "SELECT COALESCE(SUM(gross_usd),0) AS g, COALESCE(SUM(reinvest_usd),0) AS r, COALESCE(SUM(owner_usd),0) AS o FROM treasury_ledger WHERE ledger_type='REAL'"
+        ).fetchone()
+        tr_row = conn.execute(
+            "SELECT COALESCE(SUM(total_traffic),0) AS tr, COALESCE(SUM(total_orders),0) AS od, COALESCE(SUM(published_pages_count),0) AS pg FROM agents"
+        ).fetchone()
+        pending_dirs = conn.execute(
+            "SELECT id, command_text, category, created_at FROM owner_directives WHERE status='PENDING' ORDER BY id ASC"
+        ).fetchall()
+        top5 = conn.execute(
+            "SELECT id, codename, archetype, generation, weekly_traffic, weekly_orders, weekly_real_usd, weekly_fitness_usd, reproduction_index FROM agents WHERE status='ACTIVE' ORDER BY weekly_fitness_usd DESC LIMIT 5"
+        ).fetchall()
+
+        _print_json({
+            "phase": cfg.phase_name,
+            "phase0_start_date": get_state(conn, "phase0_start_date", ""),
+            "current_week": int(get_state(conn, "current_week", "1")),
+            "completed_weeks": weeks,
+            "active_agents": active,
+            "terminated_agents": dead,
+            "selection_mode": cfg.selection_mode,
+            "real_treasury": {
+                "gross_usd": round(real_row["g"], 2),
+                "reinvest_70_usd": round(real_row["r"], 2),
+                "owner_30_usd": round(real_row["o"], 2),
+            },
+            "phase0_real_metrics": {
+                "total_traffic": int(tr_row["tr"]),
+                "total_orders": int(tr_row["od"]),
+                "published_pages": int(tr_row["pg"]),
+            },
+            "pending_directives": rows_to_dicts(pending_dirs),
+            "top_5_active": rows_to_dicts(top5),
+            "connectors_ready": sum(1 for c in get_connector_readiness() if c["configured"]),
+            "last_site_build_at": get_state(conn, "last_site_build_at", ""),
+        })
+
+
+def cmd_serve(args: argparse.Namespace) -> None:
+    from web.server import run_server
+
+    run_server(host=args.host, port=args.port)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description="APEX-50 v2.0 Autonomous 24/7 Revenue Swarm CLI")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    p_init = sub.add_parser("init", help="Khởi tạo 50 agent với bộ gen sai số khác nhau")
+    p_init.add_argument("--reset", action="store_true")
+    p_init.add_argument("--seed", type=int, default=20261228)
+    p_init.add_argument("--build-site", action="store_true")
+    p_init.set_defaults(func=cmd_init)
+
+    p_daily = sub.add_parser("daily", help="Chạy chu kỳ sản xuất hàng ngày + build public_site")
+    p_daily.add_argument("--offline", action="store_true")
+    p_daily.add_argument("--assets", type=int, default=5)
+    p_daily.add_argument("--no-site", action="store_true")
+    p_daily.set_defaults(func=cmd_daily)
+
+    p_auto = sub.add_parser("autopilot", help="Chạy trọn chu trình 24/7: Sync Traffic/Đơn -> Sản xuất -> Build Web -> Publish -> Báo cáo Telegram")
+    p_auto.add_argument("--offline", action="store_true")
+    p_auto.add_argument("--no-notify", action="store_true")
+    p_auto.set_defaults(func=cmd_autopilot)
+
+    p_site = sub.add_parser("build-site", help="Biên dịch toàn bộ website công khai public_site/ (Micro-Tools, .ZIP, SEO Blog, Mobile Dashboard)")
+    p_site.set_defaults(func=cmd_build_site)
+
+    p_sync = sub.add_parser("sync", help="Đồng bộ Traffic thật (GoatCounter) & Đơn hàng thật (Gumroad/LemonSqueezy/SePay)")
+    p_sync.set_defaults(func=cmd_sync)
+
+    p_chk = sub.add_parser("check-setup", help="Kiểm tra trạng thái các key trong secrets.env")
+    p_chk.set_defaults(func=cmd_check_setup)
+
+    p_not = sub.add_parser("notify", help="Gửi báo cáo ngay về Telegram chủ nhân")
+    p_not.add_argument("--kind", choices=["daily", "weekly"], default="daily")
+    p_not.set_defaults(func=cmd_notify)
+
+    p_evolve = sub.add_parser("evolve", help="Chạy phiên tiến hóa khắc nghiệt hàng tuần (Bottom 50% / Top 20%)")
+    p_evolve.add_argument("--no-auto-daily", action="store_true")
+    p_evolve.set_defaults(func=cmd_evolve)
+
+    p_sim = sub.add_parser("simulate-weeks", help="Chạy hiệu chuẩn N tuần (Paper mode, $0.00 Real USD)")
+    p_sim.add_argument("--weeks", type=int, default=3)
+    p_sim.add_argument("--days-per-week", type=int, default=7)
+    p_sim.add_argument("--offline", action="store_true")
+    p_sim.add_argument("--reset", action="store_true")
+    p_sim.add_argument("--seed", type=int, default=20261228)
+    p_sim.set_defaults(func=cmd_simulate_weeks)
+
+    p_rev = sub.add_parser("ingest-revenue", help="Ghi nhận doanh thu & đơn thật (chia 70/30)")
+    p_rev.add_argument("--amount", type=float, required=True)
+    p_rev.add_argument("--orders", type=int, default=1)
+    p_rev.add_argument("--agent", type=str, default=None)
+    p_rev.add_argument("--deliverable", type=str, default=None)
+    p_rev.add_argument("--channel", type=str, default="GUMROAD")
+    p_rev.add_argument("--note", type=str, default="Doanh thu thật được ghi nhận")
+    p_rev.set_defaults(func=cmd_ingest_revenue)
+
+    p_tr = sub.add_parser("record-traffic", help="Ghi nhận traffic thật cho agent")
+    p_tr.add_argument("--agent", type=str, required=True)
+    p_tr.add_argument("--visits", type=int, required=True)
+    p_tr.add_argument("--clicks", type=int, default=0)
+    p_tr.add_argument("--deliverable", type=str, default=None)
+    p_tr.set_defaults(func=cmd_record_traffic)
+
+    p_dir = sub.add_parser("directive", help="Quản lý mệnh lệnh chủ nhân")
+    p_dir.add_argument("action", choices=["add", "list", "apply"])
+    p_dir.add_argument("--text", type=str, default="")
+    p_dir.add_argument("--category", type=str, default="STRATEGY")
+    p_dir.add_argument("--id", type=int, default=0)
+    p_dir.add_argument("--note", type=str, default="")
+    p_dir.set_defaults(func=cmd_directive)
+
+    p_memo = sub.add_parser("save-memo", help="Lưu phân tích chiến lược tuần (Antigravity Pro)")
+    p_memo.add_argument("--week", type=int, required=True)
+    p_memo.add_argument("--memo", type=str, default="")
+    p_memo.add_argument("--file", type=str, default="")
+    p_memo.set_defaults(func=cmd_save_memo)
+
+    p_rep = sub.add_parser("report", help="Xuất lại báo cáo tuần")
+    p_rep.add_argument("--week", type=int, required=True)
+    p_rep.set_defaults(func=cmd_report)
+
+    p_res = sub.add_parser("restructure", help="Tái cấu trúc luật tiến hóa & quỹ")
+    p_res.add_argument("--mode", choices=["PHASE0_HARSH_TRAFFIC_SALES", "HARSH_50_TOP_20", "BELOW_MEAN", "FIXED_THRESHOLD"])
+    p_res.add_argument("--cull-ratio", type=float)
+    p_res.add_argument("--elite-ratio", type=float)
+    p_res.add_argument("--mutation-sigma", type=float)
+    p_res.add_argument("--min-target", type=float)
+    p_res.add_argument("--min-traffic", type=int)
+    p_res.add_argument("--reinvest-ratio", type=float)
+    p_res.set_defaults(func=cmd_restructure)
+
+    p_stat = sub.add_parser("status", help="Xem trạng thái tổng quan")
+    p_stat.set_defaults(func=cmd_status)
+
+    p_srv = sub.add_parser("serve", help="Khởi chạy Dashboard Web + Public Site Preview")
+    p_srv.add_argument("--host", type=str, default="127.0.0.1")
+    p_srv.add_argument("--port", type=int, default=8787)
+    p_srv.set_defaults(func=cmd_serve)
+
+    return p
+
+
+def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+    parser = build_parser()
+    args = parser.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()

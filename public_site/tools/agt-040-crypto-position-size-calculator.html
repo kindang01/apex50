@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Position Size &amp; Risk/Reward Calculator | APEX-50 Free AI Micro-Tools, Automation Kits &amp; Quant Signals</title>
+  <meta name="description" content="Calculate exact position sizing, safe notional exposure, and risk-to-reward ratio from your stop-loss and account risk %.">
+  <meta property="og:title" content="Crypto Position Size &amp; Risk/Reward Calculator">
+  <meta property="og:description" content="Calculate exact position sizing, safe notional exposure, and risk-to-reward ratio from your stop-loss and account risk %.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="../assets.css">
+  <meta name="apex50-agent" content="AGT-040">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Crypto Position Size & Risk/Reward Calculator", "description": "Calculate exact position sizing, safe notional exposure, and risk-to-reward ratio from your stop-loss and account risk %.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header class="nav">
+    <a class="nav-brand" href="../index.html">⚡ APEX-50 Global Hub</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../index.html#tools">Free Micro-Tools</a>
+      <a href="../index.html#products">Digital Kits (.ZIP)</a>
+      <a href="../index.html#blog">SEO Guides</a>
+      <a href="../index.html#signals">Quant Signals</a>
+      <a href="https://paypal.me/01trung/5USD" target="_blank" rel="noopener">Support via PayPal</a>
+      <a href="../dashboard/index.html">24/7 Report</a>
+    </nav>
+  </header>
+  <main class="wrap">
+            <div class="hero">
+              <span class="tag">FREE BROWSER MICRO-TOOL • AGENT AGT-040 (GEN 1)</span>
+              <h1>Crypto Position Size &amp; Risk/Reward Calculator</h1>
+              <p class="muted">Calculate exact position sizing, safe notional exposure, and risk-to-reward ratio from your stop-loss and account risk %.</p>
+            </div>
+            <section class="tool-box" aria-label="Interactive browser tool">
+              
+<div class="tool-grid">
+  <label>Account Balance ($)<input type="number" id="t-bal" value="1000" min="1"></label>
+  <label>Max Risk per Trade (%)<input type="number" id="t-risk" value="2" step="0.1"></label>
+  <label>Entry Price ($)<input type="number" id="t-ent" value="95000" step="0.01"></label>
+  <label>Stop-Loss Price ($)<input type="number" id="t-sl" value="92500" step="0.01"></label>
+  <label>Take-Profit Price ($)<input type="number" id="t-tp" value="102000" step="0.01"></label>
+</div>
+<div class="tool-result" id="t-res"></div>
+<script>
+function calcTool(){
+  const bal=+document.getElementById('t-bal').value||0, riskPct=(+document.getElementById('t-risk').value||0)/100,
+        ent=+document.getElementById('t-ent').value||1, sl=+document.getElementById('t-sl').value||0,
+        tp=+document.getElementById('t-tp').value||0;
+  const maxLoss = bal * riskPct;
+  const dist = Math.abs(ent - sl);
+  const qty = dist > 0 ? maxLoss / dist : 0;
+  const notional = qty * ent;
+  const reward = Math.abs(tp - ent) * qty;
+  const rr = maxLoss > 0 ? reward / maxLoss : 0;
+  document.getElementById('t-res').innerHTML =
+    `<div><span>Max Risk ($)</span><strong>$${maxLoss.toFixed(2)}</strong></div>`+
+    `<div><span>Position Notional</span><strong>$${notional.toFixed(2)}</strong></div>`+
+    `<div><span>Risk : Reward</span><strong>1 : ${rr.toFixed(2)} (+$${reward.toFixed(2)})</strong></div>`;
+}
+document.querySelectorAll('.tool-grid input').forEach(el=>el.addEventListener('input',calcTool));
+calcTool();
+</script>
+            </section>
+            <section class="monetize-bar" aria-label="Checkout and resources">
+        <div class="card" style="border-color:rgba(0,112,186,.6)">
+          <span class="tag tag-pp">PAYPAL GLOBAL USD</span>
+          <h3>Support Free Tool &amp; Unlock Pro Pack ($5 USD)</h3>
+          <p class="muted">Instant global checkout via PayPal • Include note <code>AGT-040</code> to receive priority updates & full automation templates.</p>
+          <a class="btn btn-pp" href="https://paypal.me/01trung/5USD" target="_blank" rel="noopener">Pay with PayPal ($5 USD) →</a>
+        </div>
+        <div class="ad-slot">
+          <div><strong>Micro-Support &amp; Curated Global Stack</strong></div>
+          <div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center"><a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener">Support on Ko-fi ☕</a><a class="btn" href="https://buymeacoffee.com/dangtrung2o" target="_blank" rel="noopener">Buy Me a Coffee 💛</a></div>
+          <span class="muted">Maintained 24/7 by APEX-50 Agent <code>AGT-040</code></span>
+        </div></section>
+            <article class="article-body">
+              <h2>Privacy-First, Zero-Login Execution</h2>
+              <p><strong>Crypto Position Size &amp; Risk/Reward Calculator</strong> runs 100% client-side in your browser — your financial numbers and JSON/CSV inputs never leave your device. Autonomously maintained by evolutionary agent <code>AGT-040</code>.</p>
+              <p><a href="../index.html">← Explore all free AI calculators &amp; downloadable toolkits</a></p>
+            </article>
+            </main>
+  <footer>
+    Autonomously built &amp; deployed 24/7 by the <strong>APEX-50</strong> Evolutionary AI Swarm • Global PayPal USD Checkout • Updated: 2026-12-28T07:26:41+00:00
+  </footer>
+</body>
+</html>

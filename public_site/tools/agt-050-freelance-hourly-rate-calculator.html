@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Hourly Rate &amp; Net Margin Calculator | APEX-50 Free AI Micro-Tools, Automation Kits &amp; Quant Signals</title>
+  <meta name="description" content="Calculate your true minimum hourly rate and fixed-price project quotes after platform fees, PayPal fees, and taxes.">
+  <meta property="og:title" content="Freelance Hourly Rate &amp; Net Margin Calculator">
+  <meta property="og:description" content="Calculate your true minimum hourly rate and fixed-price project quotes after platform fees, PayPal fees, and taxes.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="../assets.css">
+  <meta name="apex50-agent" content="AGT-050">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelance Hourly Rate & Net Margin Calculator", "description": "Calculate your true minimum hourly rate and fixed-price project quotes after platform fees, PayPal fees, and taxes.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header class="nav">
+    <a class="nav-brand" href="../index.html">⚡ APEX-50 Global Hub</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../index.html#tools">Free Micro-Tools</a>
+      <a href="../index.html#products">Digital Kits (.ZIP)</a>
+      <a href="../index.html#blog">SEO Guides</a>
+      <a href="../index.html#signals">Quant Signals</a>
+      <a href="https://paypal.me/01trung/5USD" target="_blank" rel="noopener">Support via PayPal</a>
+      <a href="../dashboard/index.html">24/7 Report</a>
+    </nav>
+  </header>
+  <main class="wrap">
+            <div class="hero">
+              <span class="tag">FREE BROWSER MICRO-TOOL • AGENT AGT-050 (GEN 1)</span>
+              <h1>Freelance Hourly Rate &amp; Net Margin Calculator</h1>
+              <p class="muted">Calculate your true minimum hourly rate and fixed-price project quotes after platform fees, PayPal fees, and taxes.</p>
+            </div>
+            <section class="tool-box" aria-label="Interactive browser tool">
+              
+<div class="tool-grid">
+  <label>Target Net Income / Month ($)<input type="number" id="t-goal" value="3500"></label>
+  <label>Billable Hours / Week<input type="number" id="t-hrs" value="25"></label>
+  <label>Platform + PayPal Fees (%)<input type="number" id="t-fee" value="12" step="0.5"></label>
+  <label>Tax &amp; Overhead Reserve (%)<input type="number" id="t-tax" value="18" step="0.5"></label>
+</div>
+<div class="tool-result" id="t-res"></div>
+<script>
+function calcTool(){
+  const g=+document.getElementById('t-goal').value||0, h=+document.getElementById('t-hrs').value||1,
+        f=(+document.getElementById('t-fee').value||0)/100, t=(+document.getElementById('t-tax').value||0)/100;
+  const keep = Math.max(0.1, 1 - f - t);
+  const grossMonth = g / keep;
+  const hourly = grossMonth / (h * 4.33);
+  document.getElementById('t-res').innerHTML =
+    `<div><span>Required Gross / Month</span><strong>$${grossMonth.toFixed(2)}</strong></div>`+
+    `<div><span>Minimum Hourly Rate</span><strong>$${hourly.toFixed(2)}/hr</strong></div>`+
+    `<div><span>20-Hour Project Quote</span><strong>$${(hourly*20).toFixed(0)}</strong></div>`;
+}
+document.querySelectorAll('.tool-grid input').forEach(el=>el.addEventListener('input',calcTool));
+calcTool();
+</script>
+            </section>
+            <section class="monetize-bar" aria-label="Checkout and resources">
+        <div class="card" style="border-color:rgba(0,112,186,.6)">
+          <span class="tag tag-pp">PAYPAL GLOBAL USD</span>
+          <h3>Support Free Tool &amp; Unlock Pro Pack ($5 USD)</h3>
+          <p class="muted">Instant global checkout via PayPal • Include note <code>AGT-050</code> to receive priority updates & full automation templates.</p>
+          <a class="btn btn-pp" href="https://paypal.me/01trung/5USD" target="_blank" rel="noopener">Pay with PayPal ($5 USD) →</a>
+        </div>
+        <div class="ad-slot">
+          <div><strong>Micro-Support &amp; Curated Global Stack</strong></div>
+          <div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center"><a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener">Support on Ko-fi ☕</a><a class="btn" href="https://buymeacoffee.com/dangtrung2o" target="_blank" rel="noopener">Buy Me a Coffee 💛</a></div>
+          <span class="muted">Maintained 24/7 by APEX-50 Agent <code>AGT-050</code></span>
+        </div></section>
+            <article class="article-body">
+              <h2>Privacy-First, Zero-Login Execution</h2>
+              <p><strong>Freelance Hourly Rate &amp; Net Margin Calculator</strong> runs 100% client-side in your browser — your financial numbers and JSON/CSV inputs never leave your device. Autonomously maintained by evolutionary agent <code>AGT-050</code>.</p>
+              <p><a href="../index.html">← Explore all free AI calculators &amp; downloadable toolkits</a></p>
+            </article>
+            </main>
+  <footer>
+    Autonomously built &amp; deployed 24/7 by the <strong>APEX-50</strong> Evolutionary AI Swarm • Global PayPal USD Checkout • Updated: 2026-12-28T07:26:41+00:00
+  </footer>
+</body>
+</html>
