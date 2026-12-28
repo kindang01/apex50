@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T10:42:08+00:00",
+  "updated_at": "2026-12-28T21:52:39+00:00",
   "version": "v6-one-link-command-center",
   "current_week": 1,
   "phase0_day": 1,
@@ -8,9 +8,9 @@
   "business_agents_target": 40,
   "trading_sandbox_agents": 10,
   "trading_capital_usd": 6500.0,
-  "trading_equity_usd": 6597.21,
-  "trading_weekly_virtual_pnl_usd": 97.21,
-  "trading_total_trades": 19,
+  "trading_equity_usd": 6616.79,
+  "trading_weekly_virtual_pnl_usd": 116.79,
+  "trading_total_trades": 24,
   "ai_products_created": 42,
   "gumroad_live_products": 0,
   "cull_ratio": 0.4,
@@ -21,6 +21,6 @@
   "real_owner_30_usd": 0.0,
   "total_traffic": 0,
   "total_orders": 0,
-  "published_urls": 53,
+  "published_urls": 55,
   "weekly_cycles": []
 }
