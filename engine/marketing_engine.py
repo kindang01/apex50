@@ -76,8 +76,39 @@ def _brand_cover_url(base_url: str, brand_slug: str) -> str:
     return f"{base_url.rstrip('/')}/img/{b['hero_image']}"
 
 
+ANGLE_TEMPLATES = [
+    ("angle_1", "Pain-Point Teardown", "{title} — Free 2026 Guide & Workflow ({brand})"),
+    ("angle_2", "Real-Numbers Benchmark", "2026 Real-Numbers Breakdown: {title} ({brand})"),
+    ("angle_3", "Step-by-Step Playbook", "How to Fix {niche} in 3 Steps — {title}"),
+    ("angle_4", "Mistakes Checklist", "Costly 2026 Mistakes in {niche} (And Free {brand} Tool)"),
+]
+
+
+def _pick_next_angle(conn: Any, provider: str, dlv_id: str, cooldown_hours: int = 72) -> tuple[str, str, str] | None:
+    """Rotate across 4 distinct marketing angles (never 1-and-done, never spam within 72h!)."""
+    rows = conn.execute(
+        "SELECT target_ref, created_at FROM publish_logs WHERE provider=? AND status='OK' AND (target_ref=? OR target_ref LIKE ?) ORDER BY id DESC",
+        (provider, dlv_id, f"{dlv_id}:%"),
+    ).fetchall()
+    done_refs = {r["target_ref"] for r in rows}
+    if rows:
+        try:
+            from datetime import datetime, timezone
+            last_dt = datetime.fromisoformat(str(rows[0]["created_at"]).replace("Z", "+00:00"))
+            age_hrs = (datetime.now(timezone.utc) - last_dt).total_seconds() / 3600.0
+            if age_hrs < cooldown_hours:
+                return None  # Respect 72-hour spacing between angles on the same product
+        except Exception:
+            pass
+    for idx, (ak, albl, tpl) in enumerate(ANGLE_TEMPLATES):
+        ref = f"{dlv_id}:{ak}"
+        if ref not in done_refs and not (idx == 0 and dlv_id in done_refs):
+            return ak, albl, tpl
+    return None
+
+
 def publish_devto_with_cover(max_posts: int = 1) -> dict[str, Any]:
-    """ONLY publishes developer/AI/tech products (`devto` in allowed_auto_apis) to Dev.to."""
+    """ONLY publishes developer/AI/tech products (`devto` in allowed_auto_apis) with 4-angle campaign rotation."""
     secrets = load_secrets()
     api_key = secrets.get("DEVTO_API_KEY", "").strip()
     if not api_key:
@@ -87,47 +118,55 @@ def publish_devto_with_cover(max_posts: int = 1) -> dict[str, Any]:
 
     with db_session() as conn:
         wk = int(get_state(conn, "current_week", "1"))
-        done = {r["target_ref"] for r in conn.execute("SELECT target_ref FROM publish_logs WHERE provider='DEVTO' AND status='OK'").fetchall()}
         items = rows_to_dicts(
             conn.execute(
                 "SELECT * FROM deliverables WHERE status != 'ARCHIVED_PIVOT' AND (id LIKE 'AI-%' OR id LIKE 'V4-%') ORDER BY quality_score DESC, created_at DESC LIMIT 45"
             ).fetchall()
         )
+        candidates = []
+        for it in items:
+            ang = _pick_next_angle(conn, "DEVTO", it["id"], cooldown_hours=72)
+            if ang:
+                candidates.append((it, ang))
 
-    for it in items:
+    for it, (ak, albl, title_tpl) in candidates:
         if len(posted) >= max_posts:
             break
-        if it["id"] in done:
-            continue
         doc = _load_marketing_doc(it["id"]) or {}
         if not _is_channel_allowed(doc, it["title"], "devto"):
-            continue  # STRICT CHANNEL-PRODUCT FIT: skip non-developer niches!
+            continue
         mkt = doc.get("marketing") or {}
-        brand_slug = (doc.get("research") or {}).get("brand") or "dev-pilot"
+        res_info = doc.get("research") or {}
+        brand_slug = res_info.get("brand") or "dev-pilot"
+        brand_name = (BRANDS.get(brand_slug) or BRANDS["dev-pilot"])["name"]
         canon = it.get("public_url") or ""
         if canon and not canon.startswith("http") and base_url:
             canon = f"{base_url}/{canon.lstrip('/')}"
         cover = _brand_cover_url(base_url, brand_slug)
-        body_md = str(mkt.get("devto_markdown") or "")
-        if not body_md:
+        base_md = str(mkt.get("devto_markdown") or "")
+        if not base_md:
             continue
+        title = title_tpl.format(title=it["title"], brand=brand_name, niche=(res_info.get("niche") or it["title"])[:42])[:110]
+        angle_intro = f"*{albl} Edition ({ak.replace('_', ' ').title()}) — 2026 Practical Breakdown*\n\n" if ak != "angle_1" else ""
+        body_md = angle_intro + base_md
         article: dict[str, Any] = {
-            "title": str(mkt.get("devto_title") or it["title"])[:110],
+            "title": title,
             "published": True,
             "body_markdown": body_md,
             "tags": (mkt.get("devto_tags") or ["webdev", "ai", "devops"])[:4],
         }
-        if canon.startswith("http"):
+        if canon.startswith("http") and ak == "angle_1":
             article["canonical_url"] = canon
         if cover.startswith("http"):
             article["main_image"] = cover
+        target_ref = f"{it['id']}:{ak}"
         try:
             _st, resp = _http_json("https://dev.to/api/articles", headers={"api-key": api_key}, body={"article": article})
             art_url = resp.get("url", "") if isinstance(resp, dict) else ""
-            _log(wk, "DEVTO", it["id"], "OK", art_url or "Published")
-            posted.append(art_url or it["id"])
+            _log(wk, "DEVTO", target_ref, "OK", art_url or f"Published {ak}")
+            posted.append(art_url or target_ref)
         except Exception as exc:
-            _log(wk, "DEVTO", it["id"], "ERROR", str(exc))
+            _log(wk, "DEVTO", target_ref, "ERROR", str(exc))
             return {"provider": "devto", "status": "ERROR", "error": str(exc)[:220]}
     return {"provider": "devto", "status": "OK", "published": posted}
 

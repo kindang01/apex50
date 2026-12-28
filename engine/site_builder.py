@@ -1104,15 +1104,16 @@ def build_public_site() -> dict[str, Any]:
 """
         (PUBLIC_SITE_DIR / "index.html").write_text(root_html, encoding="utf-8")
 
-        # Pass 5: Full Vietnamese 24/7 Owner Dashboard (`public_site/dashboard/index.html`) — FULL 50/50 AGENTS!
+        # Pass 5: 1-LINK OWNER COMMAND CENTER DASHBOARD (`public_site/dashboard/index.html`) — FULL 50/50 AGENTS!
+        from datetime import timedelta
         cycles = rows_to_dicts(conn.execute("SELECT * FROM weekly_cycles ORDER BY week_number DESC LIMIT 12").fetchall())
         real_t = conn.execute("SELECT COALESCE(SUM(gross_usd),0) AS g, COALESCE(SUM(reinvest_usd),0) AS r, COALESCE(SUM(owner_usd),0) AS o FROM treasury_ledger WHERE ledger_type='REAL'").fetchone()
         tot_tr = conn.execute("SELECT COALESCE(SUM(total_traffic),0) AS t, COALESCE(SUM(total_orders),0) AS o FROM agents").fetchone()
         biz_agents = rows_to_dicts(
             conn.execute(
                 """
-                SELECT id, codename, archetype, generation, weekly_traffic, weekly_orders,
-                       weekly_real_usd, reproduction_index, published_pages_count, genome_json
+                SELECT id, codename, archetype, generation, weeks_survived, weekly_traffic, weekly_orders,
+                       weekly_real_usd, total_real_usd, reproduction_index, published_pages_count, genome_json
                 FROM agents WHERE status='ACTIVE' AND archetype NOT IN ('QUANT_MOMENTUM','QUANT_MEAN_REV')
                 ORDER BY weekly_fitness_usd DESC, weekly_real_usd DESC, id ASC
                 """
@@ -1128,15 +1129,82 @@ def build_public_site() -> dict[str, Any]:
                 """
             ).fetchall()
         )
-        quant_last_logs: dict[str, str] = {}
+        recent_logs = rows_to_dicts(
+            conn.execute("SELECT provider, target_ref, status, detail, created_at FROM publish_logs ORDER BY id DESC LIMIT 20").fetchall()
+        )
+        recent_dirs = rows_to_dicts(
+            conn.execute("SELECT id, category, command_text, status, created_at FROM owner_directives ORDER BY id DESC LIMIT 6").fetchall()
+        )
+        # Count marketing angles shipped per deliverable
+        mkt_counts: dict[str, int] = {}
+        for pr in conn.execute("SELECT target_ref FROM publish_logs WHERE provider IN ('DEVTO','HASHNODE','PINTEREST','BLUESKY','TELEGRAM_CHANNEL') AND status='OK'").fetchall():
+            base_ref = str(pr["target_ref"]).split(":")[0]
+            mkt_counts[base_ref] = mkt_counts.get(base_ref, 0) + 1
+
+        # Compute full Quant Trading telemetry (Capital, Equity, Entry, TP/SL $, Weekly/30d/Total Trades, Win Rate, Evaluation)
+        cap_per_quant = float(cfg.paper_notional_per_quant_agent_usd or 650.0)
+        cutoff_30d = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
+        quant_stats: dict[str, dict[str, Any]] = {}
+        total_quant_trades_all = 0
         for qa in quant_agents_list:
-            lrow = conn.execute(
-                "SELECT action_summary FROM agent_daily_logs WHERE agent_id=? ORDER BY id DESC LIMIT 1", (qa["id"],)
-            ).fetchone()
-            quant_last_logs[qa["id"]] = lrow["action_summary"] if lrow else "Chờ phiên CoinGecko tiếp theo"
+            aid = qa["id"]
+            qg = qa.get("genome") or {}
+            logs = rows_to_dicts(
+                conn.execute("SELECT week_number, paper_usd, action_summary, metrics_json, created_at FROM agent_daily_logs WHERE agent_id=? ORDER BY id DESC", (aid,)).fetchall()
+            )
+            wk_trades = mo_trades = tot_trades = wins = 0
+            last_entry = 0.0
+            last_dir = 0
+            last_pair = str(qg.get("asset_pair", "BTCUSDT"))
+            last_rsi = 50.0
+            for lg in logs:
+                try:
+                    mj = json.loads(lg.get("metrics_json") or "{}")
+                except Exception:
+                    mj = {}
+                d = int(mj.get("direction") or 0)
+                if d != 0:
+                    tot_trades += 1
+                    if int(lg.get("week_number") or 0) == current_week:
+                        wk_trades += 1
+                    if str(lg.get("created_at") or "") >= cutoff_30d:
+                        mo_trades += 1
+                    if float(lg.get("paper_usd") or 0.0) > 0:
+                        wins += 1
+            if logs:
+                try:
+                    lm = json.loads(logs[0].get("metrics_json") or "{}")
+                    last_entry = float(lm.get("price") or 0.0)
+                    last_dir = int(lm.get("direction") or 0)
+                    last_pair = str(lm.get("pair") or last_pair)
+                    last_rsi = float(lm.get("rsi_14") or 50.0)
+                except Exception:
+                    pass
+            sl_pct = float(qg.get("stop_loss_pct") or 2.5)
+            tp_pct = float(qg.get("take_profit_pct") or 6.0)
+            if last_entry > 0 and last_dir != 0:
+                tp_price = last_entry * (1 + tp_pct / 100.0) if last_dir > 0 else last_entry * (1 - tp_pct / 100.0)
+                sl_price = last_entry * (1 - sl_pct / 100.0) if last_dir > 0 else last_entry * (1 + sl_pct / 100.0)
+            else:
+                tp_price = sl_price = 0.0
+            win_rate = round((wins / tot_trades) * 100.0, 1) if tot_trades > 0 else 0.0
+            equity = round(cap_per_quant + float(qa["total_paper_usd"] or 0.0), 2)
+            roi_pct = round(((equity - cap_per_quant) / cap_per_quant) * 100.0, 2)
+            total_quant_trades_all += tot_trades
+            quant_stats[aid] = {
+                "capital": cap_per_quant, "equity": equity, "roi_pct": roi_pct,
+                "pair": last_pair, "dir": last_dir, "entry": last_entry,
+                "tp_price": tp_price, "sl_price": sl_price, "sl_pct": sl_pct, "tp_pct": tp_pct,
+                "rr": round(tp_pct / max(0.1, sl_pct), 2), "lookback": int(float(qg.get("lookback_hours") or 24)),
+                "wk_trades": wk_trades, "mo_trades": mo_trades, "tot_trades": tot_trades, "win_rate": win_rate, "rsi": last_rsi,
+            }
 
         quant_cnt = len(quant_agents_list)
+        quant_total_cap = round(cap_per_quant * quant_cnt, 2)
+        quant_total_eq = round(sum(quant_stats[q["id"]]["equity"] for q in quant_agents_list), 2)
         quant_week_pnl = round(sum(float(q["weekly_paper_usd"] or 0.0) for q in quant_agents_list), 2)
+        quant_total_roi = round(((quant_total_eq - quant_total_cap) / max(1.0, quant_total_cap)) * 100.0, 2)
+
         v4_cnt = conn.execute("SELECT COUNT(*) AS c FROM deliverables WHERE status != 'ARCHIVED_PIVOT' AND (id LIKE 'V4-%' OR id LIKE 'AI-%')").fetchone()["c"]
         gr_live_cnt = len(gumroad_live_products)
         bonus_slots = int(math.floor(max(0.0, float(real_t["r"])) / cfg.usd_per_new_agent))
@@ -1144,7 +1212,6 @@ def build_public_site() -> dict[str, Any]:
         start_dt = datetime.strptime(phase0_start, "%Y-%m-%d").replace(tzinfo=timezone.utc)
         p0_day = min(cfg.phase0_duration_days, max(1, (datetime.now(timezone.utc) - start_dt).days + 1))
 
-        # Map each agent -> primary live product link & lifecycle status
         agent_dlv_map: dict[str, dict[str, Any]] = {}
         for it in prepared:
             aid = it["dlv"]["agent_id"]
@@ -1161,19 +1228,22 @@ def build_public_site() -> dict[str, Any]:
 
         snap_data = {
             "updated_at": now,
-            "version": "v5-traffic-first-50-agents",
+            "version": "v6-one-link-command-center",
             "current_week": current_week,
             "phase0_day": p0_day,
             "total_active_agents": len(biz_agents) + quant_cnt,
             "business_agents_active": len(biz_agents),
             "business_agents_target": target_biz,
             "trading_sandbox_agents": quant_cnt,
+            "trading_capital_usd": quant_total_cap,
+            "trading_equity_usd": quant_total_eq,
             "trading_weekly_virtual_pnl_usd": quant_week_pnl,
+            "trading_total_trades": total_quant_trades_all,
             "ai_products_created": v4_cnt,
             "gumroad_live_products": gr_live_cnt,
-            "standalone_repos": [r[0] for r in standalone_repos],
-            "brands_live": len(BRANDS),
-            "brand_counts": {k: len(v) for k, v in brand_items.items()},
+            "cull_ratio": cfg.cull_ratio,
+            "elite_clone_ratio": cfg.elite_clone_ratio,
+            "real_revenue_weight": cfg.real_revenue_weight,
             "real_gross_usd": round(float(real_t["g"]), 2),
             "real_reinvest_70_usd": round(float(real_t["r"]), 2),
             "real_owner_30_usd": round(float(real_t["o"]), 2),
@@ -1192,11 +1262,13 @@ def build_public_site() -> dict[str, Any]:
             f'</div></div>'
             for slug, lbl in standalone_repos
         )
-
         brand_pills = "".join(
             f'<a class="d-brand" href="../{bslug}/index.html"><strong>{_esc(BRANDS[bslug]["name"])}</strong><span>{len(brand_items[bslug])} trang Live →</span></a>'
             for bslug in BUSINESS_BRAND_ORDER + ["trade-edge"]
         )
+
+        # Fix Day-1 false death-row bug: check if business division has ANY real revenue or traffic differentiation yet!
+        any_biz_signal = any((float(a["weekly_real_usd"] or 0) > 0 or int(a["weekly_traffic"] or 0) > 0 or int(a["weekly_orders"] or 0) > 0) for a in biz_agents)
         all40_rows = []
         biz_n = len(biz_agents)
         biz_elite_cut = max(2, int(round(biz_n * cfg.elite_clone_ratio)))
@@ -1206,45 +1278,80 @@ def build_public_site() -> dict[str, Any]:
             bslug = g.get("brand_slug") or infer_brand_for_agent(a, g)
             bname = BRANDS.get(bslug, {}).get("name", bslug)
             it = agent_dlv_map.get(a["id"])
+            dlv_id = it["dlv"]["id"] if it else ""
             prod_cell = (
                 f'<a href="../{_esc(it["rel"])}" target="_blank">{_esc(it["dlv"]["title"])}</a>'
                 if it
                 else _esc(g.get("ai_last_product") or "Đang tạo...")
             )
             fit = get_channel_fit_for_item(bslug, it["dlv"]["title"] if it else "", g.get("ai_niche", ""))
-            chan_cell = f'<span style="font-size:.76rem;color:var(--muted)"><strong>{_esc(", ".join(fit["target_platforms"][:2]))}</strong><br>{_esc(", ".join(fit["exact_communities"][:2]))}</span>'
-            if idx <= biz_elite_cut:
+            chan_cell = f'<span style="font-size:.75rem;color:var(--muted)"><strong>{_esc(", ".join(fit["target_platforms"][:2]))}</strong><br>{_esc(", ".join(fit["exact_communities"][:2]))}</span>'
+            mkt_sent = mkt_counts.get(dlv_id, 0)
+            if not any_biz_signal and current_week == 1:
+                zone_badge = f'<span class="st st-test">THỬ VIỆC NGÀY {p0_day}/14</span>'
+            elif idx <= biz_elite_cut:
                 zone_badge = '<span class="st st-win">TOP 20% NHÂN BẢN</span>'
             elif idx <= biz_keep_cut:
-                zone_badge = '<span class="st st-test">SỐNG SÓT (BÁO ĐỘNG)</span>'
+                zone_badge = '<span class="st st-test">AN TOÀN (SỐNG)</span>'
             else:
-                zone_badge = '<span class="st st-risk">ÁN TỬ THỨ 2 (SHUTDOWN)</span>'
+                zone_badge = '<span class="st st-risk">DỰ BÁO CULL THỨ 2</span>'
             all40_rows.append(
                 f"<tr><td><strong>#{idx} {_esc(a['id'])}</strong></td><td>{_esc(bname)}</td><td>{prod_cell}</td>"
-                f"<td>{chan_cell}</td><td>{zone_badge}</td><td>{a['weekly_traffic']}</td><td>{a['weekly_orders']}</td>"
-                f"<td><strong>${a['weekly_real_usd']:.2f}</strong></td></tr>"
+                f"<td>{chan_cell}</td><td><strong>{mkt_sent}/4 góc</strong></td><td>{zone_badge}</td>"
+                f"<td>{a['weekly_traffic']} / {a['weekly_orders']}</td><td><strong>${a['weekly_real_usd']:.2f}</strong></td></tr>"
             )
 
+        # Full Quant Telemetry Rows (10/10 Virtual Trading Lab Agents)
         quant10_rows = []
         q_keep_cut = max(2, quant_cnt - int(round(quant_cnt * cfg.cull_ratio)))
         for idx, q in enumerate(quant_agents_list, 1):
-            qg = q.get("genome") or {}
+            st = quant_stats[q["id"]]
             wpnl = float(q["weekly_paper_usd"] or 0.0)
             tpnl = float(q["total_paper_usd"] or 0.0)
-            pnl_cls = "color:#34d399;font-weight:800" if wpnl >= 0 else "color:#fb7185;font-weight:800"
+            strat_label = "Momentum (EMA/Breakout)" if q["archetype"] == "QUANT_MOMENTUM" else "Mean-Rev (RSI/Z-Score)"
+            dir_badge = '<span class="st st-win">LONG</span>' if st["dir"] > 0 else ('<span class="st st-risk">SHORT</span>' if st["dir"] < 0 else '<span class="st st-test">HOLD</span>')
+            entry_txt = f'${st["entry"]:,.2f}' if st["entry"] > 0 else "Chờ giá"
+            tpsl_txt = (
+                f'TP ${st["tp_price"]:,.2f} (+{st["tp_pct"]:.1f}%)<br>SL ${st["sl_price"]:,.2f} (-{st["sl_pct"]:.1f}%) • R:R 1:{st["rr"]}'
+                if st["tp_price"] > 0
+                else f'TP +{st["tp_pct"]:.1f}% / SL -{st["sl_pct"]:.1f}% (Hold)'
+            )
+            if wpnl >= 10 and st["win_rate"] >= 50:
+                eval_badge = '<span class="st st-win">TỐT — ĐẠT CHUẨN</span>'
+            elif wpnl >= 0:
+                eval_badge = '<span class="st st-test">TRUNG BÌNH</span>'
+            else:
+                eval_badge = '<span class="st st-risk">YẾU — LỖ</span>'
             if idx <= 2:
                 zone = '<span class="st st-win">TOP 20% NHÂN BẢN</span>'
             elif idx <= q_keep_cut:
                 zone = '<span class="st st-test">SỐNG SÓT</span>'
             else:
-                zone = '<span class="st st-risk">ÁN TỬ THỨ 2 (SHUTDOWN)</span>'
+                zone = '<span class="st st-risk">DỰ BÁO CULL THỨ 2</span>'
+            pnl_cls = "color:#34d399;font-weight:800" if wpnl >= 0 else "color:#fb7185;font-weight:800"
             quant10_rows.append(
-                f"<tr><td><strong>#{idx} {_esc(q['id'])}</strong></td><td>{_esc(q['archetype'])}</td>"
-                f"<td><code>{_esc(qg.get('asset_pair','BTCUSDT'))}</code></td>"
-                f"<td>{qg.get('stop_loss_pct',2.5)}% / {qg.get('take_profit_pct',6.0)}%</td>"
-                f"<td style='font-size:.78rem;color:var(--muted)'>{_esc(quant_last_logs.get(q['id'],''))}</td>"
-                f"<td style='{pnl_cls}'>{wpnl:+.2f}$ ảo</td><td>{tpnl:+.2f}$ ảo</td><td>{zone}</td></tr>"
+                f"<tr><td><strong>#{idx} {_esc(q['id'])}</strong></td>"
+                f"<td><strong>${st['equity']:,.2f}</strong><br><small style='color:var(--muted)'>Vốn ${st['capital']:.0f} ({st['roi_pct']:+.1f}%)</small></td>"
+                f"<td>{_esc(strat_label)}<br><small style='color:var(--muted)'>Lookback {st['lookback']}h • RSI {st['rsi']:.0f}</small></td>"
+                f"<td>{dir_badge} <code>{_esc(st['pair'])}</code><br><small>Entry: <strong>{entry_txt}</strong></small></td>"
+                f"<td style='font-size:.76rem'>{tpsl_txt}</td>"
+                f"<td><strong>{st['wk_trades']} / {st['mo_trades']} / {st['tot_trades']}</strong><br><small style='color:var(--muted)'>Win: {st['win_rate']:.0f}%</small></td>"
+                f"<td style='{pnl_cls}'>{wpnl:+.2f}$<br><small style='color:var(--muted)'>Tổng {tpnl:+.2f}$</small></td>"
+                f"<td>{eval_badge}<br>{zone}</td></tr>"
             )
+
+        activity_rows = "".join(
+            f"<tr><td style='white-space:nowrap;font-size:.76rem;color:var(--muted)'>{_esc(str(lg['created_at'])[:19].replace('T',' '))}</td>"
+            f"<td><code>{_esc(lg['provider'])}</code></td><td>{_esc(lg['target_ref'])}</td>"
+            f"<td><span class='st {'st-win' if lg['status']=='OK' else 'st-risk'}'>{_esc(lg['status'])}</span></td>"
+            f"<td style='font-size:.78rem;color:var(--muted)'>{_esc(str(lg['detail'])[:120])}</td></tr>"
+            for lg in recent_logs
+        ) or "<tr><td colspan='5'>Chưa có nhật ký</td></tr>"
+
+        dir_rows = "".join(
+            f"<li><strong>[#{d['id']} • {_esc(d['category'])} • {_esc(d['status'])}]</strong> {_esc(d['command_text'])}</li>"
+            for d in recent_dirs
+        ) or "<li>Chưa có mệnh lệnh nào.</li>"
 
         cycle_rows = "".join(
             f"<tr><td>W{c['week_number']}</td><td><strong>${c['total_real_usd']:.2f}</strong></td><td>{c.get('total_traffic',0)}</td><td>{c.get('total_orders',0)}</td><td>${c['reinvest_70_real_usd']:.2f} / ${c['owner_30_real_usd']:.2f}</td><td>-{c['killed_count']} / +{c['spawned_count']} → {c['active_after_count']}</td><td>{_esc(c['winning_archetype'])}</td></tr>"
@@ -1254,7 +1361,7 @@ def build_public_site() -> dict[str, Any]:
         gr_note = (
             f"Gumroad: {gr_live_cnt} SP thật đang bán"
             if gr_live_cnt > 0
-            else "Gumroad: 0 SP (đã tự ẩn nút trống — khách thanh toán thẳng qua PayPal USD & USDT 3 mạng)"
+            else "Gumroad: 0 SP (đã tự ẩn nút trống — thanh toán thẳng PayPal USD + USDT 3 mạng)"
         )
 
         dash_html = f"""<!DOCTYPE html>
@@ -1262,73 +1369,140 @@ def build_public_site() -> dict[str, Any]:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>APEX-50 v5 — Báo Cáo Chủ Nhân 24/7 (ĐỦ 50/50 AGENT + 5 REPO TRAFFIC ĐỘC LẬP)</title>
+  <title>APEX-50 v6 — Trung Tâm Quản Lý &amp; Điều Khiển Chủ Nhân (1 Link Duy Nhất)</title>
   <style>
-    :root{{--bg:#0b101b;--card:#131b2c;--line:#24324c;--ink:#edf2fa;--muted:#94a7c6;--acc:#38bdf8;--ok:#10b981;--warn:#f59e0b;--bad:#f43f5e}}
+    :root{{--bg:#0b101b;--card:#131b2c;--card2:#19243a;--line:#24324c;--ink:#edf2fa;--muted:#94a7c6;--acc:#38bdf8;--ok:#10b981;--warn:#f59e0b;--bad:#f43f5e}}
     *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}}
     a{{color:var(--acc);text-decoration:none}}a:hover{{text-decoration:underline}}
-    .wrap{{max-width:1280px;margin:0 auto;padding:1.5rem 1.2rem 4rem}}
-    .hero{{background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(16,185,129,.12));border:1px solid rgba(56,189,248,.35);border-radius:16px;padding:1.5rem;margin-bottom:1.3rem}}
-    .hero h1{{margin:.35rem 0 .45rem;font-size:clamp(1.35rem,2.6vw,1.95rem)}}
-    .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:1.3rem}}
-    .card{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.15rem}}
-    .card span{{font-size:.74rem;font-weight:700;color:var(--muted);text-transform:uppercase}}.card strong{{display:block;font-size:1.55rem;margin:.25rem 0;color:#fff}}
-    .brands-strip{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin-bottom:1.25rem}}
-    .d-brand,.d-repo{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.2rem}}
-    .d-brand:hover{{border-color:var(--acc);text-decoration:none}}.d-brand strong,.d-repo strong{{color:#fff;font-size:.88rem}}.d-brand span{{font-size:.78rem;color:var(--ok)}}
-    .panel{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.25rem;margin-bottom:1.3rem;overflow-x:auto}}
-    .panel h2{{margin:0 0 .35rem;font-size:1.08rem}}
+    .wrap{{max-width:1340px;margin:0 auto;padding:1.4rem 1.2rem 4rem}}
+    .hero{{background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(16,185,129,.12));border:1px solid rgba(56,189,248,.35);border-radius:16px;padding:1.45rem;margin-bottom:1.25rem}}
+    .hero h1{{margin:.3rem 0 .4rem;font-size:clamp(1.35rem,2.5vw,1.95rem)}}
+    .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:.95rem;margin-bottom:1.25rem}}
+    .card{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem}}
+    .card span{{font-size:.73rem;font-weight:700;color:var(--muted);text-transform:uppercase}}.card strong{{display:block;font-size:1.5rem;margin:.2rem 0;color:#fff}}
+    .brands-strip{{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:.75rem;margin-bottom:1.25rem}}
+    .d-brand,.d-repo{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.82rem .95rem;display:flex;flex-direction:column;gap:.2rem}}
+    .d-brand:hover{{border-color:var(--acc);text-decoration:none}}.d-brand strong,.d-repo strong{{color:#fff;font-size:.86rem}}.d-brand span{{font-size:.77rem;color:var(--ok)}}
+    .panel{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem;margin-bottom:1.25rem;overflow-x:auto}}
+    .panel h2{{margin:0 0 .3rem;font-size:1.08rem}}
     .panel-sub{{margin:0 0 .85rem;font-size:.82rem;color:var(--muted)}}
-    table{{width:100%;border-collapse:collapse;font-size:.83rem}}
-    th,td{{padding:.55rem .62rem;border-bottom:1px solid var(--line);text-align:left}}
-    th{{color:var(--muted);font-size:.74rem;text-transform:uppercase;white-space:nowrap}}
-    .st{{display:inline-block;padding:.15rem .5rem;border-radius:999px;font-size:.7rem;font-weight:800;white-space:nowrap}}
+    table{{width:100%;border-collapse:collapse;font-size:.81rem}}
+    th,td{{padding:.52rem .58rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}}
+    th{{color:var(--muted);font-size:.72rem;text-transform:uppercase;white-space:nowrap}}
+    .st{{display:inline-block;padding:.14rem .48rem;border-radius:999px;font-size:.69rem;font-weight:800;white-space:nowrap;margin:1px 0}}
     .st-win{{background:rgba(16,185,129,.18);color:#6ee7b7}}.st-test{{background:rgba(56,189,248,.16);color:#7dd3fc}}.st-risk{{background:rgba(244,63,94,.2);color:#fda4af}}
+    .cmd-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.75rem;margin-bottom:.85rem}}
+    .cmd-grid label{{display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;font-weight:700;color:var(--muted)}}
+    .cmd-grid input,.cmd-grid select{{background:var(--card2);border:1px solid var(--line);border-radius:9px;color:#fff;padding:.52rem .7rem;font:inherit}}
+    .btn{{display:inline-flex;align-items:center;gap:.4rem;padding:.58rem 1.05rem;border-radius:10px;font-weight:800;font-size:.83rem;border:1px solid var(--line);background:var(--card2);color:#fff;cursor:pointer}}
+    .btn-go{{background:linear-gradient(135deg,#0284c7,#059669);border-color:transparent}}
+    .sched{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.75rem;margin-bottom:1rem}}
+    .sched div{{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:.75rem .95rem;font-size:.82rem}}
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="hero">
-      <div style="font-size:.76rem;font-weight:800;color:#6ee7b7">APEX-50 v5 • MINH BẠCH ĐỦ {len(biz_agents)+quant_cnt}/50 AGENT • TRAFFIC-FIRST (5 REPO ĐỘC LẬP) • NGÀY {p0_day}/{cfg.phase0_duration_days}</div>
-      <h1>Báo Cáo Chủ Nhân 24/7 — 40 Agent Kinh Doanh Tiền Thật + 10 Agent Trading Ảo</h1>
-      <div style="color:var(--muted);font-size:.85rem">Cập nhật: {now} • {_esc(gr_note)} • Luật Sinh Tử: Bottom 60% bị SHUTDOWN mỗi Thứ 2 09:00 + Máy chém $0 sau 14 ngày • Đúng Tệp → Đúng Nền Tảng → Đúng Nơi Lui Tới • <a href="../index.html">Xem danh mục tổng →</a></div>
+      <div style="font-size:.76rem;font-weight:800;color:#6ee7b7">APEX-50 v6 • 1 LINK DUY NHẤT ĐỂ QUẢN LÝ &amp; HIỆU CHỈNH 24/7 • ĐỦ 50/50 AGENT • NGÀY {p0_day}/{cfg.phase0_duration_days}</div>
+      <h1>Trung Tâm Chỉ Huy Chủ Nhân 24/7 (40 Agent Kinh Doanh + 10 Agent Trading Ảo)</h1>
+      <div style="color:var(--muted);font-size:.84rem">Cập nhật: {now} • {_esc(gr_note)} • <a href="../index.html">Danh mục 6 thương hiệu</a> • <a href="https://dev.to/trung_dang" target="_blank">Kênh Dev.to Live ↗</a> • <a href="https://github.com/kindang01/apex50/actions" target="_blank">Cloud Logs ↗</a></div>
     </section>
 
     <div class="kpis">
       <div class="card"><span>Tổng Tiền Thật Đã Xác Minh</span><strong>${snap_data['real_gross_usd']:.2f}</strong><small style="color:var(--muted)">Quỹ 70%: ${snap_data['real_reinvest_70_usd']:.2f} • Chủ nhân 30%: ${snap_data['real_owner_30_usd']:.2f}</small></div>
-      <div class="card"><span>Đủ 50/50 Agent (2 Phân Khu)</span><strong>{len(biz_agents)} Kinh Doanh + {quant_cnt} Trading Ảo</strong><small style="color:var(--muted)">Cứ mỗi $5 Quỹ 70% mở +1 Agent KD (mục tiêu hiện tại: {target_biz}, tối đa {cfg.max_population_size})</small></div>
-      <div class="card"><span>P&amp;L Tuần Phân Khu Trading Ảo</span><strong style="color:{'#34d399' if quant_week_pnl>=0 else '#fb7185'}">{quant_week_pnl:+.2f}$ ảo</strong><small style="color:var(--muted)">10 con chạy giá CoinGecko thật (tiền ảo tối ưu chiến lược)</small></div>
-      <div class="card"><span>Kênh Phân Phối &amp; Traffic Thật</span><strong>{snap_data['total_traffic']:,} lượt • {snap_data['total_orders']} đơn</strong><small style="color:var(--muted)">5 Repo GitHub Độc Lập + {v4_cnt} SP Live + IndexNow SEO</small></div>
+      <div class="card"><span>Tổng Quần Thể (2 Phân Khu)</span><strong>{len(biz_agents)} Kinh Doanh + {quant_cnt} Trading Ảo</strong><small style="color:var(--muted)">+1 Agent KD mỗi $5 Quỹ 70% (mục tiêu {target_biz}, tối đa {cfg.max_population_size})</small></div>
+      <div class="card"><span>Quỹ Trading Ảo (10 Con • Giá Thật)</span><strong style="color:{'#34d399' if quant_week_pnl>=0 else '#fb7185'}">${quant_total_eq:,.2f} ({quant_total_roi:+.2f}%)</strong><small style="color:var(--muted)">Vốn gốc ${quant_total_cap:,.0f} • Tuần này: {quant_week_pnl:+.2f}$ • {total_quant_trades_all} lệnh</small></div>
+      <div class="card"><span>Phân Phối &amp; Traffic Thật</span><strong>{snap_data['total_traffic']:,} lượt • {snap_data['total_orders']} đơn</strong><small style="color:var(--muted)">5 Repo Độc Lập + Dev.to Auto (4 góc/SP) + IndexNow</small></div>
     </div>
 
-    <section class="panel" style="padding:1rem 1.2rem">
-      <h2>5 Kho Sản Phẩm Độc Lập Ăn Traffic GitHub Search (URL Sạch Không Dính /apex50)</h2>
-      <p class="panel-sub">Mỗi công cụ/kit mũi nhọn có GitHub Repo riêng + URL GitHub Pages riêng + README chuẩn SEO để tiếp cận trực tiếp nguồn tìm kiếm trên GitHub &amp; Google.</p>
-      <div class="brands-strip" style="margin-bottom:0">{repo_pills}</div>
+    <section class="panel" style="border-color:rgba(56,189,248,.45)">
+      <h2>🎛️ Bảng Điều Khiển &amp; Hiệu Chỉnh Trực Tiếp Cho Chủ Nhân (Áp Dụng Tự Động Trên Cloud)</h2>
+      <p class="panel-sub">Bạn không chỉ đứng ngoài xem — sửa bất kỳ thông số nào hoặc gõ mệnh lệnh bên dưới rồi bấm nút gửi (chỉ chấp nhận tài khoản chủ nhân <code>kindang01</code>), hệ thống Cloud sẽ tự cập nhật luật và chạy ngay sau ~20 giây.</p>
+      <div class="cmd-grid">
+        <label>Tỉ lệ Đào thải Thứ 2 (0.10–0.85)<input id="c-cull" type="number" step="0.05" min="0.1" max="0.85" value="{cfg.cull_ratio}"></label>
+        <label>Top Nhân bản (0.10–0.50)<input id="c-elite" type="number" step="0.05" min="0.1" max="0.50" value="{cfg.elite_clone_ratio}"></label>
+        <label>Trọng số Tiền Thật<input id="c-rw" type="number" step="5" min="1" max="200" value="{cfg.real_revenue_weight}"></label>
+        <label>Biên độ Đột biến Gen<input id="c-mut" type="number" step="0.02" min="0.04" max="0.40" value="{cfg.mutation_sigma}"></label>
+        <label>Hành động thực thi ngay
+          <select id="c-act">
+            <option value="autopilot" selected>Lưu luật + Chạy Autopilot ngay</option>
+            <option value="evolve">Lưu luật + Chốt Thanh Lọc Sinh Tử ngay</option>
+            <option value="build-site">Chỉ lưu luật &amp; cập nhật Dashboard</option>
+          </select>
+        </label>
+        <label style="grid-column:1/-1">Mệnh lệnh chiến lược mới (tuỳ chọn — ghi thẳng vào bộ nhớ hệ thống)<input id="c-dir" type="text" placeholder="Ví dụ: Tập trung mạnh hơn vào sản phẩm Excel/Word cho chủ shop Etsy và tăng bài viết Dev.to..."></label>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:.65rem;align-items:center">
+        <button type="button" class="btn btn-go" id="send-cmd-btn">🚀 Gửi Lệnh Hiệu Chỉnh Lên Hệ Thống Ngay →</button>
+        <a class="btn" href="https://github.com/kindang01/apex50/actions/workflows/apex50-24x7.yml" target="_blank" rel="noopener">⚡ Mở Nút Chạy Tay Autopilot / Evolve ↗</a>
+      </div>
+      <ul style="margin:.9rem 0 0;padding-left:1.15rem;font-size:.79rem;color:var(--muted)">{dir_rows}</ul>
+      <script>
+      (function(){{
+        const btn = document.getElementById('send-cmd-btn');
+        if(!btn) return;
+        btn.addEventListener('click', () => {{
+          const cull = document.getElementById('c-cull').value;
+          const elite = document.getElementById('c-elite').value;
+          const rw = document.getElementById('c-rw').value;
+          const mut = document.getElementById('c-mut').value;
+          const act = document.getElementById('c-act').value;
+          const dir = document.getElementById('c-dir').value.trim();
+          const title = '[OWNER-CMD] Update APEX-50 Rules (' + act + ')';
+          const body = [
+            'cull_ratio=' + cull,
+            'elite_ratio=' + elite,
+            'real_revenue_weight=' + rw,
+            'mutation_sigma=' + mut,
+            'action=' + act,
+            dir ? ('directive=' + dir) : ''
+          ].filter(Boolean).join('\\n');
+          const url = 'https://github.com/kindang01/apex50/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+          window.open(url, '_blank', 'noopener');
+        }});
+      }})();
+      </script>
     </section>
 
-    <div class="brands-strip">{brand_pills}</div>
-
     <section class="panel">
-      <h2>Phân Khu 2 — Đủ 10/10 Agent Trading Ảo Tối Ưu Chiến Lược (`AGT-041` → `AGT-050`)</h2>
-      <p class="panel-sub">Chạy hoàn toàn trên giá thị trường CoinGecko thật bằng tiền ảo (không ảnh hưởng quỹ tiền thật). Thứ 2 hàng tuần đào thải Bottom 50% lỗ nhất và nhân bản Top 50% thắng nhất.</p>
+      <h2>🕒 Lịch Hoạt Động 24/7 (Giờ Việt Nam) &amp; Nhật Ký Thực Thi Gần Nhất</h2>
+      <div class="sched">
+        <div><strong>☁️ Cloud 24/7 (Mỗi 6h: 01:00, 07:00, 13:00, 19:00 VN)</strong><br><span style="color:var(--muted)">Chạy kể cả khi tắt máy: quét ví USDT 3 mạng + Gumroad + 10 con Trading Ảo (giá CoinGecko) + đăng bài Marketing xoay 4 góc + ping SEO IndexNow + báo Telegram.</span></div>
+        <div><strong>🧠 Antigravity Pro (Mỗi 6h: 00:00, 06:00, 12:00, 18:00 VN)</strong><br><span style="color:var(--muted)">Chạy trên gói Google AI Pro (0 USD API): nghiên cứu thị trường mới, tạo/nâng cấp sản phẩm cuối &amp; bài quảng bá đúng tệp.</span></div>
+        <div><strong>⚔️ Phiên Thanh Lọc Sinh Tử (Thứ Hai 09:00 VN)</strong><br><span style="color:var(--muted)">SHUTDOWN Bottom {int(cfg.cull_ratio*100)}% ở cả 2 phân khu + Máy chém $0 sau 14 ngày; nhân bản Top {int(cfg.elite_clone_ratio*100)}% mạnh nhất.</span></div>
+      </div>
       <table>
-        <thead><tr><th>Hạng / Agent</th><th>Chiến lược</th><th>Cặp Coin</th><th>SL / TP</th><th>Lệnh gần nhất (giá thật)</th><th>P&amp;L Tuần (Ảo)</th><th>Tổng P&amp;L (Ảo)</th><th>Dự báo Thứ 2</th></tr></thead>
-        <tbody>{"".join(quant10_rows)}</tbody>
+        <thead><tr><th>Thời gian (UTC)</th><th>Kênh / Hệ thống</th><th>Đối tượng</th><th>Trạng thái</th><th>Chi tiết hoạt động thật</th></tr></thead>
+        <tbody>{activity_rows}</tbody>
       </table>
     </section>
 
     <section class="panel">
-      <h2>Phân Khu 1 — Đủ 40/40 Agent Kinh Doanh Tiền Thật (`AGT-001` → `AGT-040`)</h2>
-      <p class="panel-sub">Mỗi sản phẩm mới giữ Live test thị trường tối thiểu 14 ngày. Sản phẩm có đơn/traffic chuyển <code>WIN</code> (bán dài hạn); con rớt Bottom 50% bị khai tử và thế hệ sau pivot ngách mới.</p>
+      <h2>🧪 Phân Khu 2 — 10/10 Agent Trading Ảo Chuyên Sâu (`AGT-041` → `AGT-050`)</h2>
+      <p class="panel-sub">Chạy trực chiến 24/7 mỗi phiên 6 tiếng trên giá Crypto thật (CoinGecko) với <strong>Tổng vốn ảo ${quant_total_cap:,.0f} (${cap_per_quant:.0f}/con)</strong> • Equity hiện tại: <strong>${quant_total_eq:,.2f} ({quant_total_roi:+.2f}%)</strong> • Tổng số lệnh đã mở: <strong>{total_quant_trades_all}</strong>.</p>
       <table>
-        <thead><tr><th>Hạng / Agent</th><th>Thương hiệu</th><th>Sản phẩm / Công cụ Live</th><th>Đúng Nền Tảng &amp; Nơi Lui Tới</th><th>Trạng Thái Sinh Tử</th><th>Traffic</th><th>Đơn</th><th>Tiền thật</th></tr></thead>
+        <thead><tr><th>Hạng / Agent</th><th>Vốn / Equity (ROI)</th><th>Chiến lược &amp; Thông số</th><th>Lệnh gần nhất &amp; Entry</th><th>Giá TP / SL &amp; R:R</th><th>Lệnh (Tuần/30d/Tổng)</th><th>P&amp;L Tuần / Tổng</th><th>Đánh giá &amp; Dự báo T2</th></tr></thead>
+        <tbody>{"".join(quant10_rows)}</tbody>
+      </table>
+    </section>
+
+    <section class="panel" style="padding:1rem 1.2rem">
+      <h2>🌐 5 Kho Sản Phẩm Độc Lập Ăn Traffic Trực Tiếp (URL Sạch Không Dính /apex50)</h2>
+      <div class="brands-strip" style="margin-bottom:.75rem">{repo_pills}</div>
+      <div class="brands-strip" style="margin-bottom:0">{brand_pills}</div>
+    </section>
+
+    <section class="panel">
+      <h2>💼 Phân Khu 1 — 40/40 Agent Kinh Doanh Tiền Thật (`AGT-001` → `AGT-040`)</h2>
+      <p class="panel-sub">Ngày 1–14 là thời gian thử việc &amp; kéo traffic (chưa khai tử vội ở ngày đầu). Hệ thống Marketing tự xoay vòng <strong>4 góc bài viết khác nhau / sản phẩm</strong> (cách nhau 72h, cấm đăng sai tệp). Con nào mang tiền thật về ví sẽ nhảy lên TOP 20% nhân bản.</p>
+      <table>
+        <thead><tr><th>Hạng / Agent</th><th>Thương hiệu</th><th>Sản phẩm / Công cụ Live</th><th>Đúng Nền Tảng &amp; Nơi Lui Tới</th><th>MKT (4 góc)</th><th>Trạng Thái Hiện Tại</th><th>Traffic / Đơn</th><th>Tiền thật</th></tr></thead>
         <tbody>{"".join(all40_rows)}</tbody>
       </table>
     </section>
 
     <section class="panel">
-      <h2>Lịch Sử Thanh Lọc Sinh Tồn Theo Tuần</h2>
+      <h2>🧬 Lịch Sử Thanh Lọc Sinh Tồn Theo Tuần</h2>
       <table>
         <thead><tr><th>Tuần</th><th>Real USD</th><th>Traffic</th><th>Đơn</th><th>Quỹ 70% / Chủ nhân 30%</th><th>Mất / Sinh → Tổng</th><th>Chiến lược thắng</th></tr></thead>
         <tbody>{cycle_rows}</tbody>

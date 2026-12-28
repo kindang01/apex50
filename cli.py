@@ -9,6 +9,8 @@ from pathlib import Path
 
 from engine.autonomous import get_next_agent_briefs, register_ai_deliverable, run_ai_business_cycle
 from engine.catalog_seeder import seed_v4_catalog
+from engine.owner_cmd import apply_owner_command_text
+from engine.retail_products import build_all_retail_products
 from engine.standalone_repos import build_standalone_repos_and_packs
 from engine.config import get_connector_readiness, load_config, update_config
 from engine.connectors import (
@@ -94,6 +96,18 @@ def cmd_register_ai_product(args: argparse.Namespace) -> None:
 
 def cmd_build_standalone(_args: argparse.Namespace) -> None:
     _print_json(build_standalone_repos_and_packs())
+
+
+def cmd_build_retail(_args: argparse.Namespace) -> None:
+    _print_json(build_all_retail_products())
+
+
+def cmd_apply_issue_cmd(args: argparse.Namespace) -> None:
+    text = args.body
+    if args.file:
+        text = Path(args.file).read_text(encoding="utf-8")
+    res = apply_owner_command_text(body=text, author=args.author)
+    _print_json(res)
 
 
 def cmd_seed_v4(args: argparse.Namespace) -> None:
@@ -334,6 +348,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_st = sub.add_parser("build-standalone", help="Tạo 5 GitHub Repo độc lập (URL sạch không dính /apex50) + Gumroad Ready Pack")
     p_st.set_defaults(func=cmd_build_standalone)
+
+    p_rt = sub.add_parser("build-retail", help="Tạo bộ sản phẩm bán lẻ hoàn chỉnh (Excel .xlsx có công thức + Word .docx + PDF + Ảnh bìa Gumroad)")
+    p_rt.set_defaults(func=cmd_build_retail)
+
+    p_ic = sub.add_parser("apply-issue-cmd", help="Áp dụng lệnh điều khiển trực tiếp từ Chủ nhân qua GitHub Issue")
+    p_ic.add_argument("--author", required=True)
+    p_ic.add_argument("--body", default="")
+    p_ic.add_argument("--file", default="")
+    p_ic.set_defaults(func=cmd_apply_issue_cmd)
 
     p_sv4 = sub.add_parser("seed-v4", help="Kích hoạt toàn bộ 40/40 Agent Kinh Doanh trên 5 thương hiệu độc lập (v4)")
     p_sv4.add_argument("--no-site", action="store_true")
