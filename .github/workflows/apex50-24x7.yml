@@ -1,10 +1,10 @@
-name: APEX-50 Autonomous 24/7 Revenue Swarm & GitHub Pages Deploy
+name: APEX-50 v3 Autonomous 24/7 AI Swarm & GitHub Pages Deploy
 
 on:
   schedule:
-    # Tự vận hành mỗi 6 giờ (24/7 kể cả khi tắt máy tính)
+    # Tự vận hành 24/7 mỗi 6 giờ (sync USDT 3 mạng + Gumroad + Traffic -> AI nghiên cứu/tạo SP/marketing -> deploy)
     - cron: "0 */6 * * *"
-    # Phiên Tiến Hóa Khắc Nghiệt Hàng Tuần: Thứ Hai 09:00 giờ VN (02:00 UTC)
+    # Phiên Thanh Lọc Sinh Tồn Hàng Tuần: Thứ Hai 09:00 giờ VN (02:00 UTC)
     - cron: "0 2 * * 1"
   workflow_dispatch:
     inputs:
@@ -16,6 +16,7 @@ on:
         options:
           - autopilot
           - evolve
+          - ai-cycle
           - build-site
 
 permissions:
@@ -36,10 +37,16 @@ jobs:
     env:
       MARKET_LOCALE: en
       SITE_BASE_URL: ${{ secrets.SITE_BASE_URL || 'https://kindang01.github.io/apex50' }}
+      SITE_TITLE: ${{ secrets.SITE_TITLE || 'APEX-50 Autonomous AI Tools, Digital Kits & Signals' }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+      AI_AGENTS_PER_CYCLE: ${{ secrets.AI_AGENTS_PER_CYCLE || '3' }}
       PAYPAL_ME_URL: ${{ secrets.PAYPAL_ME_URL || 'https://paypal.me/01trung' }}
+      USDT_APTOS_ADDRESS: ${{ secrets.USDT_APTOS_ADDRESS || '0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068' }}
+      USDT_ERC20_ADDRESS: ${{ secrets.USDT_ERC20_ADDRESS || '0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17' }}
+      USDT_SOLANA_ADDRESS: ${{ secrets.USDT_SOLANA_ADDRESS || '8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9' }}
       TIP_JAR_URL: ${{ secrets.TIP_JAR_URL || 'https://ko-fi.com/thankyous' }}
       BUYMEACOFFEE_URL: ${{ secrets.BUYMEACOFFEE_URL }}
-      SITE_TITLE: ${{ secrets.SITE_TITLE || 'APEX-50 Free AI Micro-Tools, Automation Kits & Quant Signals' }}
       GOATCOUNTER_SITE: ${{ secrets.GOATCOUNTER_SITE }}
       GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
       INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || 'apex50indexnow2026key998877665544' }}
@@ -68,7 +75,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Unpack initial source bundle if present
+      - name: Unpack updated source bundle if present
         run: |
           if [ -f apex50_source.zip ]; then
             python -m zipfile -e apex50_source.zip .
@@ -78,11 +85,15 @@ jobs:
       - name: Install minimal dependency (numpy)
         run: pip install --quiet numpy
 
-      - name: Execute 24/7 Autopilot Cycle
-        if: ${{ github.event.inputs.action != 'evolve' && github.event.inputs.action != 'build-site' }}
+      - name: Execute 24/7 v3 Autopilot Cycle
+        if: ${{ github.event.inputs.action != 'evolve' && github.event.inputs.action != 'build-site' && github.event.inputs.action != 'ai-cycle' }}
         run: python cli.py autopilot
 
-      - name: Execute Weekly Harsh Evolution (Monday 09:00 VN or manual)
+      - name: Execute AI Brain Research & Product Cycle
+        if: ${{ github.event.inputs.action == 'ai-cycle' }}
+        run: python cli.py ai-cycle
+
+      - name: Execute Weekly Natural Selection (Monday 09:00 VN or manual)
         if: ${{ github.event.schedule == '0 2 * * 1' || github.event.inputs.action == 'evolve' }}
         run: |
           python cli.py evolve
@@ -98,7 +109,7 @@ jobs:
           git config user.email "apex50-bot@users.noreply.github.com"
           git add -A
           git reset -- secrets.env 2>/dev/null || true
-          git diff --staged --quiet || git commit -m "chore(apex50): autonomous 24/7 cycle update [skip ci]"
+          git diff --staged --quiet || git commit -m "chore(apex50-v3): autonomous 24/7 cycle update [skip ci]"
           git push || true
 
       - name: Setup GitHub Pages
