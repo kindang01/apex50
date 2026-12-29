@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T04:14:17+00:00",
+  "updated_at": "2026-12-29T05:29:32+00:00",
   "version": "v7-evolution-controller-fair-12",
   "current_week": 1,
   "phase0_day": 2,
@@ -12,12 +12,12 @@
   "quota_used": 8,
   "verification_counts": {
     "BUSINESS": {
-      "OK": 168,
+      "OK": 192,
       "UNVERIFIED": 0,
       "MISMATCH": 0
     },
     "TRADING": {
-      "OK": 28,
+      "OK": 32,
       "UNVERIFIED": 0,
       "MISMATCH": 0
     }
@@ -26,7 +26,7 @@
   "trading_capital_usd": 2600.0,
   "trading_equity_usd": 2600.0,
   "trading_realized_pnl_usd": 0.0,
-  "trading_unrealized_pnl_usd": -3.23,
+  "trading_unrealized_pnl_usd": -3.6,
   "trading_closed_trades": 0,
   "real_gross_usd": 0.0,
   "real_reinvest_70_usd": 0.0,
