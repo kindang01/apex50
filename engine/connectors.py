@@ -369,39 +369,50 @@ def send_owner_telegram_report(kind: str = "daily") -> dict[str, Any]:
         ai_cnt = conn.execute("SELECT COUNT(*) AS c FROM deliverables WHERE id LIKE 'AI-%' OR id LIKE 'V4-%'").fetchone()["c"]
         last_cyc = conn.execute("SELECT * FROM weekly_cycles ORDER BY week_number DESC LIMIT 1").fetchone()
         top3 = conn.execute(
-            "SELECT id, archetype, weekly_traffic, weekly_orders, weekly_real_usd, reproduction_index FROM agents WHERE status='ACTIVE' AND archetype NOT IN ('QUANT_MOMENTUM','QUANT_MEAN_REV') ORDER BY weekly_fitness_usd DESC LIMIT 3"
+            """
+            SELECT a.id, a.archetype, a.weekly_traffic, a.weekly_orders, a.weekly_real_usd,
+                   COALESCE(l.bfs_score, 0.0) AS bfs, COALESCE(l.status, 'CHALLENGER') AS lc_status
+            FROM agents a LEFT JOIN lifecycle l ON l.agent_id = a.id
+            WHERE a.status='ACTIVE' AND a.archetype NOT IN ('QUANT_MOMENTUM','QUANT_MEAN_REV')
+            ORDER BY bfs DESC, a.weekly_real_usd DESC LIMIT 3
+            """
         ).fetchall()
         top3_quant = conn.execute(
-            "SELECT id, archetype, weekly_paper_usd, total_paper_usd FROM agents WHERE status='ACTIVE' AND archetype IN ('QUANT_MOMENTUM','QUANT_MEAN_REV') ORDER BY weekly_paper_usd DESC LIMIT 3"
+            """
+            SELECT a.id, a.archetype, a.weekly_paper_usd, a.total_paper_usd, COALESCE(l.bfs_score, 0.0) AS bfs
+            FROM agents a LEFT JOIN lifecycle l ON l.agent_id = a.id
+            WHERE a.status='ACTIVE' AND a.archetype IN ('QUANT_MOMENTUM','QUANT_MEAN_REV')
+            ORDER BY bfs DESC, a.total_paper_usd DESC LIMIT 4
+            """
         ).fetchall()
+        reserve_cnt = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='RESEARCH_RESERVE'").fetchone()["c"]
+        ver_mismatch = conn.execute("SELECT COUNT(*) AS c FROM verifications WHERE week_number=? AND status='MISMATCH'", (wk,)).fetchone()["c"]
         gr_live = int(get_state(conn, "gumroad_live_count", "0") or "0")
 
-    bonus = int(math.floor(max(0.0, float(real_t["r"])) / cfg.usd_per_new_agent))
-    target_biz = min(cfg.max_population_size - cfg.trading_sandbox_population, cfg.base_business_population + bonus)
-    title = "📊 BÁO CÁO TUẦN APEX-50 v5 (50/50 AGENT • THANH LỌC)" if kind == "weekly" else "⚡ BÁO CÁO 24/7 APEX-50 v5 (50/50 AGENT)"
+    title = "⚔️ WAR ROOM TUẦN APEX-50 v7 (8 KD + 4 TRADING)" if kind == "weekly" else "⚡ BÁO CÁO 24/7 APEX-50 v7 (8 KD + 4 TRADING)"
     top_lines = "\n".join(
-        f"  • <code>{r['id']}</code> ({r['archetype']}): {r['weekly_traffic']} traffic | {r['weekly_orders']} đơn | ${r['weekly_real_usd']:.2f}"
+        f"  • <code>{r['id']}</code> [{r['lc_status']} • BFS {r['bfs']:.1f}]: {r['weekly_traffic']} traffic | {r['weekly_orders']} đơn | ${r['weekly_real_usd']:.2f}"
         for r in top3
     )
     quant_lines = "\n".join(
-        f"  • <code>{q['id']}</code> ({q['archetype']}): Tuần {q['weekly_paper_usd']:+.2f}$ ảo | Tổng {q['total_paper_usd']:+.2f}$ ảo"
+        f"  • <code>{q['id']}</code> ({q['archetype']} • BFS {q['bfs']:.1f}): Tuần {q['weekly_paper_usd']:+.2f}$ | Tổng {q['total_paper_usd']:+.2f}$ nến thật"
         for q in top3_quant
     )
     cyc_line = (
-        f"\n🧬 Tuần chốt gần nhất (W{last_cyc['week_number']}): Đào thải -{last_cyc['killed_count']} / Nhân bản +{last_cyc['spawned_count']} | Thắng: <b>{last_cyc['winning_archetype']}</b>"
+        f"\n🧬 War Room gần nhất (W{last_cyc['week_number']}): Chuyển Reserve/loại -{last_cyc['killed_count']} / Sinh mới +{last_cyc['spawned_count']} | Thắng: <b>{last_cyc['winning_archetype']}</b>"
         if last_cyc else ""
     )
     msg = (
         f"<b>{title}</b>\n"
-        f"🗓 Giai đoạn 0: Ngày <b>{p0_day}/{cfg.phase0_duration_days}</b> • Tuần {wk}\n"
-        f"💵 Tổng Tiền Thật (PayPal+USDT+Gumroad[{gr_live} SP]): <b>${real_t['g']:,.2f}</b>\n"
+        f"🗓 Giai đoạn 0: Ngày <b>{p0_day}/{cfg.phase0_duration_days}</b> • Tuần {wk} • 🛡️ Judge MISMATCH: <b>{ver_mismatch}</b>\n"
+        f"💵 Tổng Tiền Thật Đã Kiểm Chứng (USDT+Gumroad[{gr_live} SP]): <b>${real_t['g']:,.2f}</b>\n"
         f"🏦 Quỹ 70% tái đầu tư: <b>${real_t['r']:,.2f}</b> | 👤 Trích chủ nhân 30%: <b>${real_t['o']:,.2f}</b>\n"
-        f"🤖 Tổng <b>{biz_cnt + quant_cnt} Agent</b> = <b>{biz_cnt}</b> Kinh Doanh (mục tiêu {target_biz}, +{bonus} suất) + <b>{quant_cnt}</b> Trading Ảo\n"
-        f"🧠 Sản phẩm thương mại Live: <b>{ai_cnt}</b> + <b>5 GitHub Repo Độc Lập</b> | 📈 Tuần này: <b>{wk_live['tr']:,}</b> traffic • <b>{wk_live['od']}</b> đơn"
+        f"🤖 Đội hình công bằng: <b>{biz_cnt} Kinh Doanh</b> + <b>{quant_cnt} Trading nến thật</b> = <b>{biz_cnt + quant_cnt} hoạt động</b> (Lưu kho Reserve: {reserve_cnt})\n"
+        f"📈 Tuần này: <b>{wk_live['tr']:,}</b> traffic thật • <b>{wk_live['od']}</b> đơn thật"
         f"{cyc_line}\n\n"
-        f"🏆 Top 3 Kinh Doanh (40 con):\n{top_lines}\n\n"
-        f"🧪 Top 3 Trading Ảo (10 con, giá thật CoinGecko):\n{quant_lines}\n"
-        + (f"\n🌐 Dashboard 50/50 Live: {base_url}/dashboard/index.html" if base_url else "")
+        f"🏆 Top 3 Kinh Doanh (8 con hoạt động):\n{top_lines}\n\n"
+        f"🧪 4 Con Trading Nến Thật Binance:\n{quant_lines}\n"
+        + (f"\n🌐 Dashboard 1-Link v7: {base_url}/dashboard/index.html" if base_url else "")
     )
     try:
         _http_request(

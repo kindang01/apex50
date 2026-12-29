@@ -1,0 +1,63 @@
+{
+  "research": {
+    "brand": "dev-pilot",
+    "niche": "AI engineers budgeting multi-step MCP tool-calling LLM agents, retry loop circuit breakers, and tiered fallback routing across Claude, OpenAI, and Gemini",
+    "target_buyer": "AI engineers, MCP server builders, backend/LLM ops engineers, and micro-SaaS founders",
+    "pain_point": "Injecting 20+ MCP tool schemas into every turn plus uncached retry loops drives quadratic token bills and runaway $1+ rogue sessions that crush SaaS margins.",
+    "product_title": "MCP Agent Retry & Budget Cap Router Calculator",
+    "price_usd": 19.0,
+    "kind": "tool",
+    "keywords": [
+      "mcp agent token cost calculator",
+      "llm retry loop circuit breaker budget",
+      "claude openai gemini fallback router pricing",
+      "ai agent unit economics calculator"
+    ]
+  },
+  "channel_fit": {
+    "brand": "dev-pilot",
+    "target_platforms": [
+      "GitHub Search & Repos",
+      "Dev.to",
+      "Hashnode",
+      "Hacker News (Show HN)",
+      "Hugging Face Spaces",
+      "PyPI / npm"
+    ],
+    "exact_communities": [
+      "r/LocalLLaMA",
+      "r/ClaudeAI",
+      "r/SaaS",
+      "r/SideProject",
+      "r/Python",
+      "r/devops",
+      "MCP Developer Discord"
+    ],
+    "allowed_auto_apis": [
+      "devto",
+      "hashnode",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
+  "marketing": {
+    "target_platforms": "GitHub, Dev.to, Hashnode, Hacker News (Show HN), Reddit (r/LocalLLaMA, r/ClaudeAI, r/Python)",
+    "exact_communities": "r/LocalLLaMA, r/ClaudeAI, r/SaaS, r/Python, MCP Developer Discord",
+    "devto_title": "Why 24 MCP Tools + Retry Loops Blow Up Your LLM Bill (And a Free Budget Cap Calculator)",
+    "devto_tags": [
+      "ai",
+      "llm",
+      "devops",
+      "saas"
+    ],
+    "devto_markdown": "Most LLM cost calculators assume a clean single-turn prompt. Production **MCP (Model Context Protocol)** agents don't fail on turn 1—they bleed money on turns 4 through 15:\n\n1. **MCP Schema Bloat:** Loading 24 tool schemas (~180 tokens each = 4,320 tokens) into every turn multiplies quadratically across a multi-step loop.\n2. **The Retry Tax:** A failing SQL or patch tool that triggers 3–5 self-correction retries re-sends the full accumulated context + error trace every iteration.\n3. **Missing Tier-1 Routing:** Sending simple extraction or tool-formatting steps to a frontier model instead of `Haiku 5.5` / `GPT-6 Luna` / `Gemini 3.8 Flash` wastes 70–85% of your margin.\n\n### 4-Step Speed-Hack Checklist Before Deploying Any Agent\n- **Dynamic MCP Tool Filtering:** Route only the top-5 relevant MCP schemas per state (cuts tool-schema input bloat by ~75%).\n- **Pin Static Prefix First:** Keep system prompt + tool definitions immutable at index 0 to lock 80–90% prompt cache read discounts.\n- **Semantic Tier-1 Routing:** Handle 65–75% of deterministic turns on a fast sub-$1/1M tier, escalating to frontier reasoning only on synthesis or 2x schema errors.\n- **Inline Circuit Breaker + Hard Cap:** Trip after `max_iterations` or 3 identical tool-call hashes, and enforce a per-session dollar ceiling before forwarding requests.\n\nI built a free, zero-login **MCP Agent Retry & Budget Cap Router Calculator** comparing Claude, OpenAI, and Gemini 2026 rate tiers and exporting a ready-to-use Gateway Policy JSON:\n\n👉 Try it free in your browser: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html",
+    "reddit_post": "Target Communities: r/LocalLLaMA, r/ClaudeAI, r/Python, r/SaaS\n\nTitle: Built a free MCP Agent Retry & Budget Cap Router Calculator (exports Gateway Policy JSON)\n\nBody:\nSingle-turn token calculators underestimate multi-step MCP agents by 5x-10x because of three compounding drivers: 20+ MCP tool schemas repeated every turn, quadratic history + tool-payload accumulation, and runaway retry loops when a tool call errors out.\n\nI built a browser-local calculator for AI engineers:\n- Models MCP schema bloat with vs. without dynamic top-k tool filtering (-75% schema tokens)\n- Compares naive all-frontier uncached runs vs. Tier-1 fast routing (Haiku 5.5 / GPT-6 Luna / Gemini 3.8 Flash) + prompt cache hits\n- Shows the worst-case 20-turn rogue retry blast radius vs. a hard per-session dollar cap\n- Outputs a copyable/downloadable Gateway Policy JSON (`max_loop_iterations`, `identical_tool_hash_limit`, `hard_session_cap_usd`)\n\nZero signup, runs 100% locally: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html",
+    "community_post": "MCP Developer Discord / Show HN: Quantify your MCP tool-schema token bloat, 20-turn rogue retry blast radius, and Tier-1 fallback router savings across Claude, OpenAI, and Gemini—plus export a Gateway Policy JSON in 15 seconds: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html",
+    "telegram_post": "⚙️ <b>MCP Agent Retry &amp; Budget Cap Router Calculator</b> (DevPilot)\n\n🎯 <b>For:</b> AI engineers, MCP server builders &amp; LLM SaaS founders\n💡 <b>Solves:</b> Models MCP schema bloat, runaway retry loops, Tier-1 fallback routing (Claude / OpenAI / Gemini) &amp; exports a Gateway Policy JSON.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html\">Open the free browser calculator →</a>",
+    "x_posts": [
+      "Loading 24 MCP tool schemas into every step + uncached retry loops silently 6x your LLM bill. Built a free MCP Agent Retry & Budget Cap Router Calculator (exports Gateway Policy JSON): https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html #AI #MCP #LLM",
+      "Before shipping any tool-calling agent: check your 20-turn rogue loop blast radius, dynamic MCP tool filtering savings, and Tier-1 router gross margin: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html #DevOps #Claude #Gemini"
+    ]
+  }
+}

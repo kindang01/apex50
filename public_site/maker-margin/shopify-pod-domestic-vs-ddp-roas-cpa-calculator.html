@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopify POD Domestic vs. DDP ROAS &amp; CPA Calculator — MakerMargin</title>
+  <meta name="description" content="True Profit Margin, Fee &amp; SKU Pricing Calculators for Etsy, Shopify &amp; Handmade Sellers">
+  <meta property="og:title" content="Shopify POD Domestic vs. DDP ROAS &amp; CPA Calculator — MakerMargin">
+  <meta property="og:description" content="True Profit Margin, Fee &amp; SKU Pricing Calculators for Etsy, Shopify &amp; Handmade Sellers">
+  <meta property="og:image" content="https://kindang01.github.io/apex50/img/maker-margin-hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kindang01.github.io/apex50/img/maker-margin-hero.jpg">
+  <link rel="stylesheet" href="brand.css">
+  <meta name="apex50-agent" content="AGT-030">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Shopify POD Domestic vs. DDP ROAS & CPA Calculator", "description": "True Profit Margin, Fee & SKU Pricing Calculators for Etsy, Shopify & Handmade Sellers", "brand": {"@type": "Brand", "name": "MakerMargin"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-dot" aria-hidden="true">M</span>
+        <span>MakerMargin</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="menu-maker-margin" popovertargetaction="toggle" aria-controls="menu-maker-margin">Menu ☰</button>
+        <ul id="menu-maker-margin" class="site-menu" popover="auto">
+          <li><a href="index.html" >Overview</a></li>
+          <li><a href="index.html#tools" aria-current="page">Calculators</a></li>
+          <li><a href="index.html#kits" >Kits &amp; Playbooks</a></li>
+          <li><a href="#checkout">Get Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+            <section class="hero-split">
+              <div>
+                <span class="badge">FREE INTERACTIVE CALCULATOR</span>
+                <h1>Shopify POD Domestic vs. DDP ROAS &amp; CPA Calculator</h1>
+                <p class="hero-sub">True Profit Margin, Fee &amp; SKU Pricing Calculators for Etsy, Shopify &amp; Handmade Sellers</p>
+                <div class="trust-row">
+                  <span>✓ Built for Etsy makers, candle/soap/jewelry studios, Shopify POD &amp; Amazon FBA s</span>
+                  <span>✓ Zero Signup</span>
+                  <span>✓ 2026 Edition</span>
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#workspace">Use Calculator Free ↓</a>
+                  <a class="btn" href="#checkout">Support / Pro Pack ($19)</a>
+                </div>
+              </div>
+              <figure class="hero-frame" style="margin:0">
+                <img src="../img/maker-margin-hero.jpg" alt="MakerMargin interface showcase" width="1280" height="720" fetchpriority="high" decoding="async">
+                <figcaption class="hero-caption">
+                  <span>MakerMargin</span>
+                  <span>100% Browser-Local • Instant Math</span>
+                </figcaption>
+              </figure>
+            </section>
+                <section id="workspace" class="stage-card" aria-label="Interactive calculator workspace">
+                  <div class="stage-head">
+                    <h2>⚡ Live Interactive Workspace</h2>
+                    <span class="muted" style="font-size:.82rem">Runs 100% locally in your browser • Zero data sent to servers</span>
+                  </div>
+                  <div class="tw-wrap" data-tool="pod-roas-routing">
+  <div class="tw-presets">
+    <span class="tw-plabel">2026 POD SKUs:</span>
+    <button type="button" class="tw-chip" data-p="tee">Bella+Canvas 3001 Tee ($34)</button>
+    <button type="button" class="tw-chip" data-p="hood">Gildan 18500 Hoodie ($58)</button>
+    <button type="button" class="tw-chip" data-p="mug">11oz Ceramic Mug ($22)</button>
+    <button type="button" class="tw-chip" data-p="canvas">16x20 Framed Canvas ($64)</button>
+  </div>
+
+  <div class="tw-sections">
+    <div class="tw-panel">
+      <h3>Storefront &amp; Ad Economics <span>Shopify</span></h3>
+      <div class="tw-grid">
+        <label>Retail Price ($)<input id="price" type="number" value="34" step="0.5" min="1"></label>
+        <label>Buyer Shipping Paid ($)<input id="shipCharged" type="number" value="4.95" step="0.25" min="0"></label>
+        <label>Shopify Gateway
+          <select id="gw">
+            <option value="0.029" selected>Basic (2.9% + $0.30)</option>
+            <option value="0.027">Grow (2.7% + $0.30)</option>
+            <option value="0.025">Advanced (2.5% + $0.30)</option>
+          </select>
+        </label>
+        <label>Paid Ad CPA ($ / Order)<input id="cpa" type="number" value="14.50" step="0.5" min="0"></label>
+        <label>Q4 Peak Surcharge
+          <select id="peak">
+            <option value="0" selected>Standard Season ($0.00)</option>
+            <option value="0.40">Peak Oct–Jan (+$0.40/item)</option>
+          </select>
+        </label>
+        <label>Monthly Orders<input id="orders" type="number" value="180" step="10" min="1"></label>
+      </div>
+    </div>
+
+    <div class="tw-panel">
+      <h3>Route A: Cross-Border + 2026 Tariff <span>DDP</span></h3>
+      <div class="tw-grid">
+        <label>Overseas Blank+Print ($)<input id="cbCogs" type="number" value="7.80" step="0.2" min="0"></label>
+        <label>Cross-Border Ship ($)<input id="cbShip" type="number" value="6.90" step="0.2" min="0"></label>
+        <label>De Minimis Duty (%)<input id="cbDuty" type="number" value="22" step="1" min="0" max="100"></label>
+        <label>DDP Broker Fee ($)<input id="cbFee" type="number" value="1.50" step="0.25" min="0"></label>
+        <label>Transit Refund Rate (%)<input id="cbRef" type="number" value="5.5" step="0.5" min="0" max="50"></label>
+      </div>
+    </div>
+
+    <div class="tw-panel">
+      <h3>Route B: US Domestic Routing <span>Local</span></h3>
+      <div class="tw-grid">
+        <label>US Blank+Print ($)<input id="usCogs" type="number" value="10.36" step="0.2" min="0"></label>
+        <label>US Domestic Ship ($)<input id="usShip" type="number" value="4.75" step="0.2" min="0"></label>
+        <label>Plan Discount (%)<input id="usDisc" type="number" value="0" step="1" min="0" max="35"></label>
+        <label>US Refund Rate (%)<input id="usRef" type="number" value="2.0" step="0.5" min="0" max="50"></label>
+        <label>Target Net Margin (%)<input id="targetMargin" type="number" value="20" step="1" min="1" max="80"></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+
+  <div class="tw-out-head">
+    <strong>2026 SKU Unit Economics &amp; Break-Even ROAS Comparison</strong>
+    <div class="tw-btns">
+      <button type="button" class="tw-copy sec" id="csvBtn">Export CSV Matrix</button>
+      <button type="button" class="tw-copy" id="copyBtn">Copy Audit Report</button>
+    </div>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root = document.querySelector('[data-tool="pod-roas-routing"]');
+  if(!root) return;
+  const STORAGE_KEY = 'mm_pod_roas_v1';
+  const $ = id => root.querySelector('#' + id);
+  const ids = ['price','shipCharged','gw','cpa','peak','orders','cbCogs','cbShip','cbDuty','cbFee','cbRef','usCogs','usShip','usDisc','usRef','targetMargin'];
+  const presets = {
+    tee:    {price:34, shipCharged:4.95, gw:'0.029', cpa:14.50, peak:'0',    orders:180, cbCogs:7.80,  cbShip:6.90, cbDuty:22, cbFee:1.50, cbRef:5.5, usCogs:10.36, usShip:4.75, usDisc:0,  usRef:2.0, targetMargin:20},
+    hood:   {price:58, shipCharged:6.95, gw:'0.029', cpa:21.00, peak:'0.40', orders:120, cbCogs:15.20, cbShip:9.80, cbDuty:25, cbFee:2.00, cbRef:6.0, usCogs:20.40, usShip:7.65, usDisc:10, usRef:2.5, targetMargin:22},
+    mug:    {price:22, shipCharged:4.95, gw:'0.029', cpa:12.00, peak:'0',    orders:240, cbCogs:4.10,  cbShip:6.20, cbDuty:18, cbFee:1.25, cbRef:6.5, usCogs:5.85,  usShip:5.35, usDisc:0,  usRef:2.5, targetMargin:18},
+    canvas: {price:64, shipCharged:0.00, gw:'0.027', cpa:24.00, peak:'0',    orders:90,  cbCogs:16.50, cbShip:14.50,cbDuty:20, cbFee:2.50, cbRef:7.0, usCogs:22.80, usShip:9.90, usDisc:12, usRef:2.0, targetMargin:25}
+  };
+
+  function loadSaved(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      const obj = JSON.parse(raw);
+      ids.forEach(k => { if(obj[k] !== undefined && $(k)) $(k).value = obj[k]; });
+    }catch(_e){}
+  }
+
+  function saveCurrent(){
+    try{
+      const state = {};
+      ids.forEach(k => { state[k] = $(k).value; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }catch(_e){}
+  }
+
+  function calcRoute(rev, gwRate, peakFee, cogs, ship, dutyPct, brokerFee, refundPct, cpa){
+    const gatewayFee = rev * gwRate + 0.30;
+    const dutyCost = cogs * (dutyPct / 100);
+    const refundReserve = rev * (refundPct / 100);
+    const landedCost = cogs + ship + peakFee + dutyCost + brokerFee + gatewayFee + refundReserve;
+    const contribMargin = rev - landedCost;
+    const maxCpa = Math.max(0, contribMargin);
+    const breakEvenRoas = contribMargin > 0 ? (rev / contribMargin) : 99.9;
+    const netProfit = contribMargin - cpa;
+    const netMarginPct = rev > 0 ? (netProfit / rev) * 100 : 0;
+    return { gatewayFee, dutyCost, refundReserve, landedCost, contribMargin, maxCpa, breakEvenRoas, netProfit, netMarginPct };
+  }
+
+  function fmt(n){ return '$' + n.toFixed(2); }
+
+  let lastCsv = '';
+
+  function calc(){
+    saveCurrent();
+    const price = +$('price').value || 0;
+    const shipCharged = +$('shipCharged').value || 0;
+    const rev = price + shipCharged;
+    const gwRate = +$('gw').value || 0.029;
+    const cpa = +$('cpa').value || 0;
+    const peak = +$('peak').value || 0;
+    const orders = Math.max(1, +$('orders').value || 1);
+    const targetPct = +$('targetMargin').value || 20;
+
+    const cb = calcRoute(
+      rev, gwRate, peak,
+      +$('cbCogs').value || 0, +$('cbShip').value || 0,
+      +$('cbDuty').value || 0, +$('cbFee').value || 0,
+      +$('cbRef').value || 0, cpa
+    );
+    const usBlankAfterDisc = (+$('usCogs').value || 0) * (1 - ((+$('usDisc').value || 0) / 100));
+    const us = calcRoute(
+      rev, gwRate, peak,
+      usBlankAfterDisc, +$('usShip').value || 0,
+      0, 0,
+      +$('usRef').value || 0, cpa
+    );
+
+    const diffPerOrder = us.netProfit - cb.netProfit;
+    const monthlyDelta = diffPerOrder * orders;
+    const winner = diffPerOrder >= 0 ? 'US Domestic Routing' : 'Cross-Border DDP';
+    const bestMarginPct = Math.max(us.netMarginPct, cb.netMarginPct);
+    const targetRoas = (us.contribMargin - (rev * targetPct / 100)) > 0
+      ? (rev / (us.contribMargin - (rev * targetPct / 100))).toFixed(2) + 'x'
+      : 'Price Too Low';
+
+    $('kpis').innerHTML = `
+      <div class="tw-kpi ${us.netProfit >= 0 ? 'tw-ok' : 'tw-danger'}">
+        <span>US Domestic Net / Order</span>
+        <strong>${us.netProfit >= 0 ? '+' : ''}${fmt(us.netProfit)}</strong>
+        <em>Max CPA: ${fmt(us.maxCpa)} • BE ROAS: ${us.breakEvenRoas.toFixed(2)}x</em>
+      </div>
+      <div class="tw-kpi ${cb.netProfit >= 0 ? 'tw-warn' : 'tw-danger'}">
+        <span>Cross-Border DDP Net / Order</span>
+        <strong>${cb.netProfit >= 0 ? '+' : ''}${fmt(cb.netProfit)}</strong>
+        <em>Max CPA: ${fmt(cb.maxCpa)} • BE ROAS: ${cb.breakEvenRoas.toFixed(2)}x</em>
+      </div>
+      <div class="tw-kpi ${monthlyDelta >= 0 ? 'tw-ok' : 'tw-warn'}">
+        <span>Monthly Routing Advantage</span>
+        <strong>${monthlyDelta >= 0 ? '+' : ''}$${Math.round(Math.abs(monthlyDelta)).toLocaleString()}/mo</strong>
+        <em>${winner} saves ${fmt(Math.abs(diffPerOrder))}/order</em>
+      </div>
+      <div class="tw-kpi">
+        <span>Target ${targetPct}% Margin ROAS</span>
+        <strong>${targetRoas}</strong>
+        <em>Best post-ad margin: ${bestMarginPct.toFixed(1)}%</em>
+      </div>`;
+
+    $('bar').style.width = Math.min(100, Math.max(6, bestMarginPct * 2.2)) + '%';
+
+    const verdict = diffPerOrder > 0.25
+      ? `SWITCH TO US DOMESTIC: Even with a higher blank cost, skipping the ${(+$('cbDuty').value||0)}% formal entry tariff + DDP broker fee yields +${fmt(diffPerOrder)}/order (+$${Math.round(monthlyDelta).toLocaleString()}/mo).`
+      : diffPerOrder < -0.25
+      ? `CROSS-BORDER STILL CHEAPER: Overseas sourcing beats US routing by ${fmt(-diffPerOrder)}/order, provided DDP duties remain capped at ${(+$('cbDuty').value||0)}%.`
+      : `NEAR PARITY: Prioritize US domestic routing for 3–5 day delivery and lower Meta feedback penalties.`;
+
+    $('out').textContent =
+`2026 SHOPIFY POD UNIT ECONOMICS AUDIT (Order Revenue: ${fmt(rev)} | Paid CPA: ${fmt(cpa)})
+----------------------------------------------------------------------------------
+COST LINE ITEM                 | ROUTE A: CROSS-BORDER DDP | ROUTE B: US DOMESTIC
+Blank + Print (after plan %)   | ${fmt(+$('cbCogs').value||0).padEnd(25)} | ${fmt(usBlankAfterDisc)}
+Shipping + Peak Surcharge      | ${fmt((+$('cbShip').value||0)+peak).padEnd(25)} | ${fmt((+$('usShip').value||0)+peak)}
+2026 De Minimis Duty + DDP Fee | ${fmt(cb.dutyCost + (+$('cbFee').value||0)).padEnd(25)} | $0.00
+Gateway (${(gwRate*100).toFixed(1)}%+$0.30) + Refunds  | ${fmt(cb.gatewayFee + cb.refundReserve).padEnd(25)} | ${fmt(us.gatewayFee + us.refundReserve)}
+----------------------------------------------------------------------------------
+Total Pre-Ad Landed Cost       | ${fmt(cb.landedCost).padEnd(25)} | ${fmt(us.landedCost)}
+Contribution Margin (Max CPA)  | ${fmt(cb.contribMargin).padEnd(25)} | ${fmt(us.contribMargin)}
+Break-Even ROAS                | ${(cb.breakEvenRoas.toFixed(2)+'x').padEnd(25)} | ${us.breakEvenRoas.toFixed(2)}x
+Net Profit After ${fmt(cpa)} CPA     | ${fmt(cb.netProfit).padEnd(25)} | ${fmt(us.netProfit)} (${us.netMarginPct.toFixed(1)}%)
+Monthly Net (${orders} orders/mo)   | $${Math.round(cb.netProfit*orders).toLocaleString().padEnd(24)} | $${Math.round(us.netProfit*orders).toLocaleString()}
+----------------------------------------------------------------------------------
+VERDICT: ${verdict}`;
+
+    lastCsv = [
+      'Metric,Cross_Border_DDP,US_Domestic_Routing',
+      `Order_Revenue,${rev.toFixed(2)},${rev.toFixed(2)}`,
+      `Blank_And_Print,${(+$('cbCogs').value||0).toFixed(2)},${usBlankAfterDisc.toFixed(2)}`,
+      `Shipping_And_Peak,${((+$('cbShip').value||0)+peak).toFixed(2)},${((+$('usShip').value||0)+peak).toFixed(2)}`,
+      `Tariff_And_DDP_Fee,${(cb.dutyCost + (+$('cbFee').value||0)).toFixed(2)},0.00`,
+      `Gateway_And_Refund_Reserve,${(cb.gatewayFee + cb.refundReserve).toFixed(2)},${(us.gatewayFee + us.refundReserve).toFixed(2)}`,
+      `Pre_Ad_Contribution_Margin,${cb.contribMargin.toFixed(2)},${us.contribMargin.toFixed(2)}`,
+      `Break_Even_ROAS,${cb.breakEvenRoas.toFixed(2)},${us.breakEvenRoas.toFixed(2)}`,
+      `Net_Profit_After_CPA,${cb.netProfit.toFixed(2)},${us.netProfit.toFixed(2)}`,
+      `Monthly_Profit_${orders}_Orders,${(cb.netProfit*orders).toFixed(2)},${(us.netProfit*orders).toFixed(2)}`
+    ].join('\n');
+  }
+
+  root.querySelectorAll('.tw-chip').forEach(btn => btn.addEventListener('click', () => {
+    const p = presets[btn.dataset.p];
+    if(!p) return;
+    Object.keys(p).forEach(k => { if($(k)) $(k).value = p[k]; });
+    calc();
+  }));
+  root.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+  $('copyBtn').addEventListener('click', () => {
+    navigator.clipboard?.writeText($('out').textContent);
+    $('copyBtn').textContent = 'Copied ✓';
+    setTimeout(() => $('copyBtn').textContent = 'Copy Audit Report', 1600);
+  });
+  $('csvBtn').addEventListener('click', () => {
+    const blob = new Blob([lastCsv], {type: 'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'shopify-pod-roas-routing-audit.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  loadSaved();
+  calc();
+})();
+</script>
+                </section>
+    <section id="checkout" class="section" aria-labelledby="chk-h-makermarginAGT030shopifypo">
+      <div class="checkout-grid">
+        <div class="checkout-pitch">
+          <span class="badge">Optional Pro Support &amp; Offline Bundle</span>
+          <h2 id="chk-h-makermarginAGT030shopifypo" style="margin:.6rem 0 .2rem;font-size:1.25rem">Shopify POD Domestic vs. DDP ROAS &amp; CPA Calculator</h2>
+          <div class="price-big">$19 <small>USD • or Pay What You Want</small></div>
+          <ul class="check-perks"><li>✓ 100% free interactive browser version — no login required</li><li>✓ Support continued 2026 formula & tax-table updates</li><li>✓ Priority Pro CSV templates & commercial usage license</li></ul>
+          
+        </div>
+        <div class="tabs-box" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Payment methods"><button type="button" role="tab" id="t-makermarginAGT030shopifypo-paypal" aria-selected="true" tabindex="0">PayPal USD</button><button type="button" role="tab" id="t-makermarginAGT030shopifypo-usdt" aria-selected="false" tabindex="-1">USDT (3 Chains)</button><button type="button" role="tab" id="t-makermarginAGT030shopifypo-kofi" aria-selected="false" tabindex="-1">Ko-fi ☕</button></div>
+          <div role="tabpanel" aria-labelledby="t-makermarginAGT030shopifypo-paypal" tabindex="0"><div class="panel-inner"><p class="muted" style="margin-top:0">Fastest global checkout via PayPal in USD. Add note <code>AGT-030</code> for instant receipt attribution.</p>
+            <a class="btn btn-pp" href="https://paypal.me/01trung/19USD" target="_blank" rel="noopener" style="width:100%">Pay $19 USD with PayPal →</a></div></div><div role="tabpanel" aria-labelledby="t-makermarginAGT030shopifypo-usdt" hidden="until-found"><div class="panel-inner"><div class="usdt-row" id="usdt-makermarginAGT030shopifypo">
+              <div>
+                <div style="font-weight:800;font-size:.98rem">Send Exact <strong>19.31 USDT</strong></div>
+                <div class="usdt-nets"><button type="button" class="net-btn active" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 network fee">Solana (SPL)</button><button type="button" class="net-btn " data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 network fee">Aptos</button><button type="button" class="net-btn " data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
+                <div class="addr-mono" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+                  <span class="muted" style="font-size:.78rem" data-role="fee">~$0.001 network fee • Auto-verified on-chain</span>
+                  <button type="button" class="btn btn-usdt" data-role="copy" style="padding:.42rem .85rem;font-size:.8rem">Copy Address</button>
+                </div>
+              </div>
+              <div class="qr-box"><img data-role="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" alt="USDT wallet QR code" width="132" height="132" loading="lazy"></div>
+            </div>
+            <script>
+            (function(){
+              const box=document.getElementById('usdt-makermarginAGT030shopifypo'); if(!box) return;
+              const addrEl=box.querySelector('[data-role="addr"]'), feeEl=box.querySelector('[data-role="fee"]'),
+                    qrEl=box.querySelector('[data-role="qr"]'), cp=box.querySelector('[data-role="copy"]');
+              box.querySelectorAll('.net-btn').forEach(b=>b.addEventListener('click',()=>{
+                box.querySelectorAll('.net-btn').forEach(x=>x.classList.remove('active'));
+                b.classList.add('active');
+                addrEl.textContent=b.dataset.addr;
+                feeEl.textContent=b.dataset.fee+' • Auto-verified on-chain';
+                qrEl.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(b.dataset.addr);
+              }));
+              cp.addEventListener('click',()=>{
+                navigator.clipboard?.writeText(addrEl.textContent.trim());
+                cp.textContent='Copied ✓'; setTimeout(()=>cp.textContent='Copy Address',1600);
+              });
+            })();
+            </script></div></div><div role="tabpanel" aria-labelledby="t-makermarginAGT030shopifypo-kofi" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Prefer Ko-fi? Support MakerMargin directly with PayPal-backed Ko-fi checkout.</p>
+            <a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener" style="width:100%">Support on Ko-fi ☕ →</a></div></div>
+        </div>
+      </div>
+    </section>
+                <section class="section">
+                  <div class="sec-head">
+                    <h2>More from MakerMargin</h2>
+                    <a href="index.html">View all (9) →</a>
+                  </div>
+                  <div class="cards-grid">
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="candle-soap-multi-oil-batch-ifra-cost-calculator.html">Candle &amp; Soap Multi-Oil Batch &amp; IFRA Cost Calculator</a></h3>
+                      <p>Candle and soap makers waste expensive wax and fragrance oils because generic calculators confuse total vessel weight with wax-only wei</p>
+                      <a class="btn" href="candle-soap-multi-oil-batch-ifra-cost-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$15</span>
+                      </div>
+                      <h3><a href="etsy-true-profit-offsite-ads-fee-calculator.html">Etsy True Profit &amp; Offsite Ads Fee Calculator</a></h3>
+                      <p>Etsy sellers who price by doubling materials silently lose money once 6.5% fees on baked-in shipping, 3% plus $0.25 processing on sales</p>
+                      <a class="btn" href="etsy-true-profit-offsite-ads-fee-calculator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="shopify-pod-bundle-2026-ddp-tariff-margin-tool.html">Shopify POD Bundle &amp; 2026 DDP Tariff Margin Tool</a></h3>
+                      <p>Single-item print-on-demand orders on Shopify bleed margin under fixed payment fees, rising ad acquisition costs, and 2026 cross-border</p>
+                      <a class="btn" href="shopify-pod-bundle-2026-ddp-tariff-margin-tool.html">Open →</a>
+                    </article></div>
+                </section></main>
+  <footer class="site-footer">
+    <strong>MakerMargin</strong> — True Profit Margin, Fee &amp; SKU Pricing Calculators for Etsy, Shopify &amp; Handmade Sellers<br>
+    Global instant checkout via PayPal USD, Card (Gumroad), Ko-fi &amp; USDT (Solana / Aptos / ERC-20) • Updated 2026-12-29
+  </footer>
+  <script>
+(function(){
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, focusTab){
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        const p = panels[i];
+        if (p) {
+          if (on) { p.removeAttribute('hidden'); p.tabIndex = 0; }
+          else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); }
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+      const p = panels[idx];
+      if (p) p.addEventListener('beforematch', () => activate(tab, false));
+    });
+  });
+})();
+</script>
+</body>
+</html>

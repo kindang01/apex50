@@ -1,0 +1,58 @@
+{
+  "research": {
+    "brand": "ops-foundry",
+    "niche": "Weighted interview rubrics, paid micro-project evaluation calculators, and 90-day bad-hire margin bleed estimators for small service agencies",
+    "target_buyer": "Small digital agency founders, operations managers, and fractional COOs (5-35 staff)",
+    "pain_point": "Unstructured gut-feel agency interviews miss execution red flags, causing $25k-$45k in 90-day wasted payroll, senior 'hero tax' rework, and client churn when a single mis-hire slips through.",
+    "product_title": "Agency Paid Trial & Bad-Hire Bleed Calculator",
+    "price_usd": 15.0,
+    "kind": "tool",
+    "keywords": [
+      "agency bad hire cost calculator",
+      "paid test project hiring rubric",
+      "small agency interview scorecard",
+      "service agency hiring roi"
+    ]
+  },
+  "channel_fit": {
+    "brand": "ops-foundry",
+    "target_platforms": [
+      "LinkedIn",
+      "Notion Marketplace",
+      "Gumroad Discover",
+      "Facebook Agency Owner Groups",
+      "Pinterest Business"
+    ],
+    "exact_communities": [
+      "r/agency",
+      "r/digital_marketing",
+      "r/smallbusiness",
+      "r/Entrepreneur",
+      "Agency Builders Masterminds",
+      "Online Geniuses Slack",
+      "Superpath"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
+  "marketing": {
+    "target_platforms": "LinkedIn, Notion Marketplace, Gumroad Discover, Pinterest Business, Reddit (r/agency, r/smallbusiness)",
+    "exact_communities": "r/agency, r/digital_marketing, r/smallbusiness, Online Geniuses Slack",
+    "pinterest_pin": {
+      "title": "Small Agency Paid Trial & Bad-Hire Bleed Calculator (2026)",
+      "description": "Stop hiring on gut feel. Calculate true 90-day bad-hire margin bleed (payroll + senior rework + churn), size a fair paid test stipend, and enforce a 4-pillar veto scorecard before extending an offer."
+    },
+    "linkedin_post": "In a 15-person service agency, a single bad $80k hire kept for 4 months rarely costs just salary.\n\nOnce you add employer burden (18%), 6 hrs/week of senior 'Hero Tax' fixing deliverables, recruiting loops, and client churn friction, the real bleed crosses $38,000+ (requiring ~$175k in new agency revenue at 22% net margin just to break even).\n\nThe lowest-cost insurance policy is a 6-hour Paid Trial + 'No Scorecard, No Hire' veto gate:\n1. Timebox a redacted brief to 4-8 active hours with a fair flat stipend ($390-$680).\n2. Inject 1 realistic 48h client-feedback curveball.\n3. Enforce a hard veto floor (<= 2.0 on Hard Skill Execution) so charisma never overrides delivery.\n\nBuilt a free zero-login Agency Paid Trial & Bad-Hire Bleed Calculator (exports CSV + debrief memo locally):\nhttps://kindang01.github.io/apex50/ops-foundry/agency-paid-trial-bad-hire-bleed-calculator.html",
+    "reddit_post": "Target Communities: r/agency, r/smallbusiness, r/digital_marketing\n\nTitle: Built a free Agency Paid Trial & Bad-Hire Bleed Calculator for small agencies (includes 4-pillar veto scorecard + CSV export)\n\nBody:\nWhen you run a small agency, corporate HR calculators miss the two biggest killers: senior 'Hero Tax' hours spent quietly fixing a new hire's client work, and how much top-line revenue you have to sell at 20-25% net margin just to recover from a 4-month mis-hire.\n\nI put together a browser-local calculator for agency founders and ops leads:\n- Quantifies wasted burdened payroll + senior rework hours + recruiting + client churn risk\n- Sizes a fair flat-rate Paid Trial stipend for 2-3 finalists and shows the exact ROI protection multiple\n- Scores candidates across 4 weighted pillars (Execution 30%, Client Comms 25%, Resourcefulness/AI QA 20%, Pace 25%) with a hard veto floor\n- Generates a copy-paste Paid Trial Brief + Debrief Memo and exports a CSV cost breakdown\n\n100% browser-local, no signup: https://kindang01.github.io/apex50/ops-foundry/agency-paid-trial-bad-hire-bleed-calculator.html",
+    "community_post": "Online Geniuses / Agency Builders Ops Tip: Before making your next Account Manager or Delivery Lead offer, run the 90-day margin bleed vs. 6-hour paid trial math and lock a hard <= 2.0 pillar veto so interview charisma doesn't mask execution gaps: https://kindang01.github.io/apex50/ops-foundry/agency-paid-trial-bad-hire-bleed-calculator.html",
+    "telegram_post": "🛡️ <b>Agency Paid Trial &amp; Bad-Hire Bleed Calculator</b> (OpsFoundry)\n\n🎯 <b>For:</b> Small service agency founders &amp; ops leads\n💡 <b>Solves:</b> Quantifies 90-day payroll + senior rework + churn bleed, sizes fair paid trial stipends, and enforces a 4-pillar veto scorecard with CSV export.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/ops-foundry/agency-paid-trial-bad-hire-bleed-calculator.html\">Launch the free browser calculator →</a>",
+    "x_posts": [
+      "An $80k mis-hire kept for 4 months quietly drains ~$39k once you count senior 'Hero Tax' rework & churn—requiring $175k+ in new agency sales to recover. Free Paid Trial & Bad-Hire Bleed Calculator: https://kindang01.github.io/apex50/ops-foundry/agency-paid-trial-bad-hire-bleed-calculator.html #agency #operations",
+      "Stop hiring on interview charisma. Run a 6-hour paid trial with a mid-test curveball + hard pillar veto floor (<=2.0 = No Hire). Free browser calculator + CSV export: https://kindang01.github.io/apex50/ops-foundry/agency-paid-trial-bad-hire-bleed-calculator.html"
+    ]
+  }
+}

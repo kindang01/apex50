@@ -105,13 +105,21 @@ def export_weekly_report(week_number: int) -> Path:
                 f"{r['reproduction_count']} | {r['total_descendants']} | **{r['reproduction_index']:.2f}** |"
             )
 
-        lines.extend(["", "## 6. Nhật Ký Đột Biến Gen (Parent → Child)", ""])
+        lines.extend(["", "## 6. Nhật Ký Đột Biến Kiến Trúc & Lai Ghép DNA (Parent → Child)", ""])
         for m in mutations[:15]:
             diffs = json.loads(m["mutations_json"])
-            diff_str = "; ".join(
-                f"`{d['gene']}`: {d['old']} → {d['new']}" + (f" ({d['delta_pct']:+.1f}%)" if d.get("delta_pct") is not None else "")
-                for d in diffs
-            )
+            parts = []
+            for d in diffs:
+                if "old" in d and "new" in d:
+                    parts.append(
+                        f"`{d.get('group','')}.{d['gene']}`: {d['old']} → {d['new']}"
+                        + (f" ({d['delta_pct']:+.1f}%)" if d.get("delta_pct") is not None else "")
+                    )
+                elif d.get("kind") == "CROSSOVER_TRAIT":
+                    parts.append(f"Lai `{d.get('group')}` từ `{d.get('source_parent')}`")
+                else:
+                    parts.append(f"`{d.get('gene','DNA')}`: {d.get('note') or d.get('kind','')}")
+            diff_str = "; ".join(parts)
             lines.append(f"- `{m['parent_id']}` → `{m['child_id']}` (`{m['child_archetype']}`): {diff_str}")
 
         report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")

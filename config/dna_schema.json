@@ -1,0 +1,211 @@
+{
+  "schema_version": "7.0",
+  "updated_at": "2026-12-29",
+  "description": "Cấu hình 5 nhóm DNA tiến hóa cho APEX-50 v7. DNA định hướng xu hướng ra quyết định, không khóa cứng mô hình kinh doanh. Chỉnh file này (hoặc qua Dashboard) sẽ có hiệu lực từ thế hệ tiếp theo và lưu đầy đủ lịch sử Git.",
+  "mutation_rules": {
+    "min_genes_per_mutation": 1,
+    "max_genes_per_mutation": 3,
+    "numeric_step_scale": 0.25,
+    "categorical_switch_prob": 0.45
+  },
+  "groups": {
+    "Personality": {
+      "label_vi": "Tính cách & Chấp nhận rủi ro",
+      "genes": {
+        "creativity": {
+          "type": "float",
+          "min": 0.1,
+          "max": 0.95,
+          "mutation_sigma": 0.15,
+          "label_vi": "Mức độ sáng tạo"
+        },
+        "risk_tolerance": {
+          "type": "float",
+          "min": 0.1,
+          "max": 0.95,
+          "mutation_sigma": 0.15,
+          "label_vi": "Chấp nhận rủi ro"
+        },
+        "contrarian_bias": {
+          "type": "float",
+          "min": 0.05,
+          "max": 0.95,
+          "mutation_sigma": 0.18,
+          "label_vi": "Xu hướng đi ngược đám đông"
+        },
+        "patience": {
+          "type": "float",
+          "min": 0.1,
+          "max": 0.95,
+          "mutation_sigma": 0.15,
+          "label_vi": "Độ kiên nhẫn chiến lược"
+        }
+      }
+    },
+    "Intelligence": {
+      "label_vi": "Phương pháp nghiên cứu & Ra quyết định",
+      "genes": {
+        "research_method": {
+          "type": "enum",
+          "choices": [
+            "keyword_demand",
+            "buyer_behavior",
+            "competitor_teardown",
+            "community_pain_mining"
+          ],
+          "label_vi": "Phương pháp nghiên cứu"
+        },
+        "evidence_threshold": {
+          "type": "float",
+          "min": 0.2,
+          "max": 0.95,
+          "mutation_sigma": 0.14,
+          "label_vi": "Ngưỡng bằng chứng trước khi hành động"
+        },
+        "decision_horizon": {
+          "type": "enum",
+          "choices": [
+            "fast_cashflow",
+            "balanced_growth",
+            "long_term_compounding"
+          ],
+          "label_vi": "Tầm nhìn ra quyết định"
+        }
+      }
+    },
+    "Business": {
+      "label_vi": "Thị trường, Khách hàng & Mô hình doanh thu",
+      "genes": {
+        "market_preference": {
+          "type": "enum",
+          "choices": [
+            "b2b_agency_ops",
+            "freelance_solo",
+            "ecommerce_makers",
+            "developer_ai_tools",
+            "creator_media",
+            "crypto_quant_lab"
+          ],
+          "label_vi": "Thị trường ưu tiên"
+        },
+        "revenue_model_bias": {
+          "type": "enum",
+          "choices": [
+            "one_time_toolkit",
+            "freemium_tool_upsell",
+            "subscription_micro_saas",
+            "content_affiliate",
+            "paper_quant_alpha"
+          ],
+          "label_vi": "Mô hình doanh thu ưu tiên"
+        },
+        "price_tier": {
+          "type": "enum",
+          "choices": [
+            "low_9_19",
+            "mid_24_39",
+            "premium_49_79",
+            "free_with_pro"
+          ],
+          "label_vi": "Phân khúc giá"
+        },
+        "customer_segment": {
+          "type": "enum",
+          "choices": [
+            "b2c_prosumer",
+            "pro_freelancer",
+            "smb_agency_owner",
+            "indie_dev_startup",
+            "quant_researcher"
+          ],
+          "label_vi": "Phân khúc khách hàng"
+        },
+        "cost_structure": {
+          "type": "enum",
+          "choices": [
+            "zero_cap_static",
+            "zero_cap_content",
+            "zero_cap_ooxml_pack",
+            "zero_cap_quant_script"
+          ],
+          "label_vi": "Cấu trúc chi phí"
+        }
+      }
+    },
+    "Execution": {
+      "label_vi": "Tốc độ, Thử nghiệm & Kênh phân phối",
+      "genes": {
+        "speed": {
+          "type": "float",
+          "min": 0.2,
+          "max": 0.95,
+          "mutation_sigma": 0.15,
+          "label_vi": "Tốc độ triển khai"
+        },
+        "experiment_style": {
+          "type": "enum",
+          "choices": [
+            "many_small_tests",
+            "focused_deep_bet",
+            "iterative_refinement"
+          ],
+          "label_vi": "Phong cách thử nghiệm"
+        },
+        "build_vs_outsource": {
+          "type": "enum",
+          "choices": [
+            "self_build_bespoke",
+            "template_modular",
+            "hybrid_partner_ready"
+          ],
+          "label_vi": "Phương pháp phát triển sản phẩm"
+        },
+        "channel_bias": {
+          "type": "enum",
+          "choices": [
+            "seo_github_devto",
+            "visual_pinterest_etsy",
+            "community_reddit_forum",
+            "b2b_linkedin_outreach",
+            "marketplace_gumroad",
+            "quant_candle_benchmark"
+          ],
+          "label_vi": "Kênh phân phối ưu tiên"
+        }
+      }
+    },
+    "Adaptation": {
+      "label_vi": "Khả năng học hỏi & Tự điều chỉnh",
+      "genes": {
+        "pivot_readiness": {
+          "type": "float",
+          "min": 0.1,
+          "max": 0.95,
+          "mutation_sigma": 0.16,
+          "label_vi": "Độ sẵn sàng đổi chiến lược"
+        },
+        "learning_rate": {
+          "type": "float",
+          "min": 0.15,
+          "max": 0.95,
+          "mutation_sigma": 0.15,
+          "label_vi": "Tốc độ học hỏi"
+        },
+        "memory_weight_real_data": {
+          "type": "float",
+          "min": 0.4,
+          "max": 0.98,
+          "mutation_sigma": 0.12,
+          "label_vi": "Trọng số dữ liệu giao dịch thật"
+        },
+        "collective_trust": {
+          "type": "float",
+          "min": 0.1,
+          "max": 0.95,
+          "mutation_sigma": 0.16,
+          "label_vi": "Mức tin cậy Bộ nhớ tập thể"
+        }
+      }
+    }
+  }
+}

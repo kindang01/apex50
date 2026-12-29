@@ -1,0 +1,52 @@
+{
+  "research": {
+    "brand": "scope-guard",
+    "niche": "2026 US IRS 1040-ES safe harbor (100% vs 110% AGI >$150k), OASDI $184,500 cap, Section 199A QBI deduction trade-off, and S-Corp reasonable salary optimizer",
+    "target_buyer": "US 1099 freelance developers, designers, consultants, and solo LLC owners",
+    "pain_point": "Independent contractors face uneven 1040-ES deadlines (Apr/Jun/Sep/Jan), confuse the 110% prior-year safe harbor rule above $150k AGI, and get misled by generic 60/40 S-Corp rules that ignore how W-2 wages reduce the 20% Section 199A QBI deduction.",
+    "product_title": "2026 1099 Safe Harbor & QBI S-Corp Salary Optimizer",
+    "price_usd": 15.0,
+    "kind": "tool",
+    "keywords": [
+      "2026 1040-es safe harbor calculator",
+      "s corp reasonable salary qbi deduction calculator",
+      "184500 social security wage base 2026",
+      "freelancer quarterly tax reserve percentage"
+    ]
+  },
+  "channel_fit": {
+    "brand": "scope-guard",
+    "target_platforms": [
+      "Reddit Contractor/Tax",
+      "LinkedIn",
+      "Indie Hackers",
+      "Bluesky / X",
+      "Product Hunt"
+    ],
+    "exact_communities": [
+      "r/freelance",
+      "r/tax",
+      "r/smallbusiness",
+      "r/consulting",
+      "r/overemployed",
+      "Indie Hackers Freelance Group"
+    ],
+    "allowed_auto_apis": [
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
+  "marketing": {
+    "target_platforms": "LinkedIn, Indie Hackers, Bluesky / X, Reddit (r/freelance, r/tax, r/smallbusiness)",
+    "exact_communities": "r/freelance, r/tax, r/smallbusiness, r/consulting",
+    "linkedin_post": "2026 Contractor Tax Checklist (save this before April 15):\n\n1. Check the 2026 Social Security wage base jump to $184,500 (12.4% SE tax applies up to that cap).\n2. Verify your Safe Harbor floor: if your 2025 AGI was >$150k, you owe 110% of prior-year tax (100% if <=$150k) or 90% of current-year tax to avoid IRS penalties.\n3. Don't fall for the '60/40 S-Corp split' myth: every dollar you pay yourself in S-Corp W-2 salary reduces your 20% Section 199A QBI deduction base.\n4. Set aside an exact % of every client invoice on uneven IRS dates (Apr 15, Jun 15, Sep 15, Jan 15).\n\nBuilt a zero-login interactive 2026 Tax Safe Harbor & QBI S-Corp Salary Optimizer (exports 1040-ES CSV schedule locally in your browser):\nhttps://kindang01.github.io/apex50/scope-guard/2026-1099-safe-harbor-qbi-s-corp-salary-optimizer.html",
+    "reddit_post": "Target Communities: r/freelance, r/tax, r/smallbusiness\n\nTitle: Built a free 2026 1040-ES Safe Harbor & S-Corp QBI Trade-Off Calculator (uses $184.5k OASDI cap + 110% AGI rule)\n\nBody:\nTwo things trip up 1099 contractors every year: the uneven IRS quarterly schedule (Apr 15, Jun 15, Sep 15, Jan 15) and S-Corp calculators that ignore the 20% Section 199A QBI deduction loss on your W-2 salary.\n\nI built a browser-local calculator that:\n- Compares 90% current-year liability vs. 100%/110% prior-year Safe Harbor (automatically switches at $150k prior-year AGI)\n- Uses the 2026 $184,500 OASDI Social Security cap\n- Shows your TRUE S-Corp savings after payroll/1120-S CPA overhead AND the QBI deduction reduction\n- Exports a 4-row 1040-ES CSV schedule for your calendar/bookkeeper\n\nRuns 100% locally (no login, no data sent anywhere): https://kindang01.github.io/apex50/scope-guard/2026-1099-safe-harbor-qbi-s-corp-salary-optimizer.html",
+    "community_post": "Indie Hackers / Consulting Group:\nBefore electing Form 2553 S-Corp status in 2026, run your net profit through the Safe Harbor + Section 199A QBI trade-off check. See how much W-2 salary reduces your 20% QBI shield vs. saving 15.3% FICA up to $184,500: https://kindang01.github.io/apex50/scope-guard/2026-1099-safe-harbor-qbi-s-corp-salary-optimizer.html",
+    "telegram_post": "🧾 <b>2026 1099 Safe Harbor &amp; QBI S-Corp Salary Optimizer</b> (ScopeGuard Studio)\n\n🎯 <b>For:</b> US 1099 developers, designers &amp; consultants\n💡 <b>Solves:</b> Computes exact 100%/110% 1040-ES safe harbor quarters ($184,500 2026 OASDI cap) + true S-Corp savings after Section 199A QBI deduction drag.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/scope-guard/2026-1099-safe-harbor-qbi-s-corp-salary-optimizer.html\">Run the free browser optimizer →</a>",
+    "x_posts": [
+      "Most S-Corp calculators lie because they ignore the 20% Section 199A QBI deduction you lose on W-2 salary. Built a free 2026 Safe Harbor (100%/110% AGI) + QBI S-Corp Optimizer ($184.5k SS cap): https://kindang01.github.io/apex50/scope-guard/2026-1099-safe-harbor-qbi-s-corp-salary-optimizer.html #freelance #1099",
+      "1099 contractors: calculate your exact 2026 IRS 1040-ES Safe Harbor quarterly vouchers + per-invoice tax HYSA % in 15 seconds (exports CSV, zero login): https://kindang01.github.io/apex50/scope-guard/2026-1099-safe-harbor-qbi-s-corp-salary-optimizer.html #consulting #smallbusiness"
+    ]
+  }
+}

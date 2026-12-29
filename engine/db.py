@@ -238,6 +238,134 @@ CREATE TABLE IF NOT EXISTS system_state (
     updated_at TEXT NOT NULL
 );
 
+-- =====================================================================
+-- APEX-50 v7 TABLES (Evolution Controller, 4 Supervisors, 5-Group DNA,
+-- 2-Tier Memory, Exploration/Exploitation Lifecycle, Real-Candle Trades)
+-- =====================================================================
+
+CREATE TABLE IF NOT EXISTS agent_dna (
+    agent_id TEXT PRIMARY KEY,
+    dna_json TEXT NOT NULL,
+    dna_version INTEGER NOT NULL DEFAULT 1,
+    parent_ids_json TEXT NOT NULL DEFAULT '[]',
+    mutation_log_json TEXT NOT NULL DEFAULT '[]',
+    sds_score REAL NOT NULL DEFAULT 0.0,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS agent_memory (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    agent_id TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    content_json TEXT NOT NULL,
+    verified INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS collective_memory (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    type TEXT NOT NULL,
+    market TEXT NOT NULL,
+    channel TEXT NOT NULL,
+    model TEXT NOT NULL,
+    evidence_json TEXT NOT NULL DEFAULT '{}',
+    verified INTEGER NOT NULL DEFAULT 0,
+    confidence TEXT NOT NULL DEFAULT 'PROVISIONAL',
+    result TEXT NOT NULL DEFAULT 'NEUTRAL',
+    lesson TEXT NOT NULL,
+    source_agent TEXT,
+    level INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS war_room_reports (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    week_number INTEGER NOT NULL,
+    agent_id TEXT NOT NULL,
+    division TEXT NOT NULL,
+    q1_tried TEXT NOT NULL DEFAULT '',
+    q2_spent TEXT NOT NULL DEFAULT '',
+    q3_claimed_usd REAL NOT NULL DEFAULT 0.0,
+    q4_learned TEXT NOT NULL DEFAULT '',
+    q5_pivoted TEXT NOT NULL DEFAULT '',
+    q6_next_experiment TEXT NOT NULL DEFAULT '',
+    q7_survival_case TEXT NOT NULL DEFAULT '',
+    ai_authored INTEGER NOT NULL DEFAULT 0,
+    judge_status TEXT NOT NULL DEFAULT 'PENDING',
+    critic_notes TEXT NOT NULL DEFAULT '',
+    bfs_score REAL NOT NULL DEFAULT 0.0,
+    bfs_breakdown_json TEXT NOT NULL DEFAULT '{}',
+    sds_score REAL NOT NULL DEFAULT 0.0,
+    created_at TEXT NOT NULL,
+    UNIQUE(week_number, agent_id)
+);
+
+CREATE TABLE IF NOT EXISTS verifications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    week_number INTEGER NOT NULL,
+    agent_id TEXT NOT NULL,
+    division TEXT NOT NULL,
+    metric_name TEXT NOT NULL,
+    source TEXT NOT NULL,
+    claimed_value REAL NOT NULL DEFAULT 0.0,
+    verified_value REAL NOT NULL DEFAULT 0.0,
+    status TEXT NOT NULL,
+    detail TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS lifecycle (
+    agent_id TEXT PRIMARY KEY,
+    division TEXT NOT NULL,
+    phase TEXT NOT NULL DEFAULT 'EXPLORATION',
+    model_type TEXT NOT NULL DEFAULT 'digital_product',
+    exploration_days INTEGER NOT NULL DEFAULT 14,
+    started_at TEXT NOT NULL,
+    protected_until TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'CHALLENGER',
+    reserve_cycles INTEGER NOT NULL DEFAULT 0,
+    mismatch_strikes INTEGER NOT NULL DEFAULT 0,
+    bfs_score REAL NOT NULL DEFAULT 0.0,
+    sds_score REAL NOT NULL DEFAULT 0.0,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS budget_ledger (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    week_number INTEGER NOT NULL,
+    bucket TEXT NOT NULL,
+    agent_id TEXT,
+    ai_turns_allocated INTEGER NOT NULL DEFAULT 0,
+    ai_turns_used INTEGER NOT NULL DEFAULT 0,
+    usd_allocated REAL NOT NULL DEFAULT 0.0,
+    usd_spent REAL NOT NULL DEFAULT 0.0,
+    note TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS paper_trades (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    agent_id TEXT NOT NULL,
+    pair TEXT NOT NULL,
+    side TEXT NOT NULL,
+    strategy_rule TEXT NOT NULL,
+    notional_usd REAL NOT NULL DEFAULT 650.0,
+    entry_ts TEXT NOT NULL,
+    entry_price REAL NOT NULL,
+    tp REAL NOT NULL,
+    sl REAL NOT NULL,
+    max_hold_hours INTEGER NOT NULL DEFAULT 72,
+    exit_ts TEXT,
+    exit_price REAL,
+    exit_reason TEXT,
+    fee_usd REAL NOT NULL DEFAULT 0.0,
+    pnl_usd REAL NOT NULL DEFAULT 0.0,
+    status TEXT NOT NULL DEFAULT 'OPEN',
+    market_source TEXT NOT NULL DEFAULT 'LIVE_BINANCE',
+    verified_candle_ts TEXT,
+    created_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_agents_status ON agents(status);
 CREATE INDEX IF NOT EXISTS idx_agents_archetype ON agents(archetype);
 CREATE INDEX IF NOT EXISTS idx_snapshots_week ON weekly_agent_snapshots(week_number);
@@ -246,6 +374,12 @@ CREATE INDEX IF NOT EXISTS idx_mutations_week ON mutation_logs(week_number);
 CREATE INDEX IF NOT EXISTS idx_deliverables_week ON deliverables(week_number);
 CREATE INDEX IF NOT EXISTS idx_treasury_type ON treasury_ledger(ledger_type);
 CREATE INDEX IF NOT EXISTS idx_publish_logs_time ON publish_logs(created_at);
+CREATE INDEX IF NOT EXISTS idx_agent_memory_agent ON agent_memory(agent_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_collective_memory_level ON collective_memory(level, verified);
+CREATE INDEX IF NOT EXISTS idx_verifications_week ON verifications(week_number, division, status);
+CREATE INDEX IF NOT EXISTS idx_lifecycle_status ON lifecycle(division, status);
+CREATE INDEX IF NOT EXISTS idx_paper_trades_agent ON paper_trades(agent_id, status);
+CREATE INDEX IF NOT EXISTS idx_budget_week ON budget_ledger(week_number, bucket);
 """
 
 MIGRATIONS: list[tuple[str, str, str]] = [

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="true">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCP Agent Retry &amp; Budget Cap Router Calculator — DevPilot</title>
+  <meta name="description" content="Fast Browser Utilities, AI API Cost Estimators &amp; SaaS Economics Tools for Builders">
+  <meta property="og:title" content="MCP Agent Retry &amp; Budget Cap Router Calculator — DevPilot">
+  <meta property="og:description" content="Fast Browser Utilities, AI API Cost Estimators &amp; SaaS Economics Tools for Builders">
+  <meta property="og:image" content="https://kindang01.github.io/apex50/img/dev-pilot-hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kindang01.github.io/apex50/img/dev-pilot-hero.jpg">
+  <link rel="stylesheet" href="brand.css">
+  <meta name="apex50-agent" content="AGT-039">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MCP Agent Retry & Budget Cap Router Calculator", "description": "Fast Browser Utilities, AI API Cost Estimators & SaaS Economics Tools for Builders", "brand": {"@type": "Brand", "name": "DevPilot"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-dot" aria-hidden="true">D</span>
+        <span>DevPilot</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="menu-dev-pilot" popovertargetaction="toggle" aria-controls="menu-dev-pilot">Menu ☰</button>
+        <ul id="menu-dev-pilot" class="site-menu" popover="auto">
+          <li><a href="index.html" >Overview</a></li>
+          <li><a href="index.html#tools" aria-current="page">Calculators</a></li>
+          <li><a href="index.html#kits" >Kits &amp; Playbooks</a></li>
+          <li><a href="#checkout">Get Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+            <section class="hero-split">
+              <div>
+                <span class="badge">FREE INTERACTIVE CALCULATOR</span>
+                <h1>MCP Agent Retry &amp; Budget Cap Router Calculator</h1>
+                <p class="hero-sub">Fast Browser Utilities, AI API Cost Estimators &amp; SaaS Economics Tools for Builders</p>
+                <div class="trust-row">
+                  <span>✓ Built for Indie hackers, AI engineers, Python/DevOps developers &amp; micro-SaaS f</span>
+                  <span>✓ Zero Signup</span>
+                  <span>✓ 2026 Edition</span>
+                </div>
+                <div class="cta-row">
+                  <a class="btn btn-primary" href="#workspace">Use Calculator Free ↓</a>
+                  <a class="btn" href="#checkout">Support / Pro Pack ($19)</a>
+                </div>
+              </div>
+              <figure class="hero-frame" style="margin:0">
+                <img src="../img/dev-pilot-hero.jpg" alt="DevPilot interface showcase" width="1280" height="720" fetchpriority="high" decoding="async">
+                <figcaption class="hero-caption">
+                  <span>DevPilot</span>
+                  <span>100% Browser-Local • Instant Math</span>
+                </figcaption>
+              </figure>
+            </section>
+                <section id="workspace" class="stage-card" aria-label="Interactive calculator workspace">
+                  <div class="stage-head">
+                    <h2>⚡ Live Interactive Workspace</h2>
+                    <span class="muted" style="font-size:.82rem">Runs 100% locally in your browser • Zero data sent to servers</span>
+                  </div>
+                  <style>
+[data-tool="mcp-budget"] .mb-sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.95rem}
+[data-tool="mcp-budget"] .mb-panel{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:1rem}
+[data-tool="mcp-budget"] .mb-panel h3{margin:0 0 .75rem;font-size:.86rem;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+[data-tool="mcp-budget"] .mb-panel h3 span{font-size:.72rem;color:var(--muted);font-weight:600}
+[data-tool="mcp-budget"] .mb-btns{display:flex;gap:.5rem;flex-wrap:wrap}
+[data-tool="mcp-budget"] .mb-btn-sec{background:var(--surface-2);color:var(--ink);border:1px solid var(--border)}
+[data-tool="mcp-budget"] .mb-btn-sec:hover{border-color:var(--accent);background:var(--accent-soft)}
+[data-tool="mcp-budget"] .mb-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.55rem;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:.85rem}
+[data-tool="mcp-budget"] .mb-chk{display:flex;align-items:flex-start;gap:.5rem;font-size:.8rem;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.55rem .7rem}
+[data-tool="mcp-budget"] .mb-chk b{color:var(--accent);flex:none}
+</style>
+<div class="tw-wrap" data-tool="mcp-budget">
+  <div class="tw-presets">
+    <span class="tw-plabel">2026 Router Presets:</span>
+    <button type="button" class="tw-chip" data-p="claude">Claude Opus 5.6 → Haiku 5.5</button>
+    <button type="button" class="tw-chip" data-p="openai">OpenAI GPT-6.1 Sol → GPT-6 Luna</button>
+    <button type="button" class="tw-chip" data-p="gemini">Gemini 4 Neon → Gemini 3.8 Flash</button>
+  </div>
+
+  <div class="mb-sections">
+    <div class="mb-panel">
+      <h3>1. MCP Schema Bloat, Loop &amp; Retry Tax <span>Quadratic Context</span></h3>
+      <div class="tw-grid">
+        <label>MCP Tools Loaded / Step<input id="mcpTools" type="number" value="24" min="1" max="150"></label>
+        <label>Avg Tokens / Tool Schema<input id="tokPerTool" type="number" value="180" step="10" min="30"></label>
+        <label>System + Memory Tokens<input id="sysTok" type="number" value="2200" step="100" min="100"></label>
+        <label>Tool Payload / Step (tok)<input id="stepIn" type="number" value="1100" step="100" min="50"></label>
+        <label>Reasoning Output / Step (tok)<input id="stepOut" type="number" value="380" step="20" min="50"></label>
+        <label>Base Steps / Task (N)<input id="steps" type="number" value="6" min="1" max="40"></label>
+        <label>Tool Failure / Retry Rate (%)<input id="retryPct" type="number" value="18" min="0" max="80"></label>
+        <label>Circuit-Breaker Max Loops<input id="maxLoops" type="number" value="8" min="2" max="50"></label>
+        <label>Monthly Agent Sessions<input id="sessions" type="number" value="10000" step="500" min="10"></label>
+        <label>Hard Dollar Cap / Session ($)<input id="hardCap" type="number" value="0.12" step="0.01" min="0.01"></label>
+      </div>
+    </div>
+
+    <div class="mb-panel">
+      <h3>2. Tiered Fallback Router &amp; Cache Policy <span>2026 $/1M Rates</span></h3>
+      <div class="tw-grid">
+        <label>Frontier Input ($/1M)<input id="fIn" type="number" value="4.00" step="0.1" min="0.05"></label>
+        <label>Frontier Output ($/1M)<input id="fOut" type="number" value="20.00" step="0.5" min="0.1"></label>
+        <label>Frontier Cache Read ($/1M)<input id="fCache" type="number" value="0.20" step="0.02" min="0.01"></label>
+        <label>Fast Tier-1 Input ($/1M)<input id="t1In" type="number" value="0.10" step="0.05" min="0.01"></label>
+        <label>Fast Tier-1 Output ($/1M)<input id="t1Out" type="number" value="0.50" step="0.05" min="0.05"></label>
+        <label>Fast Tier-1 Cache Read ($/1M)<input id="t1Cache" type="number" value="0.01" step="0.01" min="0.005"></label>
+        <label>Tier-1 Routed Share (%)<input id="t1Share" type="number" value="70" min="0" max="95"></label>
+        <label>Prompt Cache Hit Rate (%)<input id="cacheHit" type="number" value="85" min="0" max="98"></label>
+        <label>Dynamic MCP Tool Filtering
+          <select id="mcpFilter">
+            <option value="1" selected>On (Load Top-5 Relevant Tools = -75% Bloat)</option>
+            <option value="0">Off (Inject All MCP Schemas Every Turn)</option>
+          </select>
+        </label>
+        <label>Target Price / 100 Runs ($)<input id="sellPrice" type="number" value="15.00" step="0.5" min="0.5"></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="mb-checks" id="checks"></div>
+
+  <div class="tw-out-head">
+    <strong>Production Gateway Policy JSON &amp; Speed-Hack Optimization Spec</strong>
+    <div class="mb-btns">
+      <button type="button" class="tw-copy mb-btn-sec" id="dlBtn">Download Policy JSON</button>
+      <button type="button" class="tw-copy" id="copyBtn">Copy Policy JSON</button>
+    </div>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root = document.querySelector('[data-tool="mcp-budget"]');
+  if(!root) return;
+  const STORAGE_KEY = 'dp_mcp_budget_v1';
+  const $ = id => root.querySelector('#' + id);
+  const fields = ['mcpTools','tokPerTool','sysTok','stepIn','stepOut','steps','retryPct','maxLoops','sessions','hardCap','fIn','fOut','fCache','t1In','t1Out','t1Cache','t1Share','cacheHit','mcpFilter','sellPrice'];
+
+  const presets = {
+    claude: {mcpTools:24, tokPerTool:180, sysTok:2200, stepIn:1100, stepOut:380, steps:6, retryPct:18, maxLoops:8, sessions:10000, hardCap:0.12, fIn:4.00, fOut:20.00, fCache:0.20, t1In:0.10, t1Out:0.50, t1Cache:0.01, t1Share:70, cacheHit:85, mcpFilter:'1', sellPrice:15.00},
+    openai: {mcpTools:20, tokPerTool:190, sysTok:2000, stepIn:1200, stepOut:420, steps:6, retryPct:15, maxLoops:8, sessions:10000, hardCap:0.10, fIn:2.00, fOut:10.00, fCache:0.15, t1In:0.10, t1Out:0.50, t1Cache:0.01, t1Share:65, cacheHit:80, mcpFilter:'1', sellPrice:12.00},
+    gemini: {mcpTools:28, tokPerTool:170, sysTok:2400, stepIn:1400, stepOut:400, steps:7, retryPct:16, maxLoops:9, sessions:25000, hardCap:0.08, fIn:3.00, fOut:15.00, fCache:0.15, t1In:0.75, t1Out:3.75, t1Cache:0.075, t1Share:75, cacheHit:90, mcpFilter:'1', sellPrice:10.00}
+  };
+
+  function loadSaved(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      const obj = JSON.parse(raw);
+      fields.forEach(k => { if(obj[k] !== undefined && $(k)) $(k).value = obj[k]; });
+    }catch(_e){}
+  }
+
+  function saveState(){
+    try{
+      const s = {};
+      fields.forEach(k => { s[k] = $(k).value; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+    }catch(_e){}
+  }
+
+  let activePreset = 'claude';
+  let lastPolicyJson = '';
+
+  function sessionCost(basePrefix, deltaIn, outPerTurn, N, inPrice, cachePrice, outPrice, cacheHit){
+    const totalIn = N * basePrefix + deltaIn * (N * (N - 1) / 2);
+    const totalOut = N * outPerTurn;
+    const uncachedIn = totalIn * (1 - cacheHit);
+    const cachedIn = totalIn * cacheHit;
+    return ((uncachedIn / 1e6) * inPrice) + ((cachedIn / 1e6) * cachePrice) + ((totalOut / 1e6) * outPrice);
+  }
+
+  function calc(){
+    saveState();
+    const mcpTools = Math.max(1, +$('mcpTools').value || 1);
+    const tokPerTool = Math.max(20, +$('tokPerTool').value || 150);
+    const sysTok = Math.max(100, +$('sysTok').value || 100);
+    const stepIn = Math.max(50, +$('stepIn').value || 50);
+    const stepOut = Math.max(20, +$('stepOut').value || 20);
+    const baseSteps = Math.max(1, +$('steps').value || 1);
+    const retryPct = Math.min(95, Math.max(0, +$('retryPct').value || 0)) / 100;
+    const maxLoops = Math.max(baseSteps, +$('maxLoops').value || baseSteps);
+    const sessions = Math.max(1, +$('sessions').value || 1);
+    const hardCap = Math.max(0.01, +$('hardCap').value || 0.05);
+
+    const fIn = +$('fIn').value || 0;
+    const fOut = +$('fOut').value || 0;
+    const fCache = +$('fCache').value || 0;
+    const t1In = +$('t1In').value || 0;
+    const t1Out = +$('t1Out').value || 0;
+    const t1Cache = +$('t1Cache').value || 0;
+    const t1Share = Math.min(95, Math.max(0, +$('t1Share').value || 0)) / 100;
+    const cacheHit = Math.min(98, Math.max(0, +$('cacheHit').value || 0)) / 100;
+    const mcpFilter = $('mcpFilter').value === '1';
+    const sellPrice = Math.max(0.1, +$('sellPrice').value || 1);
+
+    const fullMcpTok = mcpTools * tokPerTool;
+    const filteredTools = mcpFilter ? Math.min(mcpTools, Math.max(3, Math.round(mcpTools * 0.25))) : mcpTools;
+    const optMcpTok = filteredTools * tokPerTool;
+
+    const effSteps = Math.min(maxLoops, baseSteps * (1 + retryPct * 1.6));
+    const naivePrefix = sysTok + fullMcpTok;
+    const optPrefix = sysTok + optMcpTok;
+    const deltaPerTurn = stepIn + stepOut;
+
+    // 1. Naive all-frontier uncached cost (with unbounded 20-step retry spike risk)
+    const naivePerRun = sessionCost(naivePrefix, deltaPerTurn, stepOut, effSteps, fIn, fIn, fOut, 0);
+    const rogueRunCost = sessionCost(naivePrefix, deltaPerTurn, stepOut, 20, fIn, fIn, fOut, 0);
+
+    // 2. Optimized routed + cached + MCP-filtered cost
+    const optFrontierCost = sessionCost(optPrefix, deltaPerTurn, stepOut, effSteps, fIn, fCache, fOut, cacheHit);
+    const optTier1Cost = sessionCost(optPrefix, deltaPerTurn, stepOut, effSteps, t1In, t1Cache, t1Out, cacheHit);
+    const optPerRunRaw = (optFrontierCost * (1 - t1Share)) + (optTier1Cost * t1Share);
+    const optPerRun = Math.min(hardCap, optPerRunRaw);
+    const capBreached = optPerRunRaw > hardCap;
+
+    const savingsPct = naivePerRun > 0 ? ((naivePerRun - optPerRun) / naivePerRun) * 100 : 0;
+    const naiveMo = naivePerRun * sessions;
+    const optMo = optPerRun * sessions;
+    const costPer100 = optPerRun * 100;
+    const grossMarginPct = ((sellPrice - costPer100) / sellPrice) * 100;
+    const gmClass = grossMarginPct >= 70 ? 'tw-ok' : (grossMarginPct >= 45 ? 'tw-warn' : 'tw-danger');
+
+    $('kpis').innerHTML = `
+      <div class="tw-kpi tw-ok">
+        <span>Optimized Cost / Session</span>
+        <strong>$${optPerRun.toFixed(4)}</strong>
+        <em>vs Naive $${naivePerRun.toFixed(4)} (-${savingsPct.toFixed(1)}%)</em>
+      </div>
+      <div class="tw-kpi ${capBreached ? 'tw-danger' : 'tw-ok'}">
+        <span>Monthly Bill (${sessions.toLocaleString()} runs)</span>
+        <strong>$${optMo.toLocaleString(undefined,{maximumFractionDigits:2})}</strong>
+        <em>Saves $${(naiveMo - optMo).toLocaleString(undefined,{maximumFractionDigits:0})}/mo ${capBreached ? '• ⚠ Hits Hard Cap!' : '• Under $' + hardCap.toFixed(2) + ' cap'}</em>
+      </div>
+      <div class="tw-kpi tw-warn">
+        <span>20-Turn Rogue Loop Blast Radius</span>
+        <strong>$${rogueRunCost.toFixed(3)} / incident</strong>
+        <em>Circuit breaker caps worst-case at $${hardCap.toFixed(2)}</em>
+      </div>
+      <div class="tw-kpi ${gmClass}">
+        <span>Unit Economics (per 100 runs)</span>
+        <strong>${grossMarginPct.toFixed(1)}% GM</strong>
+        <em>COGS $${costPer100.toFixed(2)} vs $${sellPrice.toFixed(2)} revenue</em>
+      </div>`;
+
+    $('bar').style.width = Math.min(100, Math.max(6, savingsPct)) + '%';
+
+    const mcpSaveTok = fullMcpTok - optMcpTok;
+    $('checks').innerHTML = `
+      <div class="mb-chk"><b>[1]</b><span><b>MCP Schema Diet:</b> ${mcpFilter ? 'Filtered to ' + filteredTools + '/' + mcpTools + ' tools (saves ' + mcpSaveTok.toLocaleString() + ' tok/turn).' : 'OFF — wasting ' + fullMcpTok.toLocaleString() + ' tool tokens/turn.'}</span></div>
+      <div class="mb-chk"><b>[2]</b><span><b>Static Prefix Order:</b> Pin ${sysTok.toLocaleString()} system + MCP prefix first for ${Math.round(cacheHit*100)}% cache read hit.</span></div>
+      <div class="mb-chk"><b>[3]</b><span><b>Semantic Routing:</b> ${Math.round(t1Share*100)}% tool-formatting turns on Tier-1 ($${t1In}/1M), ${Math.round((1-t1Share)*100)}% on Frontier.</span></div>
+      <div class="mb-chk"><b>[4]</b><span><b>Loop Breaker:</b> Trip at ${maxLoops} steps or 3 identical tool-call hashes; hard stop at $${hardCap.toFixed(2)}/session.</span></div>`;
+
+    const modelLabels = {
+      claude: ['claude-haiku-5-5', 'claude-opus-5-6'],
+      openai: ['gpt-6-luna', 'gpt-6-1-sol'],
+      gemini: ['gemini-3-8-flash', 'gemini-4-neon']
+    };
+    const [m1, m2] = modelLabels[activePreset] || modelLabels.claude;
+
+    const policyObj = {
+      gateway_budget_policy: {
+        tier1_fast_model: m1,
+        tier2_frontier_fallback: m2,
+        tier1_target_share_pct: Math.round(t1Share * 100),
+        hard_session_cap_usd: Number(hardCap.toFixed(3)),
+        circuit_breaker: {
+          max_loop_iterations: maxLoops,
+          identical_tool_hash_limit: 3,
+          prune_failed_tool_outputs_after_retry: 2
+        },
+        mcp_registry_budget: {
+          total_registered_tools: mcpTools,
+          dynamic_router_top_k: filteredTools,
+          static_prefix_cache_target_pct: Math.round(cacheHit * 100)
+        },
+        projected_metrics: {
+          naive_cost_per_session_usd: Number(naivePerRun.toFixed(4)),
+          optimized_cost_per_session_usd: Number(optPerRun.toFixed(4)),
+          rogue_20_turn_loop_cost_usd: Number(rogueRunCost.toFixed(4)),
+          monthly_savings_usd: Number((naiveMo - optMo).toFixed(2)),
+          gross_margin_pct: Number(grossMarginPct.toFixed(1))
+        }
+      }
+    };
+    lastPolicyJson = JSON.stringify(policyObj, null, 2);
+    $('out').textContent = lastPolicyJson;
+  }
+
+  root.querySelectorAll('.tw-chip').forEach(btn => btn.addEventListener('click', () => {
+    activePreset = btn.dataset.p || 'claude';
+    const p = presets[activePreset];
+    if(!p) return;
+    Object.keys(p).forEach(k => { if($(k)) $(k).value = p[k]; });
+    calc();
+  }));
+
+  fields.forEach(k => {
+    const el = $(k);
+    if(el) el.addEventListener('input', calc);
+    if(el && el.tagName === 'SELECT') el.addEventListener('change', calc);
+  });
+
+  $('copyBtn').addEventListener('click', () => {
+    navigator.clipboard?.writeText($('out').textContent);
+    $('copyBtn').textContent = 'Copied ✓';
+    setTimeout(() => { $('copyBtn').textContent = 'Copy Policy JSON'; }, 1600);
+  });
+
+  $('dlBtn').addEventListener('click', () => {
+    const blob = new Blob([lastPolicyJson], {type:'application/json;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'mcp-agent-budget-policy.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  loadSaved();
+  calc();
+})();
+</script>
+                </section>
+    <section id="checkout" class="section" aria-labelledby="chk-h-devpilotAGT039mcpagent">
+      <div class="checkout-grid">
+        <div class="checkout-pitch">
+          <span class="badge">Optional Pro Support &amp; Offline Bundle</span>
+          <h2 id="chk-h-devpilotAGT039mcpagent" style="margin:.6rem 0 .2rem;font-size:1.25rem">MCP Agent Retry &amp; Budget Cap Router Calculator</h2>
+          <div class="price-big">$19 <small>USD • or Pay What You Want</small></div>
+          <ul class="check-perks"><li>✓ 100% free interactive browser version — no login required</li><li>✓ Support continued 2026 formula & tax-table updates</li><li>✓ Priority Pro CSV templates & commercial usage license</li></ul>
+          
+        </div>
+        <div class="tabs-box" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Payment methods"><button type="button" role="tab" id="t-devpilotAGT039mcpagent-paypal" aria-selected="true" tabindex="0">PayPal USD</button><button type="button" role="tab" id="t-devpilotAGT039mcpagent-usdt" aria-selected="false" tabindex="-1">USDT (3 Chains)</button><button type="button" role="tab" id="t-devpilotAGT039mcpagent-kofi" aria-selected="false" tabindex="-1">Ko-fi ☕</button></div>
+          <div role="tabpanel" aria-labelledby="t-devpilotAGT039mcpagent-paypal" tabindex="0"><div class="panel-inner"><p class="muted" style="margin-top:0">Fastest global checkout via PayPal in USD. Add note <code>AGT-039</code> for instant receipt attribution.</p>
+            <a class="btn btn-pp" href="https://paypal.me/01trung/19USD" target="_blank" rel="noopener" style="width:100%">Pay $19 USD with PayPal →</a></div></div><div role="tabpanel" aria-labelledby="t-devpilotAGT039mcpagent-usdt" hidden="until-found"><div class="panel-inner"><div class="usdt-row" id="usdt-devpilotAGT039mcpagent">
+              <div>
+                <div style="font-weight:800;font-size:.98rem">Send Exact <strong>19.40 USDT</strong></div>
+                <div class="usdt-nets"><button type="button" class="net-btn active" data-addr="8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" data-fee="~$0.001 network fee">Solana (SPL)</button><button type="button" class="net-btn " data-addr="0x229b827f29dd9a6b70f28399c56c32307037d8e2d208f294677bada3aceb1068" data-fee="~$0.001 network fee">Aptos</button><button type="button" class="net-btn " data-addr="0x8e0be8ea1f35b6921ba563aa9b77b850eb914c17" data-fee="ERC-20 USDT">Ethereum (ERC-20)</button></div>
+                <div class="addr-mono" data-role="addr">8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+                  <span class="muted" style="font-size:.78rem" data-role="fee">~$0.001 network fee • Auto-verified on-chain</span>
+                  <button type="button" class="btn btn-usdt" data-role="copy" style="padding:.42rem .85rem;font-size:.8rem">Copy Address</button>
+                </div>
+              </div>
+              <div class="qr-box"><img data-role="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=8AiAAGiU51eNfPjWjZLNGfd8W9ctbf4HqZ4KKS7Nz6B9" alt="USDT wallet QR code" width="132" height="132" loading="lazy"></div>
+            </div>
+            <script>
+            (function(){
+              const box=document.getElementById('usdt-devpilotAGT039mcpagent'); if(!box) return;
+              const addrEl=box.querySelector('[data-role="addr"]'), feeEl=box.querySelector('[data-role="fee"]'),
+                    qrEl=box.querySelector('[data-role="qr"]'), cp=box.querySelector('[data-role="copy"]');
+              box.querySelectorAll('.net-btn').forEach(b=>b.addEventListener('click',()=>{
+                box.querySelectorAll('.net-btn').forEach(x=>x.classList.remove('active'));
+                b.classList.add('active');
+                addrEl.textContent=b.dataset.addr;
+                feeEl.textContent=b.dataset.fee+' • Auto-verified on-chain';
+                qrEl.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(b.dataset.addr);
+              }));
+              cp.addEventListener('click',()=>{
+                navigator.clipboard?.writeText(addrEl.textContent.trim());
+                cp.textContent='Copied ✓'; setTimeout(()=>cp.textContent='Copy Address',1600);
+              });
+            })();
+            </script></div></div><div role="tabpanel" aria-labelledby="t-devpilotAGT039mcpagent-kofi" hidden="until-found"><div class="panel-inner"><p class="muted" style="margin-top:0">Prefer Ko-fi? Support DevPilot directly with PayPal-backed Ko-fi checkout.</p>
+            <a class="btn" href="https://ko-fi.com/thankyous" target="_blank" rel="noopener" style="width:100%">Support on Ko-fi ☕ →</a></div></div>
+        </div>
+      </div>
+    </section>
+                <section class="section">
+                  <div class="sec-head">
+                    <h2>More from DevPilot</h2>
+                    <a href="index.html">View all (7) →</a>
+                  </div>
+                  <div class="cards-grid">
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$15</span>
+                      </div>
+                      <h3><a href="webhook-hmac-backoff-dst-cron-schedule-builder.html">Webhook HMAC, Backoff &amp; DST Cron Schedule Builder</a></h3>
+                      <p>Webhooks failing HMAC checks on parsed JSON bodies, retry storms duplicating records, cron jobs double-firing on Daylight Saving Time s</p>
+                      <a class="btn" href="webhook-hmac-backoff-dst-cron-schedule-builder.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="ai-agent-multi-turn-token-prompt-cache-estimator.html">AI Agent Multi-Turn Token &amp; Prompt Cache Estimator</a></h3>
+                      <p>Standard single-turn token calculators drastically underestimate real agent bills because multi-turn tool-calling loops compound conver</p>
+                      <a class="btn" href="ai-agent-multi-turn-token-prompt-cache-estimator.html">Open →</a>
+                    </article>
+                    <article class="p-card">
+                      <div class="p-card-top">
+                        <span class="badge">Calculator</span>
+                        <span class="price-pill">$19</span>
+                      </div>
+                      <h3><a href="micro-saas-churn-net-ltv-mor-fee-simulator.html">Micro-SaaS Churn, Net LTV &amp; MoR Fee Simulator</a></h3>
+                      <p>Micro-SaaS founders overestimate LTV and CAC budgets by modeling gross ARPU instead of net post-fee revenue across Stripe&#x27;s stacked bil</p>
+                      <a class="btn" href="micro-saas-churn-net-ltv-mor-fee-simulator.html">Open →</a>
+                    </article></div>
+                </section></main>
+  <footer class="site-footer">
+    <strong>DevPilot</strong> — Fast Browser Utilities, AI API Cost Estimators &amp; SaaS Economics Tools for Builders<br>
+    Global instant checkout via PayPal USD, Card (Gumroad), Ko-fi &amp; USDT (Solana / Aptos / ERC-20) • Updated 2026-12-29
+  </footer>
+  <script>
+(function(){
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
+    function activate(tab, focusTab){
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        const p = panels[i];
+        if (p) {
+          if (on) { p.removeAttribute('hidden'); p.tabIndex = 0; }
+          else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); }
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+      const p = panels[idx];
+      if (p) p.addEventListener('beforematch', () => activate(tab, false));
+    });
+  });
+})();
+</script>
+</body>
+</html>

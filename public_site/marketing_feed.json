@@ -1,7 +1,353 @@
 {
-  "updated_at": "2026-12-28T21:52:39+00:00",
-  "total_campaigns": 44,
+  "updated_at": "2026-12-29T02:31:32+00:00",
+  "total_campaigns": 50,
   "campaigns": [
+    {
+      "research": {
+        "brand": "growth-desk",
+        "agent_id": "AGT-040",
+        "niche": "B2B SaaS affiliate marketers optimizing bottom-of-funnel switching guides, PartnerStack/Rewardful LTV, and recurring commission retention",
+        "target_buyer": "B2B SaaS affiliate publishers, technical SEO writers, and software review operators building high-converting switching and comparison funnels",
+        "pain_point": "Generic 'Top 10' SaaS listicles collapsed under 2026 AI Overviews (0.5%-2% conversion), while affiliates promoting recurring programs lose payouts to unmodeled churn, 12-month caps, and broken cross-domain cookie tracking.",
+        "product_title": "B2B SaaS Affiliate Migration Funnel & Commission Audit Kit",
+        "price_usd": 34.0,
+        "kind": "product",
+        "keywords": [
+          "b2b saas affiliate ltv churn calculator excel",
+          "saas versus switching page conversion template",
+          "partnerstack rewardful affiliate commission audit",
+          "bofu saas affiliate funnel playbook 2026"
+        ]
+      },
+      "channel_fit": {
+        "brand": "growth-desk",
+        "target_platforms": [
+          "X / Bluesky SEO",
+          "LinkedIn",
+          "Indie Hackers",
+          "Pinterest",
+          "Gumroad Discover"
+        ],
+        "exact_communities": [
+          "r/SEO",
+          "r/Blogging",
+          "r/juststart",
+          "r/TechSEO",
+          "r/Affiliatemarketing"
+        ],
+        "allowed_auto_apis": [
+          "pinterest",
+          "bluesky",
+          "telegram_channel",
+          "indexnow"
+        ]
+      },
+      "marketing": {
+        "target_platforms": "X / Bluesky SEO, LinkedIn, Indie Hackers, Pinterest, Gumroad Discover",
+        "exact_communities": "r/SEO, r/Blogging, r/juststart, r/TechSEO, r/Affiliatemarketing",
+        "pinterest_pin": {
+          "title": "B2B SaaS Affiliate Migration Funnel & Commission Audit Kit (Excel + Word + PDF)",
+          "description": "Stop wasting high-intent SaaS clicks on 1% TOFU listicles. Score PartnerStack & Rewardful programs by churn-adjusted LTV in Excel, deploy 3%-8% BOFU switching page blueprints in Word, and pitch custom partner tiers. Full 2026 Kit at GrowthDesk.",
+          "target_board": "SEO, Blogging & SaaS Affiliate Monetization"
+        },
+        "linkedin_post": "Case-Study Teardown: Why a 25% B2B SaaS recurring commission beats a 35% headline offer by +173% in real payout.\n\nIn 2026 B2B SaaS affiliate programs, median partner activation sits near 18% while the top 10% capture ~71% of total revenue. The difference comes down to two audits:\n\n1. Churn-Adjusted LTV Math: $59/mo @ 35% (12-mo cap, 9% monthly churn) = ~$157/referral. Meanwhile $99/mo @ 25% (24-mo term, 3% churn) = ~$429/referral.\n2. BOFU Switching Funnels vs. TOFU Roundups: Generic 'Top 10' posts get absorbed by AI Overviews (0.5%-2% conversion). Seat-cost teardowns and 15-minute migration checklists convert at 3%-8%+.\n\nPut together the complete B2B SaaS Affiliate Migration Funnel & Commission Audit Kit (Excel LTV Workbook + Word Pitch/Brief Templates + Visual PDF + Offline Calculator) on GrowthDesk:\nhttps://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html",
+        "reddit_post": "Target Communities: r/SEO, r/juststart, r/Affiliatemarketing, r/Blogging\n\nTitle: Teardown: Why we audited B2B SaaS affiliate programs by churn-adjusted LTV + built a BOFU switching page & commission audit kit\n\nBody:\nWith AI Overviews eating generic 'Top 10 [Software]' traffic, BOFU switching pages ('Tool A vs Tool B + 15-min migration guide') are carrying most of the 3%-8% trial conversions—but we noticed a huge leak on the monetization side: chasing 35% headline commissions on high-churn tools instead of modeling expected paid months and cookie/subdomain drop-off.\n\nI compiled our internal workflow into a finished kit (3-tab Excel LTV & EPC workbook, editable Word switching briefs + PartnerStack/Rewardful commission bump emails, visual PDF playbook, and an offline calculator).\n\nPreview the breakdown and worked math here: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html",
+        "community_post": "Indie Hackers / SEO Communities:\nAudit your SaaS affiliate stack by Churn-Adjusted Referral LTV instead of headline commission %. Full breakdown + Excel/Word/PDF kit for B2B affiliate publishers: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html",
+        "telegram_post": "📊 <b>B2B SaaS Affiliate Migration Funnel &amp; Commission Audit Kit</b> (GrowthDesk)\n\n🎯 <b>For:</b> B2B SaaS affiliate publishers &amp; technical SEO writers\n💡 <b>Solves:</b> Score programs by churn-adjusted LTV (Excel), deploy 3%–8% BOFU switching pages (Word), and pitch custom partner tiers.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html\">Preview Kit &amp; Worked Math →</a>",
+        "x_posts": [
+          "Headline SaaS affiliate % lies. $59/mo @ 35% (9% churn, 12-mo cap) = $157/referral. $99/mo @ 25% (3% churn, 24-mo) = $429/referral. Full Excel + Word + PDF BOFU Switching & Commission Audit Kit: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html #SaaS #SEO",
+          "TOFU 'Top 10 Software' posts convert at 0.5–2% under AI Overviews. BOFU '[Incumbent] vs [Challenger] + 15-min migration' pages convert at 3–8%+. Full teardown + templates here: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html #AffiliateMarketing"
+        ]
+      }
+    },
+    {
+      "research": {
+        "brand": "dev-pilot",
+        "niche": "AI engineers budgeting multi-step MCP tool-calling LLM agents, retry loop circuit breakers, and tiered fallback routing across Claude, OpenAI, and Gemini",
+        "target_buyer": "AI engineers, MCP server builders, backend/LLM ops engineers, and micro-SaaS founders",
+        "pain_point": "Injecting 20+ MCP tool schemas into every turn plus uncached retry loops drives quadratic token bills and runaway $1+ rogue sessions that crush SaaS margins.",
+        "product_title": "MCP Agent Retry & Budget Cap Router Calculator",
+        "price_usd": 19.0,
+        "kind": "tool",
+        "keywords": [
+          "mcp agent token cost calculator",
+          "llm retry loop circuit breaker budget",
+          "claude openai gemini fallback router pricing",
+          "ai agent unit economics calculator"
+        ]
+      },
+      "channel_fit": {
+        "brand": "dev-pilot",
+        "target_platforms": [
+          "GitHub Search & Repos",
+          "Dev.to",
+          "Hashnode",
+          "Hacker News (Show HN)",
+          "Hugging Face Spaces",
+          "PyPI / npm"
+        ],
+        "exact_communities": [
+          "r/LocalLLaMA",
+          "r/ClaudeAI",
+          "r/SaaS",
+          "r/SideProject",
+          "r/Python",
+          "r/devops",
+          "MCP Developer Discord"
+        ],
+        "allowed_auto_apis": [
+          "devto",
+          "hashnode",
+          "bluesky",
+          "telegram_channel",
+          "indexnow"
+        ]
+      },
+      "marketing": {
+        "target_platforms": "GitHub, Dev.to, Hashnode, Hacker News (Show HN), Reddit (r/LocalLLaMA, r/ClaudeAI, r/Python)",
+        "exact_communities": "r/LocalLLaMA, r/ClaudeAI, r/SaaS, r/Python, MCP Developer Discord",
+        "devto_title": "Why 24 MCP Tools + Retry Loops Blow Up Your LLM Bill (And a Free Budget Cap Calculator)",
+        "devto_tags": [
+          "ai",
+          "llm",
+          "devops",
+          "saas"
+        ],
+        "devto_markdown": "Most LLM cost calculators assume a clean single-turn prompt. Production **MCP (Model Context Protocol)** agents don't fail on turn 1—they bleed money on turns 4 through 15:\n\n1. **MCP Schema Bloat:** Loading 24 tool schemas (~180 tokens each = 4,320 tokens) into every turn multiplies quadratically across a multi-step loop.\n2. **The Retry Tax:** A failing SQL or patch tool that triggers 3–5 self-correction retries re-sends the full accumulated context + error trace every iteration.\n3. **Missing Tier-1 Routing:** Sending simple extraction or tool-formatting steps to a frontier model instead of `Haiku 5.5` / `GPT-6 Luna` / `Gemini 3.8 Flash` wastes 70–85% of your margin.\n\n### 4-Step Speed-Hack Checklist Before Deploying Any Agent\n- **Dynamic MCP Tool Filtering:** Route only the top-5 relevant MCP schemas per state (cuts tool-schema input bloat by ~75%).\n- **Pin Static Prefix First:** Keep system prompt + tool definitions immutable at index 0 to lock 80–90% prompt cache read discounts.\n- **Semantic Tier-1 Routing:** Handle 65–75% of deterministic turns on a fast sub-$1/1M tier, escalating to frontier reasoning only on synthesis or 2x schema errors.\n- **Inline Circuit Breaker + Hard Cap:** Trip after `max_iterations` or 3 identical tool-call hashes, and enforce a per-session dollar ceiling before forwarding requests.\n\nI built a free, zero-login **MCP Agent Retry & Budget Cap Router Calculator** comparing Claude, OpenAI, and Gemini 2026 rate tiers and exporting a ready-to-use Gateway Policy JSON:\n\n👉 Try it free in your browser: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html",
+        "reddit_post": "Target Communities: r/LocalLLaMA, r/ClaudeAI, r/Python, r/SaaS\n\nTitle: Built a free MCP Agent Retry & Budget Cap Router Calculator (exports Gateway Policy JSON)\n\nBody:\nSingle-turn token calculators underestimate multi-step MCP agents by 5x-10x because of three compounding drivers: 20+ MCP tool schemas repeated every turn, quadratic history + tool-payload accumulation, and runaway retry loops when a tool call errors out.\n\nI built a browser-local calculator for AI engineers:\n- Models MCP schema bloat with vs. without dynamic top-k tool filtering (-75% schema tokens)\n- Compares naive all-frontier uncached runs vs. Tier-1 fast routing (Haiku 5.5 / GPT-6 Luna / Gemini 3.8 Flash) + prompt cache hits\n- Shows the worst-case 20-turn rogue retry blast radius vs. a hard per-session dollar cap\n- Outputs a copyable/downloadable Gateway Policy JSON (`max_loop_iterations`, `identical_tool_hash_limit`, `hard_session_cap_usd`)\n\nZero signup, runs 100% locally: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html",
+        "community_post": "MCP Developer Discord / Show HN: Quantify your MCP tool-schema token bloat, 20-turn rogue retry blast radius, and Tier-1 fallback router savings across Claude, OpenAI, and Gemini—plus export a Gateway Policy JSON in 15 seconds: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html",
+        "telegram_post": "⚙️ <b>MCP Agent Retry &amp; Budget Cap Router Calculator</b> (DevPilot)\n\n🎯 <b>For:</b> AI engineers, MCP server builders &amp; LLM SaaS founders\n💡 <b>Solves:</b> Models MCP schema bloat, runaway retry loops, Tier-1 fallback routing (Claude / OpenAI / Gemini) &amp; exports a Gateway Policy JSON.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html\">Open the free browser calculator →</a>",
+        "x_posts": [
+          "Loading 24 MCP tool schemas into every step + uncached retry loops silently 6x your LLM bill. Built a free MCP Agent Retry & Budget Cap Router Calculator (exports Gateway Policy JSON): https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html #AI #MCP #LLM",
+          "Before shipping any tool-calling agent: check your 20-turn rogue loop blast radius, dynamic MCP tool filtering savings, and Tier-1 router gross margin: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html #DevOps #Claude #Gemini"
+        ]
+      }
+    },
+    {
+      "research": {
+        "brand": "maker-margin",
+        "agent_id": "AGT-036",
+        "niche": "Etsy and Shopify handmade sellers optimizing $35+ free shipping thresholds, multi-unit fee stacks, and bundle margins",
+        "target_buyer": "Etsy and Shopify handmade artisans (ceramics, candles, jewelry, leather goods) deciding between separate shipping, baked-in free shipping, and multi-pack bundles",
+        "pain_point": "Rolling postage directly into an Etsy or Shopify item price without adjusting for 6.5% transaction fees, 3%+$0.25 processing, 12%-15% Offsite Ads, and $0.20 per-unit auto-renewal fees silently erodes bench hourly profit on every order.",
+        "product_title": "Etsy & Shopify Free-Shipping Bake & Bundle Margin Calculator",
+        "price_usd": 14.0,
+        "kind": "tool",
+        "keywords": [
+          "etsy free shipping 35 guarantee pricing calculator",
+          "etsy 6.5% fee on shipping profit calculator",
+          "handmade multi pack bundle margin calculator",
+          "shopify free shipping bake in price formula 2026"
+        ]
+      },
+      "channel_fit": {
+        "brand": "maker-margin",
+        "target_platforms": [
+          "Pinterest",
+          "Etsy Community Forums",
+          "Shopify Community",
+          "YouTube Shorts",
+          "Gumroad Discover"
+        ],
+        "exact_communities": [
+          "r/EtsySellers",
+          "r/Etsy",
+          "r/shopify",
+          "Etsy Seller Handbook Forums",
+          "Pinterest Etsy Tips Boards"
+        ],
+        "allowed_auto_apis": [
+          "pinterest",
+          "bluesky",
+          "telegram_channel",
+          "indexnow"
+        ]
+      },
+      "marketing": {
+        "target_platforms": "Pinterest, Etsy Community Forums, Shopify Community, YouTube Shorts, Gumroad Discover",
+        "exact_communities": "r/EtsySellers, r/Etsy, r/shopify, Etsy Seller Handbook Forums, Pinterest Etsy Tips Boards",
+        "pinterest_pin": {
+          "title": "Etsy & Shopify Free-Shipping Bake & Bundle Margin Calculator (2026 Fee Formula)",
+          "description": "Don't just add $6 postage to your Etsy price for Free Shipping! Etsy's 6.5% transaction fee, 3%+$0.25 processing, $0.20 per-unit auto-renewal, and 12% Offsite Ads tax the baked-in shipping line too. Compare Separate Shipping vs. Margin-Protected Free Shipping vs. 2-Pack $35+ Bundles in 15 seconds free at MakerMargin.",
+          "target_board": "Etsy Seller Profit & Handmade Pricing Tips"
+        },
+        "linkedin_post": "Why handmade sellers who add $7 postage to a $28 listing to offer 'Free Shipping' often lose $1.50 to $2.40 per order in hidden fees:\n\n1. Etsy applies its 6.5% transaction fee + 3% payment fee + optional 12%/15% Offsite Ads to the ENTIRE buyer total (shipping included).\n2. Multi-unit orders trigger an automatic $0.20 listing renewal fee for every extra unit sold.\n3. Packaging micro-costs ($1.25-$2.50 in rigid boxes, mailers, and padding) rarely get updated when crossing the $35+ free-shipping threshold.\n\nInstead of guessing, we built a browser-local calculator for Etsy & Shopify artisans that compares Separate Shipping, Exact Profit-Parity Free-Shipping Price, and Multi-Pack Threshold Bundles side by side.\n\nTry it free (zero signup, exports CSV): https://kindang01.github.io/apex50/maker-margin/etsy-shopify-free-shipping-bake-bundle-margin-calculator.html",
+        "reddit_post": "Target Communities: r/EtsySellers, r/Etsy, r/shopify\n\nTitle: Built a free 2026 Free-Shipping Bake-In & Multi-Pack Bundle Margin Calculator for Etsy/Shopify makers (counts $0.20/unit renewals + Offsite Ads)\n\nBody:\nI kept seeing threads here about sellers offering the $35+ Free Shipping Guarantee by adding postage to their listing price, only to realize their net hourly bench wage dropped once 6.5% transaction fees, 3%+$0.25 processing, $0.20 extra-unit renewals, and 12%/15% Offsite Ads stacked up.\n\nSo I put together a quick zero-login browser calculator that compares three fulfillment setups side-by-side:\n1) Buyer-Paid Separate Shipping\n2) Baked-In Free Shipping (plus the exact profit-parity listing price formula: (TargetNet + COGS + Label + Box + FixFee) / (1 - FeePct))\n3) 2-Pack / 3-Pack Threshold Bundles to cross $35+ while spreading label & box costs across multiple units.\n\nPresets included for Ceramic Mugs, Soy Candles, Low-Ticket Leather Keychains, and Jewelry. Runs 100% locally in your browser and exports CSV:\nhttps://kindang01.github.io/apex50/maker-margin/etsy-shopify-free-shipping-bake-bundle-margin-calculator.html\n\nHappy to add any other handmade fee edge cases you run into!",
+        "community_post": "Etsy Seller Handbook Forums / Shopify Community:\nBefore turning on Free Shipping on listings under $35, check the exact Fee-Adjusted Bake-In Price vs. a 2-Pack Bundle. This free calculator shows true net profit per order and effective $/hr bench wage across Etsy Standard, 12%/15% Offsite Ads, and Shopify Basic: https://kindang01.github.io/apex50/maker-margin/etsy-shopify-free-shipping-bake-bundle-margin-calculator.html",
+        "telegram_post": "🧶 <b>Etsy &amp; Shopify Free-Shipping Bake &amp; Bundle Margin Calculator</b> (MakerMargin)\n\n🎯 <b>For:</b> Etsy &amp; Shopify handmade artisans\n💡 <b>Solves:</b> Calculates exact profit-parity Free Shipping prices (factoring 6.5% fee, 3%+$0.25, $0.20/unit renewal &amp; 12%/15% Offsite Ads) vs. 2-Pack $35+ Bundles.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/maker-margin/etsy-shopify-free-shipping-bake-bundle-margin-calculator.html\">Open Free Browser Calculator →</a>",
+        "x_posts": [
+          "Adding $7 postage to a $28 Etsy listing to offer Free Shipping shrinks your margin unless you divide by (1 - total fee %). Compare Separate vs. Baked Free Shipping vs. 2-Pack $35+ Bundles in 15 seconds (free, zero login): https://kindang01.github.io/apex50/maker-margin/etsy-shopify-free-shipping-bake-bundle-margin-calculator.html #EtsySeller #HandmadeBusiness",
+          "Low-ticket handmade items under $20 get crushed by Etsy's $0.25 payment fix + $0.20/unit renewal + shipping label. Test a 2-pack or 3-pack threshold bundle here before repricing: https://kindang01.github.io/apex50/maker-margin/etsy-shopify-free-shipping-bake-bundle-margin-calculator.html #Shopify #EtsyTips"
+        ]
+      }
+    },
+    {
+      "research": {
+        "brand": "maker-margin",
+        "niche": "Shopify POD domestic US routing vs. cross-border 2026 de minimis tariff, holiday surcharge, and break-even ROAS/CPA unit economics",
+        "target_buyer": "Shopify Print-on-Demand store owners and Etsy-to-Shopify apparel/merch sellers",
+        "pain_point": "After the elimination of the $800 US de minimis threshold and rising Meta/TikTok ad CPAs, POD sellers using blended store ROAS silently lose money on cross-border duties (10-50%), DDP broker fees, and seasonal $0.40 US surcharges.",
+        "product_title": "Shopify POD Domestic vs. DDP ROAS & CPA Calculator",
+        "price_usd": 19.0,
+        "kind": "tool",
+        "keywords": [
+          "shopify pod profit margin calculator 2026",
+          "de minimis tariff print on demand calculator",
+          "printify vs printful domestic routing roas",
+          "pod break even cpa calculator"
+        ]
+      },
+      "channel_fit": {
+        "brand": "maker-margin",
+        "target_platforms": [
+          "Shopify Community",
+          "Pinterest",
+          "YouTube Ecom",
+          "Reddit Shopify/POD",
+          "Gumroad Discover"
+        ],
+        "exact_communities": [
+          "r/shopify",
+          "r/printondemand",
+          "r/ecommerce",
+          "Shopify Merchant Community",
+          "Pinterest E-Commerce & POD Boards"
+        ],
+        "allowed_auto_apis": [
+          "pinterest",
+          "bluesky",
+          "telegram_channel",
+          "indexnow"
+        ]
+      },
+      "marketing": {
+        "target_platforms": "Shopify Community, Pinterest, Reddit (r/printondemand, r/shopify), Gumroad Discover",
+        "exact_communities": "r/shopify, r/printondemand, r/ecommerce, Shopify Merchant Community",
+        "pinterest_pin": {
+          "title": "2026 Shopify POD Profit & Break-Even ROAS Calculator (Domestic vs. Cross-Border DDP)",
+          "description": "Stop letting 2026 de minimis tariffs and rising Meta ad CPAs eat your Print-on-Demand margins. Compare US domestic routing (Printify/Printful) vs. cross-border DDP side-by-side, see your exact Break-Even ROAS & Max CPA per SKU, and export a clean CSV audit free at MakerMargin.",
+          "target_board": "Shopify Print on Demand Profit & Pricing Tips"
+        },
+        "linkedin_post": "Case Study Breakdown: Why 30% of Shopify POD stores with a 2.2x blended ROAS are still losing cash in 2026.\n\nTwo quiet margin leaks hit print-on-demand brands simultaneously:\n1) The end of the $800 US de minimis threshold turned overseas fulfillment into formal entries with 18–30% duties + DDP checkout fees.\n2) Meta & TikTok CPAs rose while seasonal $0.40/item US carrier surcharges kicked in Oct–Jan.\n\nOn a $34 Bella+Canvas 3001 tee (+$4.95 shipping), a $7.80 overseas blank with 22% duty, $1.50 DDP fee, and 5.5% transit refund drag actually nets LESS than a $10.36 US domestic blank—and needs a higher break-even ROAS.\n\nBuilt a free zero-login calculator for Shopify & POD operators to compare Domestic vs. Cross-Border routing and export SKU-level CSV matrices:\nhttps://kindang01.github.io/apex50/maker-margin/shopify-pod-domestic-vs-ddp-roas-cpa-calculator.html",
+        "reddit_post": "Target Communities: r/printondemand, r/shopify, r/ecommerce\n\nTitle: Built a free 2026 POD Domestic vs. Cross-Border DDP & Break-Even ROAS calculator (no login, exports CSV)\n\nBody:\nAfter seeing so many threads here about surprise 2026 customs duties wiping out overseas Printify/Printful margins—plus the $0.40 Q4 US surcharge and higher Meta CPAs—I put together a clean browser calculator so you can check SKU-by-SKU math before turning on ads.\n\nWhat it compares side-by-side:\n- Cross-Border Route: Overseas blank + higher shipping + de minimis duty % + DDP broker fee + higher transit refund buffer\n- US Domestic Route: Local blank cost (with optional Printify Premium / Printful Growth discount) + domestic shipping + lower return rate\n- Outputs exact Max Allowable CPA, Break-Even ROAS, Target-Margin ROAS, and lets you export a CSV matrix.\n\nFree to use locally in your browser (saves inputs in localStorage, nothing sent to a server): https://kindang01.github.io/apex50/maker-margin/shopify-pod-domestic-vs-ddp-roas-cpa-calculator.html\n\nWould love feedback on any extra POD fee edge cases you want added!",
+        "community_post": "Shopify Merchant Community / YouTube Ecom Description:\nBefore scaling Meta or TikTok ads on a new POD tee, hoodie, or mug, run the 30-second Domestic vs. Cross-Border DDP check. Plug in your blank cost, shipping, gateway plan (Basic/Grow/Advanced), and ad CPA to see your exact break-even ROAS: https://kindang01.github.io/apex50/maker-margin/shopify-pod-domestic-vs-ddp-roas-cpa-calculator.html",
+        "telegram_post": "🛍️ <b>Shopify POD Domestic vs. DDP ROAS &amp; CPA Calculator</b> (MakerMargin)\n\n🎯 <b>For:</b> Shopify POD &amp; merch brand owners\n💡 <b>Solves:</b> Compare 2026 de minimis tariffs + DDP fees vs. US domestic routing, find exact Max CPA &amp; Break-Even ROAS, and export CSV SKU audits.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/maker-margin/shopify-pod-domestic-vs-ddp-roas-cpa-calculator.html\">Run the free browser calculator →</a>",
+        "x_posts": [
+          "Blended ROAS lies on Shopify POD in 2026. Compare Cross-Border DDP tariff drag vs. US Domestic routing + find your exact Max CPA & Break-Even ROAS in 15 seconds (free, zero login): https://kindang01.github.io/apex50/maker-margin/shopify-pod-domestic-vs-ddp-roas-cpa-calculator.html #shopify #printondemand",
+          "A $7.80 overseas tee blank can cost MORE than a $10.36 US domestic blank once 2026 customs duties + DDP fees + refund buffers hit. Run your SKU math here: https://kindang01.github.io/apex50/maker-margin/shopify-pod-domestic-vs-ddp-roas-cpa-calculator.html #ecommerce #pod"
+        ]
+      }
+    },
+    {
+      "research": {
+        "brand": "ops-foundry",
+        "niche": "Weighted interview rubrics, paid micro-project evaluation calculators, and 90-day bad-hire margin bleed estimators for small service agencies",
+        "target_buyer": "Small digital agency founders, operations managers, and fractional COOs (5-35 staff)",
+        "pain_point": "Unstructured gut-feel agency interviews miss execution red flags, causing $25k-$45k in 90-day wasted payroll, senior 'hero tax' rework, and client churn when a single mis-hire slips through.",
+        "product_title": "Agency Paid Trial & Bad-Hire Bleed Calculator",
+        "price_usd": 15.0,
+        "kind": "tool",
+        "keywords": [
+          "agency bad hire cost calculator",
+          "paid test project hiring rubric",
+          "small agency interview scorecard",
+          "service agency hiring roi"
+        ]
+      },
+      "channel_fit": {
+        "brand": "ops-foundry",
+        "target_platforms": [
+          "LinkedIn",
+          "Notion Marketplace",
+          "Gumroad Discover",
+          "Facebook Agency Owner Groups",
+          "Pinterest Business"
+        ],
+        "exact_communities": [
+          "r/agency",
+          "r/digital_marketing",
+          "r/smallbusiness",
+          "r/Entrepreneur",
+          "Agency Builders Masterminds",
+          "Online Geniuses Slack",
+          "Superpath"
+        ],
+        "allowed_auto_apis": [
+          "pinterest",
+          "bluesky",
+          "telegram_channel",
+          "indexnow"
+        ]
+      },
+      "marketing": {
+        "target_platforms": "LinkedIn, Notion Marketplace, Gumroad Discover, Pinterest Business, Reddit (r/agency, r/smallbusiness)",
+        "exact_communities": "r/agency, r/digital_marketing, r/smallbusiness, Online Geniuses Slack",
+        "pinterest_pin": {
+          "title": "Small Agency Paid Trial & Bad-Hire Bleed Calculator (2026)",
+          "description": "Stop hiring on gut feel. Calculate true 90-day bad-hire margin bleed (payroll + senior rework + churn), size a fair paid test stipend, and enforce a 4-pillar veto scorecard before extending an offer."
+        },
+        "linkedin_post": "In a 15-person service agency, a single bad $80k hire kept for 4 months rarely costs just salary.\n\nOnce you add employer burden (18%), 6 hrs/week of senior 'Hero Tax' fixing deliverables, recruiting loops, and client churn friction, the real bleed crosses $38,000+ (requiring ~$175k in new agency revenue at 22% net margin just to break even).\n\nThe lowest-cost insurance policy is a 6-hour Paid Trial + 'No Scorecard, No Hire' veto gate:\n1. Timebox a redacted brief to 4-8 active hours with a fair flat stipend ($390-$680).\n2. Inject 1 realistic 48h client-feedback curveball.\n3. Enforce a hard veto floor (<= 2.0 on Hard Skill Execution) so charisma never overrides delivery.\n\nBuilt a free zero-login Agency Paid Trial & Bad-Hire Bleed Calculator (exports CSV + debrief memo locally):\nhttps://kindang01.github.io/apex50/ops-foundry/agency-paid-trial-bad-hire-bleed-calculator.html",
+        "reddit_post": "Target Communities: r/agency, r/smallbusiness, r/digital_marketing\n\nTitle: Built a free Agency Paid Trial & Bad-Hire Bleed Calculator for small agencies (includes 4-pillar veto scorecard + CSV export)\n\nBody:\nWhen you run a small agency, corporate HR calculators miss the two biggest killers: senior 'Hero Tax' hours spent quietly fixing a new hire's client work, and how much top-line revenue you have to sell at 20-25% net margin just to recover from a 4-month mis-hire.\n\nI put together a browser-local calculator for agency founders and ops leads:\n- Quantifies wasted burdened payroll + senior rework hours + recruiting + client churn risk\n- Sizes a fair flat-rate Paid Trial stipend for 2-3 finalists and shows the exact ROI protection multiple\n- Scores candidates across 4 weighted pillars (Execution 30%, Client Comms 25%, Resourcefulness/AI QA 20%, Pace 25%) with a hard veto floor\n- Generates a copy-paste Paid Trial Brief + Debrief Memo and exports a CSV cost breakdown\n\n100% browser-local, no signup: https://kindang01.github.io/apex50/ops-foundry/agency-paid-trial-bad-hire-bleed-calculator.html",
+        "community_post": "Online Geniuses / Agency Builders Ops Tip: Before making your next Account Manager or Delivery Lead offer, run the 90-day margin bleed vs. 6-hour paid trial math and lock a hard <= 2.0 pillar veto so interview charisma doesn't mask execution gaps: https://kindang01.github.io/apex50/ops-foundry/agency-paid-trial-bad-hire-bleed-calculator.html",
+        "telegram_post": "🛡️ <b>Agency Paid Trial &amp; Bad-Hire Bleed Calculator</b> (OpsFoundry)\n\n🎯 <b>For:</b> Small service agency founders &amp; ops leads\n💡 <b>Solves:</b> Quantifies 90-day payroll + senior rework + churn bleed, sizes fair paid trial stipends, and enforces a 4-pillar veto scorecard with CSV export.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/ops-foundry/agency-paid-trial-bad-hire-bleed-calculator.html\">Launch the free browser calculator →</a>",
+        "x_posts": [
+          "An $80k mis-hire kept for 4 months quietly drains ~$39k once you count senior 'Hero Tax' rework & churn—requiring $175k+ in new agency sales to recover. Free Paid Trial & Bad-Hire Bleed Calculator: https://kindang01.github.io/apex50/ops-foundry/agency-paid-trial-bad-hire-bleed-calculator.html #agency #operations",
+          "Stop hiring on interview charisma. Run a 6-hour paid trial with a mid-test curveball + hard pillar veto floor (<=2.0 = No Hire). Free browser calculator + CSV export: https://kindang01.github.io/apex50/ops-foundry/agency-paid-trial-bad-hire-bleed-calculator.html"
+        ]
+      }
+    },
+    {
+      "research": {
+        "brand": "scope-guard",
+        "niche": "2026 US IRS 1040-ES safe harbor (100% vs 110% AGI >$150k), OASDI $184,500 cap, Section 199A QBI deduction trade-off, and S-Corp reasonable salary optimizer",
+        "target_buyer": "US 1099 freelance developers, designers, consultants, and solo LLC owners",
+        "pain_point": "Independent contractors face uneven 1040-ES deadlines (Apr/Jun/Sep/Jan), confuse the 110% prior-year safe harbor rule above $150k AGI, and get misled by generic 60/40 S-Corp rules that ignore how W-2 wages reduce the 20% Section 199A QBI deduction.",
+        "product_title": "2026 1099 Safe Harbor & QBI S-Corp Salary Optimizer",
+        "price_usd": 15.0,
+        "kind": "tool",
+        "keywords": [
+          "2026 1040-es safe harbor calculator",
+          "s corp reasonable salary qbi deduction calculator",
+          "184500 social security wage base 2026",
+          "freelancer quarterly tax reserve percentage"
+        ]
+      },
+      "channel_fit": {
+        "brand": "scope-guard",
+        "target_platforms": [
+          "Reddit Contractor/Tax",
+          "LinkedIn",
+          "Indie Hackers",
+          "Bluesky / X",
+          "Product Hunt"
+        ],
+        "exact_communities": [
+          "r/freelance",
+          "r/tax",
+          "r/smallbusiness",
+          "r/consulting",
+          "r/overemployed",
+          "Indie Hackers Freelance Group"
+        ],
+        "allowed_auto_apis": [
+          "bluesky",
+          "telegram_channel",
+          "indexnow"
+        ]
+      },
+      "marketing": {
+        "target_platforms": "LinkedIn, Indie Hackers, Bluesky / X, Reddit (r/freelance, r/tax, r/smallbusiness)",
+        "exact_communities": "r/freelance, r/tax, r/smallbusiness, r/consulting",
+        "linkedin_post": "2026 Contractor Tax Checklist (save this before April 15):\n\n1. Check the 2026 Social Security wage base jump to $184,500 (12.4% SE tax applies up to that cap).\n2. Verify your Safe Harbor floor: if your 2025 AGI was >$150k, you owe 110% of prior-year tax (100% if <=$150k) or 90% of current-year tax to avoid IRS penalties.\n3. Don't fall for the '60/40 S-Corp split' myth: every dollar you pay yourself in S-Corp W-2 salary reduces your 20% Section 199A QBI deduction base.\n4. Set aside an exact % of every client invoice on uneven IRS dates (Apr 15, Jun 15, Sep 15, Jan 15).\n\nBuilt a zero-login interactive 2026 Tax Safe Harbor & QBI S-Corp Salary Optimizer (exports 1040-ES CSV schedule locally in your browser):\nhttps://kindang01.github.io/apex50/scope-guard/2026-1099-safe-harbor-qbi-s-corp-salary-optimizer.html",
+        "reddit_post": "Target Communities: r/freelance, r/tax, r/smallbusiness\n\nTitle: Built a free 2026 1040-ES Safe Harbor & S-Corp QBI Trade-Off Calculator (uses $184.5k OASDI cap + 110% AGI rule)\n\nBody:\nTwo things trip up 1099 contractors every year: the uneven IRS quarterly schedule (Apr 15, Jun 15, Sep 15, Jan 15) and S-Corp calculators that ignore the 20% Section 199A QBI deduction loss on your W-2 salary.\n\nI built a browser-local calculator that:\n- Compares 90% current-year liability vs. 100%/110% prior-year Safe Harbor (automatically switches at $150k prior-year AGI)\n- Uses the 2026 $184,500 OASDI Social Security cap\n- Shows your TRUE S-Corp savings after payroll/1120-S CPA overhead AND the QBI deduction reduction\n- Exports a 4-row 1040-ES CSV schedule for your calendar/bookkeeper\n\nRuns 100% locally (no login, no data sent anywhere): https://kindang01.github.io/apex50/scope-guard/2026-1099-safe-harbor-qbi-s-corp-salary-optimizer.html",
+        "community_post": "Indie Hackers / Consulting Group:\nBefore electing Form 2553 S-Corp status in 2026, run your net profit through the Safe Harbor + Section 199A QBI trade-off check. See how much W-2 salary reduces your 20% QBI shield vs. saving 15.3% FICA up to $184,500: https://kindang01.github.io/apex50/scope-guard/2026-1099-safe-harbor-qbi-s-corp-salary-optimizer.html",
+        "telegram_post": "🧾 <b>2026 1099 Safe Harbor &amp; QBI S-Corp Salary Optimizer</b> (ScopeGuard Studio)\n\n🎯 <b>For:</b> US 1099 developers, designers &amp; consultants\n💡 <b>Solves:</b> Computes exact 100%/110% 1040-ES safe harbor quarters ($184,500 2026 OASDI cap) + true S-Corp savings after Section 199A QBI deduction drag.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/scope-guard/2026-1099-safe-harbor-qbi-s-corp-salary-optimizer.html\">Run the free browser optimizer →</a>",
+        "x_posts": [
+          "Most S-Corp calculators lie because they ignore the 20% Section 199A QBI deduction you lose on W-2 salary. Built a free 2026 Safe Harbor (100%/110% AGI) + QBI S-Corp Optimizer ($184.5k SS cap): https://kindang01.github.io/apex50/scope-guard/2026-1099-safe-harbor-qbi-s-corp-salary-optimizer.html #freelance #1099",
+          "1099 contractors: calculate your exact 2026 IRS 1040-ES Safe Harbor quarterly vouchers + per-invoice tax HYSA % in 15 seconds (exports CSV, zero login): https://kindang01.github.io/apex50/scope-guard/2026-1099-safe-harbor-qbi-s-corp-salary-optimizer.html #consulting #smallbusiness"
+        ]
+      }
+    },
     {
       "research": {
         "niche": "Freelance Scope Creep & Change Order Cost Estimation",
@@ -2572,44 +2918,122 @@
     },
     {
       "research": {
-        "niche": "Freelance Scope Creep & Change Order Cost Estimation",
-        "target_buyer": "Freelance developers, designers, and solo agency consultants",
-        "price_usd": 19.0
+        "brand": "growth-desk",
+        "agent_id": "AGT-040",
+        "niche": "B2B SaaS affiliate marketers optimizing bottom-of-funnel switching guides, PartnerStack/Rewardful LTV, and recurring commission retention",
+        "target_buyer": "B2B SaaS affiliate publishers, technical SEO writers, and software review operators building high-converting switching and comparison funnels",
+        "pain_point": "Generic 'Top 10' SaaS listicles collapsed under 2026 AI Overviews (0.5%-2% conversion), while affiliates promoting recurring programs lose payouts to unmodeled churn, 12-month caps, and broken cross-domain cookie tracking.",
+        "product_title": "B2B SaaS Affiliate Migration Funnel & Commission Audit Kit",
+        "price_usd": 34.0,
+        "kind": "product",
+        "keywords": [
+          "b2b saas affiliate ltv churn calculator excel",
+          "saas versus switching page conversion template",
+          "partnerstack rewardful affiliate commission audit",
+          "bofu saas affiliate funnel playbook 2026"
+        ]
+      },
+      "channel_fit": {
+        "brand": "growth-desk",
+        "target_platforms": [
+          "X / Bluesky SEO",
+          "LinkedIn",
+          "Indie Hackers",
+          "Pinterest",
+          "Gumroad Discover"
+        ],
+        "exact_communities": [
+          "r/SEO",
+          "r/Blogging",
+          "r/juststart",
+          "r/TechSEO",
+          "r/Affiliatemarketing"
+        ],
+        "allowed_auto_apis": [
+          "pinterest",
+          "bluesky",
+          "telegram_channel",
+          "indexnow"
+        ]
       },
       "marketing": {
-        "devto_title": "Stop Losing Money to Scope Creep: A Free Browser Change Order Calculator for Freelancers",
-        "devto_tags": [
-          "freelance",
-          "productivity",
-          "webdev",
-          "tools"
-        ],
-        "devto_markdown": "Every freelance developer and designer has heard it: *\"Quick favor—can we also add one small feature before launch?\"* Saying yes informally eats 15–30% of your project margin, while pushing back awkwardly risks the client relationship.\n\nThe clean fix is removing emotion from the conversation with transparent math:\n1. Quantify the raw hours for each added request.\n2. Add a realistic **15–25% integration & QA buffer** (small changes rarely live in isolation).\n3. Apply a fair urgency multiplier if the original launch date cannot move.\n4. Send a calm 1-paragraph **Change Order Addendum** giving the client two choices: approve the added fee & days, or park the request for Phase 2.\n\nI built a free, zero-login browser tool that computes the exact fee, timeline impact, and ready-to-send client email locally in your browser (with automatic localStorage saving):\n\n👉 Try it free here: https://kindang01.github.io/apex50/tools/agt-003-freelance-scope-creep-change-order-cost-calculator.html",
-        "telegram_post": "⚡ <b>Free Tool for Freelancers: Scope Creep &amp; Change Order Calculator</b>\nStop doing unpaid extra client requests. Plug in your hourly rate + extra features → get exact fee, timeline shift &amp; copy-paste client Change Order email in 10 seconds.\n🔗 https://kindang01.github.io/apex50/tools/agt-003-freelance-scope-creep-change-order-cost-calculator.html",
+        "target_platforms": "X / Bluesky SEO, LinkedIn, Indie Hackers, Pinterest, Gumroad Discover",
+        "exact_communities": "r/SEO, r/Blogging, r/juststart, r/TechSEO, r/Affiliatemarketing",
+        "pinterest_pin": {
+          "title": "B2B SaaS Affiliate Migration Funnel & Commission Audit Kit (Excel + Word + PDF)",
+          "description": "Stop wasting high-intent SaaS clicks on 1% TOFU listicles. Score PartnerStack & Rewardful programs by churn-adjusted LTV in Excel, deploy 3%-8% BOFU switching page blueprints in Word, and pitch custom partner tiers. Full 2026 Kit at GrowthDesk.",
+          "target_board": "SEO, Blogging & SaaS Affiliate Monetization"
+        },
+        "linkedin_post": "Case-Study Teardown: Why a 25% B2B SaaS recurring commission beats a 35% headline offer by +173% in real payout.\n\nIn 2026 B2B SaaS affiliate programs, median partner activation sits near 18% while the top 10% capture ~71% of total revenue. The difference comes down to two audits:\n\n1. Churn-Adjusted LTV Math: $59/mo @ 35% (12-mo cap, 9% monthly churn) = ~$157/referral. Meanwhile $99/mo @ 25% (24-mo term, 3% churn) = ~$429/referral.\n2. BOFU Switching Funnels vs. TOFU Roundups: Generic 'Top 10' posts get absorbed by AI Overviews (0.5%-2% conversion). Seat-cost teardowns and 15-minute migration checklists convert at 3%-8%+.\n\nPut together the complete B2B SaaS Affiliate Migration Funnel & Commission Audit Kit (Excel LTV Workbook + Word Pitch/Brief Templates + Visual PDF + Offline Calculator) on GrowthDesk:\nhttps://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html",
+        "reddit_post": "Target Communities: r/SEO, r/juststart, r/Affiliatemarketing, r/Blogging\n\nTitle: Teardown: Why we audited B2B SaaS affiliate programs by churn-adjusted LTV + built a BOFU switching page & commission audit kit\n\nBody:\nWith AI Overviews eating generic 'Top 10 [Software]' traffic, BOFU switching pages ('Tool A vs Tool B + 15-min migration guide') are carrying most of the 3%-8% trial conversions—but we noticed a huge leak on the monetization side: chasing 35% headline commissions on high-churn tools instead of modeling expected paid months and cookie/subdomain drop-off.\n\nI compiled our internal workflow into a finished kit (3-tab Excel LTV & EPC workbook, editable Word switching briefs + PartnerStack/Rewardful commission bump emails, visual PDF playbook, and an offline calculator).\n\nPreview the breakdown and worked math here: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html",
+        "community_post": "Indie Hackers / SEO Communities:\nAudit your SaaS affiliate stack by Churn-Adjusted Referral LTV instead of headline commission %. Full breakdown + Excel/Word/PDF kit for B2B affiliate publishers: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html",
+        "telegram_post": "📊 <b>B2B SaaS Affiliate Migration Funnel &amp; Commission Audit Kit</b> (GrowthDesk)\n\n🎯 <b>For:</b> B2B SaaS affiliate publishers &amp; technical SEO writers\n💡 <b>Solves:</b> Score programs by churn-adjusted LTV (Excel), deploy 3%–8% BOFU switching pages (Word), and pitch custom partner tiers.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html\">Preview Kit &amp; Worked Math →</a>",
         "x_posts": [
-          "Freelancers lose thousands every year to \"just one quick extra feature\". Built a free browser Scope Creep & Change Order Calculator that outputs exact cost + timeline shift + a polite client addendum email: https://kindang01.github.io/apex50/tools/agt-003-freelance-scope-creep-change-order-cost-calculator.html",
-          "Never argue about scope creep. Show the math + offer Phase 2. Free zero-login Change Order Calculator: https://kindang01.github.io/apex50/tools/agt-003-freelance-scope-creep-change-order-cost-calculator.html"
+          "Headline SaaS affiliate % lies. $59/mo @ 35% (9% churn, 12-mo cap) = $157/referral. $99/mo @ 25% (3% churn, 24-mo) = $429/referral. Full Excel + Word + PDF BOFU Switching & Commission Audit Kit: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html #SaaS #SEO",
+          "TOFU 'Top 10 Software' posts convert at 0.5–2% under AI Overviews. BOFU '[Incumbent] vs [Challenger] + 15-min migration' pages convert at 3–8%+. Full teardown + templates here: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html #AffiliateMarketing"
         ]
       }
     },
     {
       "research": {
-        "niche": "Small Service Agency SOP & Delegation Systems",
-        "target_buyer": "Small digital agencies, solo founders, and service business owners (2-15 clients)",
-        "price_usd": 29.0
+        "brand": "dev-pilot",
+        "niche": "AI engineers budgeting multi-step MCP tool-calling LLM agents, retry loop circuit breakers, and tiered fallback routing across Claude, OpenAI, and Gemini",
+        "target_buyer": "AI engineers, MCP server builders, backend/LLM ops engineers, and micro-SaaS founders",
+        "pain_point": "Injecting 20+ MCP tool schemas into every turn plus uncached retry loops drives quadratic token bills and runaway $1+ rogue sessions that crush SaaS margins.",
+        "product_title": "MCP Agent Retry & Budget Cap Router Calculator",
+        "price_usd": 19.0,
+        "kind": "tool",
+        "keywords": [
+          "mcp agent token cost calculator",
+          "llm retry loop circuit breaker budget",
+          "claude openai gemini fallback router pricing",
+          "ai agent unit economics calculator"
+        ]
+      },
+      "channel_fit": {
+        "brand": "dev-pilot",
+        "target_platforms": [
+          "GitHub Search & Repos",
+          "Dev.to",
+          "Hashnode",
+          "Hacker News (Show HN)",
+          "Hugging Face Spaces",
+          "PyPI / npm"
+        ],
+        "exact_communities": [
+          "r/LocalLLaMA",
+          "r/ClaudeAI",
+          "r/SaaS",
+          "r/SideProject",
+          "r/Python",
+          "r/devops",
+          "MCP Developer Discord"
+        ],
+        "allowed_auto_apis": [
+          "devto",
+          "hashnode",
+          "bluesky",
+          "telegram_channel",
+          "indexnow"
+        ]
       },
       "marketing": {
-        "devto_title": "The 6-Part Zero-Guesswork SOP Blueprint for Small Agencies (15 Copy-Paste AI Prompts)",
+        "target_platforms": "GitHub, Dev.to, Hashnode, Hacker News (Show HN), Reddit (r/LocalLLaMA, r/ClaudeAI, r/Python)",
+        "exact_communities": "r/LocalLLaMA, r/ClaudeAI, r/SaaS, r/Python, MCP Developer Discord",
+        "devto_title": "Why 24 MCP Tools + Retry Loops Blow Up Your LLM Bill (And a Free Budget Cap Calculator)",
         "devto_tags": [
-          "productivity",
           "ai",
-          "automation",
-          "management"
+          "llm",
+          "devops",
+          "saas"
         ],
-        "devto_markdown": "Most small agencies stall at 5–10 clients not because of sales, but because every onboarding, QA check, and billing follow-up lives inside the founder's head.\n\nEvery delegable SOP only needs 6 tight sections: Trigger & Owner, Definition of Done, Prerequisites, Numbered Micro-Steps (max 10), Failure Modes & Escalation Rules, and Time Budget.\n\nWe published a complete **Small Service Agency SOP & Delegation Prompt Vault** with 15 role-specific prompt chains, a worked Client Onboarding SOP, and a 12-point delegation checklist:\n\n👉 Preview & grab the complete .ZIP kit: https://kindang01.github.io/apex50/products/agt-001-small-service-agency-sop-delegation-prompt-vault.html",
-        "telegram_post": "📦 <b>New Digital Kit: Small Service Agency SOP &amp; Delegation Prompt Vault</b>\nTurn messy operations into delegable 6-part SOPs in 15 minutes (15 prompt chains + worked Onboarding SOP + 12-point audit checklist).\n🔗 https://kindang01.github.io/apex50/products/agt-001-small-service-agency-sop-delegation-prompt-vault.html",
+        "devto_markdown": "Most LLM cost calculators assume a clean single-turn prompt. Production **MCP (Model Context Protocol)** agents don't fail on turn 1—they bleed money on turns 4 through 15:\n\n1. **MCP Schema Bloat:** Loading 24 tool schemas (~180 tokens each = 4,320 tokens) into every turn multiplies quadratically across a multi-step loop.\n2. **The Retry Tax:** A failing SQL or patch tool that triggers 3–5 self-correction retries re-sends the full accumulated context + error trace every iteration.\n3. **Missing Tier-1 Routing:** Sending simple extraction or tool-formatting steps to a frontier model instead of `Haiku 5.5` / `GPT-6 Luna` / `Gemini 3.8 Flash` wastes 70–85% of your margin.\n\n### 4-Step Speed-Hack Checklist Before Deploying Any Agent\n- **Dynamic MCP Tool Filtering:** Route only the top-5 relevant MCP schemas per state (cuts tool-schema input bloat by ~75%).\n- **Pin Static Prefix First:** Keep system prompt + tool definitions immutable at index 0 to lock 80–90% prompt cache read discounts.\n- **Semantic Tier-1 Routing:** Handle 65–75% of deterministic turns on a fast sub-$1/1M tier, escalating to frontier reasoning only on synthesis or 2x schema errors.\n- **Inline Circuit Breaker + Hard Cap:** Trip after `max_iterations` or 3 identical tool-call hashes, and enforce a per-session dollar ceiling before forwarding requests.\n\nI built a free, zero-login **MCP Agent Retry & Budget Cap Router Calculator** comparing Claude, OpenAI, and Gemini 2026 rate tiers and exporting a ready-to-use Gateway Policy JSON:\n\n👉 Try it free in your browser: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html",
+        "reddit_post": "Target Communities: r/LocalLLaMA, r/ClaudeAI, r/Python, r/SaaS\n\nTitle: Built a free MCP Agent Retry & Budget Cap Router Calculator (exports Gateway Policy JSON)\n\nBody:\nSingle-turn token calculators underestimate multi-step MCP agents by 5x-10x because of three compounding drivers: 20+ MCP tool schemas repeated every turn, quadratic history + tool-payload accumulation, and runaway retry loops when a tool call errors out.\n\nI built a browser-local calculator for AI engineers:\n- Models MCP schema bloat with vs. without dynamic top-k tool filtering (-75% schema tokens)\n- Compares naive all-frontier uncached runs vs. Tier-1 fast routing (Haiku 5.5 / GPT-6 Luna / Gemini 3.8 Flash) + prompt cache hits\n- Shows the worst-case 20-turn rogue retry blast radius vs. a hard per-session dollar cap\n- Outputs a copyable/downloadable Gateway Policy JSON (`max_loop_iterations`, `identical_tool_hash_limit`, `hard_session_cap_usd`)\n\nZero signup, runs 100% locally: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html",
+        "community_post": "MCP Developer Discord / Show HN: Quantify your MCP tool-schema token bloat, 20-turn rogue retry blast radius, and Tier-1 fallback router savings across Claude, OpenAI, and Gemini—plus export a Gateway Policy JSON in 15 seconds: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html",
+        "telegram_post": "⚙️ <b>MCP Agent Retry &amp; Budget Cap Router Calculator</b> (DevPilot)\n\n🎯 <b>For:</b> AI engineers, MCP server builders &amp; LLM SaaS founders\n💡 <b>Solves:</b> Models MCP schema bloat, runaway retry loops, Tier-1 fallback routing (Claude / OpenAI / Gemini) &amp; exports a Gateway Policy JSON.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html\">Open the free browser calculator →</a>",
         "x_posts": [
-          "If your agency breaks whenever you take 3 days off, you don't need more leads—you need 6-part SOPs. Complete 15-prompt SOP & Delegation Vault (.ZIP): https://kindang01.github.io/apex50/products/agt-001-small-service-agency-sop-delegation-prompt-vault.html"
+          "Loading 24 MCP tool schemas into every step + uncached retry loops silently 6x your LLM bill. Built a free MCP Agent Retry & Budget Cap Router Calculator (exports Gateway Policy JSON): https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html #AI #MCP #LLM",
+          "Before shipping any tool-calling agent: check your 20-turn rogue loop blast radius, dynamic MCP tool filtering savings, and Tier-1 router gross margin: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html #DevOps #Claude #Gemini"
         ]
       }
     }

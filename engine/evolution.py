@@ -149,9 +149,13 @@ def compute_dynamic_target_populations(conn: Any, cfg: SystemConfig) -> tuple[in
 
 
 def run_weekly_evolution(auto_run_daily_if_empty: bool = True, rebuild_site: bool = True) -> dict[str, Any]:
-    """Run Weekly Natural Selection across BOTH isolated divisions + Dynamic Population Expansion."""
+    """Run Weekly Evolution: routes automatically to APEX-50 v7 Evolution Controller & War Room by default."""
     init_db()
     cfg = load_config()
+    if cfg.selection_mode == "V7_EVOLUTION_CONTROLLER":
+        from .controller import run_v7_weekly_evolution
+
+        return run_v7_weekly_evolution(rebuild_site=rebuild_site)
 
     with db_session() as conn:
         active_cnt = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='ACTIVE'").fetchone()["c"]

@@ -10,6 +10,8 @@ from typing import Any
 
 WORKSPACE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = WORKSPACE_DIR / "data"
+CONFIG_DIR = WORKSPACE_DIR / "config"
+DNA_SCHEMA_PATH = CONFIG_DIR / "dna_schema.json"
 ARTIFACTS_DIR = WORKSPACE_DIR / "artifacts"
 REPORTS_DIR = WORKSPACE_DIR / "reports"
 PUBLIC_SITE_DIR = WORKSPACE_DIR / "public_site"
@@ -56,44 +58,70 @@ SELF_FUNDING_MILESTONES = [
 
 @dataclass
 class SystemConfig:
-    system_name: str = "APEX-50 Autonomous 24/7 Revenue Swarm"
-    population_size: int = 50
+    system_name: str = "APEX-50 v7 Evolutionary Autonomous Revenue System"
+    population_size: int = 12
     starting_cash_usd: float = 0.0
     infrastructure_stack: str = "Google AI Pro + Antigravity + GitHub Pages/Actions 24/7 ($0 Capital)"
 
-    # Division & Dynamic Scaling Rules (APEX-50 v3)
-    # Business Division (Real Money): starts at 40 agents, expands +1 agent per $5 in 70% Reinvest Pool (up to 500!)
-    # Virtual Trading Lab (Paper Money ONLY): fixed isolated sandbox cohort of 10 quant agents
-    base_business_population: int = 40
-    trading_sandbox_population: int = 10
+    # Division & Fair-Competition Phase 0 Roster (8 Real-Money Business + 4 Real-Candle Virtual Trading = 12 Active!)
+    # Excess legacy agents are archived cleanly in RESEARCH_RESERVE (0 AI quota) until Phase 2 ($150+ real revenue) unlocks expansion.
+    base_business_population: int = 8
+    trading_sandbox_population: int = 4
     usd_per_new_agent: float = 5.0
+    phase2_scale_unlock_usd: float = 150.0
     max_population_size: int = 500
-    ai_agents_per_cycle: int = 3
+    ai_agents_per_cycle: int = 2
+    ai_turns_per_business_agent_weekly: int = 2
 
-    # Phase 0 (30-Day Traffic + Real Sales Survival Mode)
-    phase_name: str = "PHASE_0_NATURAL_SELECTION_V3"
+    # Phase 0 (v7 Evolution Controller + Exploration/Exploitation Anti-False-Elimination)
+    phase_name: str = "PHASE_0_V7_EVOLUTION_CONTROLLER"
     phase0_duration_days: int = 30
 
     # Selection & Evolution Rules
-    # Modes: NATURAL_SELECTION_V3 | PHASE0_HARSH_TRAFFIC_SALES | HARSH_50_TOP_20 | BELOW_MEAN | FIXED_THRESHOLD
-    selection_mode: str = "NATURAL_SELECTION_V3"
-    cull_ratio: float = 0.60          # Zero-Mercy: SHUTDOWN bottom 60% every week!
-    elite_clone_ratio: float = 0.20   # Top 20% earners seize ALL replacement + growth slots!
+    # Modes: V7_EVOLUTION_CONTROLLER | NATURAL_SELECTION_V3 | PHASE0_HARSH_TRAFFIC_SALES | HARSH_50_TOP_20 | BELOW_MEAN | FIXED_THRESHOLD
+    selection_mode: str = "V7_EVOLUTION_CONTROLLER"
+    cull_ratio: float = 0.25          # v7: only post-Exploration weak agents move to Reserve (never blind 60% Week-1 cull)
+    elite_clone_ratio: float = 0.375  # v7: Top 3/8 Business Survivors + Top 2/4 Trading Survivors
     min_weekly_target_usd: float = 0.0
     min_weekly_traffic_target: int = 0
-    mutation_sigma: float = 0.16
-    archetype_mutation_prob: float = 0.05
+    mutation_sigma: float = 0.18
+    archetype_mutation_prob: float = 0.12
+
+    # v7 Anti-False-Elimination Lifecycle & Supervisor Guardrails
+    exploration_days_by_model: dict[str, int] = field(
+        default_factory=lambda: {
+            "affiliate_content": 7,
+            "digital_product": 14,
+            "saas_tool": 21,
+            "trading_strategy": 14,
+        }
+    )
+    reserve_max_cycles: int = 2
+    mismatch_strike_limit: int = 3
+    trading_min_trades_for_eval: int = 20
+
+    # v7 Business Fitness Score (BFS, 0-100) 6-Dimension Weights (editable from Dashboard)
+    bfs_weights: dict[str, float] = field(
+        default_factory=lambda: {
+            "real_profit": 0.30,
+            "acquisition_conversion": 0.20,
+            "repeatability_scale": 0.15,
+            "capital_quota_efficiency": 0.15,
+            "learning_speed": 0.10,
+            "strategic_diversity": 0.10,
+        }
+    )
 
     # Treasury Split Rules (70% Reinvest / 30% Owner)
     reinvest_ratio: float = 0.70
     owner_payout_ratio: float = 0.30
 
-    # Phase-0 Fitness Formula Weights (Traffic + Orders + Real USD dominate!)
+    # Verified Real Metric Weights (Zero random tiebreak!)
     real_revenue_weight: float = 50.0
     order_weight: float = 40.0
     traffic_weight: float = 0.35
     outbound_click_weight: float = 1.50
-    paper_tiebreak_weight: float = 0.05  # Used ONLY as gentle cold-start tie-breaker before traffic arrives
+    paper_tiebreak_weight: float = 0.0  # Permanently 0.0 in v7: NEVER use synthetic noise to rank Business agents!
 
     # Schedule Metadata (Asia/Ho_Chi_Minh)
     timezone: str = "Asia/Ho_Chi_Minh"
@@ -115,33 +143,47 @@ class SystemConfig:
     dashboard_port: int = 8787
 
     def validate(self) -> None:
-        self.population_size = max(10, min(500, int(self.population_size)))
-        self.base_business_population = max(10, min(200, int(self.base_business_population)))
+        self.base_business_population = max(4, min(200, int(self.base_business_population)))
         self.trading_sandbox_population = max(0, min(50, int(self.trading_sandbox_population)))
+        self.population_size = max(4, min(500, int(self.base_business_population + self.trading_sandbox_population)))
         self.usd_per_new_agent = max(1.0, float(self.usd_per_new_agent))
-        self.max_population_size = max(50, min(500, int(self.max_population_size)))
+        self.phase2_scale_unlock_usd = max(50.0, float(self.phase2_scale_unlock_usd))
+        self.max_population_size = max(12, min(500, int(self.max_population_size)))
         self.ai_agents_per_cycle = max(1, min(20, int(self.ai_agents_per_cycle)))
-        self.cull_ratio = max(0.10, min(0.80, float(self.cull_ratio)))
-        self.elite_clone_ratio = max(0.05, min(0.50, float(self.elite_clone_ratio)))
+        self.ai_turns_per_business_agent_weekly = max(1, min(14, int(self.ai_turns_per_business_agent_weekly)))
+        self.cull_ratio = max(0.05, min(0.80, float(self.cull_ratio)))
+        self.elite_clone_ratio = max(0.05, min(0.60, float(self.elite_clone_ratio)))
         self.mutation_sigma = max(0.01, min(0.45, float(self.mutation_sigma)))
         self.min_weekly_target_usd = max(0.0, float(self.min_weekly_target_usd))
         self.min_weekly_traffic_target = max(0, int(self.min_weekly_traffic_target))
         self.phase0_duration_days = max(7, min(365, int(self.phase0_duration_days)))
+        self.reserve_max_cycles = max(1, min(8, int(self.reserve_max_cycles)))
+        self.mismatch_strike_limit = max(1, min(10, int(self.mismatch_strike_limit)))
+        self.trading_min_trades_for_eval = max(5, min(100, int(self.trading_min_trades_for_eval)))
+        self.paper_tiebreak_weight = 0.0
         reinvest = max(0.0, min(1.0, float(self.reinvest_ratio)))
         self.reinvest_ratio = round(reinvest, 4)
         self.owner_payout_ratio = round(1.0 - self.reinvest_ratio, 4)
+        # Normalize BFS weights safely
+        if isinstance(self.bfs_weights, dict) and self.bfs_weights:
+            cleaned = {k: max(0.0, float(v)) for k, v in self.bfs_weights.items()}
+            s = sum(cleaned.values())
+            if s > 0:
+                self.bfs_weights = {k: round(v / s, 4) for k, v in cleaned.items()}
         if self.selection_mode not in (
+            "V7_EVOLUTION_CONTROLLER",
             "NATURAL_SELECTION_V3",
             "PHASE0_HARSH_TRAFFIC_SALES",
             "HARSH_50_TOP_20",
             "BELOW_MEAN",
             "FIXED_THRESHOLD",
         ):
-            self.selection_mode = "NATURAL_SELECTION_V3"
+            self.selection_mode = "V7_EVOLUTION_CONTROLLER"
 
 
 def ensure_directories() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
     for sub in ("digital_products", "content_affiliate", "micro_saas", "quant_signals"):
@@ -341,6 +383,18 @@ def update_config(updates: dict[str, Any]) -> SystemConfig:
                 for ck, cv in val.items():
                     if ck in merged:
                         merged[ck] = max(0.0, min(3.0, float(cv)))
+                data[key] = merged
+            elif key == "bfs_weights" and isinstance(val, dict):
+                merged = dict(data["bfs_weights"])
+                for bk, bv in val.items():
+                    if bk in merged:
+                        merged[bk] = max(0.0, min(1.0, float(bv)))
+                data[key] = merged
+            elif key == "exploration_days_by_model" and isinstance(val, dict):
+                merged = dict(data["exploration_days_by_model"])
+                for mk, mv in val.items():
+                    if mk in merged:
+                        merged[mk] = max(3, min(45, int(mv)))
                 data[key] = merged
             else:
                 data[key] = val

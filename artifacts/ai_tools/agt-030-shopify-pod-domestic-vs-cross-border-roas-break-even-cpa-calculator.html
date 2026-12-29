@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Shopify POD Domestic vs. DDP ROAS &amp; CPA Calculator</title>
+<style>
+:root{--bg:#fffaf7;--surface:#ffffff;--surface-2:#fff0e9;--ink:#231917;--muted:#6b554e;--border:#f3dcd1;--accent:#e11d48;--accent-2:#be123c;--accent-soft:#ffe4e6}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+.tw-wrap{display:flex;flex-direction:column;gap:1rem;max-width:1040px;margin:0 auto}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.38rem .82rem;font-size:.79rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:.95rem}
+.tw-panel{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:1rem}
+.tw-panel h3{margin:0 0 .75rem;font-size:.88rem;text-transform:uppercase;letter-spacing:.04em;color:var(--accent-2);display:flex;align-items:center;justify-content:space-between}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.75rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.55rem .7rem;font:inherit;font-size:.9rem;font-weight:600;width:100%}
+.tw-grid input:focus,.tw-grid select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.32rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+.tw-bar-wrap{height:9px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.2rem}
+.tw-out-head strong{font-size:.88rem;color:var(--ink)}
+.tw-btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.48rem .92rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-copy.sec{background:var(--surface-2);color:var(--ink);border:1px solid var(--border)}
+.tw-copy.sec:hover{border-color:var(--accent);background:var(--accent-soft)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.8rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="pod-roas-routing">
+  <div class="tw-presets">
+    <span class="tw-plabel">2026 POD SKUs:</span>
+    <button type="button" class="tw-chip" data-p="tee">Bella+Canvas 3001 Tee ($34)</button>
+    <button type="button" class="tw-chip" data-p="hood">Gildan 18500 Hoodie ($58)</button>
+    <button type="button" class="tw-chip" data-p="mug">11oz Ceramic Mug ($22)</button>
+    <button type="button" class="tw-chip" data-p="canvas">16x20 Framed Canvas ($64)</button>
+  </div>
+
+  <div class="tw-sections">
+    <div class="tw-panel">
+      <h3>Storefront &amp; Ad Economics <span>Shopify</span></h3>
+      <div class="tw-grid">
+        <label>Retail Price ($)<input id="price" type="number" value="34" step="0.5" min="1"></label>
+        <label>Buyer Shipping Paid ($)<input id="shipCharged" type="number" value="4.95" step="0.25" min="0"></label>
+        <label>Shopify Gateway
+          <select id="gw">
+            <option value="0.029" selected>Basic (2.9% + $0.30)</option>
+            <option value="0.027">Grow (2.7% + $0.30)</option>
+            <option value="0.025">Advanced (2.5% + $0.30)</option>
+          </select>
+        </label>
+        <label>Paid Ad CPA ($ / Order)<input id="cpa" type="number" value="14.50" step="0.5" min="0"></label>
+        <label>Q4 Peak Surcharge
+          <select id="peak">
+            <option value="0" selected>Standard Season ($0.00)</option>
+            <option value="0.40">Peak Oct–Jan (+$0.40/item)</option>
+          </select>
+        </label>
+        <label>Monthly Orders<input id="orders" type="number" value="180" step="10" min="1"></label>
+      </div>
+    </div>
+
+    <div class="tw-panel">
+      <h3>Route A: Cross-Border + 2026 Tariff <span>DDP</span></h3>
+      <div class="tw-grid">
+        <label>Overseas Blank+Print ($)<input id="cbCogs" type="number" value="7.80" step="0.2" min="0"></label>
+        <label>Cross-Border Ship ($)<input id="cbShip" type="number" value="6.90" step="0.2" min="0"></label>
+        <label>De Minimis Duty (%)<input id="cbDuty" type="number" value="22" step="1" min="0" max="100"></label>
+        <label>DDP Broker Fee ($)<input id="cbFee" type="number" value="1.50" step="0.25" min="0"></label>
+        <label>Transit Refund Rate (%)<input id="cbRef" type="number" value="5.5" step="0.5" min="0" max="50"></label>
+      </div>
+    </div>
+
+    <div class="tw-panel">
+      <h3>Route B: US Domestic Routing <span>Local</span></h3>
+      <div class="tw-grid">
+        <label>US Blank+Print ($)<input id="usCogs" type="number" value="10.36" step="0.2" min="0"></label>
+        <label>US Domestic Ship ($)<input id="usShip" type="number" value="4.75" step="0.2" min="0"></label>
+        <label>Plan Discount (%)<input id="usDisc" type="number" value="0" step="1" min="0" max="35"></label>
+        <label>US Refund Rate (%)<input id="usRef" type="number" value="2.0" step="0.5" min="0" max="50"></label>
+        <label>Target Net Margin (%)<input id="targetMargin" type="number" value="20" step="1" min="1" max="80"></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+
+  <div class="tw-out-head">
+    <strong>2026 SKU Unit Economics &amp; Break-Even ROAS Comparison</strong>
+    <div class="tw-btns">
+      <button type="button" class="tw-copy sec" id="csvBtn">Export CSV Matrix</button>
+      <button type="button" class="tw-copy" id="copyBtn">Copy Audit Report</button>
+    </div>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root = document.querySelector('[data-tool="pod-roas-routing"]');
+  if(!root) return;
+  const STORAGE_KEY = 'mm_pod_roas_v1';
+  const $ = id => root.querySelector('#' + id);
+  const ids = ['price','shipCharged','gw','cpa','peak','orders','cbCogs','cbShip','cbDuty','cbFee','cbRef','usCogs','usShip','usDisc','usRef','targetMargin'];
+  const presets = {
+    tee:    {price:34, shipCharged:4.95, gw:'0.029', cpa:14.50, peak:'0',    orders:180, cbCogs:7.80,  cbShip:6.90, cbDuty:22, cbFee:1.50, cbRef:5.5, usCogs:10.36, usShip:4.75, usDisc:0,  usRef:2.0, targetMargin:20},
+    hood:   {price:58, shipCharged:6.95, gw:'0.029', cpa:21.00, peak:'0.40', orders:120, cbCogs:15.20, cbShip:9.80, cbDuty:25, cbFee:2.00, cbRef:6.0, usCogs:20.40, usShip:7.65, usDisc:10, usRef:2.5, targetMargin:22},
+    mug:    {price:22, shipCharged:4.95, gw:'0.029', cpa:12.00, peak:'0',    orders:240, cbCogs:4.10,  cbShip:6.20, cbDuty:18, cbFee:1.25, cbRef:6.5, usCogs:5.85,  usShip:5.35, usDisc:0,  usRef:2.5, targetMargin:18},
+    canvas: {price:64, shipCharged:0.00, gw:'0.027', cpa:24.00, peak:'0',    orders:90,  cbCogs:16.50, cbShip:14.50,cbDuty:20, cbFee:2.50, cbRef:7.0, usCogs:22.80, usShip:9.90, usDisc:12, usRef:2.0, targetMargin:25}
+  };
+
+  function loadSaved(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      const obj = JSON.parse(raw);
+      ids.forEach(k => { if(obj[k] !== undefined && $(k)) $(k).value = obj[k]; });
+    }catch(_e){}
+  }
+
+  function saveCurrent(){
+    try{
+      const state = {};
+      ids.forEach(k => { state[k] = $(k).value; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }catch(_e){}
+  }
+
+  function calcRoute(rev, gwRate, peakFee, cogs, ship, dutyPct, brokerFee, refundPct, cpa){
+    const gatewayFee = rev * gwRate + 0.30;
+    const dutyCost = cogs * (dutyPct / 100);
+    const refundReserve = rev * (refundPct / 100);
+    const landedCost = cogs + ship + peakFee + dutyCost + brokerFee + gatewayFee + refundReserve;
+    const contribMargin = rev - landedCost;
+    const maxCpa = Math.max(0, contribMargin);
+    const breakEvenRoas = contribMargin > 0 ? (rev / contribMargin) : 99.9;
+    const netProfit = contribMargin - cpa;
+    const netMarginPct = rev > 0 ? (netProfit / rev) * 100 : 0;
+    return { gatewayFee, dutyCost, refundReserve, landedCost, contribMargin, maxCpa, breakEvenRoas, netProfit, netMarginPct };
+  }
+
+  function fmt(n){ return '$' + n.toFixed(2); }
+
+  let lastCsv = '';
+
+  function calc(){
+    saveCurrent();
+    const price = +$('price').value || 0;
+    const shipCharged = +$('shipCharged').value || 0;
+    const rev = price + shipCharged;
+    const gwRate = +$('gw').value || 0.029;
+    const cpa = +$('cpa').value || 0;
+    const peak = +$('peak').value || 0;
+    const orders = Math.max(1, +$('orders').value || 1);
+    const targetPct = +$('targetMargin').value || 20;
+
+    const cb = calcRoute(
+      rev, gwRate, peak,
+      +$('cbCogs').value || 0, +$('cbShip').value || 0,
+      +$('cbDuty').value || 0, +$('cbFee').value || 0,
+      +$('cbRef').value || 0, cpa
+    );
+    const usBlankAfterDisc = (+$('usCogs').value || 0) * (1 - ((+$('usDisc').value || 0) / 100));
+    const us = calcRoute(
+      rev, gwRate, peak,
+      usBlankAfterDisc, +$('usShip').value || 0,
+      0, 0,
+      +$('usRef').value || 0, cpa
+    );
+
+    const diffPerOrder = us.netProfit - cb.netProfit;
+    const monthlyDelta = diffPerOrder * orders;
+    const winner = diffPerOrder >= 0 ? 'US Domestic Routing' : 'Cross-Border DDP';
+    const bestMarginPct = Math.max(us.netMarginPct, cb.netMarginPct);
+    const targetRoas = (us.contribMargin - (rev * targetPct / 100)) > 0
+      ? (rev / (us.contribMargin - (rev * targetPct / 100))).toFixed(2) + 'x'
+      : 'Price Too Low';
+
+    $('kpis').innerHTML = `
+      <div class="tw-kpi ${us.netProfit >= 0 ? 'tw-ok' : 'tw-danger'}">
+        <span>US Domestic Net / Order</span>
+        <strong>${us.netProfit >= 0 ? '+' : ''}${fmt(us.netProfit)}</strong>
+        <em>Max CPA: ${fmt(us.maxCpa)} • BE ROAS: ${us.breakEvenRoas.toFixed(2)}x</em>
+      </div>
+      <div class="tw-kpi ${cb.netProfit >= 0 ? 'tw-warn' : 'tw-danger'}">
+        <span>Cross-Border DDP Net / Order</span>
+        <strong>${cb.netProfit >= 0 ? '+' : ''}${fmt(cb.netProfit)}</strong>
+        <em>Max CPA: ${fmt(cb.maxCpa)} • BE ROAS: ${cb.breakEvenRoas.toFixed(2)}x</em>
+      </div>
+      <div class="tw-kpi ${monthlyDelta >= 0 ? 'tw-ok' : 'tw-warn'}">
+        <span>Monthly Routing Advantage</span>
+        <strong>${monthlyDelta >= 0 ? '+' : ''}$${Math.round(Math.abs(monthlyDelta)).toLocaleString()}/mo</strong>
+        <em>${winner} saves ${fmt(Math.abs(diffPerOrder))}/order</em>
+      </div>
+      <div class="tw-kpi">
+        <span>Target ${targetPct}% Margin ROAS</span>
+        <strong>${targetRoas}</strong>
+        <em>Best post-ad margin: ${bestMarginPct.toFixed(1)}%</em>
+      </div>`;
+
+    $('bar').style.width = Math.min(100, Math.max(6, bestMarginPct * 2.2)) + '%';
+
+    const verdict = diffPerOrder > 0.25
+      ? `SWITCH TO US DOMESTIC: Even with a higher blank cost, skipping the ${(+$('cbDuty').value||0)}% formal entry tariff + DDP broker fee yields +${fmt(diffPerOrder)}/order (+$${Math.round(monthlyDelta).toLocaleString()}/mo).`
+      : diffPerOrder < -0.25
+      ? `CROSS-BORDER STILL CHEAPER: Overseas sourcing beats US routing by ${fmt(-diffPerOrder)}/order, provided DDP duties remain capped at ${(+$('cbDuty').value||0)}%.`
+      : `NEAR PARITY: Prioritize US domestic routing for 3–5 day delivery and lower Meta feedback penalties.`;
+
+    $('out').textContent =
+`2026 SHOPIFY POD UNIT ECONOMICS AUDIT (Order Revenue: ${fmt(rev)} | Paid CPA: ${fmt(cpa)})
+----------------------------------------------------------------------------------
+COST LINE ITEM                 | ROUTE A: CROSS-BORDER DDP | ROUTE B: US DOMESTIC
+Blank + Print (after plan %)   | ${fmt(+$('cbCogs').value||0).padEnd(25)} | ${fmt(usBlankAfterDisc)}
+Shipping + Peak Surcharge      | ${fmt((+$('cbShip').value||0)+peak).padEnd(25)} | ${fmt((+$('usShip').value||0)+peak)}
+2026 De Minimis Duty + DDP Fee | ${fmt(cb.dutyCost + (+$('cbFee').value||0)).padEnd(25)} | $0.00
+Gateway (${(gwRate*100).toFixed(1)}%+$0.30) + Refunds  | ${fmt(cb.gatewayFee + cb.refundReserve).padEnd(25)} | ${fmt(us.gatewayFee + us.refundReserve)}
+----------------------------------------------------------------------------------
+Total Pre-Ad Landed Cost       | ${fmt(cb.landedCost).padEnd(25)} | ${fmt(us.landedCost)}
+Contribution Margin (Max CPA)  | ${fmt(cb.contribMargin).padEnd(25)} | ${fmt(us.contribMargin)}
+Break-Even ROAS                | ${(cb.breakEvenRoas.toFixed(2)+'x').padEnd(25)} | ${us.breakEvenRoas.toFixed(2)}x
+Net Profit After ${fmt(cpa)} CPA     | ${fmt(cb.netProfit).padEnd(25)} | ${fmt(us.netProfit)} (${us.netMarginPct.toFixed(1)}%)
+Monthly Net (${orders} orders/mo)   | $${Math.round(cb.netProfit*orders).toLocaleString().padEnd(24)} | $${Math.round(us.netProfit*orders).toLocaleString()}
+----------------------------------------------------------------------------------
+VERDICT: ${verdict}`;
+
+    lastCsv = [
+      'Metric,Cross_Border_DDP,US_Domestic_Routing',
+      `Order_Revenue,${rev.toFixed(2)},${rev.toFixed(2)}`,
+      `Blank_And_Print,${(+$('cbCogs').value||0).toFixed(2)},${usBlankAfterDisc.toFixed(2)}`,
+      `Shipping_And_Peak,${((+$('cbShip').value||0)+peak).toFixed(2)},${((+$('usShip').value||0)+peak).toFixed(2)}`,
+      `Tariff_And_DDP_Fee,${(cb.dutyCost + (+$('cbFee').value||0)).toFixed(2)},0.00`,
+      `Gateway_And_Refund_Reserve,${(cb.gatewayFee + cb.refundReserve).toFixed(2)},${(us.gatewayFee + us.refundReserve).toFixed(2)}`,
+      `Pre_Ad_Contribution_Margin,${cb.contribMargin.toFixed(2)},${us.contribMargin.toFixed(2)}`,
+      `Break_Even_ROAS,${cb.breakEvenRoas.toFixed(2)},${us.breakEvenRoas.toFixed(2)}`,
+      `Net_Profit_After_CPA,${cb.netProfit.toFixed(2)},${us.netProfit.toFixed(2)}`,
+      `Monthly_Profit_${orders}_Orders,${(cb.netProfit*orders).toFixed(2)},${(us.netProfit*orders).toFixed(2)}`
+    ].join('\n');
+  }
+
+  root.querySelectorAll('.tw-chip').forEach(btn => btn.addEventListener('click', () => {
+    const p = presets[btn.dataset.p];
+    if(!p) return;
+    Object.keys(p).forEach(k => { if($(k)) $(k).value = p[k]; });
+    calc();
+  }));
+  root.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+  $('copyBtn').addEventListener('click', () => {
+    navigator.clipboard?.writeText($('out').textContent);
+    $('copyBtn').textContent = 'Copied ✓';
+    setTimeout(() => $('copyBtn').textContent = 'Copy Audit Report', 1600);
+  });
+  $('csvBtn').addEventListener('click', () => {
+    const blob = new Blob([lastCsv], {type: 'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'shopify-pod-roas-routing-audit.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  loadSaved();
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

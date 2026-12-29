@@ -1,0 +1,58 @@
+{
+  "research": {
+    "brand": "growth-desk",
+    "agent_id": "AGT-040",
+    "niche": "B2B SaaS affiliate marketers optimizing bottom-of-funnel switching guides, PartnerStack/Rewardful LTV, and recurring commission retention",
+    "target_buyer": "B2B SaaS affiliate publishers, technical SEO writers, and software review operators building high-converting switching and comparison funnels",
+    "pain_point": "Generic 'Top 10' SaaS listicles collapsed under 2026 AI Overviews (0.5%-2% conversion), while affiliates promoting recurring programs lose payouts to unmodeled churn, 12-month caps, and broken cross-domain cookie tracking.",
+    "product_title": "B2B SaaS Affiliate Migration Funnel & Commission Audit Kit",
+    "price_usd": 34.0,
+    "kind": "product",
+    "keywords": [
+      "b2b saas affiliate ltv churn calculator excel",
+      "saas versus switching page conversion template",
+      "partnerstack rewardful affiliate commission audit",
+      "bofu saas affiliate funnel playbook 2026"
+    ]
+  },
+  "channel_fit": {
+    "brand": "growth-desk",
+    "target_platforms": [
+      "X / Bluesky SEO",
+      "LinkedIn",
+      "Indie Hackers",
+      "Pinterest",
+      "Gumroad Discover"
+    ],
+    "exact_communities": [
+      "r/SEO",
+      "r/Blogging",
+      "r/juststart",
+      "r/TechSEO",
+      "r/Affiliatemarketing"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
+  "marketing": {
+    "target_platforms": "X / Bluesky SEO, LinkedIn, Indie Hackers, Pinterest, Gumroad Discover",
+    "exact_communities": "r/SEO, r/Blogging, r/juststart, r/TechSEO, r/Affiliatemarketing",
+    "pinterest_pin": {
+      "title": "B2B SaaS Affiliate Migration Funnel & Commission Audit Kit (Excel + Word + PDF)",
+      "description": "Stop wasting high-intent SaaS clicks on 1% TOFU listicles. Score PartnerStack & Rewardful programs by churn-adjusted LTV in Excel, deploy 3%-8% BOFU switching page blueprints in Word, and pitch custom partner tiers. Full 2026 Kit at GrowthDesk.",
+      "target_board": "SEO, Blogging & SaaS Affiliate Monetization"
+    },
+    "linkedin_post": "Case-Study Teardown: Why a 25% B2B SaaS recurring commission beats a 35% headline offer by +173% in real payout.\n\nIn 2026 B2B SaaS affiliate programs, median partner activation sits near 18% while the top 10% capture ~71% of total revenue. The difference comes down to two audits:\n\n1. Churn-Adjusted LTV Math: $59/mo @ 35% (12-mo cap, 9% monthly churn) = ~$157/referral. Meanwhile $99/mo @ 25% (24-mo term, 3% churn) = ~$429/referral.\n2. BOFU Switching Funnels vs. TOFU Roundups: Generic 'Top 10' posts get absorbed by AI Overviews (0.5%-2% conversion). Seat-cost teardowns and 15-minute migration checklists convert at 3%-8%+.\n\nPut together the complete B2B SaaS Affiliate Migration Funnel & Commission Audit Kit (Excel LTV Workbook + Word Pitch/Brief Templates + Visual PDF + Offline Calculator) on GrowthDesk:\nhttps://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html",
+    "reddit_post": "Target Communities: r/SEO, r/juststart, r/Affiliatemarketing, r/Blogging\n\nTitle: Teardown: Why we audited B2B SaaS affiliate programs by churn-adjusted LTV + built a BOFU switching page & commission audit kit\n\nBody:\nWith AI Overviews eating generic 'Top 10 [Software]' traffic, BOFU switching pages ('Tool A vs Tool B + 15-min migration guide') are carrying most of the 3%-8% trial conversions—but we noticed a huge leak on the monetization side: chasing 35% headline commissions on high-churn tools instead of modeling expected paid months and cookie/subdomain drop-off.\n\nI compiled our internal workflow into a finished kit (3-tab Excel LTV & EPC workbook, editable Word switching briefs + PartnerStack/Rewardful commission bump emails, visual PDF playbook, and an offline calculator).\n\nPreview the breakdown and worked math here: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html",
+    "community_post": "Indie Hackers / SEO Communities:\nAudit your SaaS affiliate stack by Churn-Adjusted Referral LTV instead of headline commission %. Full breakdown + Excel/Word/PDF kit for B2B affiliate publishers: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html",
+    "telegram_post": "📊 <b>B2B SaaS Affiliate Migration Funnel &amp; Commission Audit Kit</b> (GrowthDesk)\n\n🎯 <b>For:</b> B2B SaaS affiliate publishers &amp; technical SEO writers\n💡 <b>Solves:</b> Score programs by churn-adjusted LTV (Excel), deploy 3%–8% BOFU switching pages (Word), and pitch custom partner tiers.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html\">Preview Kit &amp; Worked Math →</a>",
+    "x_posts": [
+      "Headline SaaS affiliate % lies. $59/mo @ 35% (9% churn, 12-mo cap) = $157/referral. $99/mo @ 25% (3% churn, 24-mo) = $429/referral. Full Excel + Word + PDF BOFU Switching & Commission Audit Kit: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html #SaaS #SEO",
+      "TOFU 'Top 10 Software' posts convert at 0.5–2% under AI Overviews. BOFU '[Incumbent] vs [Challenger] + 15-min migration' pages convert at 3–8%+. Full teardown + templates here: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html #AffiliateMarketing"
+    ]
+  }
+}

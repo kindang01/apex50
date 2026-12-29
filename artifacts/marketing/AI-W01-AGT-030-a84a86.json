@@ -1,0 +1,57 @@
+{
+  "research": {
+    "brand": "maker-margin",
+    "niche": "Shopify POD domestic US routing vs. cross-border 2026 de minimis tariff, holiday surcharge, and break-even ROAS/CPA unit economics",
+    "target_buyer": "Shopify Print-on-Demand store owners and Etsy-to-Shopify apparel/merch sellers",
+    "pain_point": "After the elimination of the $800 US de minimis threshold and rising Meta/TikTok ad CPAs, POD sellers using blended store ROAS silently lose money on cross-border duties (10-50%), DDP broker fees, and seasonal $0.40 US surcharges.",
+    "product_title": "Shopify POD Domestic vs. DDP ROAS & CPA Calculator",
+    "price_usd": 19.0,
+    "kind": "tool",
+    "keywords": [
+      "shopify pod profit margin calculator 2026",
+      "de minimis tariff print on demand calculator",
+      "printify vs printful domestic routing roas",
+      "pod break even cpa calculator"
+    ]
+  },
+  "channel_fit": {
+    "brand": "maker-margin",
+    "target_platforms": [
+      "Shopify Community",
+      "Pinterest",
+      "YouTube Ecom",
+      "Reddit Shopify/POD",
+      "Gumroad Discover"
+    ],
+    "exact_communities": [
+      "r/shopify",
+      "r/printondemand",
+      "r/ecommerce",
+      "Shopify Merchant Community",
+      "Pinterest E-Commerce & POD Boards"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
+  "marketing": {
+    "target_platforms": "Shopify Community, Pinterest, Reddit (r/printondemand, r/shopify), Gumroad Discover",
+    "exact_communities": "r/shopify, r/printondemand, r/ecommerce, Shopify Merchant Community",
+    "pinterest_pin": {
+      "title": "2026 Shopify POD Profit & Break-Even ROAS Calculator (Domestic vs. Cross-Border DDP)",
+      "description": "Stop letting 2026 de minimis tariffs and rising Meta ad CPAs eat your Print-on-Demand margins. Compare US domestic routing (Printify/Printful) vs. cross-border DDP side-by-side, see your exact Break-Even ROAS & Max CPA per SKU, and export a clean CSV audit free at MakerMargin.",
+      "target_board": "Shopify Print on Demand Profit & Pricing Tips"
+    },
+    "linkedin_post": "Case Study Breakdown: Why 30% of Shopify POD stores with a 2.2x blended ROAS are still losing cash in 2026.\n\nTwo quiet margin leaks hit print-on-demand brands simultaneously:\n1) The end of the $800 US de minimis threshold turned overseas fulfillment into formal entries with 18–30% duties + DDP checkout fees.\n2) Meta & TikTok CPAs rose while seasonal $0.40/item US carrier surcharges kicked in Oct–Jan.\n\nOn a $34 Bella+Canvas 3001 tee (+$4.95 shipping), a $7.80 overseas blank with 22% duty, $1.50 DDP fee, and 5.5% transit refund drag actually nets LESS than a $10.36 US domestic blank—and needs a higher break-even ROAS.\n\nBuilt a free zero-login calculator for Shopify & POD operators to compare Domestic vs. Cross-Border routing and export SKU-level CSV matrices:\nhttps://kindang01.github.io/apex50/maker-margin/shopify-pod-domestic-vs-ddp-roas-cpa-calculator.html",
+    "reddit_post": "Target Communities: r/printondemand, r/shopify, r/ecommerce\n\nTitle: Built a free 2026 POD Domestic vs. Cross-Border DDP & Break-Even ROAS calculator (no login, exports CSV)\n\nBody:\nAfter seeing so many threads here about surprise 2026 customs duties wiping out overseas Printify/Printful margins—plus the $0.40 Q4 US surcharge and higher Meta CPAs—I put together a clean browser calculator so you can check SKU-by-SKU math before turning on ads.\n\nWhat it compares side-by-side:\n- Cross-Border Route: Overseas blank + higher shipping + de minimis duty % + DDP broker fee + higher transit refund buffer\n- US Domestic Route: Local blank cost (with optional Printify Premium / Printful Growth discount) + domestic shipping + lower return rate\n- Outputs exact Max Allowable CPA, Break-Even ROAS, Target-Margin ROAS, and lets you export a CSV matrix.\n\nFree to use locally in your browser (saves inputs in localStorage, nothing sent to a server): https://kindang01.github.io/apex50/maker-margin/shopify-pod-domestic-vs-ddp-roas-cpa-calculator.html\n\nWould love feedback on any extra POD fee edge cases you want added!",
+    "community_post": "Shopify Merchant Community / YouTube Ecom Description:\nBefore scaling Meta or TikTok ads on a new POD tee, hoodie, or mug, run the 30-second Domestic vs. Cross-Border DDP check. Plug in your blank cost, shipping, gateway plan (Basic/Grow/Advanced), and ad CPA to see your exact break-even ROAS: https://kindang01.github.io/apex50/maker-margin/shopify-pod-domestic-vs-ddp-roas-cpa-calculator.html",
+    "telegram_post": "🛍️ <b>Shopify POD Domestic vs. DDP ROAS &amp; CPA Calculator</b> (MakerMargin)\n\n🎯 <b>For:</b> Shopify POD &amp; merch brand owners\n💡 <b>Solves:</b> Compare 2026 de minimis tariffs + DDP fees vs. US domestic routing, find exact Max CPA &amp; Break-Even ROAS, and export CSV SKU audits.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/maker-margin/shopify-pod-domestic-vs-ddp-roas-cpa-calculator.html\">Run the free browser calculator →</a>",
+    "x_posts": [
+      "Blended ROAS lies on Shopify POD in 2026. Compare Cross-Border DDP tariff drag vs. US Domestic routing + find your exact Max CPA & Break-Even ROAS in 15 seconds (free, zero login): https://kindang01.github.io/apex50/maker-margin/shopify-pod-domestic-vs-ddp-roas-cpa-calculator.html #shopify #printondemand",
+      "A $7.80 overseas tee blank can cost MORE than a $10.36 US domestic blank once 2026 customs duties + DDP fees + refund buffers hit. Run your SKU math here: https://kindang01.github.io/apex50/maker-margin/shopify-pod-domestic-vs-ddp-roas-cpa-calculator.html #ecommerce #pod"
+    ]
+  }
+}

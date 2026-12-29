@@ -36,51 +36,10 @@ def _slug(text: str) -> str:
 
 
 def get_next_agent_briefs(limit: int = 2) -> dict[str, Any]:
-    """Select the next active Real-Money Business Agents for Antigravity Pro to research & build for."""
-    init_db()
-    for sub in ("ai_products", "ai_tools", "marketing"):
-        (ARTIFACTS_DIR / sub).mkdir(parents=True, exist_ok=True)
+    """Delegate directly to v7 Evolution Controller (5-group DNA + self Private Memory + Level 1/2 Collective Memory)."""
+    from .controller import build_agent_briefs_v7
 
-    with db_session() as conn:
-        week = int(get_state(conn, "current_week", "1"))
-        rows = rows_to_dicts(
-            conn.execute(
-                f"""
-                SELECT a.*, (
-                    SELECT COUNT(*) FROM deliverables d
-                    WHERE d.agent_id = a.id AND d.id LIKE 'AI-%' AND d.week_number = ?
-                ) AS ai_this_week
-                FROM agents a
-                WHERE a.status = 'ACTIVE' AND a.archetype NOT IN ({",".join("?" * len(QUANT))})
-                ORDER BY ai_this_week ASC, a.weekly_fitness_usd DESC, a.id ASC
-                LIMIT ?
-                """,
-                (week, *QUANT, limit),
-            ).fetchall()
-        )
-
-    briefs = []
-    for a in rows:
-        g = a.get("genome") or {}
-        arch = a["archetype"]
-        briefs.append({
-            "agent_id": a["id"],
-            "codename": a["codename"],
-            "archetype": arch,
-            "brand_slug": infer_brand_for_agent(a, g),
-            "generation": a["generation"],
-            "required_format": FORMAT_BY_ARCHETYPE.get(arch, FORMAT_BY_ARCHETYPE["DIGITAL_PRODUCT"]),
-            "target_dir": str(ARTIFACTS_DIR / ("ai_tools" if arch == "MICRO_SAAS_FREELANCE" else "ai_products")),
-            "marketing_dir": str(ARTIFACTS_DIR / "marketing"),
-            "prior_ai_niche": g.get("ai_niche") or None,
-            "genome_traits": {
-                "exploration_bias": g.get("exploration_bias"),
-                "hook_style": g.get("hook_style"),
-                "price_point_usd": g.get("price_point_usd"),
-                "risk_tolerance": g.get("risk_tolerance"),
-            },
-        })
-    return {"week_number": week, "engine": "ANTIGRAVITY_GOOGLE_AI_PRO_ZERO_API_COST", "briefs": briefs}
+    return build_agent_briefs_v7(limit=limit)
 
 
 def register_ai_deliverable(
@@ -160,6 +119,18 @@ def register_ai_deliverable(
         conn.execute(
             "INSERT INTO publish_logs (week_number, provider, target_ref, status, detail, created_at) VALUES (?, 'ANTIGRAVITY_PRO', ?, 'OK', ?, ?)",
             (week, dlv_id, f"{niche[:110]} | ${float(price_usd):.0f}", now),
+        )
+        # v7: record AI turn consumption & Private Memory entry cleanly
+        from .controller import consume_ai_turn
+        from .memory import record_private_memory
+
+        consume_ai_turn(conn, week, agent_id, note=f"Tạo/nâng cấp SP {dlv_id}: {title[:60]}")
+        record_private_memory(
+            conn,
+            agent_id,
+            "decision",
+            {"week": week, "deliverable_id": dlv_id, "title": title[:100], "niche": niche[:140], "price_usd": round(float(price_usd), 2)},
+            verified=True,
         )
 
     site_res = build_public_site() if rebuild_site else None

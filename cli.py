@@ -9,9 +9,13 @@ from pathlib import Path
 
 from engine.autonomous import get_next_agent_briefs, register_ai_deliverable, run_ai_business_cycle
 from engine.catalog_seeder import seed_v4_catalog
+from engine.controller import get_controller_snapshot, submit_war_room_report
+from engine.lifecycle import bootstrap_v7_state
+from engine.memory import record_private_memory
 from engine.owner_cmd import apply_owner_command_text
 from engine.retail_products import build_all_retail_products
 from engine.standalone_repos import build_standalone_repos_and_packs
+from engine.supervisors import run_all_supervisors
 from engine.config import get_connector_readiness, load_config, update_config
 from engine.connectors import (
     run_autopilot_cycle,
@@ -252,13 +256,60 @@ def cmd_restructure(args: argparse.Namespace) -> None:
     _print_json(cfg.__dict__)
 
 
+def cmd_bootstrap_v7(args: argparse.Namespace) -> None:
+    res = bootstrap_v7_state(force_roster_trim=not args.keep_roster)
+    if not args.no_site:
+        res["site"] = {k: v for k, v in build_public_site().items() if k != "urls"}
+    _print_json(res)
+
+
+def cmd_supervisors(args: argparse.Namespace) -> None:
+    res = run_all_supervisors(week_number=args.week or None)
+    _print_json(res)
+
+
+def cmd_submit_war_room(args: argparse.Namespace) -> None:
+    res = submit_war_room_report(
+        agent_id=args.agent,
+        q1_tried=args.q1,
+        q2_spent=args.q2,
+        q3_claimed_usd=args.claimed_usd,
+        q4_learned=args.q4,
+        q5_pivoted=args.q5,
+        q6_next_experiment=args.q6,
+        q7_survival_case=args.q7,
+        ai_authored=True,
+    )
+    _print_json(res)
+
+
+def cmd_add_memory(args: argparse.Namespace) -> None:
+    init_db()
+    with db_session() as conn:
+        mid = record_private_memory(
+            conn, args.agent, args.kind, {"note": args.note}, verified=args.verified
+        )
+    _print_json({"memory_id": mid, "agent_id": args.agent, "kind": args.kind})
+
+
+def cmd_controller_status(_args: argparse.Namespace) -> None:
+    init_db()
+    cfg = load_config()
+    with db_session() as conn:
+        snap = get_controller_snapshot(conn, cfg)
+    _print_json({k: v for k, v in snap.items() if k != "collective_memory"} | {"collective_memory_count": len(snap["collective_memory"])})
+
+
 def cmd_status(_args: argparse.Namespace) -> None:
     init_db()
     cfg = load_config()
     with db_session() as conn:
-        active = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='ACTIVE'").fetchone()["c"]
+        active_biz = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='ACTIVE' AND archetype NOT IN ('QUANT_MOMENTUM','QUANT_MEAN_REV')").fetchone()["c"]
+        active_trd = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='ACTIVE' AND archetype IN ('QUANT_MOMENTUM','QUANT_MEAN_REV')").fetchone()["c"]
+        reserve = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='RESEARCH_RESERVE'").fetchone()["c"]
         dead = conn.execute("SELECT COUNT(*) AS c FROM agents WHERE status='TERMINATED'").fetchone()["c"]
         weeks = conn.execute("SELECT COUNT(*) AS c FROM weekly_cycles").fetchone()["c"]
+        wk = int(get_state(conn, "current_week", "1"))
         real_row = conn.execute(
             "SELECT COALESCE(SUM(gross_usd),0) AS g, COALESCE(SUM(reinvest_usd),0) AS r, COALESCE(SUM(owner_usd),0) AS o FROM treasury_ledger WHERE ledger_type='REAL'"
         ).fetchone()
@@ -269,17 +320,32 @@ def cmd_status(_args: argparse.Namespace) -> None:
             "SELECT id, command_text, category, created_at FROM owner_directives WHERE status='PENDING' ORDER BY id ASC"
         ).fetchall()
         top5 = conn.execute(
-            "SELECT id, codename, archetype, generation, weekly_traffic, weekly_orders, weekly_real_usd, weekly_fitness_usd, reproduction_index FROM agents WHERE status='ACTIVE' ORDER BY weekly_fitness_usd DESC LIMIT 5"
+            """
+            SELECT a.id, a.codename, a.archetype, a.generation, COALESCE(l.status,'CHALLENGER') AS lc_status,
+                   COALESCE(l.phase,'EXPLORATION') AS phase, COALESCE(l.bfs_score,0.0) AS bfs,
+                   COALESCE(l.sds_score,50.0) AS sds, a.weekly_traffic, a.weekly_orders, a.weekly_real_usd
+            FROM agents a LEFT JOIN lifecycle l ON l.agent_id = a.id
+            WHERE a.status='ACTIVE' ORDER BY bfs DESC, a.id ASC LIMIT 8
+            """
         ).fetchall()
+        ver_summary = {
+            r["status"]: int(r["c"])
+            for r in conn.execute("SELECT status, COUNT(*) AS c FROM verifications WHERE week_number=? GROUP BY status", (wk,)).fetchall()
+        }
 
         _print_json({
             "phase": cfg.phase_name,
+            "v7_version": get_state(conn, "v7_architecture_version", "legacy"),
             "phase0_start_date": get_state(conn, "phase0_start_date", ""),
-            "current_week": int(get_state(conn, "current_week", "1")),
+            "current_week": wk,
             "completed_weeks": weeks,
-            "active_agents": active,
-            "terminated_agents": dead,
+            "active_agents": active_biz + active_trd,
+            "active_business_agents": active_biz,
+            "active_trading_agents": active_trd,
+            "research_reserve_agents": reserve,
+            "eliminated_agents": dead,
             "selection_mode": cfg.selection_mode,
+            "judge_verifications_this_week": ver_summary,
             "real_treasury": {
                 "gross_usd": round(real_row["g"], 2),
                 "reinvest_70_usd": round(real_row["r"], 2),
@@ -291,7 +357,7 @@ def cmd_status(_args: argparse.Namespace) -> None:
                 "published_pages": int(tr_row["pg"]),
             },
             "pending_directives": rows_to_dicts(pending_dirs),
-            "top_5_active": rows_to_dicts(top5),
+            "top_active_agents": rows_to_dicts(top5),
             "connectors_ready": sum(1 for c in get_connector_readiness() if c["configured"]),
             "last_site_build_at": get_state(conn, "last_site_build_at", ""),
         })
@@ -419,8 +485,38 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("--week", type=int, required=True)
     p_rep.set_defaults(func=cmd_report)
 
+    p_bv7 = sub.add_parser("bootstrap-v7", help="Kích hoạt APEX-50 v7 (8 KD + 4 Trading công bằng, 38 Reserve, DNA 5 nhóm, Bộ nhớ 2 tầng)")
+    p_bv7.add_argument("--keep-roster", action="store_true")
+    p_bv7.add_argument("--no-site", action="store_true")
+    p_bv7.set_defaults(func=cmd_bootstrap_v7)
+
+    p_sup = sub.add_parser("supervisors", help="Chạy 4 Giám sát viên (Judge kiểm chứng + Critic chấm BFS 6 chiều cho 2 phân khu)")
+    p_sup.add_argument("--week", type=int, default=0)
+    p_sup.set_defaults(func=cmd_supervisors)
+
+    p_wr = sub.add_parser("submit-war-room", help="Agent nộp báo cáo 7 mục vào phiên War Room tuần")
+    p_wr.add_argument("--agent", required=True)
+    p_wr.add_argument("--q1", required=True)
+    p_wr.add_argument("--q2", default="$0 | 1 lượt AI")
+    p_wr.add_argument("--claimed-usd", type=float, default=0.0)
+    p_wr.add_argument("--q4", required=True)
+    p_wr.add_argument("--q5", default="Giữ chiến lược hiện tại")
+    p_wr.add_argument("--q6", required=True)
+    p_wr.add_argument("--q7", required=True)
+    p_wr.set_defaults(func=cmd_submit_war_room)
+
+    p_mem = sub.add_parser("add-memory", help="Ghi thêm mục vào Private Memory của 1 agent")
+    p_mem.add_argument("--agent", required=True)
+    p_mem.add_argument("--kind", choices=["decision", "strategy", "failure", "success", "hypothesis", "research_style", "dna_mutation"], default="decision")
+    p_mem.add_argument("--note", required=True)
+    p_mem.add_argument("--verified", action="store_true")
+    p_mem.set_defaults(func=cmd_add_memory)
+
+    p_cs = sub.add_parser("controller-status", help="Xem trạng thái Evolution Controller, Quota & Judge")
+    p_cs.set_defaults(func=cmd_controller_status)
+
     p_res = sub.add_parser("restructure", help="Tái cấu trúc luật tiến hóa & quỹ")
-    p_res.add_argument("--mode", choices=["NATURAL_SELECTION_V3", "PHASE0_HARSH_TRAFFIC_SALES", "HARSH_50_TOP_20", "BELOW_MEAN", "FIXED_THRESHOLD"])
+    p_res.add_argument("--mode", choices=["V7_EVOLUTION_CONTROLLER", "NATURAL_SELECTION_V3", "PHASE0_HARSH_TRAFFIC_SALES", "HARSH_50_TOP_20", "BELOW_MEAN", "FIXED_THRESHOLD"])
     p_res.add_argument("--cull-ratio", type=float)
     p_res.add_argument("--elite-ratio", type=float)
     p_res.add_argument("--mutation-sigma", type=float)
