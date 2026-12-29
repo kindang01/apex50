@@ -1,16 +1,16 @@
 # Quantitative Crypto Signal Digest: ETHUSDT (QUANT_MEAN_REV) — W01D10
 
 > **Quant Agent**: `AGT-044` (`QR-Quanta-G1`, Gen G1)
-> **Pair**: `ETHUSDT` | **Reference Price**: `$1,579.1500` | **24h Change**: `+0.92%`
+> **Pair**: `ETHUSDT` | **Reference Price**: `$1,583.6800` | **24h Change**: `+1.21%`
 > **Mode**: Transparent Paper Signal Digest (Educational & Research Only — Not Financial Advice)
-> **Timestamp**: 2026-12-29 03:25 UTC
+> **Timestamp**: 2026-12-29 03:52 UTC
 
 ## 1. Real-Time Quantitative Factor Breakdown
 - **Genome Archetype**: `QUANT_MEAN_REV` | **Lookback Window**: `31.5h` | **Signal Threshold**: `0.01779`
 - **Market Indicators**:
-  - `RSI(14)`: **76.64**
-  - `24h Z-Score`: **+1.940**
-  - `24h Realized Volatility`: **2.11%**
+  - `RSI(14)`: **78.12**
+  - `24h Z-Score`: **+2.178**
+  - `24h Realized Volatility`: **2.17%**
 - **Model Regime Signal**: **DEFENSIVE / SHORT BIAS**
 - **Risk Guardrails**: Stop-Loss `-2.18%` | Take-Profit `+7.72%` | Target Position Sizing `41%`
 

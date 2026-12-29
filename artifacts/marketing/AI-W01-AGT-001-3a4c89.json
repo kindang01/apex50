@@ -1,0 +1,31 @@
+{
+  "research": {
+    "brand": "growth-desk",
+    "niche": "Adobe After Effects ScriptUI Native Expression Physics & Timeline Stagger Panel",
+    "product_title": "KineticPulse Pro v1.0 — After Effects Native Physics & Layer Stagger Panel (.jsx)",
+    "price_usd": 19.0
+  },
+  "channel_fit": {
+    "target_platforms": [
+      "Gumroad",
+      "YouTube Shorts / Reels Before-After Demo",
+      "Reddit r/AfterEffects"
+    ],
+    "exact_communities": [
+      "r/AfterEffects",
+      "r/motiongraphics",
+      "Motion Design Discord",
+      "X/Twitter #AfterEffects"
+    ],
+    "allowed_auto_apis": [
+      "bluesky",
+      "telegram_channel"
+    ]
+  },
+  "marketing": {
+    "x_posts": [
+      "KineticPulse Pro v1.0 — After Effects Native Physics & Layer Stagger Panel (.jsx) — Native drop-in studio pack with Before/After demo ($19, commercial license)."
+    ],
+    "telegram_post": "🎬 <b>KineticPulse Pro v1.0 — After Effects Native Physics & Layer Stagger Panel (.jsx)</b>\nNative Drop-In Studio Pack • $19 USD"
+  }
+}

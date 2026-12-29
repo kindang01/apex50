@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T03:25:16+00:00",
+  "updated_at": "2026-12-29T03:52:53+00:00",
   "version": "v7-evolution-controller-fair-12",
   "current_week": 1,
   "phase0_day": 2,
@@ -9,15 +9,15 @@
   "research_reserve_count": 38,
   "eliminated_count": 0,
   "quota_allocated": 18,
-  "quota_used": 2,
+  "quota_used": 5,
   "verification_counts": {
     "BUSINESS": {
-      "OK": 120,
+      "OK": 144,
       "UNVERIFIED": 0,
       "MISMATCH": 0
     },
     "TRADING": {
-      "OK": 20,
+      "OK": 24,
       "UNVERIFIED": 0,
       "MISMATCH": 0
     }
@@ -26,7 +26,7 @@
   "trading_capital_usd": 2600.0,
   "trading_equity_usd": 2600.0,
   "trading_realized_pnl_usd": 0.0,
-  "trading_unrealized_pnl_usd": -3.65,
+  "trading_unrealized_pnl_usd": -4.56,
   "trading_closed_trades": 0,
   "real_gross_usd": 0.0,
   "real_reinvest_70_usd": 0.0,
@@ -35,6 +35,6 @@
   "total_traffic": 1,
   "total_orders": 0,
   "gumroad_live_products": 0,
-  "published_urls": 65,
+  "published_urls": 68,
   "weekly_cycles": []
 }

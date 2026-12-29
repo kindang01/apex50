@@ -54,9 +54,9 @@ COMMON_GUARDRAILS = [
     "Khởi đầu với vốn $0 (Phase 0 không chi tiền thật).",
     "Thử nghiệm được trong 7–21 ngày theo đúng mô hình.",
     "Có thị trường và tệp khách hàng xác định; phân phối đúng nền tảng & đúng nơi họ lui tới (Mệnh lệnh #1).",
-    "Chỉ bán sản phẩm cuối hoàn chỉnh (.xlsx công thức sống / .docx / .pdf / web app), tuyệt đối không bán file .md/.csv thô (Mệnh lệnh #3).",
+    "CẤM sản phẩm chung chung (web máy tính nhẩm, playbook chữ, SOP/checklist ChatGPT làm trong 10 giây). BẮT BUỘC tạo sản phẩm Native Drop-In cài/kéo thả chạy thẳng trong phần mềm nghề nghiệp (.jsx After Effects, .cube LUT, .drfx/.setting DaVinci, 24-bit .wav SFX, 4K .mp4 Overlay, Blender .py Add-on, OBS Widget, Chrome/Figma/VS Code plugin) kèm Demo MP4/GIF Trước–Sau và Read Me cài đặt (Mệnh lệnh #4).",
     "Thu tiền thật qua kênh hệ thống (PayPal, USDT 3 mạng, Ko-fi, Gumroad).",
-    "Không spam, không gian lận, không review giả, không vi phạm chính sách nền tảng.",
+    "Không spam, không gian lận, không sao chép sản phẩm người khác, không vi phạm chính sách nền tảng.",
 ]
 
 

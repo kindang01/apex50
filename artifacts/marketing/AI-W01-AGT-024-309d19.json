@@ -1,0 +1,32 @@
+{
+  "research": {
+    "brand": "growth-desk",
+    "niche": "DaVinci Resolve & Premiere Pro Calibrated 3D LUTs, .DRFX Edit Macros & 1080p24 Optical Overlays",
+    "product_title": "CineCraft Film & Resolve Pack v1.0 — 18 Calibrated .CUBE LUTs + .DRFX Macros + 10 Overlays",
+    "price_usd": 19.0
+  },
+  "channel_fit": {
+    "target_platforms": [
+      "Gumroad",
+      "YouTube / TikTok Before-After Grading",
+      "Reddit r/davinciresolve"
+    ],
+    "exact_communities": [
+      "r/davinciresolve",
+      "r/colorists",
+      "r/VideoEditing",
+      "Pinterest Filmmaking"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel"
+    ]
+  },
+  "marketing": {
+    "x_posts": [
+      "CineCraft Film & Resolve Pack v1.0 — 18 Calibrated .CUBE LUTs + .DRFX Macros + 10 Overlays — Native drop-in studio pack with Before/After demo ($19, commercial license)."
+    ],
+    "telegram_post": "🎬 <b>CineCraft Film & Resolve Pack v1.0 — 18 Calibrated .CUBE LUTs + .DRFX Macros + 10 Overlays</b>\nNative Drop-In Studio Pack • $19 USD"
+  }
+}

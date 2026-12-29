@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T03:25:16+00:00",
+  "updated_at": "2026-12-29T03:52:53+00:00",
   "total_campaigns": 50,
   "campaigns": [
     {
@@ -240,6 +240,38 @@
     },
     {
       "research": {
+        "brand": "growth-desk",
+        "niche": "DaVinci Resolve & Premiere Pro Calibrated 3D LUTs, .DRFX Edit Macros & 1080p24 Optical Overlays",
+        "product_title": "CineCraft Film & Resolve Pack v1.0 — 18 Calibrated .CUBE LUTs + .DRFX Macros + 10 Overlays",
+        "price_usd": 19.0
+      },
+      "channel_fit": {
+        "target_platforms": [
+          "Gumroad",
+          "YouTube / TikTok Before-After Grading",
+          "Reddit r/davinciresolve"
+        ],
+        "exact_communities": [
+          "r/davinciresolve",
+          "r/colorists",
+          "r/VideoEditing",
+          "Pinterest Filmmaking"
+        ],
+        "allowed_auto_apis": [
+          "pinterest",
+          "bluesky",
+          "telegram_channel"
+        ]
+      },
+      "marketing": {
+        "x_posts": [
+          "CineCraft Film & Resolve Pack v1.0 — 18 Calibrated .CUBE LUTs + .DRFX Macros + 10 Overlays — Native drop-in studio pack with Before/After demo ($19, commercial license)."
+        ],
+        "telegram_post": "🎬 <b>CineCraft Film & Resolve Pack v1.0 — 18 Calibrated .CUBE LUTs + .DRFX Macros + 10 Overlays</b>\nNative Drop-In Studio Pack • $19 USD"
+      }
+    },
+    {
+      "research": {
         "brand": "ops-foundry",
         "niche": "Weighted interview rubrics, paid micro-project evaluation calculators, and 90-day bad-hire margin bleed estimators for small service agencies",
         "target_buyer": "Small digital agency founders, operations managers, and fractional COOs (5-35 staff)",
@@ -410,6 +442,69 @@
           "title": "Built a free zero-login Effective Hourly Rate & Utilization Reality Calculator (factors in invisible admin + markup-vs-margin + creep)",
           "body": "Most online calculators assume 2,080 billable hours and ignore revision drag on fixed-price bids. Built this 100% client-side tool (saves locally in your browser) so you can check your true survival floor and stress-test a flat fee before sending."
         }
+      }
+    },
+    {
+      "research": {
+        "brand": "growth-desk",
+        "niche": "Curated Broadcast-Grade 24-bit 48kHz WAV Sound Effects Library for Video Editors",
+        "product_title": "FoleyCraft Studio SFX — 96 Essential 24-bit 48kHz Stereo WAV Sound Effects",
+        "price_usd": 15.0
+      },
+      "channel_fit": {
+        "target_platforms": [
+          "Gumroad",
+          "YouTube / Reels Audio Showcase",
+          "Reddit r/VideoEditing"
+        ],
+        "exact_communities": [
+          "r/VideoEditing",
+          "r/videography",
+          "r/premiere",
+          "r/davinciresolve"
+        ],
+        "allowed_auto_apis": [
+          "pinterest",
+          "bluesky",
+          "telegram_channel"
+        ]
+      },
+      "marketing": {
+        "x_posts": [
+          "FoleyCraft Studio SFX — 96 Essential 24-bit 48kHz Stereo WAV Sound Effects — Native drop-in studio pack with Before/After demo ($15, commercial license)."
+        ],
+        "telegram_post": "🎬 <b>FoleyCraft Studio SFX — 96 Essential 24-bit 48kHz Stereo WAV Sound Effects</b>\nNative Drop-In Studio Pack • $15 USD"
+      }
+    },
+    {
+      "research": {
+        "brand": "growth-desk",
+        "niche": "Adobe After Effects ScriptUI Native Expression Physics & Timeline Stagger Panel",
+        "product_title": "KineticPulse Pro v1.0 — After Effects Native Physics & Layer Stagger Panel (.jsx)",
+        "price_usd": 19.0
+      },
+      "channel_fit": {
+        "target_platforms": [
+          "Gumroad",
+          "YouTube Shorts / Reels Before-After Demo",
+          "Reddit r/AfterEffects"
+        ],
+        "exact_communities": [
+          "r/AfterEffects",
+          "r/motiongraphics",
+          "Motion Design Discord",
+          "X/Twitter #AfterEffects"
+        ],
+        "allowed_auto_apis": [
+          "bluesky",
+          "telegram_channel"
+        ]
+      },
+      "marketing": {
+        "x_posts": [
+          "KineticPulse Pro v1.0 — After Effects Native Physics & Layer Stagger Panel (.jsx) — Native drop-in studio pack with Before/After demo ($19, commercial license)."
+        ],
+        "telegram_post": "🎬 <b>KineticPulse Pro v1.0 — After Effects Native Physics & Layer Stagger Panel (.jsx)</b>\nNative Drop-In Studio Pack • $19 USD"
       }
     },
     {
@@ -2811,193 +2906,6 @@
           "Stop guessing on Good/Better/Best price-anchoring proposal templates and discovery diagnostic scripts for high-t. Free 2026 workflow + templates live at ScopeGuard Studio: https://kindang01.github.io/apex50/scope-guard/3-tier-value-proposal-fixed-scope-pricing-kit.html"
         ],
         "reddit_post": "Target Communities: r/freelance, r/freelanceWriters, r/web_design\n\nTitle: Built a 2026 3-Tier Value Proposal & Fixed-Scope Pricing Kit for Senior independent consultants, web agencies-of-one, and freelanc\n\nBody:\nSingle-price proposals force prospects into a binary yes-or-no sticker-shock decision and routinely leave 30% to 50% of available client budget on the table.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Run the 20-Minute Value Discovery Diagnostic** — Use the 12 ROI-anchoring discovery questions to quantify the client's revenue leak or operational cost before quoting.\n2. **Build Distinct Baseline, Target & Anchor Tiers** — Map your scope into Tier 1 (MVP), Tier 2 (Recommended 1.6x target), and Tier 3 (Comprehensive 2.8x anchor) with clear boundaries.\n3. **Present Live & Lock Milestone Payments** — Walk the client through the side-by-side comparison matrix and close on a 40/30/30 milestone schedule without discounting.\n\nLink: https://kindang01.github.io/apex50/scope-guard/3-tier-value-proposal-fixed-scope-pricing-kit.html (runs locally in your browser; feedback welcome!)"
-      }
-    },
-    {
-      "research": {
-        "brand": "scope-guard",
-        "agent_id": "AGT-003",
-        "niche": "Contract cancellation, client stalling, and expedited deadline fee calculators for fixed-scope freelancers",
-        "product_title": "Freelance Kill Fee, Pause & Rush Surcharge Calculator",
-        "price_usd": 12,
-        "kind": "tool",
-        "keywords": [
-          "freelance kill fee calculator by project phase",
-          "client project pause dormancy fee clause calculator",
-          "freelance rush fee percentage surcharge estimator",
-          "fixed price contract cancellation fee generator"
-        ]
-      },
-      "channel_fit": {
-        "brand": "scope-guard",
-        "target_platforms": [
-          "LinkedIn",
-          "Gumroad Discover",
-          "Indie Hackers",
-          "Bluesky / X",
-          "Product Hunt"
-        ],
-        "exact_communities": [
-          "r/freelance",
-          "r/freelanceWriters",
-          "r/web_design",
-          "r/consulting",
-          "r/tax",
-          "Indie Hackers Freelance Group"
-        ],
-        "allowed_auto_apis": [
-          "bluesky",
-          "telegram_channel",
-          "indexnow"
-        ]
-      },
-      "marketing": {
-        "target_platforms": "LinkedIn, Gumroad Discover, Indie Hackers",
-        "exact_communities": "r/freelance, r/freelanceWriters, r/web_design",
-        "devto_title": "Freelance Kill Fee, Pause & Rush Surcharge Calculator — Free 2026 Guide & Workflow (ScopeGuard Studio)",
-        "devto_tags": [
-          "freelance",
-          "consulting",
-          "productivity",
-          "pricing"
-        ],
-        "devto_markdown": "Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.\n\nBuilt specifically for **Independent web developers, brand designers, and B2B copywriters quoting $2,500 to $25,000 fixed-price projects**, **Freelance Kill Fee, Pause & Rush Surcharge Calculator** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Enter Project Fee & Completion Stage** — Input your total fixed contract value, deposit collected, current completion milestone, and standard turnaround days.\n2. **Select Disruption Scenario** — Toggle between mid-project cancellation (kill fee), 14+ day client stall (pause/restart fee), or compressed deadline (rush surcharge).\n3. **Export Numbers & Ready-to-Paste Clause** — Get exact dollar payouts, displaced-capacity math, and a matching contract clause or client email notice in one click.\n\n## Real Example From Inside\n> Input: Total Fixed Project Value ($) & Percent Completed (%) | Formula: Kill_Fee = (Project_Value * Completed_Pct) + (Remaining_Balance * Phase_Multiplier), where Phase_Multiplier defaults to 0.25 at kickoff, 0.40 at draft, and 0.50 at revision stage.\n\n## Try It Directly (Zero Signup)\nTry the free browser calculator on **ScopeGuard Studio**: [Freelance Kill Fee, Pause & Rush Surcharge Calculator](https://kindang01.github.io/apex50/scope-guard/freelance-kill-fee-pause-rush-surcharge-calculator.html)\n",
-        "pinterest_pin": {
-          "title": "Freelance Kill Fee, Pause & Rush Surcharge Calculator — 2026 Free Guide & Calculator",
-          "description": "Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost. Built for Independent web developers, brand designers, and B2B copywriters quoting $2,500 to $25,000 fixed-price projects. Try free at ScopeGuard Studio.",
-          "target_board": "ScopeGuard Studio — LinkedIn"
-        },
-        "linkedin_post": "Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.\n\nBuilt a 2026 resource specifically for Independent web developers, brand designers, and B2B copywriters quoting $2,500 to $25,000 fixed-price projects: Freelance Kill Fee, Pause & Rush Surcharge Calculator.\n\n3 steps inside:\n1. **Enter Project Fee & Completion Stage** — Input your total fixed contract value, deposit collected, current completion milestone, and standard turnaround days.\n2. **Select Disruption Scenario** — Toggle between mid-project cancellation (kill fee), 14+ day client stall (pause/restart fee), or compressed deadline (rush surcharge).\n3. **Export Numbers & Ready-to-Paste Clause** — Get exact dollar payouts, displaced-capacity math, and a matching contract clause or client email notice in one click.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/scope-guard/freelance-kill-fee-pause-rush-surcharge-calculator.html",
-        "telegram_post": "✨ <b>Freelance Kill Fee, Pause & Rush Surcharge Calculator</b> (ScopeGuard Studio)\n\n🎯 <b>For:</b> Independent web developers, brand designers, and B2B copywriters quoting $2,500 to $25,000 fixed-price projects\n💡 <b>Solves:</b> Clients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/scope-guard/freelance-kill-fee-pause-rush-surcharge-calculator.html\">Try the free browser calculator →</a>",
-        "x_posts": [
-          "Freelance Kill Fee, Pause & Rush Surcharge Calculator (ScopeGuard Studio) — built for Independent web developers, brand designers, and B2B copywriters quoting $2. Zero signup: https://kindang01.github.io/apex50/scope-guard/freelance-kill-fee-pause-rush-surcharge-calculator.html",
-          "Stop guessing on Contract cancellation, client stalling, and expedited deadline fee calculators for fixed-scope . Free 2026 workflow + templates live at ScopeGuard Studio: https://kindang01.github.io/apex50/scope-guard/freelance-kill-fee-pause-rush-surcharge-calculator.html"
-        ],
-        "reddit_post": "Target Communities: r/freelance, r/freelanceWriters, r/web_design\n\nTitle: Built a 2026 Freelance Kill Fee, Pause & Rush Surcharge Calculator for Independent web developers, brand designers, and B2B copywriters \n\nBody:\nClients abruptly cancel mid-project, ghost feedback for weeks, or demand weekend turnarounds while freelancers absorb 100% of the displaced calendar cost.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Enter Project Fee & Completion Stage** — Input your total fixed contract value, deposit collected, current completion milestone, and standard turnaround days.\n2. **Select Disruption Scenario** — Toggle between mid-project cancellation (kill fee), 14+ day client stall (pause/restart fee), or compressed deadline (rush surcharge).\n3. **Export Numbers & Ready-to-Paste Clause** — Get exact dollar payouts, displaced-capacity math, and a matching contract clause or client email notice in one click.\n\nLink: https://kindang01.github.io/apex50/scope-guard/freelance-kill-fee-pause-rush-surcharge-calculator.html (runs locally in your browser; feedback welcome!)"
-      }
-    },
-    {
-      "research": {
-        "brand": "growth-desk",
-        "agent_id": "AGT-002",
-        "niche": "Post-algorithm-drop LinkedIn B2B organic pipeline and newsletter capture",
-        "product_title": "LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook",
-        "price_usd": 19,
-        "kind": "guide",
-        "keywords": [
-          "linkedin algorithm reach drop 2026 b2b creator playbook",
-          "linkedin interest graph save worthy carousel strategy",
-          "replace comment for dm lead magnet linkedin funnel",
-          "b2b linkedin newsletter conversion and warm dm workflow"
-        ]
-      },
-      "channel_fit": {
-        "brand": "growth-desk",
-        "target_platforms": [
-          "X / Bluesky",
-          "LinkedIn",
-          "Substack Notes",
-          "Beehiiv Community"
-        ],
-        "exact_communities": [
-          "r/beehiiv",
-          "r/Substack",
-          "r/Newsletters",
-          "Newsletter Operator Slack/Groups"
-        ],
-        "allowed_auto_apis": [
-          "pinterest",
-          "bluesky",
-          "telegram_channel",
-          "indexnow"
-        ]
-      },
-      "marketing": {
-        "target_platforms": "X / Bluesky, LinkedIn, Substack Notes",
-        "exact_communities": "r/beehiiv, r/Substack, r/Newsletters",
-        "devto_title": "LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook — Free 2026 Guide & Workflow (GrowthDesk)",
-        "devto_tags": [
-          "marketing",
-          "seo",
-          "creators",
-          "newsletter"
-        ],
-        "devto_markdown": "B2B LinkedIn creators and ghostwriters saw organic reach fall 40% to 60% after LinkedIn's LLM Interest Graph shift penalized comment-for-DM engagement bait and superficial listicles.\n\nBuilt specifically for **B2B LinkedIn creators, founder ghostwriters, and solo consultants whose organic reach dropped 40%-60%**, **LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Shift Content From Likes to Saves & Dwell Time** — Replace broad motivational listicles with dense ICP teardowns, step-by-step frameworks, and self-serve PDF carousels engineered for high save rates.\n2. **Move Capture to Native LinkedIn Newsletters** — Eliminate suppressed 'Comment X for my PDF' traps by routing high-intent readers from your profile landing page into a weekly LinkedIn Newsletter.\n3. **Run the 3-to-5 Touch Warm-First DM Loop** — Engage insightfully on target buyers' threads before sending context-rich DMs that convert at 20%-30% without risking automation bans.\n\n## Real Example From Inside\n> Save-Worthy PDF Carousel Prompt: 'Turn this B2B client teardown into an 8-slide vertical PDF checklist with 1 hard metric per slide and zero engagement bait.'\n\n## Try It Directly (Zero Signup)\nPreview the full kit & sample templates on **GrowthDesk**: [LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook](https://kindang01.github.io/apex50/growth-desk/linkedin-2026-interest-graph-b2b-creator-newsletter-pl.html)\n",
-        "pinterest_pin": {
-          "title": "LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook — 2026 Free Guide & Calculator",
-          "description": "B2B LinkedIn creators and ghostwriters saw organic reach fall 40% to 60% after LinkedIn's LLM Interest Graph shift penalized comment-for-DM engagement bait and superficial listicles. Built for B2B LinkedIn creators, founder ghostwriters, and solo consultants whose organic reach dropped 40%-60%. Try free at GrowthDesk.",
-          "target_board": "GrowthDesk — X / Bluesky"
-        },
-        "linkedin_post": "B2B LinkedIn creators and ghostwriters saw organic reach fall 40% to 60% after LinkedIn's LLM Interest Graph shift penalized comment-for-DM engagement bait and superficial listicles.\n\nBuilt a 2026 resource specifically for B2B LinkedIn creators, founder ghostwriters, and solo consultants whose organic reach dropped 40%-60%: LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook.\n\n3 steps inside:\n1. **Shift Content From Likes to Saves & Dwell Time** — Replace broad motivational listicles with dense ICP teardowns, step-by-step frameworks, and self-serve PDF carousels engineered for high save rates.\n2. **Move Capture to Native LinkedIn Newsletters** — Eliminate suppressed 'Comment X for my PDF' traps by routing high-intent readers from your profile landing page into a weekly LinkedIn Newsletter.\n3. **Run the 3-to-5 Touch Warm-First DM Loop** — Engage insightfully on target buyers' threads before sending context-rich DMs that convert at 20%-30% without risking automation bans.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/growth-desk/linkedin-2026-interest-graph-b2b-creator-newsletter-pl.html",
-        "telegram_post": "✨ <b>LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook</b> (GrowthDesk)\n\n🎯 <b>For:</b> B2B LinkedIn creators, founder ghostwriters, and solo consultants whose organic reach dropped 40%-60%\n💡 <b>Solves:</b> B2B LinkedIn creators and ghostwriters saw organic reach fall 40% to 60% after LinkedIn's LLM Interest Graph shift penalized comment-for-DM engagement bait and superficial listicle\n\n🔗 <a href=\"https://kindang01.github.io/apex50/growth-desk/linkedin-2026-interest-graph-b2b-creator-newsletter-pl.html\">Preview the full kit & sample templates →</a>",
-        "x_posts": [
-          "LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook (GrowthDesk) — built for B2B LinkedIn creators, founder ghostwriters, and solo consultants whose org. Zero signup: https://kindang01.github.io/apex50/growth-desk/linkedin-2026-interest-graph-b2b-creator-newsletter-pl.html",
-          "Stop guessing on Post-algorithm-drop LinkedIn B2B organic pipeline and newsletter capture. Free 2026 workflow + templates live at GrowthDesk: https://kindang01.github.io/apex50/growth-desk/linkedin-2026-interest-graph-b2b-creator-newsletter-pl.html"
-        ],
-        "reddit_post": "Target Communities: r/beehiiv, r/Substack, r/Newsletters\n\nTitle: Built a 2026 LinkedIn 2026 Interest-Graph B2B Creator & Newsletter Playbook for B2B LinkedIn creators, founder ghostwriters, and solo consultants\n\nBody:\nB2B LinkedIn creators and ghostwriters saw organic reach fall 40% to 60% after LinkedIn's LLM Interest Graph shift penalized comment-for-DM engagement bait and superficial listicles.\n\nI put together a clean, zero-signup browser resource on GrowthDesk covering:\n1. **Shift Content From Likes to Saves & Dwell Time** — Replace broad motivational listicles with dense ICP teardowns, step-by-step frameworks, and self-serve PDF carousels engineered for high save rates.\n2. **Move Capture to Native LinkedIn Newsletters** — Eliminate suppressed 'Comment X for my PDF' traps by routing high-intent readers from your profile landing page into a weekly LinkedIn Newsletter.\n3. **Run the 3-to-5 Touch Warm-First DM Loop** — Engage insightfully on target buyers' threads before sending context-rich DMs that convert at 20%-30% without risking automation bans.\n\nLink: https://kindang01.github.io/apex50/growth-desk/linkedin-2026-interest-graph-b2b-creator-newsletter-pl.html (runs locally in your browser; feedback welcome!)"
-      }
-    },
-    {
-      "research": {
-        "brand": "scope-guard",
-        "agent_id": "AGT-001",
-        "niche": "Boundary-enforcing change order templates, revision-cap scripts, and explicit SOW exclusion libraries for fixed-fee contractors",
-        "product_title": "Scope Creep Change Order & SOW Exclusions Playbook",
-        "price_usd": 29,
-        "kind": "product",
-        "keywords": [
-          "freelance scope creep change order email template",
-          "statement of work exclusions checklist for designers",
-          "how to charge client for extra revision rounds script",
-          "fixed price project boundary response playbook"
-        ]
-      },
-      "channel_fit": {
-        "brand": "scope-guard",
-        "target_platforms": [
-          "LinkedIn",
-          "Gumroad Discover",
-          "Indie Hackers",
-          "Bluesky / X",
-          "Product Hunt"
-        ],
-        "exact_communities": [
-          "r/freelance",
-          "r/freelanceWriters",
-          "r/web_design",
-          "r/consulting",
-          "r/tax",
-          "Indie Hackers Freelance Group"
-        ],
-        "allowed_auto_apis": [
-          "bluesky",
-          "telegram_channel",
-          "indexnow"
-        ]
-      },
-      "marketing": {
-        "target_platforms": "LinkedIn, Gumroad Discover, Indie Hackers",
-        "exact_communities": "r/freelance, r/freelanceWriters, r/web_design",
-        "devto_title": "Scope Creep Change Order & SOW Exclusions Playbook — Free 2026 Guide & Workflow (ScopeGuard Studio)",
-        "devto_tags": [
-          "freelance",
-          "consulting",
-          "productivity",
-          "pricing"
-        ],
-        "devto_markdown": "Vague statements of work invite endless quick tweaks and extra revision rounds that cut a freelancer's effective hourly rate in half without triggering a paid change order.\n\nBuilt specifically for **Freelance software engineers, UX/UI designers, and conversion consultants tired of unpaid revision loops on fixed-price builds**, **Scope Creep Change Order & SOW Exclusions Playbook** gives you a clean 2026 workflow without bloated spreadsheets or signup walls.\n\n## How It Works in 3 Fast Steps\n1. **Lock SOW Exclusions Before Kickoff** — Drop the discipline-specific 'Explicitly Excluded' table and 2-round revision cap into your proposal before work starts.\n2. **Apply the 60-Minute Buffer Rule** — Use the included decision tree to separate quick goodwill fixes from formal out-of-scope additions that require a quote.\n3. **Send a Frictionless 'Yes, And' Change Order** — Copy the matching email script and one-page addendum tying approval delays day-for-day to the final launch date.\n\n## Real Example From Inside\n> Draft a polite 'Yes, And...' scope-creep response email for [CLIENT_NAME] who requested [EXTRA_FEATURE] outside our SOW dated [SOW_DATE]; state the flat change-order price of [$AMOUNT], an added timeline of [X] business days, and a single-line 'Reply Approved' sign-off.\n\n## Try It Directly (Zero Signup)\nPreview the full kit & sample templates on **ScopeGuard Studio**: [Scope Creep Change Order & SOW Exclusions Playbook](https://kindang01.github.io/apex50/scope-guard/scope-creep-change-order-sow-exclusions-playbook.html)\n",
-        "pinterest_pin": {
-          "title": "Scope Creep Change Order & SOW Exclusions Playbook — 2026 Free Guide & Calculator",
-          "description": "Vague statements of work invite endless quick tweaks and extra revision rounds that cut a freelancer's effective hourly rate in half without triggering a paid change order. Built for Freelance software engineers, UX/UI designers, and conversion consultants tired of unpaid revision loops on fixed-price builds. Try free at ScopeGuard Studio.",
-          "target_board": "ScopeGuard Studio — LinkedIn"
-        },
-        "linkedin_post": "Vague statements of work invite endless quick tweaks and extra revision rounds that cut a freelancer's effective hourly rate in half without triggering a paid change order.\n\nBuilt a 2026 resource specifically for Freelance software engineers, UX/UI designers, and conversion consultants tired of unpaid revision loops on fixed-price builds: Scope Creep Change Order & SOW Exclusions Playbook.\n\n3 steps inside:\n1. **Lock SOW Exclusions Before Kickoff** — Drop the discipline-specific 'Explicitly Excluded' table and 2-round revision cap into your proposal before work starts.\n2. **Apply the 60-Minute Buffer Rule** — Use the included decision tree to separate quick goodwill fixes from formal out-of-scope additions that require a quote.\n3. **Send a Frictionless 'Yes, And' Change Order** — Copy the matching email script and one-page addendum tying approval delays day-for-day to the final launch date.\n\nTry it free (zero signup): https://kindang01.github.io/apex50/scope-guard/scope-creep-change-order-sow-exclusions-playbook.html",
-        "telegram_post": "✨ <b>Scope Creep Change Order & SOW Exclusions Playbook</b> (ScopeGuard Studio)\n\n🎯 <b>For:</b> Freelance software engineers, UX/UI designers, and conversion consultants tired of unpaid revision loops on fixed-price builds\n💡 <b>Solves:</b> Vague statements of work invite endless quick tweaks and extra revision rounds that cut a freelancer's effective hourly rate in half without triggering a paid change order.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/scope-guard/scope-creep-change-order-sow-exclusions-playbook.html\">Preview the full kit & sample templates →</a>",
-        "x_posts": [
-          "Scope Creep Change Order & SOW Exclusions Playbook (ScopeGuard Studio) — built for Freelance software engineers, UX/UI designers, and conversion consultants t. Zero signup: https://kindang01.github.io/apex50/scope-guard/scope-creep-change-order-sow-exclusions-playbook.html",
-          "Stop guessing on Boundary-enforcing change order templates, revision-cap scripts, and explicit SOW exclusion lib. Free 2026 workflow + templates live at ScopeGuard Studio: https://kindang01.github.io/apex50/scope-guard/scope-creep-change-order-sow-exclusions-playbook.html"
-        ],
-        "reddit_post": "Target Communities: r/freelance, r/freelanceWriters, r/web_design\n\nTitle: Built a 2026 Scope Creep Change Order & SOW Exclusions Playbook for Freelance software engineers, UX/UI designers, and conversion con\n\nBody:\nVague statements of work invite endless quick tweaks and extra revision rounds that cut a freelancer's effective hourly rate in half without triggering a paid change order.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Lock SOW Exclusions Before Kickoff** — Drop the discipline-specific 'Explicitly Excluded' table and 2-round revision cap into your proposal before work starts.\n2. **Apply the 60-Minute Buffer Rule** — Use the included decision tree to separate quick goodwill fixes from formal out-of-scope additions that require a quote.\n3. **Send a Frictionless 'Yes, And' Change Order** — Copy the matching email script and one-page addendum tying approval delays day-for-day to the final launch date.\n\nLink: https://kindang01.github.io/apex50/scope-guard/scope-creep-change-order-sow-exclusions-playbook.html (runs locally in your browser; feedback welcome!)"
       }
     }
   ]
