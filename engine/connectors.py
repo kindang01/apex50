@@ -81,21 +81,57 @@ STANDALONE_REPO_AGENT_MAP = {
 def sync_goatcounter_traffic() -> dict[str, Any]:
     """Sync real verified visitor hits from GoatCounter API v0 with clean-URL -> agent attribution & delta dedup."""
     secrets = load_secrets()
-    site = secrets.get("GOATCOUNTER_SITE", "").strip().removeprefix("https://").removeprefix("http://").rstrip("/")
+    raw_site = secrets.get("GOATCOUNTER_SITE", "").strip()
     token = secrets.get("GOATCOUNTER_API_TOKEN", "").strip()
-    if not site or not token:
+    if not raw_site or not token:
         return {"provider": "goatcounter", "status": "SKIPPED_MISSING_KEY"}
+
+    parsed = urllib.parse.urlparse(raw_site if "://" in raw_site else f"https://{raw_site}")
+    site = (parsed.netloc or parsed.path.split("/")[0]).strip().rstrip("/")
     if "." not in site:
         site = f"{site}.goatcounter.com"
 
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    start = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d")
-    url = f"https://{site}/api/v0/stats/hits?start={start}&end={today}"
+    now_utc = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    today = now_utc.strftime("%Y-%m-%d")
+    start_day = (now_utc - timedelta(days=1)).strftime("%Y-%m-%d")
+    start_rfc = (now_utc - timedelta(days=2)).strftime("%Y-%m-%dT00:00:00Z")
+    end_rfc = now_utc.strftime("%Y-%m-%dT%H:00:00Z")
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+    }
+    candidate_urls = [
+        f"https://{site}/api/v0/stats/hits?start={urllib.parse.quote(start_rfc)}&end={urllib.parse.quote(end_rfc)}&limit=100",
+        f"https://{site}/api/v0/stats/hits?limit=100",
+        f"https://{site}/api/v0/stats/hits",
+    ]
+
+    payload: Any = None
+    last_err = ""
+    used_url = ""
+    for url in candidate_urls:
+        try:
+            _st, payload = _http_request(url, headers=headers)
+            used_url = url
+            break
+        except urllib.error.HTTPError as he:
+            body_txt = ""
+            try:
+                body_txt = he.read().decode("utf-8", errors="replace")[:260]
+            except Exception:
+                pass
+            last_err = f"HTTP {he.code} on {url}: {body_txt or he.reason}"
+            if he.code in (401, 403):
+                break
+        except Exception as exc:
+            last_err = f"{type(exc).__name__} on {url}: {str(exc)[:200]}"
+
+    if payload is None:
+        return {"provider": "goatcounter", "status": "ERROR", "site": site, "error": last_err}
+
     try:
-        _st, payload = _http_request(
-            url,
-            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-        )
         hits = payload.get("hits", []) if isinstance(payload, dict) else []
 
         # Build clean URL/slug lookup from deliverables so buyer-facing clean pages attribute accurately
@@ -116,25 +152,21 @@ def sync_goatcounter_traffic() -> dict[str, Any]:
             aid: str | None = None
             dlv_id: str | None = None
 
-            # 1) Match standalone repos
             for repo_slug, rep_aid in STANDALONE_REPO_AGENT_MAP.items():
                 if repo_slug in path_l:
                     aid = rep_aid
                     break
-            # 2) Match clean deliverable slugs
             if not aid:
                 for sl, d_aid, d_id in slug_to_agent:
                     if sl in path_l:
                         aid, dlv_id = d_aid, d_id
                         break
-            # 3) Fallback to explicit AGT-XXX tag in path or title
             if not aid:
                 aid = _extract_agent_id(path, h.get("title", ""))
             if not aid:
                 continue
 
-            # High-water delta tracking per (window, path) prevents double-counting across 6h runs!
-            hw_key = f"gc_hw:{start}:{today}:{path_l[:140]}"
+            hw_key = f"gc_hw:{start_day}:{today}:{path_l[:140]}"
             with db_session() as conn:
                 prev_cnt = int(get_state(conn, hw_key, "0") or "0")
                 delta = max(0, count - prev_cnt)
@@ -153,9 +185,17 @@ def sync_goatcounter_traffic() -> dict[str, Any]:
             if not res.get("duplicate") and not res.get("skipped"):
                 synced_agents += 1
                 total_visits += delta
-        return {"provider": "goatcounter", "status": "OK", "agents_updated": synced_agents, "visits_added": total_visits}
+        return {
+            "provider": "goatcounter",
+            "status": "OK",
+            "site": site,
+            "endpoint_ok": used_url.split("?")[0],
+            "raw_paths_seen": len(hits),
+            "agents_updated": synced_agents,
+            "visits_added": total_visits,
+        }
     except Exception as exc:
-        return {"provider": "goatcounter", "status": "ERROR", "error": str(exc)}
+        return {"provider": "goatcounter", "status": "ERROR", "site": site, "error": str(exc)}
 
 
 def sync_gumroad_products() -> dict[str, Any]:

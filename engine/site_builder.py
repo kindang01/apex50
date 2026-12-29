@@ -1112,6 +1112,7 @@ def build_public_site() -> dict[str, Any]:
   <title>Independent Micro-Tool &amp; Playbook Brands — 2026 Studio Collective</title>
   <meta name="description" content="Six focused independent software & playbook brands built for freelancers, small agencies, Etsy & Shopify makers, AI engineers, creators, and quant risk analysts.">
   <meta property="og:image" content="{_esc(base_url)}/img/scope-guard-hero.jpg">
+  {_analytics_head(secrets, 'COLLECTIVE-ROOT')}
   <style>
     :root{{--bg:#f8fafc;--surface:#ffffff;--ink:#0f172a;--muted:#475569;--border:#e2e8f0;--accent:#0f172a}}
     *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}}
