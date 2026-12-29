@@ -1,37 +1,33 @@
-PRODUCT TITLE: CineCraft Film & Resolve Pack v1.0 — 18 Calibrated .CUBE LUTs + .DRFX Macros + 10 Overlays
-PRICE: $19 USD (One-Time • Commercial Royalty-Free License)
-SUMMARY: Engineered with smooth filmic toe & highlight shoulder roll-off so you NEVER crush shadows or clip highlights. Includes 18 calibrated 33-point .cube 3D LUTs (Kodak 2383, Fuji 3513, CineStill 800T, Golden Hour, Silver Noir), a double-click DaVinci Resolve .DRFX Edit Page Macro pack (Film Halation, 9x16 Vertical BlurFill, KeyframeStretcher Lower Third, Whip-Zoom Transition), and 10 procedural 1080p24 Optical Film Grain & Light Leak Overlays.
-
-WHAT'S INSIDE THE .ZIP:
-- 01_Calibrated_3D_LUTs_33pt/ (18 .cube files — DaVinci Resolve, Premiere Pro, CapCut, FCPX)
-- 02_DaVinci_Resolve_DRFX_Macros/CineCraft_EditPage_Macros.drfx (Double-click installer)
-- 03_Film_Grain_&_Optical_Overlays_MP4/ (10 1920x1080 24fps Screen/Overlay .mp4 clips)
-- CineCraft_Before_After_Demo.mp4 + Read Me.txt + COMMERCIAL_LICENSE.txt
+PRODUCT TITLE: CineCraft Film & Resolve Master Pack v2.0 — 40 .CUBE LUTs + 10 .DRFX Macros + 14 Overlays + 12 4K Film Frames
+RECOMMENDED GUMROAD PRICE: $12+ USD (Name a fair price • Launch pricing — 76 native assets beating $29.99 single-category packs!)
+WHAT'S INSIDE:
+  - 40 Calibrated 33-point .CUBE 3D LUTs in 5 folders (DaVinci Resolve, Premiere Pro, CapCut, FCPX)
+  - 10 Native DaVinci Resolve Edit Page Macros (.drfx 1-click installer: Film Halation, Pro-Mist Bloom, 9:16 BlurFill, 3 KeyframeStretcher Titles, Whip-Zoom & FlashBurn Transitions)
+  - 14 Procedural 1080p24 Optical Overlays (.mp4: 16mm/35mm/Super8 Grain, Light Leaks, Anamorphic Flares, CRT, Dust, Bokeh, HUD)
+  - 12 True 4K (3840x2160) Transparent .PNG Vintage Film Sprocket, Super8, Polaroid & Cinema Matte Frames
+  - Multi-Scene Before/After Demo Reel + Read Me + Commercial Royalty-Free License
 
 
 ## Installation Guide
 
-CineCraft Film & Resolve Pack v1.0 — Quick Installation Guide
-==============================================================
+CineCraft Film & Resolve Master Pack v2.0 (76 Native Studio Assets)
+====================================================================
 
-1. 3D LUTs (.cube — 18 Calibrated 33-point Film Looks)
-   Works in DaVinci Resolve, Adobe Premiere Pro, Final Cut Pro, CapCut & Sony Vegas:
-   - DaVinci Resolve: Project Settings -> Color Management -> Open LUT Folder ->
-     Copy folder "01_Calibrated_3D_LUTs_33pt" inside -> Click "Update Lists".
-   - Premiere Pro: Lumetri Color -> Creative -> Look -> Browse... -> Select any .cube file.
-   - CapCut Desktop: Adjustments -> LUT -> Import -> Select any .cube file.
-   Tip: Designed with soft filmic toe & shoulder roll-off so shadows never clip.
-   Set LUT Intensity to 60%-85% for natural skin tones.
+1. 40 Calibrated 33-pt .CUBE 3D LUTs (DaVinci Resolve / Premiere / CapCut / FCPX)
+   Organized into 5 clean folders:
+     - 01_Film_Stock_Emulation (10 — Kodak 2383, Portra, Gold, Fuji 3513, Pro400H, 16mm, Super8)
+     - 02_Night_Neon_&_Tungsten (8 — CineStill 800T, Tokyo Neon, Wong Kar-Wai Green, Teal & Amber)
+     - 03_Commercial_&_Clean_Skin (8 — Clean Skin, Interview, Fashion, Wedding, Tech, Food)
+     - 04_Moody_Documentary_&_Travel (8 — Golden Hour, Emerald Forest, Bleach Bypass, Desert)
+     - 05_Monochrome_&_Log_Conversion (6 — Silver Noir, Leica B&W, Direct Log-to-Film LUTs)
 
-2. DaVinci Resolve Edit Page Macros (.drfx — Resolve 17/18/19/20)
-   - Simply DOUBLE-CLICK "CineCraft_EditPage_Macros.drfx" (or drag it into Resolve).
-   - Click "Install" when prompted.
-   - Find them immediately on the Edit Page under:
-       * Effects -> CineCraft -> CineCraft FilmHalation & Vertical 9x16 BlurFill
-       * Titles  -> CineCraft -> CineCraft Minimal LowerThird (with KeyframeStretcher)
-       * Video Transitions -> CineCraft -> CineCraft WhipZoom Transition
+2. 10 DaVinci Resolve Native Edit Page Macros (.drfx)
+   Double-click "CineCraft_10_EditPage_Macros_v2.drfx" -> Click Install.
+   Appears directly on the Edit Page under Effects, Titles & Transitions (CineCraft folder).
 
-3. Optical Overlays & Film Grain (.mp4 — 1920x1080 24fps)
-   - Drag any clip onto the video track ABOVE your footage.
-   - For files labeled "Screen": set Composite/Blend Mode to "Screen" or "Add" (Opacity 40%-85%).
-   - For files labeled "OverlayBlend" (16mm/35mm Grain & CRT): set Blend Mode to "Overlay" or "Soft Light" (Opacity 25%-50%).
+3. 14 Optical Overlays 1080p24 (.mp4)
+   Drag onto the track above footage. Set Blend Mode to "Screen" (for Leaks/Flares/Dust/Bokeh/HUD)
+   or "Overlay / Soft Light" (for 16mm/35mm/Super8 Film Grain & CRT Scanlines).
+
+4. 12 Vintage Film & Cinema Matte Frames (4K 3840x2160 Transparent .PNG)
+   Drop straight onto your top video track — true transparent alpha cutouts ready for 4K or 1080p timelines.

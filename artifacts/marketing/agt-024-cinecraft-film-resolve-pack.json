@@ -1,14 +1,14 @@
 {
   "research": {
     "brand": "growth-desk",
-    "niche": "DaVinci Resolve & Premiere Pro Calibrated 3D LUTs, .DRFX Edit Macros & 1080p24 Optical Overlays",
-    "product_title": "CineCraft Film & Resolve Pack v1.0 — 18 Calibrated .CUBE LUTs + .DRFX Macros + 10 Overlays",
-    "price_usd": 19.0
+    "niche": "DaVinci Resolve & Premiere Pro 76-Asset Cinema Suite (40 33pt .CUBE LUTs, 10 .DRFX Macros, 14 1080p24 Overlays, 12 4K PNG Frames)",
+    "product_title": "CineCraft Master Pack v2.0 — 40 .CUBE LUTs + 10 .DRFX Macros + 14 Overlays + 12 4K Film Frames",
+    "price_usd": 12.0
   },
   "channel_fit": {
     "target_platforms": [
-      "Gumroad",
-      "YouTube / TikTok Before-After Grading",
+      "Gumroad ($12+ Name a fair price)",
+      "YouTube / TikTok 4-Scene 35mm Grading Reel",
       "Reddit r/davinciresolve"
     ],
     "exact_communities": [
@@ -25,8 +25,8 @@
   },
   "marketing": {
     "x_posts": [
-      "CineCraft Film & Resolve Pack v1.0 — 18 Calibrated .CUBE LUTs + .DRFX Macros + 10 Overlays — Native drop-in studio pack with Before/After demo ($19, commercial license)."
+      "CineCraft Master Pack v2.0 — 40 .CUBE LUTs + 10 .DRFX Macros + 14 Overlays + 12 4K Film Frames — Native drop-in studio pack with commercial hook trailer ($12+ launch price, commercial license)."
     ],
-    "telegram_post": "🎬 <b>CineCraft Film & Resolve Pack v1.0 — 18 Calibrated .CUBE LUTs + .DRFX Macros + 10 Overlays</b>\nNative Drop-In Studio Pack • $19 USD"
+    "telegram_post": "🎬 <b>CineCraft Master Pack v2.0 — 40 .CUBE LUTs + 10 .DRFX Macros + 14 Overlays + 12 4K Film Frames</b>\nNative Drop-In Studio v2.0 • $12+ USD Launch"
   }
 }

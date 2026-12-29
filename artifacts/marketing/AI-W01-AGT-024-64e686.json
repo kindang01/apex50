@@ -1,0 +1,32 @@
+{
+  "research": {
+    "brand": "growth-desk",
+    "niche": "DaVinci Resolve & Premiere Pro 76-Asset Cinema Suite (40 33pt .CUBE LUTs, 10 .DRFX Macros, 14 1080p24 Overlays, 12 4K PNG Frames)",
+    "product_title": "CineCraft Master Pack v2.0 — 40 .CUBE LUTs + 10 .DRFX Macros + 14 Overlays + 12 4K Film Frames",
+    "price_usd": 12.0
+  },
+  "channel_fit": {
+    "target_platforms": [
+      "Gumroad ($12+ Name a fair price)",
+      "YouTube / TikTok 4-Scene 35mm Grading Reel",
+      "Reddit r/davinciresolve"
+    ],
+    "exact_communities": [
+      "r/davinciresolve",
+      "r/colorists",
+      "r/VideoEditing",
+      "Pinterest Filmmaking"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel"
+    ]
+  },
+  "marketing": {
+    "x_posts": [
+      "CineCraft Master Pack v2.0 — 40 .CUBE LUTs + 10 .DRFX Macros + 14 Overlays + 12 4K Film Frames — Native drop-in studio pack with commercial hook trailer ($12+ launch price, commercial license)."
+    ],
+    "telegram_post": "🎬 <b>CineCraft Master Pack v2.0 — 40 .CUBE LUTs + 10 .DRFX Macros + 14 Overlays + 12 4K Film Frames</b>\nNative Drop-In Studio v2.0 • $12+ USD Launch"
+  }
+}

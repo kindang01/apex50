@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T03:52:53+00:00",
+  "updated_at": "2026-12-29T04:14:17+00:00",
   "total_campaigns": 50,
   "campaigns": [
     {
@@ -241,14 +241,14 @@
     {
       "research": {
         "brand": "growth-desk",
-        "niche": "DaVinci Resolve & Premiere Pro Calibrated 3D LUTs, .DRFX Edit Macros & 1080p24 Optical Overlays",
-        "product_title": "CineCraft Film & Resolve Pack v1.0 — 18 Calibrated .CUBE LUTs + .DRFX Macros + 10 Overlays",
-        "price_usd": 19.0
+        "niche": "DaVinci Resolve & Premiere Pro 76-Asset Cinema Suite (40 33pt .CUBE LUTs, 10 .DRFX Macros, 14 1080p24 Overlays, 12 4K PNG Frames)",
+        "product_title": "CineCraft Master Pack v2.0 — 40 .CUBE LUTs + 10 .DRFX Macros + 14 Overlays + 12 4K Film Frames",
+        "price_usd": 12.0
       },
       "channel_fit": {
         "target_platforms": [
-          "Gumroad",
-          "YouTube / TikTok Before-After Grading",
+          "Gumroad ($12+ Name a fair price)",
+          "YouTube / TikTok 4-Scene 35mm Grading Reel",
           "Reddit r/davinciresolve"
         ],
         "exact_communities": [
@@ -265,9 +265,9 @@
       },
       "marketing": {
         "x_posts": [
-          "CineCraft Film & Resolve Pack v1.0 — 18 Calibrated .CUBE LUTs + .DRFX Macros + 10 Overlays — Native drop-in studio pack with Before/After demo ($19, commercial license)."
+          "CineCraft Master Pack v2.0 — 40 .CUBE LUTs + 10 .DRFX Macros + 14 Overlays + 12 4K Film Frames — Native drop-in studio pack with commercial hook trailer ($12+ launch price, commercial license)."
         ],
-        "telegram_post": "🎬 <b>CineCraft Film & Resolve Pack v1.0 — 18 Calibrated .CUBE LUTs + .DRFX Macros + 10 Overlays</b>\nNative Drop-In Studio Pack • $19 USD"
+        "telegram_post": "🎬 <b>CineCraft Master Pack v2.0 — 40 .CUBE LUTs + 10 .DRFX Macros + 14 Overlays + 12 4K Film Frames</b>\nNative Drop-In Studio v2.0 • $12+ USD Launch"
       }
     },
     {
@@ -447,14 +447,14 @@
     {
       "research": {
         "brand": "growth-desk",
-        "niche": "Curated Broadcast-Grade 24-bit 48kHz WAV Sound Effects Library for Video Editors",
-        "product_title": "FoleyCraft Studio SFX — 96 Essential 24-bit 48kHz Stereo WAV Sound Effects",
-        "price_usd": 15.0
+        "niche": "Curated 256-File Broadcast 24-bit 48kHz Stereo WAV Sound Effects Library Across 8 Fast-Edit Folders",
+        "product_title": "FoleyCraft Studio SFX v2.0 — 256 Broadcast 24-bit 48kHz Stereo WAV Sound Effects (8 Folders)",
+        "price_usd": 9.0
       },
       "channel_fit": {
         "target_platforms": [
-          "Gumroad",
-          "YouTube / Reels Audio Showcase",
+          "Gumroad ($9+ Name a fair price)",
+          "YouTube / Reels Silent-vs-With-SFX Trailer",
           "Reddit r/VideoEditing"
         ],
         "exact_communities": [
@@ -471,22 +471,22 @@
       },
       "marketing": {
         "x_posts": [
-          "FoleyCraft Studio SFX — 96 Essential 24-bit 48kHz Stereo WAV Sound Effects — Native drop-in studio pack with Before/After demo ($15, commercial license)."
+          "FoleyCraft Studio SFX v2.0 — 256 Broadcast 24-bit 48kHz Stereo WAV Sound Effects (8 Folders) — Native drop-in studio pack with commercial hook trailer ($9+ launch price, commercial license)."
         ],
-        "telegram_post": "🎬 <b>FoleyCraft Studio SFX — 96 Essential 24-bit 48kHz Stereo WAV Sound Effects</b>\nNative Drop-In Studio Pack • $15 USD"
+        "telegram_post": "🎬 <b>FoleyCraft Studio SFX v2.0 — 256 Broadcast 24-bit 48kHz Stereo WAV Sound Effects (8 Folders)</b>\nNative Drop-In Studio v2.0 • $9+ USD Launch"
       }
     },
     {
       "research": {
         "brand": "growth-desk",
-        "niche": "Adobe After Effects ScriptUI Native Expression Physics & Timeline Stagger Panel",
-        "product_title": "KineticPulse Pro v1.0 — After Effects Native Physics & Layer Stagger Panel (.jsx)",
-        "price_usd": 19.0
+        "niche": "Adobe After Effects ScriptUI 14-in-1 Native Expression Physics, Easy-Ease Curves, Auto Text Box & Deep Comp Duplicator",
+        "product_title": "KineticPulse Pro v2.0 — 14-in-1 After Effects Native Physics, Curves & Workflow Panel (.jsx)",
+        "price_usd": 9.0
       },
       "channel_fit": {
         "target_platforms": [
-          "Gumroad",
-          "YouTube Shorts / Reels Before-After Demo",
+          "Gumroad ($9+ Name a fair price)",
+          "YouTube Shorts / Reels 60fps Hook Trailer",
           "Reddit r/AfterEffects"
         ],
         "exact_communities": [
@@ -502,9 +502,9 @@
       },
       "marketing": {
         "x_posts": [
-          "KineticPulse Pro v1.0 — After Effects Native Physics & Layer Stagger Panel (.jsx) — Native drop-in studio pack with Before/After demo ($19, commercial license)."
+          "KineticPulse Pro v2.0 — 14-in-1 After Effects Native Physics, Curves & Workflow Panel (.jsx) — Native drop-in studio pack with commercial hook trailer ($9+ launch price, commercial license)."
         ],
-        "telegram_post": "🎬 <b>KineticPulse Pro v1.0 — After Effects Native Physics & Layer Stagger Panel (.jsx)</b>\nNative Drop-In Studio Pack • $19 USD"
+        "telegram_post": "🎬 <b>KineticPulse Pro v2.0 — 14-in-1 After Effects Native Physics, Curves & Workflow Panel (.jsx)</b>\nNative Drop-In Studio v2.0 • $9+ USD Launch"
       }
     },
     {

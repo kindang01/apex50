@@ -1,0 +1,32 @@
+{
+  "research": {
+    "brand": "growth-desk",
+    "niche": "Curated 256-File Broadcast 24-bit 48kHz Stereo WAV Sound Effects Library Across 8 Fast-Edit Folders",
+    "product_title": "FoleyCraft Studio SFX v2.0 — 256 Broadcast 24-bit 48kHz Stereo WAV Sound Effects (8 Folders)",
+    "price_usd": 9.0
+  },
+  "channel_fit": {
+    "target_platforms": [
+      "Gumroad ($9+ Name a fair price)",
+      "YouTube / Reels Silent-vs-With-SFX Trailer",
+      "Reddit r/VideoEditing"
+    ],
+    "exact_communities": [
+      "r/VideoEditing",
+      "r/videography",
+      "r/premiere",
+      "r/davinciresolve"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel"
+    ]
+  },
+  "marketing": {
+    "x_posts": [
+      "FoleyCraft Studio SFX v2.0 — 256 Broadcast 24-bit 48kHz Stereo WAV Sound Effects (8 Folders) — Native drop-in studio pack with commercial hook trailer ($9+ launch price, commercial license)."
+    ],
+    "telegram_post": "🎬 <b>FoleyCraft Studio SFX v2.0 — 256 Broadcast 24-bit 48kHz Stereo WAV Sound Effects (8 Folders)</b>\nNative Drop-In Studio v2.0 • $9+ USD Launch"
+  }
+}

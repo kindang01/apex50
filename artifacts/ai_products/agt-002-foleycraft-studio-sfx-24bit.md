@@ -1,27 +1,27 @@
-PRODUCT TITLE: FoleyCraft Studio SFX — 96 Essential 24-bit 48kHz WAV Sound Effects
-PRICE: $15 USD (One-Time • Commercial Royalty-Free License)
-SUMMARY: Stop digging through messy 50,000-file junk packs. FoleyCraft gives video editors 96 broadcast-grade 24-bit / 48kHz stereo WAV sound effects curated into 6 ultra-clean folders (Whooshes, Impacts, Risers, UI Pops/Clicks, Camera/Film Foley, Analog Ambience) — peak-normalized to -1.0 dBFS and 100% cleared for commercial client work with zero Content ID risk.
-
-WHAT'S INSIDE THE .ZIP:
-- 96 True 24-bit / 48kHz Stereo .WAV files across 6 numbered folders
-- FoleyCraft_Audio_Showcase_Demo.mp4 (Listen to all 6 categories in 30 seconds)
-- Read Me.txt + COMMERCIAL_ROYALTY_FREE_LICENSE.txt
+PRODUCT TITLE: FoleyCraft Studio SFX v2.0 — 256 Broadcast 24-bit 48kHz Stereo WAV Library (8 Curated Folders)
+RECOMMENDED GUMROAD PRICE: $9+ USD (Name a fair price • Launch pricing — 3x cheaper than $29.99 rival SFX libraries at $0.035/sound!)
+WHAT'S INSIDE:
+  - 256 True 24-bit / 48kHz Stereo WAVs across 8 clean editor folders:
+    01 Whooshes (38) | 02 Impacts (36) | 03 Risers (32) | 04 UI Pops & Clicks (38)
+    05 Camera/Film Foley (32) | 06 Analog Ambience (24) | 07 Glitch & Tech (28) | 08 Braams & 808 Sub-Drops (28)
+  - FoleyCraft_Audio_Showcase_Demo.mp4 (Silent vs. With SFX edit proof)
+  - Read Me.txt + COMMERCIAL_ROYALTY_FREE_LICENSE.txt (100% cleared for client & YouTube work)
 
 
 ## Folder Structure & Usage
 
-FoleyCraft Studio SFX — 96 Essential 24-bit / 48kHz Stereo WAV Library
-=======================================================================
+FoleyCraft Studio SFX v2.0 — 256 Broadcast 24-bit / 48kHz Stereo WAV Library
+=============================================================================
 
-Format:  24-bit PCM Stereo WAV @ 48,000 Hz (Peak Normalized to -1.0 dBFS)
-Works:   DaVinci Resolve, Adobe Premiere Pro, After Effects, Final Cut Pro, CapCut, Audition, Logic, Ableton
+Format:  True 24-bit PCM Stereo WAV @ 48,000 Hz (Peak -1.0 dBFS, Zero Clipping)
+Works:   Premiere Pro, DaVinci Resolve, After Effects, CapCut, Final Cut Pro, Logic, Ableton
 
-Folder Structure (Zero Bloat — Built for Fast Editing):
-  01_Whooshes_&_Transitions       (18 files — Whip-pans, zooms, deep bass passes, micro-flicks)
-  02_Cinematic_Impacts_&_Hits     (16 files — Sub-booms, trailer slams, punch hits, title drops)
-  03_Risers_&_Tension_Swells      (14 files — 1s to 4s harmonic builds & bright reveals)
-  04_UI_Pops_Clicks_&_Text        (18 files — Modern pops, double chimes, clicks, mechanical keystrokes)
-  05_Camera_Film_&_Mechanical     (16 files — DSLR shutters, film winders, projector snaps, tape stops)
-  06_Analog_Ambience_&_Room_Tones (14 files — Vinyl crackle, studio tape hiss, warm drones, rain, wind)
-
-Tip: Drag the entire folder into your NLE Sound Library / Favorites bin for instant search by keyword (Whoosh, SubBoom, Shutter, PopIn, Riser).
+8 Curated Zero-Bloat Folders (256 Essential Sounds):
+  01_Whooshes_&_Transitions        (38 WAVs)
+  02_Cinematic_Impacts_&_Hits      (36 WAVs)
+  03_Risers_&_Tension_Swells       (32 WAVs)
+  04_UI_Pops_Clicks_&_Text         (38 WAVs)
+  05_Camera_Film_&_Foley           (32 WAVs — DSLR shutters, film advance, paper flips, tape stops)
+  06_Analog_Ambience_&_Room_Tones  (24 WAVs — Vinyl, tape hiss, warm drones, rain, rooftop wind)
+  07_Glitch_Data_&_Tech_FX         (28 WAVs — Stutters, telemetry beeps, digital zaps)
+  08_Braams_SubDrops_&_Reverse     (28 WAVs — Trailer braams, 808 sub-drops, reverse cymbals)

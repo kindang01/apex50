@@ -1,0 +1,31 @@
+{
+  "research": {
+    "brand": "growth-desk",
+    "niche": "Adobe After Effects ScriptUI 14-in-1 Native Expression Physics, Easy-Ease Curves, Auto Text Box & Deep Comp Duplicator",
+    "product_title": "KineticPulse Pro v2.0 — 14-in-1 After Effects Native Physics, Curves & Workflow Panel (.jsx)",
+    "price_usd": 9.0
+  },
+  "channel_fit": {
+    "target_platforms": [
+      "Gumroad ($9+ Name a fair price)",
+      "YouTube Shorts / Reels 60fps Hook Trailer",
+      "Reddit r/AfterEffects"
+    ],
+    "exact_communities": [
+      "r/AfterEffects",
+      "r/motiongraphics",
+      "Motion Design Discord",
+      "X/Twitter #AfterEffects"
+    ],
+    "allowed_auto_apis": [
+      "bluesky",
+      "telegram_channel"
+    ]
+  },
+  "marketing": {
+    "x_posts": [
+      "KineticPulse Pro v2.0 — 14-in-1 After Effects Native Physics, Curves & Workflow Panel (.jsx) — Native drop-in studio pack with commercial hook trailer ($9+ launch price, commercial license)."
+    ],
+    "telegram_post": "🎬 <b>KineticPulse Pro v2.0 — 14-in-1 After Effects Native Physics, Curves & Workflow Panel (.jsx)</b>\nNative Drop-In Studio v2.0 • $9+ USD Launch"
+  }
+}
