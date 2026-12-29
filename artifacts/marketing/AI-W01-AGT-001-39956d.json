@@ -1,0 +1,42 @@
+{
+  "research": {
+    "brand": "scope-guard",
+    "niche": "Value-Based Proposals, Access-Based Retainers & Effective Hourly Rate Protection for Solo Consultants",
+    "target_buyer": "Independent consultants, freelance developers, UX designers & solo strategists",
+    "price_usd": 34.0
+  },
+  "channel_fit": {
+    "brand": "scope-guard",
+    "target_platforms": [
+      "LinkedIn",
+      "Gumroad Discover",
+      "Indie Hackers",
+      "Bluesky / X"
+    ],
+    "exact_communities": [
+      "r/freelance",
+      "r/consulting",
+      "r/web_design",
+      "Indie Hackers Freelance Group"
+    ],
+    "allowed_auto_apis": [
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
+  "marketing": {
+    "telegram_post": "📦 <b>Freelance Value Proposal, Access Retainer &amp; Effective Rate Suite</b>\nStop dividing by 2,080 hours or fighting over retainer rollover. Includes 3-tab Live Excel + Word Proposal/Retainer Contracts + PDF Playbook + Offline Quote App.\n🔗 https://kindang01.github.io/apex50/scope-guard/freelance-value-proposal-retainer-effective-rate-suite.html",
+    "x_posts": [
+      "Most freelancers price off 2,080 hrs/yr when realistic billable utilization is 52–60%. We built a complete Excel + Word + PDF Value Proposal & Zero-Rollover Retainer Suite for solo pros: https://kindang01.github.io/apex50/scope-guard/freelance-value-proposal-retainer-effective-rate-suite.html"
+    ],
+    "reddit_post": {
+      "subreddits": [
+        "r/freelance",
+        "r/consulting"
+      ],
+      "title": "Why dividing your salary by 2,080 hours breaks your freelance rate (plus the 3-tier & access retainer math I use)",
+      "body": "After tracking non-billable admin/sales time (usually 40-48% of the week) and switching away from 'hours-bank' retainers with rollover fights, here is the exact utilization + 3-tier anchoring formula that keeps Effective Hourly Rate healthy."
+    }
+  }
+}

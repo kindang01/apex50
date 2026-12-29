@@ -1,0 +1,42 @@
+{
+  "research": {
+    "brand": "scope-guard",
+    "niche": "Non-Billable Utilization, Markup-vs-Margin & Retrospective Effective Hourly Rate Modeling",
+    "target_buyer": "Freelance developers, designers, and solo consultants tired of $100/hr quotes netting $48/hr",
+    "price_usd": 19.0
+  },
+  "channel_fit": {
+    "brand": "scope-guard",
+    "target_platforms": [
+      "LinkedIn",
+      "Indie Hackers",
+      "Bluesky / X",
+      "Product Hunt"
+    ],
+    "exact_communities": [
+      "r/freelance",
+      "r/consulting",
+      "r/web_design",
+      "r/freelanceWriters"
+    ],
+    "allowed_auto_apis": [
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
+  "marketing": {
+    "telegram_post": "⚡ <b>Free Tool: Freelance Effective Hourly Rate &amp; Utilization Reality Calculator</b>\nSee why a \"$100/hr\" fixed quote really nets $48/hr after non-billable admin, payment fees &amp; revision creep — 100% browser-local.\n🔗 https://kindang01.github.io/apex50/scope-guard/freelance-effective-hourly-rate-utilization-margin-reality-calculator.html",
+    "x_posts": [
+      "Most freelance rate calculators assume 40 billable hrs/wk and confuse markup with margin. Built a free local-storage Effective Hourly Rate & Utilization Reality Calculator to stress-test fixed quotes against scope creep: https://kindang01.github.io/apex50/scope-guard/freelance-effective-hourly-rate-utilization-margin-reality-calculator.html"
+    ],
+    "reddit_post": {
+      "subreddits": [
+        "r/freelance",
+        "r/web_design"
+      ],
+      "title": "Built a free zero-login Effective Hourly Rate & Utilization Reality Calculator (factors in invisible admin + markup-vs-margin + creep)",
+      "body": "Most online calculators assume 2,080 billable hours and ignore revision drag on fixed-price bids. Built this 100% client-side tool (saves locally in your browser) so you can check your true survival floor and stress-test a flat fee before sending."
+    }
+  }
+}

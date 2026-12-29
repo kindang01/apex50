@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="false">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Freelance Effective Hourly Rate, Utilization &amp; Margin Reality Calculator</title>
+<style>
+:root{--bg:#f6faf8;--surface:#ffffff;--surface-2:#eef6f2;--ink:#0f241c;--muted:#4b665b;--border:#d4e6dd;--accent:#059669;--accent-2:#047857;--accent-soft:#d1fae5}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--surface);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;line-height:1.5}
+
+.tw-wrap{display:flex;flex-direction:column;gap:1rem}
+.tw-presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.tw-plabel{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tw-chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:.35rem .75rem;font-size:.78rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.tw-chip:hover,.tw-chip:focus-visible{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);outline:none}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.85rem}
+.tw-grid label{display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.tw-grid input,.tw-grid select,.tw-grid textarea{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:.6rem .75rem;font:inherit;font-size:.92rem;font-weight:500;width:100%}
+.tw-grid input:focus,.tw-grid select:focus,.tw-grid textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.8rem}
+.tw-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.2rem}
+.tw-kpi span{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tw-kpi strong{font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.tw-kpi em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.tw-kpi.tw-ok{border-color:rgba(16,185,129,.45)}.tw-kpi.tw-ok strong{color:#059669}
+.tw-kpi.tw-warn{border-color:rgba(217,119,6,.45)}.tw-kpi.tw-warn strong{color:#d97706}
+.tw-kpi.tw-danger{border-color:rgba(225,29,72,.45)}.tw-kpi.tw-danger strong{color:#e11d48}
+[data-dark="true"] .tw-kpi.tw-ok strong{color:#34d399}
+[data-dark="true"] .tw-kpi.tw-warn strong{color:#fbbf24}
+[data-dark="true"] .tw-kpi.tw-danger strong{color:#fb7185}
+.tw-bar-wrap{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.tw-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .25s ease}
+.tw-out-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.tw-out-head strong{font-size:.86rem;color:var(--ink)}
+.tw-copy{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.tw-copy:hover{background:var(--accent-2)}
+.tw-out{margin:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.81rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<!-- APEX50_INLINE_WIDGET_START -->
+<div class="tw-wrap" data-tool="ehr-reality">
+  <div class="tw-presets">
+    <span class="tw-plabel">Role Presets:</span>
+    <button type="button" class="tw-chip" data-p="dev">Senior Dev ($140k target)</button>
+    <button type="button" class="tw-chip" data-p="design">Brand &amp; UX Designer ($95k target)</button>
+    <button type="button" class="tw-chip" data-p="consult">B2B Consultant ($165k target)</button>
+  </div>
+  <div class="tw-grid">
+    <label>Desired Net Take-Home ($/yr)<input id="net" type="number" value="140000" step="5000"></label>
+    <label>Annual Business OpEx ($/yr)<input id="opex" type="number" value="8400" step="300"></label>
+    <label>Self-Emp + Income Tax (%)<input id="tax" type="number" value="28" min="0" max="60"></label>
+    <label>Weeks Off / Year (Vac+Sick)<input id="woff" type="number" value="4" min="0" max="20"></label>
+    <label>Total Work Hours / Week<input id="wkhrs" type="number" value="40" min="10" max="70"></label>
+    <label>Billable Utilization Rate (%)<input id="util" type="number" value="58" min="20" max="95"></label>
+    <label>Target Profit Buffer (%)<input id="pbuf" type="number" value="20" min="0" max="60"></label>
+    <label>--- Fixed-Quote Stress Test: Fee ($)<input id="qfee" type="number" value="4500" step="250"></label>
+    <label>Estimated Scope Hours<input id="qhrs" type="number" value="30" min="1"></label>
+    <label>Subcontractor / Tool COGS ($)<input id="qcogs" type="number" value="450" step="50"></label>
+    <label>Payment Processor Fee (%)<input id="qpfee" type="number" value="2.9" step="0.1"></label>
+    <label>Scope Creep / Revision Drag (%)<input id="qcreep" type="number" value="35" min="0" max="150"></label>
+  </div>
+  <div class="tw-kpis" id="kpis"></div>
+  <div class="tw-bar-wrap"><div class="tw-bar" id="bar"></div></div>
+  <div class="tw-out-head">
+    <strong>Effective Hourly Rate (EHR) Audit &amp; Markup-vs-Margin Reality Check</strong>
+    <button type="button" class="tw-copy" id="copy">Copy EHR Audit</button>
+  </div>
+  <pre class="tw-out" id="out"></pre>
+</div>
+<script>
+(function(){
+  const root=document.querySelector('[data-tool="ehr-reality"]'); if(!root) return;
+  const $=id=>root.querySelector('#'+id);
+  const STORAGE_KEY='sg_ehr_reality_v1';
+  const presets={
+    dev:{net:140000,opex:8400,tax:28,woff:4,wkhrs:40,util:58,pbuf:20,qfee:4500,qhrs:30,qcogs:450,qpfee:2.9,qcreep:35},
+    design:{net:95000,opex:6000,tax:25,woff:4,wkhrs:38,util:55,pbuf:20,qfee:3200,qhrs:26,qcogs:250,qpfee:2.9,qcreep:40},
+    consult:{net:165000,opex:11000,tax:30,woff:5,wkhrs:42,util:52,pbuf:25,qfee:7500,qhrs:32,qcogs:600,qpfee:2.9,qcreep:25}
+  };
+  const fields=['net','opex','tax','woff','wkhrs','util','pbuf','qfee','qhrs','qcogs','qpfee','qcreep'];
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+    if(saved) fields.forEach(k=>{ if(saved[k]!==undefined) $(k).value=saved[k]; });
+  }catch(e){}
+  root.querySelectorAll('.tw-chip').forEach(b=>b.addEventListener('click',()=>{
+    const p=presets[b.dataset.p]; Object.keys(p).forEach(k=>$(k).value=p[k]); calc();
+  }));
+  function calc(){
+    const data={}; fields.forEach(k=>data[k]=+$(k).value||0);
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }catch(e){}
+    const net=data.net, opex=data.opex, tax=Math.min(0.7, data.tax/100), woff=Math.min(50, data.woff),
+          wkhrs=Math.max(1, data.wkhrs), util=Math.max(0.1, Math.min(1, data.util/100)), pbuf=data.pbuf/100;
+    const grossNeeded = (net / Math.max(0.25, 1 - tax)) + opex;
+    const workWeeks = Math.max(1, 52 - woff);
+    const totalWorkHrs = workWeeks * wkhrs;
+    const billableHrs = totalWorkHrs * util;
+    const nonBillableHrs = totalWorkHrs - billableHrs;
+    const floorRate = billableHrs > 0 ? grossNeeded / billableHrs : 0;
+    const targetRate = floorRate * (1 + pbuf);
+    const adminDragUsd = nonBillableHrs * floorRate;
+
+    const qfee=data.qfee, qhrs=Math.max(1, data.qhrs), qcogs=data.qcogs,
+          qpfee=data.qpfee/100, qcreep=data.qcreep/100;
+    const netCashIn = qfee * (1 - qpfee) - qcogs;
+    const actualHrs = qhrs * (1 + qcreep);
+    const quotedEhr = netCashIn / qhrs;
+    const actualEhr = netCashIn / actualHrs;
+    const estCostBasis = (qhrs * floorRate * 0.65) + qcogs;
+    const markupPct = estCostBasis > 0 ? ((qfee - estCostBasis) / estCostBasis) * 100 : 0;
+    const realMarginPct = qfee > 0 ? ((qfee * (1 - qpfee) - qcogs - (actualHrs * floorRate * 0.65)) / qfee) * 100 : 0;
+    const safeMinQuote = Math.ceil(((actualHrs * targetRate + qcogs) / Math.max(0.2, 1 - qpfee)) / 50) * 50;
+    const statusCls = actualEhr >= targetRate ? 'tw-ok' : (actualEhr >= floorRate ? 'tw-warn' : 'tw-danger');
+    const verdict = actualEhr >= targetRate ? 'HEALTHY (ABOVE TARGET)' : (actualEhr >= floorRate ? 'THIN (BELOW TARGET)' : 'DANGER (BELOW FLOOR)');
+
+    $('kpis').innerHTML = `
+      <div class="tw-kpi"><span>True Survival Floor</span><strong>$${floorRate.toFixed(0)}/hr</strong><em>${Math.round(billableHrs).toLocaleString()} billable hrs/yr (${Math.round(util*100)}% util)</em></div>
+      <div class="tw-kpi tw-ok"><span>Target Rate (+${Math.round(pbuf*100)}% Buffer)</span><strong>$${targetRate.toFixed(0)}/hr</strong><em>Annual gross target: $${Math.round(grossNeeded).toLocaleString()}</em></div>
+      <div class="tw-kpi ${statusCls}"><span>Quote Actual EHR</span><strong>$${actualEhr.toFixed(0)}/hr</strong><em>${verdict} (vs Quoted $${quotedEhr.toFixed(0)}/hr)</em></div>
+      <div class="tw-kpi ${realMarginPct>=35?'tw-ok':'tw-warn'}"><span>Real Margin vs Markup</span><strong>${realMarginPct.toFixed(1)}% margin</strong><em>Apparent markup was ${markupPct.toFixed(1)}%</em></div>`;
+    const ratio = targetRate > 0 ? Math.min(100, Math.max(8, (actualEhr / targetRate) * 75)) : 50;
+    $('bar').style.width = ratio + '%';
+    $('out').textContent =
+`FREELANCE EFFECTIVE HOURLY RATE & UTILIZATION AUDIT
+  1. Invisible Admin Drag: ${Math.round(nonBillableHrs)} non-billable hrs/yr (~$${Math.round(adminDragUsd).toLocaleString()} opportunity cost)
+  2. Survival Floor: $${floorRate.toFixed(2)}/hr | Recommended Target Rate: $${targetRate.toFixed(2)}/hr
+  3. Fixed-Quote Stress Test ($${qfee.toLocaleString()} quote, ${qhrs}h est -> ${actualHrs.toFixed(1)}h w/ +${Math.round(qcreep*100)}% creep):
+     - Net After ${(qpfee*100).toFixed(1)}% Fee & $${qcogs} COGS: $${netCashIn.toFixed(2)}
+     - Quoted EHR: $${quotedEhr.toFixed(2)}/hr  -->  Actual EHR: $${actualEhr.toFixed(2)}/hr [${verdict}]
+     - Safe Re-Quote Floor (to protect $${targetRate.toFixed(0)}/hr target): $${safeMinQuote.toLocaleString()}`;
+  }
+  root.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText($('out').textContent);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy EHR Audit',1600);});
+  calc();
+})();
+</script>
+<!-- APEX50_INLINE_WIDGET_END -->
+</body>
+</html>

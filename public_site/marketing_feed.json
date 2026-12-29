@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T02:31:32+00:00",
+  "updated_at": "2026-12-29T03:17:34+00:00",
   "total_campaigns": 50,
   "campaigns": [
     {
@@ -368,6 +368,90 @@
           "Freelancers lose thousands every year to \"just one quick extra feature\". Built a free browser Scope Creep & Change Order Calculator that outputs exact cost + timeline shift + a polite client addendum email: https://kindang01.github.io/apex50/tools/agt-003-freelance-scope-creep-change-order-cost-calculator.html",
           "Never argue about scope creep. Show the math + offer Phase 2. Free zero-login Change Order Calculator: https://kindang01.github.io/apex50/tools/agt-003-freelance-scope-creep-change-order-cost-calculator.html"
         ]
+      }
+    },
+    {
+      "research": {
+        "brand": "scope-guard",
+        "niche": "Non-Billable Utilization, Markup-vs-Margin & Retrospective Effective Hourly Rate Modeling",
+        "target_buyer": "Freelance developers, designers, and solo consultants tired of $100/hr quotes netting $48/hr",
+        "price_usd": 19.0
+      },
+      "channel_fit": {
+        "brand": "scope-guard",
+        "target_platforms": [
+          "LinkedIn",
+          "Indie Hackers",
+          "Bluesky / X",
+          "Product Hunt"
+        ],
+        "exact_communities": [
+          "r/freelance",
+          "r/consulting",
+          "r/web_design",
+          "r/freelanceWriters"
+        ],
+        "allowed_auto_apis": [
+          "bluesky",
+          "telegram_channel",
+          "indexnow"
+        ]
+      },
+      "marketing": {
+        "telegram_post": "⚡ <b>Free Tool: Freelance Effective Hourly Rate &amp; Utilization Reality Calculator</b>\nSee why a \"$100/hr\" fixed quote really nets $48/hr after non-billable admin, payment fees &amp; revision creep — 100% browser-local.\n🔗 https://kindang01.github.io/apex50/scope-guard/freelance-effective-hourly-rate-utilization-margin-reality-calculator.html",
+        "x_posts": [
+          "Most freelance rate calculators assume 40 billable hrs/wk and confuse markup with margin. Built a free local-storage Effective Hourly Rate & Utilization Reality Calculator to stress-test fixed quotes against scope creep: https://kindang01.github.io/apex50/scope-guard/freelance-effective-hourly-rate-utilization-margin-reality-calculator.html"
+        ],
+        "reddit_post": {
+          "subreddits": [
+            "r/freelance",
+            "r/web_design"
+          ],
+          "title": "Built a free zero-login Effective Hourly Rate & Utilization Reality Calculator (factors in invisible admin + markup-vs-margin + creep)",
+          "body": "Most online calculators assume 2,080 billable hours and ignore revision drag on fixed-price bids. Built this 100% client-side tool (saves locally in your browser) so you can check your true survival floor and stress-test a flat fee before sending."
+        }
+      }
+    },
+    {
+      "research": {
+        "brand": "scope-guard",
+        "niche": "Value-Based Proposals, Access-Based Retainers & Effective Hourly Rate Protection for Solo Consultants",
+        "target_buyer": "Independent consultants, freelance developers, UX designers & solo strategists",
+        "price_usd": 34.0
+      },
+      "channel_fit": {
+        "brand": "scope-guard",
+        "target_platforms": [
+          "LinkedIn",
+          "Gumroad Discover",
+          "Indie Hackers",
+          "Bluesky / X"
+        ],
+        "exact_communities": [
+          "r/freelance",
+          "r/consulting",
+          "r/web_design",
+          "Indie Hackers Freelance Group"
+        ],
+        "allowed_auto_apis": [
+          "bluesky",
+          "telegram_channel",
+          "indexnow"
+        ]
+      },
+      "marketing": {
+        "telegram_post": "📦 <b>Freelance Value Proposal, Access Retainer &amp; Effective Rate Suite</b>\nStop dividing by 2,080 hours or fighting over retainer rollover. Includes 3-tab Live Excel + Word Proposal/Retainer Contracts + PDF Playbook + Offline Quote App.\n🔗 https://kindang01.github.io/apex50/scope-guard/freelance-value-proposal-retainer-effective-rate-suite.html",
+        "x_posts": [
+          "Most freelancers price off 2,080 hrs/yr when realistic billable utilization is 52–60%. We built a complete Excel + Word + PDF Value Proposal & Zero-Rollover Retainer Suite for solo pros: https://kindang01.github.io/apex50/scope-guard/freelance-value-proposal-retainer-effective-rate-suite.html"
+        ],
+        "reddit_post": {
+          "subreddits": [
+            "r/freelance",
+            "r/consulting"
+          ],
+          "title": "Why dividing your salary by 2,080 hours breaks your freelance rate (plus the 3-tier & access retainer math I use)",
+          "body": "After tracking non-billable admin/sales time (usually 40-48% of the week) and switching away from 'hours-bank' retainers with rollover fights, here is the exact utilization + 3-tier anchoring formula that keeps Effective Hourly Rate healthy."
+        }
       }
     },
     {
@@ -2914,127 +2998,6 @@
           "Stop guessing on Boundary-enforcing change order templates, revision-cap scripts, and explicit SOW exclusion lib. Free 2026 workflow + templates live at ScopeGuard Studio: https://kindang01.github.io/apex50/scope-guard/scope-creep-change-order-sow-exclusions-playbook.html"
         ],
         "reddit_post": "Target Communities: r/freelance, r/freelanceWriters, r/web_design\n\nTitle: Built a 2026 Scope Creep Change Order & SOW Exclusions Playbook for Freelance software engineers, UX/UI designers, and conversion con\n\nBody:\nVague statements of work invite endless quick tweaks and extra revision rounds that cut a freelancer's effective hourly rate in half without triggering a paid change order.\n\nI put together a clean, zero-signup browser resource on ScopeGuard Studio covering:\n1. **Lock SOW Exclusions Before Kickoff** — Drop the discipline-specific 'Explicitly Excluded' table and 2-round revision cap into your proposal before work starts.\n2. **Apply the 60-Minute Buffer Rule** — Use the included decision tree to separate quick goodwill fixes from formal out-of-scope additions that require a quote.\n3. **Send a Frictionless 'Yes, And' Change Order** — Copy the matching email script and one-page addendum tying approval delays day-for-day to the final launch date.\n\nLink: https://kindang01.github.io/apex50/scope-guard/scope-creep-change-order-sow-exclusions-playbook.html (runs locally in your browser; feedback welcome!)"
-      }
-    },
-    {
-      "research": {
-        "brand": "growth-desk",
-        "agent_id": "AGT-040",
-        "niche": "B2B SaaS affiliate marketers optimizing bottom-of-funnel switching guides, PartnerStack/Rewardful LTV, and recurring commission retention",
-        "target_buyer": "B2B SaaS affiliate publishers, technical SEO writers, and software review operators building high-converting switching and comparison funnels",
-        "pain_point": "Generic 'Top 10' SaaS listicles collapsed under 2026 AI Overviews (0.5%-2% conversion), while affiliates promoting recurring programs lose payouts to unmodeled churn, 12-month caps, and broken cross-domain cookie tracking.",
-        "product_title": "B2B SaaS Affiliate Migration Funnel & Commission Audit Kit",
-        "price_usd": 34.0,
-        "kind": "product",
-        "keywords": [
-          "b2b saas affiliate ltv churn calculator excel",
-          "saas versus switching page conversion template",
-          "partnerstack rewardful affiliate commission audit",
-          "bofu saas affiliate funnel playbook 2026"
-        ]
-      },
-      "channel_fit": {
-        "brand": "growth-desk",
-        "target_platforms": [
-          "X / Bluesky SEO",
-          "LinkedIn",
-          "Indie Hackers",
-          "Pinterest",
-          "Gumroad Discover"
-        ],
-        "exact_communities": [
-          "r/SEO",
-          "r/Blogging",
-          "r/juststart",
-          "r/TechSEO",
-          "r/Affiliatemarketing"
-        ],
-        "allowed_auto_apis": [
-          "pinterest",
-          "bluesky",
-          "telegram_channel",
-          "indexnow"
-        ]
-      },
-      "marketing": {
-        "target_platforms": "X / Bluesky SEO, LinkedIn, Indie Hackers, Pinterest, Gumroad Discover",
-        "exact_communities": "r/SEO, r/Blogging, r/juststart, r/TechSEO, r/Affiliatemarketing",
-        "pinterest_pin": {
-          "title": "B2B SaaS Affiliate Migration Funnel & Commission Audit Kit (Excel + Word + PDF)",
-          "description": "Stop wasting high-intent SaaS clicks on 1% TOFU listicles. Score PartnerStack & Rewardful programs by churn-adjusted LTV in Excel, deploy 3%-8% BOFU switching page blueprints in Word, and pitch custom partner tiers. Full 2026 Kit at GrowthDesk.",
-          "target_board": "SEO, Blogging & SaaS Affiliate Monetization"
-        },
-        "linkedin_post": "Case-Study Teardown: Why a 25% B2B SaaS recurring commission beats a 35% headline offer by +173% in real payout.\n\nIn 2026 B2B SaaS affiliate programs, median partner activation sits near 18% while the top 10% capture ~71% of total revenue. The difference comes down to two audits:\n\n1. Churn-Adjusted LTV Math: $59/mo @ 35% (12-mo cap, 9% monthly churn) = ~$157/referral. Meanwhile $99/mo @ 25% (24-mo term, 3% churn) = ~$429/referral.\n2. BOFU Switching Funnels vs. TOFU Roundups: Generic 'Top 10' posts get absorbed by AI Overviews (0.5%-2% conversion). Seat-cost teardowns and 15-minute migration checklists convert at 3%-8%+.\n\nPut together the complete B2B SaaS Affiliate Migration Funnel & Commission Audit Kit (Excel LTV Workbook + Word Pitch/Brief Templates + Visual PDF + Offline Calculator) on GrowthDesk:\nhttps://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html",
-        "reddit_post": "Target Communities: r/SEO, r/juststart, r/Affiliatemarketing, r/Blogging\n\nTitle: Teardown: Why we audited B2B SaaS affiliate programs by churn-adjusted LTV + built a BOFU switching page & commission audit kit\n\nBody:\nWith AI Overviews eating generic 'Top 10 [Software]' traffic, BOFU switching pages ('Tool A vs Tool B + 15-min migration guide') are carrying most of the 3%-8% trial conversions—but we noticed a huge leak on the monetization side: chasing 35% headline commissions on high-churn tools instead of modeling expected paid months and cookie/subdomain drop-off.\n\nI compiled our internal workflow into a finished kit (3-tab Excel LTV & EPC workbook, editable Word switching briefs + PartnerStack/Rewardful commission bump emails, visual PDF playbook, and an offline calculator).\n\nPreview the breakdown and worked math here: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html",
-        "community_post": "Indie Hackers / SEO Communities:\nAudit your SaaS affiliate stack by Churn-Adjusted Referral LTV instead of headline commission %. Full breakdown + Excel/Word/PDF kit for B2B affiliate publishers: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html",
-        "telegram_post": "📊 <b>B2B SaaS Affiliate Migration Funnel &amp; Commission Audit Kit</b> (GrowthDesk)\n\n🎯 <b>For:</b> B2B SaaS affiliate publishers &amp; technical SEO writers\n💡 <b>Solves:</b> Score programs by churn-adjusted LTV (Excel), deploy 3%–8% BOFU switching pages (Word), and pitch custom partner tiers.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html\">Preview Kit &amp; Worked Math →</a>",
-        "x_posts": [
-          "Headline SaaS affiliate % lies. $59/mo @ 35% (9% churn, 12-mo cap) = $157/referral. $99/mo @ 25% (3% churn, 24-mo) = $429/referral. Full Excel + Word + PDF BOFU Switching & Commission Audit Kit: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html #SaaS #SEO",
-          "TOFU 'Top 10 Software' posts convert at 0.5–2% under AI Overviews. BOFU '[Incumbent] vs [Challenger] + 15-min migration' pages convert at 3–8%+. Full teardown + templates here: https://kindang01.github.io/apex50/growth-desk/b2b-saas-affiliate-migration-funnel-commission-audit-kit.html #AffiliateMarketing"
-        ]
-      }
-    },
-    {
-      "research": {
-        "brand": "dev-pilot",
-        "niche": "AI engineers budgeting multi-step MCP tool-calling LLM agents, retry loop circuit breakers, and tiered fallback routing across Claude, OpenAI, and Gemini",
-        "target_buyer": "AI engineers, MCP server builders, backend/LLM ops engineers, and micro-SaaS founders",
-        "pain_point": "Injecting 20+ MCP tool schemas into every turn plus uncached retry loops drives quadratic token bills and runaway $1+ rogue sessions that crush SaaS margins.",
-        "product_title": "MCP Agent Retry & Budget Cap Router Calculator",
-        "price_usd": 19.0,
-        "kind": "tool",
-        "keywords": [
-          "mcp agent token cost calculator",
-          "llm retry loop circuit breaker budget",
-          "claude openai gemini fallback router pricing",
-          "ai agent unit economics calculator"
-        ]
-      },
-      "channel_fit": {
-        "brand": "dev-pilot",
-        "target_platforms": [
-          "GitHub Search & Repos",
-          "Dev.to",
-          "Hashnode",
-          "Hacker News (Show HN)",
-          "Hugging Face Spaces",
-          "PyPI / npm"
-        ],
-        "exact_communities": [
-          "r/LocalLLaMA",
-          "r/ClaudeAI",
-          "r/SaaS",
-          "r/SideProject",
-          "r/Python",
-          "r/devops",
-          "MCP Developer Discord"
-        ],
-        "allowed_auto_apis": [
-          "devto",
-          "hashnode",
-          "bluesky",
-          "telegram_channel",
-          "indexnow"
-        ]
-      },
-      "marketing": {
-        "target_platforms": "GitHub, Dev.to, Hashnode, Hacker News (Show HN), Reddit (r/LocalLLaMA, r/ClaudeAI, r/Python)",
-        "exact_communities": "r/LocalLLaMA, r/ClaudeAI, r/SaaS, r/Python, MCP Developer Discord",
-        "devto_title": "Why 24 MCP Tools + Retry Loops Blow Up Your LLM Bill (And a Free Budget Cap Calculator)",
-        "devto_tags": [
-          "ai",
-          "llm",
-          "devops",
-          "saas"
-        ],
-        "devto_markdown": "Most LLM cost calculators assume a clean single-turn prompt. Production **MCP (Model Context Protocol)** agents don't fail on turn 1—they bleed money on turns 4 through 15:\n\n1. **MCP Schema Bloat:** Loading 24 tool schemas (~180 tokens each = 4,320 tokens) into every turn multiplies quadratically across a multi-step loop.\n2. **The Retry Tax:** A failing SQL or patch tool that triggers 3–5 self-correction retries re-sends the full accumulated context + error trace every iteration.\n3. **Missing Tier-1 Routing:** Sending simple extraction or tool-formatting steps to a frontier model instead of `Haiku 5.5` / `GPT-6 Luna` / `Gemini 3.8 Flash` wastes 70–85% of your margin.\n\n### 4-Step Speed-Hack Checklist Before Deploying Any Agent\n- **Dynamic MCP Tool Filtering:** Route only the top-5 relevant MCP schemas per state (cuts tool-schema input bloat by ~75%).\n- **Pin Static Prefix First:** Keep system prompt + tool definitions immutable at index 0 to lock 80–90% prompt cache read discounts.\n- **Semantic Tier-1 Routing:** Handle 65–75% of deterministic turns on a fast sub-$1/1M tier, escalating to frontier reasoning only on synthesis or 2x schema errors.\n- **Inline Circuit Breaker + Hard Cap:** Trip after `max_iterations` or 3 identical tool-call hashes, and enforce a per-session dollar ceiling before forwarding requests.\n\nI built a free, zero-login **MCP Agent Retry & Budget Cap Router Calculator** comparing Claude, OpenAI, and Gemini 2026 rate tiers and exporting a ready-to-use Gateway Policy JSON:\n\n👉 Try it free in your browser: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html",
-        "reddit_post": "Target Communities: r/LocalLLaMA, r/ClaudeAI, r/Python, r/SaaS\n\nTitle: Built a free MCP Agent Retry & Budget Cap Router Calculator (exports Gateway Policy JSON)\n\nBody:\nSingle-turn token calculators underestimate multi-step MCP agents by 5x-10x because of three compounding drivers: 20+ MCP tool schemas repeated every turn, quadratic history + tool-payload accumulation, and runaway retry loops when a tool call errors out.\n\nI built a browser-local calculator for AI engineers:\n- Models MCP schema bloat with vs. without dynamic top-k tool filtering (-75% schema tokens)\n- Compares naive all-frontier uncached runs vs. Tier-1 fast routing (Haiku 5.5 / GPT-6 Luna / Gemini 3.8 Flash) + prompt cache hits\n- Shows the worst-case 20-turn rogue retry blast radius vs. a hard per-session dollar cap\n- Outputs a copyable/downloadable Gateway Policy JSON (`max_loop_iterations`, `identical_tool_hash_limit`, `hard_session_cap_usd`)\n\nZero signup, runs 100% locally: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html",
-        "community_post": "MCP Developer Discord / Show HN: Quantify your MCP tool-schema token bloat, 20-turn rogue retry blast radius, and Tier-1 fallback router savings across Claude, OpenAI, and Gemini—plus export a Gateway Policy JSON in 15 seconds: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html",
-        "telegram_post": "⚙️ <b>MCP Agent Retry &amp; Budget Cap Router Calculator</b> (DevPilot)\n\n🎯 <b>For:</b> AI engineers, MCP server builders &amp; LLM SaaS founders\n💡 <b>Solves:</b> Models MCP schema bloat, runaway retry loops, Tier-1 fallback routing (Claude / OpenAI / Gemini) &amp; exports a Gateway Policy JSON.\n\n🔗 <a href=\"https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html\">Open the free browser calculator →</a>",
-        "x_posts": [
-          "Loading 24 MCP tool schemas into every step + uncached retry loops silently 6x your LLM bill. Built a free MCP Agent Retry & Budget Cap Router Calculator (exports Gateway Policy JSON): https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html #AI #MCP #LLM",
-          "Before shipping any tool-calling agent: check your 20-turn rogue loop blast radius, dynamic MCP tool filtering savings, and Tier-1 router gross margin: https://kindang01.github.io/apex50/dev-pilot/mcp-agent-retry-budget-cap-router-calculator.html #DevOps #Claude #Gemini"
-        ]
       }
     }
   ]

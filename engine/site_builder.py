@@ -65,10 +65,12 @@ def _paypal_url(base_paypal: str, amount_usd: float) -> str:
 
 def _analytics_head(secrets: dict[str, str], agent_id: str) -> str:
     parts: list[str] = []
-    gc = secrets.get("GOATCOUNTER_SITE", "").strip()
+    gc = secrets.get("GOATCOUNTER_SITE", "").strip().rstrip("/")
     if gc:
-        host = gc if gc.startswith("http") else f"https://{gc}"
-        parts.append(f'<script data-goatcounter="{_esc(host)}/count" async src="//gc.zgo.at/count.js"></script>')
+        clean_gc = gc.removeprefix("https://").removeprefix("http://")
+        if "." not in clean_gc:
+            clean_gc = f"{clean_gc}.goatcounter.com"
+        parts.append(f'<script data-goatcounter="https://{_esc(clean_gc)}/count" async src="//gc.zgo.at/count.js"></script>')
     adsense = secrets.get("ADSENSE_CLIENT_ID", "").strip()
     if adsense:
         parts.append(
@@ -329,6 +331,7 @@ def _unified_checkout_html(
     download_rel: str = "",
     is_tool: bool = False,
     gumroad_live_products: list[dict[str, Any]] | None = None,
+    is_retail_zip: bool = False,
 ) -> str:
     pp_base = secrets.get("PAYPAL_ME_URL", "").strip()
     gumroad_live = gumroad_live_products or []
@@ -356,11 +359,19 @@ def _unified_checkout_html(
             "✓ Priority Pro CSV templates & commercial usage license",
         ]
         if is_tool
-        else [
-            "✓ Instant .ZIP bundle (Playbook MD + Prompts CSV + Checklist)",
-            "✓ 2026 researched benchmarks — zero fluff or generic filler",
-            "✓ Full commercial license for your business & client work",
-        ]
+        else (
+            [
+                "✓ Instant .ZIP suite (Live Excel .xlsx + Word .docx + PDF + App)",
+                "✓ 2026 researched benchmarks — ready for immediate commercial use",
+                "✓ Full commercial license for your business & client work",
+            ]
+            if is_retail_zip
+            else [
+                "✓ Instant .ZIP bundle (Playbook MD + Prompts CSV + Checklist)",
+                "✓ 2026 researched benchmarks — zero fluff or generic filler",
+                "✓ Full commercial license for your business & client work",
+            ]
+        )
     )
     perks_html = "".join(f"<li>{p}</li>" for p in perks)
     dl_btn = (
@@ -494,12 +505,35 @@ def _steps_section_html(steps: list[dict[str, str]]) -> str:
     </section>"""
 
 
-def _look_inside_tabs_html(title: str, slug: str, samples: list[str], steps: list[dict[str, str]]) -> str:
+def _look_inside_tabs_html(
+    title: str,
+    slug: str,
+    samples: list[str],
+    steps: list[dict[str, str]],
+    zip_entries: list[str] | None = None,
+) -> str:
     uid = re.sub(r"[^a-zA-Z0-9]", "", slug)[:16] or "kit"
+    if zip_entries:
+        desc_map = {
+            ".xlsx": "Live-formula Microsoft Excel / Google Sheets workbook (editable blue inputs, auto-calculated green outputs)",
+            ".docx": "Formatted Microsoft Word / Google Docs templates & contracts with yellow [FILL-IN] placeholders",
+            ".pdf": "Print-quality visual playbook with worked benchmarks & step-by-step operating SOPs",
+            ".html": "Offline interactive browser calculator app (double-click to run locally, zero login)",
+        }
+        file_pills = "".join(
+            f'<div class="file-pill"><strong>{_esc(name)}</strong><span>{_esc(desc_map.get(Path(name).suffix.lower(), "Commercial ready-to-use deliverable"))}</span></div>'
+            for name in zip_entries
+        )
+    else:
+        file_pills = (
+            '<div class="file-pill"><strong>README_PLAYBOOK.md</strong><span>Full 2026 playbook, worked benchmarks &amp; exact implementation rules</span></div>'
+            '<div class="file-pill"><strong>prompts_and_templates.csv</strong><span>Notion / Google Sheets / Excel importable library of copy-paste modules</span></div>'
+            '<div class="file-pill"><strong>QUICKSTART_CHECKLIST.md</strong><span>Step-by-step pre-launch audit checklist ready for team delegation</span></div>'
+        )
     sample_cards = "".join(
         f'<div class="excerpt-card"><strong>Excerpt #{i:02d} — Ready to Copy</strong>{_esc(s)}</div>'
         for i, s in enumerate(samples[:4], 1)
-    ) or '<p class="muted">Full templates included inside the downloadable package.</p>'
+    ) or '<p class="muted">Full Excel formulas, Word templates &amp; PDF playbook included inside the downloadable package.</p>'
     chk_items = "".join(
         f"<li><strong>Step {i}: {_esc(s.get('title',''))}</strong> — {_esc(s.get('description',''))}</li>"
         for i, s in enumerate(steps[:3], 1)
@@ -508,21 +542,17 @@ def _look_inside_tabs_html(title: str, slug: str, samples: list[str], steps: lis
     <section id="preview" class="section">
       <div class="sec-head">
         <h2>Look Inside Before You Download</h2>
-        <span class="muted" style="font-size:.88rem">Inspect real files, prompt excerpts &amp; checklist included in the .ZIP</span>
+        <span class="muted" style="font-size:.88rem">Inspect real finished files &amp; templates included in the .ZIP</span>
       </div>
       <div class="tabs-box" data-tabs>
         <div class="tablist" role="tablist" aria-label="Kit contents preview">
           <button type="button" role="tab" id="li-{uid}-1" aria-selected="true" tabindex="0">1. Files Inside .ZIP</button>
-          <button type="button" role="tab" id="li-{uid}-2" aria-selected="false" tabindex="-1">2. Live Prompt &amp; Template Excerpts</button>
+          <button type="button" role="tab" id="li-{uid}-2" aria-selected="false" tabindex="-1">2. Live Template Excerpts</button>
           <button type="button" role="tab" id="li-{uid}-3" aria-selected="false" tabindex="-1">3. 15-Minute Quickstart</button>
         </div>
         <div role="tabpanel" aria-labelledby="li-{uid}-1" tabindex="0">
           <div class="panel-inner">
-            <div class="file-list">
-              <div class="file-pill"><strong>README_PLAYBOOK.md</strong><span>Full 2026 playbook, worked benchmarks &amp; exact implementation rules</span></div>
-              <div class="file-pill"><strong>prompts_and_templates.csv</strong><span>Notion / Google Sheets / Excel importable library of copy-paste modules</span></div>
-              <div class="file-pill"><strong>QUICKSTART_CHECKLIST.md</strong><span>Step-by-step pre-launch audit checklist ready for team delegation</span></div>
-            </div>
+            <div class="file-list">{file_pills}</div>
           </div>
         </div>
         <div role="tabpanel" aria-labelledby="li-{uid}-2" hidden="until-found">
@@ -865,6 +895,30 @@ def build_public_site() -> dict[str, Any]:
                   </div>
                   {widget or ''}
                 </section>"""
+            elif item["src"] is not None and item["src"].suffix.lower() == ".zip":
+                zip_path = PUBLIC_SITE_DIR / "downloads" / f"{slug}.zip"
+                shutil.copy2(item["src"], zip_path)
+                dl_rel = f"../downloads/{zip_path.name}"
+                try:
+                    with zipfile.ZipFile(zip_path, "r") as zf:
+                        zip_entries = [n for n in zf.namelist() if not n.endswith("/")]
+                except Exception:
+                    zip_entries = []
+                main_stage_html = _look_inside_tabs_html(title, slug, samples, steps, zip_entries=zip_entries)
+                summary_bullets = "".join(
+                    f"<li><strong>{_esc(name)}</strong></li>" for name in zip_entries
+                )
+                editorial_html = f"""
+                <section class="section">
+                  <div class="sec-head"><h2>Complete Commercial Suite</h2><span class="muted" style="font-size:.86rem">Ready-to-use Excel, Word, PDF &amp; Offline Calculator files inside .ZIP</span></div>
+                  <article class="editorial">
+                    <p>{_esc(pain_point)}</p>
+                    <h3>Included Finished Files</h3>
+                    <ul>{summary_bullets}</ul>
+                  </article>
+                </section>"""
+                if dlv["id"] != "TE-TOOL-01":
+                    conn.execute("UPDATE deliverables SET download_path=? WHERE id=?", (str(zip_path), dlv["id"]))
             else:
                 md_text = item["src"].read_text(encoding="utf-8", errors="replace") if item["src"] else ""
                 zip_path = _build_downloadable_zip(slug, title, md_text, samples, steps)
@@ -909,7 +963,7 @@ def build_public_site() -> dict[str, Any]:
                 hero_html
                 + main_stage_html
                 + _steps_section_html(steps)
-                + _unified_checkout_html(secrets, brand, aid, title, price, dl_rel, is_tool=is_tool, gumroad_live_products=gumroad_live_products)
+                + _unified_checkout_html(secrets, brand, aid, title, price, dl_rel, is_tool=is_tool, gumroad_live_products=gumroad_live_products, is_retail_zip=(item["src"] is not None and item["src"].suffix.lower() == ".zip"))
                 + editorial_html
                 + _faq_section_html(faqs)
                 + related_html

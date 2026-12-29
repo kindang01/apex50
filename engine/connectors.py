@@ -69,32 +69,90 @@ def _log_publish(week_number: int, provider: str, target_ref: str, status: str, 
         )
 
 
+STANDALONE_REPO_AGENT_MAP = {
+    "etsy-2026-profit-offsite-ads-calculator": "AGT-024",
+    "ai-agent-token-cache-calculator": "AGT-039",
+    "freelance-scope-creep-change-order-tool": "AGT-003",
+    "webhook-hmac-backoff-dst-cron-debugger": "AGT-023",
+    "fastmcp-python-production-starter": "AGT-028",
+}
+
+
 def sync_goatcounter_traffic() -> dict[str, Any]:
+    """Sync real verified visitor hits from GoatCounter API v0 with clean-URL -> agent attribution & delta dedup."""
     secrets = load_secrets()
     site = secrets.get("GOATCOUNTER_SITE", "").strip().removeprefix("https://").removeprefix("http://").rstrip("/")
     token = secrets.get("GOATCOUNTER_API_TOKEN", "").strip()
     if not site or not token:
         return {"provider": "goatcounter", "status": "SKIPPED_MISSING_KEY"}
+    if "." not in site:
+        site = f"{site}.goatcounter.com"
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     start = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d")
     url = f"https://{site}/api/v0/stats/hits?start={start}&end={today}"
     try:
-        _st, payload = _http_request(url, headers={"Authorization": f"Bearer {token}"})
+        _st, payload = _http_request(
+            url,
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        )
         hits = payload.get("hits", []) if isinstance(payload, dict) else []
+
+        # Build clean URL/slug lookup from deliverables so buyer-facing clean pages attribute accurately
+        slug_to_agent: list[tuple[str, str, str]] = []
+        with db_session() as conn:
+            for d in conn.execute("SELECT id, agent_id, slug, public_url FROM deliverables WHERE status != 'ARCHIVED_PIVOT'").fetchall():
+                sl = str(d["slug"] or "").strip().lower()
+                if sl and len(sl) >= 6:
+                    slug_to_agent.append((sl, str(d["agent_id"]), str(d["id"])))
+
         synced_agents, total_visits = 0, 0
         for h in hits:
-            path = str(h.get("path", ""))
+            path = str(h.get("path", "")).strip()
             count = int(h.get("count", 0))
             if count <= 0:
                 continue
-            aid = _extract_agent_id(path, h.get("title", ""))
+            path_l = path.lower()
+            aid: str | None = None
+            dlv_id: str | None = None
+
+            # 1) Match standalone repos
+            for repo_slug, rep_aid in STANDALONE_REPO_AGENT_MAP.items():
+                if repo_slug in path_l:
+                    aid = rep_aid
+                    break
+            # 2) Match clean deliverable slugs
+            if not aid:
+                for sl, d_aid, d_id in slug_to_agent:
+                    if sl in path_l:
+                        aid, dlv_id = d_aid, d_id
+                        break
+            # 3) Fallback to explicit AGT-XXX tag in path or title
+            if not aid:
+                aid = _extract_agent_id(path, h.get("title", ""))
             if not aid:
                 continue
-            res = record_agent_traffic(agent_id=aid, visits=count, external_id=f"gc:{today}:{aid}:{path}:{count}", provider="GOATCOUNTER")
+
+            # High-water delta tracking per (window, path) prevents double-counting across 6h runs!
+            hw_key = f"gc_hw:{start}:{today}:{path_l[:140]}"
+            with db_session() as conn:
+                prev_cnt = int(get_state(conn, hw_key, "0") or "0")
+                delta = max(0, count - prev_cnt)
+                if delta > 0:
+                    set_state(conn, hw_key, str(count))
+            if delta <= 0:
+                continue
+
+            res = record_agent_traffic(
+                agent_id=aid,
+                visits=delta,
+                deliverable_id=dlv_id,
+                external_id=f"gc:{today}:{aid}:{path_l[:90]}:{count}",
+                provider="GOATCOUNTER",
+            )
             if not res.get("duplicate") and not res.get("skipped"):
                 synced_agents += 1
-                total_visits += count
+                total_visits += delta
         return {"provider": "goatcounter", "status": "OK", "agents_updated": synced_agents, "visits_added": total_visits}
     except Exception as exc:
         return {"provider": "goatcounter", "status": "ERROR", "error": str(exc)}
