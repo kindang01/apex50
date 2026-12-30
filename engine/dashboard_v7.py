@@ -334,7 +334,7 @@ def build_v7_dashboard(
         f"<td><strong>{_esc(c['type'])}</strong><br><small style='color:var(--muted)'>{_esc(c['market'])} / {_esc(c['channel'])}</small></td>"
         f"<td style='font-size:.8rem'>{_esc(c['lesson'])}</td>"
         f"<td><code>{_esc(c.get('source_agent') or 'SYSTEM')}</code></td></tr>"
-        for c in ctrl["collective_memory"][:16]
+        for c in ctrl["collective_memory"][:24]
     ) or "<tr><td colspan='4'>Chưa có báo cáo trong Bộ nhớ tập thể.</td></tr>"
 
     # War Room 7-question rows

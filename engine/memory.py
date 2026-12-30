@@ -133,7 +133,7 @@ def publish_collective_report(
             1 if verified else 0,
             confidence,
             result,
-            lesson[:450],
+            lesson[:850],
             source_agent,
             1 if level <= 1 else 2,
             utc_now_iso(),
@@ -160,7 +160,7 @@ def get_agent_accessible_intelligence(
             FROM collective_memory
             WHERE level = 1
             ORDER BY CASE WHEN market = ? THEN 0 ELSE 1 END, verified DESC, id DESC
-            LIMIT 10
+            LIMIT 18
             """,
             (market,),
         ).fetchall()
@@ -177,13 +177,30 @@ def get_agent_accessible_intelligence(
             (agent_id,),
         ).fetchall()
     )
-    avoid_warnings = [r["lesson"] for r in (l1_rows + l2_rows) if r["result"] == "FAILED"][:4]
-    winning_playbooks = [r["lesson"] for r in (l1_rows + l2_rows) if r["result"] == "WINNING"][:4]
+    avoid_warnings = [r["lesson"] for r in (l1_rows + l2_rows) if r["result"] == "FAILED"][:5]
+    winning_playbooks = [r["lesson"] for r in (l1_rows + l2_rows) if r["result"] == "WINNING"][:6]
+
+    # Attach installed kostja94/marketing-skills index (focused 2-3 skill selection per task)
+    from pathlib import Path
+    skills_idx_path = Path(__file__).resolve().parent.parent / "config" / "marketing_skills" / "INDEX.json"
+    skills_catalog: dict[str, Any] = {}
+    if skills_idx_path.is_file():
+        try:
+            raw_idx = json.loads(skills_idx_path.read_text(encoding="utf-8"))
+            skills_catalog = {
+                "source_repo": raw_idx.get("source_repo"),
+                "playbook_doc": "config/COLLECTIVE_MARKETING_FUNNEL_PLAYBOOK.md",
+                "rule": "Chỉ chọn 2-3 skill khớp đúng tầng phễu (High/Middle/Low) mỗi lượt để tối ưu quota AI Pro.",
+                "available_skills": [s["slug"] for s in raw_idx.get("skills", [])],
+            }
+        except Exception:
+            skills_catalog = {}
 
     return {
         "access_policy": "LEVEL_1_PUBLIC_AND_LEVEL_2_COMPETITIVE_ONLY",
         "avoid_failed_paths": avoid_warnings,
         "inherit_winning_methods": winning_playbooks,
+        "marketing_skills_library": skills_catalog,
         "level_1_public_intelligence": l1_rows,
         "level_2_competitive_intelligence": l2_rows,
     }
@@ -266,6 +283,83 @@ def seed_baseline_collective_memory(conn: Any) -> int:
             True,
             "VERIFIED",
             "TRADING_JUDGE",
+            1,
+        ),
+        (
+            "FUNNEL_HIGH_TOFU",
+            "ALL",
+            "multi_channel_acquisition",
+            "full_funnel_marketing",
+            "[HIGH FUNNEL / TOFU — NHẬN BIẾT & HÚT TRAFFIC LẠNH ($0)] Mục tiêu AARRR: Acquisition. Kênh ưu tiên theo ACV thấp ($9–$19): (1) Đa chợ Non-Exclusive có sẵn buyer traffic (Pond5, Envato VideoHive/AudioJungle, Motion Array, aescripts, FilterGrade, itch.io); (2) Video ngắn 9:16 hook 3 giây đầu trên YouTube Shorts / TikTok / Reels / Pinterest (skill: video, youtube, tiktok, pinterest); (3) Demand-Signal Outreach trên Reddit/X/Discord tìm người đang hỏi giải pháp & áp luật 80/20 (skill: cold-start, reddit, distribution-channels). Mọi link bắt buộc gắn utm_source/utm_medium/utm_campaign chữ thường đo về GoatCounter.",
+            "WINNING",
+            {
+                "funnel_stage": "HIGH_FUNNEL_TOFU",
+                "aarrr_stage": "Acquisition",
+                "kostja_skills": ["cold-start", "distribution-channels", "video", "youtube", "tiktok", "pinterest", "reddit"],
+                "built_in_traffic_marketplaces": ["Pond5", "Envato (VideoHive/AudioJungle)", "Motion Array", "aescripts", "FilterGrade", "itch.io", "AEJuice"],
+                "source_repo": "https://github.com/kostja94/marketing-skills",
+            },
+            True,
+            "VERIFIED",
+            "OWNER_DIRECTIVE",
+            1,
+        ),
+        (
+            "FUNNEL_MIDDLE_MOFU",
+            "ALL",
+            "lead_magnet_nurture",
+            "full_funnel_marketing",
+            "[MIDDLE FUNNEL / MOFU — KÍCH HOẠT 'AHA MOMENT' & NUÔI DƯỠNG LEAD] Mục tiêu AARRR: Activation & Retention. Biến người xem lạnh thành người tin tưởng qua 3 bước: (1) Tách bản dùng thử miễn phí thật ($0+ Name a fair price — vd 3 tool AE Lite / 5 LUT mẫu / 25 WAV mẫu) để chia sẻ sạch luật cộng đồng Reddit/Discord mà không bị xóa bài; (2) Copy & trang bán chứng minh Trước–Sau rõ ràng, hướng dẫn cài 30 giây, bảng so sánh minh bạch (skill: copywriting, indie-hacker, product-launch, directory-submission); (3) Gom email sở hữu trên Gumroad/Payhip để gửi chuỗi email hướng dẫn dùng + nhắc nâng cấp gói Pro (skill: email-marketing).",
+            "WINNING",
+            {
+                "funnel_stage": "MIDDLE_FUNNEL_MOFU",
+                "aarrr_stage": "Activation & Retention",
+                "kostja_skills": ["copywriting", "indie-hacker", "product-launch", "email-marketing", "directory-submission"],
+                "lead_magnet_rule": "Free $0+ sample MUST deliver real usable value in <60s and embed clear upgrade CTA to Full Pro pack.",
+                "source_repo": "https://github.com/kostja94/marketing-skills",
+            },
+            True,
+            "VERIFIED",
+            "OWNER_DIRECTIVE",
+            1,
+        ),
+        (
+            "FUNNEL_LOW_BOFU",
+            "ALL",
+            "conversion_checkout_upsell",
+            "full_funnel_marketing",
+            "[LOW FUNNEL / BOFU — CHUYỂN ĐỔI CHỐT ĐƠN, UPSELL & AFFILIATE] Mục tiêu AARRR: Revenue & Referral. Tối ưu chốt tiền thật: (1) Khung CRO 5 bước + chấm điểm ưu tiên PIE (Potential × Importance × Ease), A/B test 1 biến mỗi tuần, tách riêng Mobile vs Desktop và cắt mọi ma sát thanh toán (skill: conversion); (2) Chiến lược giá xâm nhập shop mới $9+/$12+ Name a fair price + neo giá với đối thủ $15–$29.99 + gói Combo Bundle (skill: pricing-strategy); (3) Mở Affiliate 25–40% cho creator YouTube/TikTok review & đo điểm nghẽn rơi rụng theo từng tầng phễu (skill: affiliate-marketing, growth-funnel, gtm).",
+            "WINNING",
+            {
+                "funnel_stage": "LOW_FUNNEL_BOFU",
+                "aarrr_stage": "Revenue & Referral",
+                "kostja_skills": ["conversion", "pricing-strategy", "affiliate-marketing", "growth-funnel", "gtm"],
+                "cro_framework": "PIE (Potential, Importance, Ease) + single-variable weekly test + cohort bottleneck audit",
+                "source_repo": "https://github.com/kostja94/marketing-skills",
+            },
+            True,
+            "VERIFIED",
+            "OWNER_DIRECTIVE",
+            1,
+        ),
+        (
+            "MARKETING_SKILLS_KB",
+            "ALL",
+            "kostja94_marketing_skills",
+            "agent_playbooks",
+            "[BỘ SKILL MARKETING GỐC: github.com/kostja94/marketing-skills (MIT)] Đã tải 17 playbook chuẩn lưu tại config/marketing_skills/ (growth-funnel, cold-start, conversion, gtm, indie-hacker, product-launch, pricing-strategy, copywriting, video, reddit, youtube, tiktok, pinterest, email-marketing, directory-submission, distribution-channels, affiliate-marketing). 4 Kỷ luật bắt buộc: (1) Chỉ nạp 2–3 skill đúng tầng phễu mỗi lượt để tối ưu quota; (2) Đọc sự thật sản phẩm trước khi viết; (3) Cấm bịa review/ROI giả (tuân thủ FTC 16 CFR 465 & tách bạch Observed/Inferred/Proposed/Unverified); (4) Mọi link phải có UTM chuẩn.",
+            "WINNING",
+            {
+                "source_repo": "https://github.com/kostja94/marketing-skills",
+                "license": "MIT",
+                "local_dir": "config/marketing_skills/",
+                "playbook_file": "config/COLLECTIVE_MARKETING_FUNNEL_PLAYBOOK.md",
+                "installed_core_count": 17,
+                "upstream_total_skills": 177,
+            },
+            True,
+            "VERIFIED",
+            "OWNER_DIRECTIVE",
             1,
         ),
     ]

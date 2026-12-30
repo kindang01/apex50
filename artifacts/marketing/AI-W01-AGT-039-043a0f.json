@@ -1,0 +1,68 @@
+{
+  "research": {
+    "brand": "dev-pilot",
+    "niche": "VS Code & Cursor AI coding context budget meter & MCP server schema pruner (.vsix)",
+    "product_title": "ContextSlim Studio v1.0 — VS Code & Cursor AI Context & MCP Guard (.VSIX)",
+    "price_usd": 9.0,
+    "kind": "product",
+    "target_buyer": "AI coding developers, indie SaaS founders & Cursor/VS Code/Claude Code builders losing 30-50% of context window to MCP schema bloat",
+    "pain_point": "Eagerly loaded MCP servers and unignored lockfiles silently burn 30-50% of every prompt's token window before you even type a question, degrading code quality and inflating API bills.",
+    "steps": [
+      {
+        "title": "Install Native .VSIX in 10 Seconds",
+        "description": "Drop contextslim-vscode-1.0.0.vsix into VS Code or Cursor via Install from VSIX."
+      },
+      {
+        "title": "Scan Workspace & MCP Tax",
+        "description": "View live token overhead in the Status Bar and inspect per-server MCP schema weight."
+      },
+      {
+        "title": "1-Click Prune & Generate Ignores",
+        "description": "Write lean .cursorignore / .claudeignore and export deferred mcp.slim.json in one click."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does this work in both VS Code and Cursor?",
+        "a": "Yes. Standard .VSIX package runs natively in VS Code, Cursor, and Windsurf 100% locally."
+      },
+      {
+        "q": "Does it send my code or configs anywhere?",
+        "a": "Zero telemetry and zero external network calls—100% local Node/VS Code API execution."
+      }
+    ]
+  },
+  "channel_fit": {
+    "brand": "dev-pilot",
+    "target_platforms": [
+      "Gumroad ($9+ Name a fair price)",
+      "GitHub Releases",
+      "Dev.to",
+      "Hashnode"
+    ],
+    "exact_communities": [
+      "r/ClaudeAI",
+      "r/LocalLLaMA",
+      "r/vscode",
+      "r/SideProject",
+      "MCP Developer Discord"
+    ],
+    "allowed_auto_apis": [
+      "devto",
+      "hashnode",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
+  "marketing": {
+    "devto_title": "Stop Losing 40% of Your AI Coding Context Window to MCP Schema Bloat (VS Code .VSIX)",
+    "devto_tags": [
+      "vscode",
+      "ai",
+      "mcp",
+      "productivity"
+    ],
+    "telegram_post": "⚡ <b>ContextSlim Studio v1.0</b> (DevPilot)\nNative VS Code & Cursor .VSIX Extension + Python CLI MCP Auditor • $9+ USD Launch"
+  }
+}

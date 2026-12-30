@@ -1,0 +1,60 @@
+{
+  "research": {
+    "brand": "scope-guard",
+    "niche": "Native Chrome MV3 Side-Panel scope creep detector & change-order recovery suite for freelancers",
+    "product_title": "ScopeGuard In-Thread v1.0 — Chrome MV3 Scope Creep Guard & Change-Order Suite",
+    "price_usd": 9.0,
+    "kind": "product",
+    "target_buyer": "Solo freelance designers, developers, copywriters & consultants billing fixed-price projects",
+    "pain_point": "Passive Notion trackers stay closed during fast Gmail/Upwork/Slack/Figma threads, causing freelancers to absorb unbilled 'quick tweaks' that slash Effective Hourly Rate by 20-35%.",
+    "steps": [
+      {
+        "title": "Load Unpacked Chrome Extension in 10s",
+        "description": "Drop ScopeGuard_InThread_Chrome_Extension into chrome://extensions -> Load unpacked."
+      },
+      {
+        "title": "Highlight Client Request In-Thread",
+        "description": "Right-click any Gmail, Upwork, Slack, or Figma message -> ScopeGuard: Audit Selection."
+      },
+      {
+        "title": "Copy 1-Click Change-Order Reply",
+        "description": "Review post-creep EHR drop and paste the generated Change-Order, Swap, or Rush reply."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does ScopeGuard send client messages to any external server?",
+        "a": "Never. 100% of text scanning, EHR math, and audit logging runs locally inside your browser via Chrome MV3 storage."
+      },
+      {
+        "q": "What finished files are inside the ZIP?",
+        "a": "Native Chrome MV3 Extension folder, Live-Formula Excel (.xlsx), Editable Word (.docx), 2026 PDF Field Guide, and Before/After Demo MP4."
+      }
+    ]
+  },
+  "channel_fit": {
+    "brand": "scope-guard",
+    "target_platforms": [
+      "Gumroad ($9+ Name a fair price)",
+      "Indie Hackers",
+      "LinkedIn",
+      "Bluesky / X"
+    ],
+    "exact_communities": [
+      "r/freelance",
+      "r/web_design",
+      "r/consulting",
+      "r/freelanceWriters",
+      "Indie Hackers Freelance Group"
+    ],
+    "allowed_auto_apis": [
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
+  "marketing": {
+    "bluesky_post": "Built ScopeGuard In-Thread v1.0 (Chrome MV3 Side Panel) so freelancers catch 'quick tweak' scope creep directly inside Gmail/Upwork/Figma without leaving the thread.",
+    "telegram_post": "🛡️ <b>ScopeGuard In-Thread™ v1.0</b> (ScopeGuard Studio)\nNative Chrome MV3 Side-Panel Extension + Live Excel/Word/PDF Suite • $9+ USD Launch"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "research": {
+    "brand": "dev-pilot",
+    "niche": "Chrome MV3 DevTools Webhook HMAC Signature Verifier & Signed Replay Inspector",
+    "product_title": "HookPulse DevTools v1.0 — Chrome MV3 Webhook HMAC & Replay Inspector",
+    "price_usd": 9.0,
+    "kind": "product",
+    "target_buyer": "Indie SaaS developers and backend engineers debugging Stripe, GitHub, Lemon Squeezy, Shopify, and Slack webhooks locally.",
+    "pain_point": "401 Invalid Signature errors caused by JSON body re-serialization, clock drift, and unverified webhook headers waste hours of debugging and tempt devs to paste live secrets into untrusted web tools.",
+    "steps": [
+      {
+        "title": "Load Unpacked MV3 Extension",
+        "description": "Drop HookPulse_Chrome_Extension/ into chrome://extensions in 15 seconds."
+      },
+      {
+        "title": "Capture or Paste Payload",
+        "description": "Inspect live POST requests inside Chrome DevTools or paste payloads in the Side Panel."
+      },
+      {
+        "title": "Verify HMAC & Export Replay",
+        "description": "Check WebCrypto SHA-256/512 signatures, timestamp drift, and export signed cURL/Node/Python code."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does HookPulse ever send my webhook secrets over the network?",
+        "a": "Never. All HMAC calculations use the browser's built-in Web Crypto API (crypto.subtle) 100% locally."
+      },
+      {
+        "q": "Which providers are supported out of the box?",
+        "a": "Stripe (t=...,v1=...), GitHub (X-Hub-Signature-256), Shopify (Base64), Lemon Squeezy, Slack (v0), and generic SHA-256/512."
+      }
+    ]
+  },
+  "channel_fit": {
+    "brand": "dev-pilot",
+    "target_platforms": [
+      "Gumroad ($9+ Name a fair price)",
+      "GitHub Releases",
+      "Dev.to",
+      "Hashnode"
+    ],
+    "exact_communities": [
+      "r/webdev",
+      "r/SideProject",
+      "r/node",
+      "IndieHackers",
+      "Chrome DevTools Builders"
+    ],
+    "allowed_auto_apis": [
+      "devto",
+      "hashnode",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
+  "marketing": {
+    "devto_title": "Stop Pasting Webhook Secrets Online: Debug Stripe & GitHub HMACs Locally in Chrome DevTools",
+    "devto_tags": [
+      "webdev",
+      "chrome",
+      "webhooks",
+      "security"
+    ],
+    "telegram_post": "⚡ <b>HookPulse DevTools v1.0</b> (DevPilot)\nNative Chrome MV3 Webhook HMAC & Replay Inspector + Python CLI + SLA Pack • $9+ Launch"
+  }
+}

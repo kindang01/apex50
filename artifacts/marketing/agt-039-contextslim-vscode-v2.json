@@ -1,0 +1,68 @@
+{
+  "research": {
+    "brand": "dev-pilot",
+    "niche": "VS Code & Cursor live AI token meter, 5-server MCP Tool-Ceiling splitter & CI context gate (.vsix)",
+    "product_title": "ContextSlim Studio v2.0 — VS Code & Cursor AI Context & MCP Guard (.VSIX)",
+    "price_usd": 9.0,
+    "kind": "product",
+    "target_buyer": "AI coding developers, Cursor & Claude Code engineers, and indie SaaS teams hitting the 5-server MCP Tool Ceiling",
+    "pain_point": "Exceeding 5 active MCP servers plus unignored lockfiles and bloated CLAUDE.md/.cursorrules burns 30-60% of every prompt's context window and causes agent reasoning drift.",
+    "steps": [
+      {
+        "title": "Install Native .VSIX v2.0 in 10s",
+        "description": "Drop contextslim-vscode-2.0.0.vsix into VS Code or Cursor -> Install from VSIX."
+      },
+      {
+        "title": "Monitor Live Status Bar Meter",
+        "description": "Track workspace tokens and MCP Tool-Ceiling alerts automatically as you code."
+      },
+      {
+        "title": "Split MCP & Enforce CI Gate",
+        "description": "Export mcp.slim.json (4 core + deferred), write lean ignores, and install .githooks/pre-commit."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is new in ContextSlim Studio v2.0?",
+        "a": "v2.0 adds a live Status Bar token meter, CLAUDE.md/.cursor/rules bloat audit, local ~/.claude session scanner, Git pre-commit gate, CI threshold flag, plus Excel ROI tracker, Word SOP & 2026 PDF guide."
+      },
+      {
+        "q": "Does it send my repository or logs anywhere?",
+        "a": "Zero telemetry and zero external network calls—100% local execution inside VS Code / Cursor and Python CLI."
+      }
+    ]
+  },
+  "channel_fit": {
+    "brand": "dev-pilot",
+    "target_platforms": [
+      "Gumroad ($9+ Name a fair price)",
+      "GitHub Releases",
+      "Dev.to",
+      "Hashnode"
+    ],
+    "exact_communities": [
+      "r/ClaudeAI",
+      "r/LocalLLaMA",
+      "r/vscode",
+      "r/SideProject",
+      "MCP Developer Discord"
+    ],
+    "allowed_auto_apis": [
+      "devto",
+      "hashnode",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
+  "marketing": {
+    "devto_title": "Solving the 5-Server MCP Tool Ceiling in Cursor & Claude Code (VS Code .VSIX v2.0)",
+    "devto_tags": [
+      "vscode",
+      "ai",
+      "mcp",
+      "productivity"
+    ],
+    "telegram_post": "⚡ <b>ContextSlim Studio v2.0</b> (DevPilot)\nUpgraded VS Code & Cursor .VSIX + Status Bar Meter + CI CLI + Excel/Word/PDF Suite • $9+ USD"
+  }
+}

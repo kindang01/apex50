@@ -1,0 +1,68 @@
+{
+  "research": {
+    "brand": "dev-pilot",
+    "niche": "FastMCP Production Cost-Weighted Rate Limiter, Loop Circuit Breaker & VS Code .VSIX Pack",
+    "product_title": "MCPShield Guard v1.0 — FastMCP Production Middleware & VS Code .VSIX Pack",
+    "price_usd": 12.0,
+    "kind": "product",
+    "target_buyer": "AI engineers and indie SaaS builders shipping Python FastMCP and MCP servers to Cursor, Claude Desktop, and VS Code.",
+    "pain_point": "Moving FastMCP from local stdio to production HTTP/SSE exposes servers to LLM retry loops, flat-429 storms, and static PAT token leaks.",
+    "steps": [
+      {
+        "title": "Install Python Middleware & .VSIX",
+        "description": "Run pip install -e mcpshield_pkg/ and install mcpshield-vscode-1.0.0.vsix in VS Code or Cursor."
+      },
+      {
+        "title": "Wrap Tools With @shield.protect",
+        "description": "Assign per-tool cost weights, loop repeat thresholds, and JIT HMAC scopes in 2 lines."
+      },
+      {
+        "title": "Audit IDE Configs & Monitor Cost",
+        "description": "Detect plaintext tokens in mcp.json and size burst buckets using the live Excel planner."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does mcpshield_pkg require heavy external dependencies?",
+        "a": "Zero external runtime dependencies. Uses pure Python standard library (hmac, hashlib, threading) and works directly with FastMCP decorators."
+      },
+      {
+        "q": "How does it stop LLM retry loops?",
+        "a": "LoopCircuitBreaker hashes normalized tool arguments in a sliding window and returns structured JSON-RPC -32030 recovery directives instead of plain 429 text."
+      }
+    ]
+  },
+  "channel_fit": {
+    "brand": "dev-pilot",
+    "target_platforms": [
+      "Gumroad ($12+ Name a fair price)",
+      "GitHub Releases",
+      "Dev.to",
+      "Hashnode"
+    ],
+    "exact_communities": [
+      "r/ClaudeAI",
+      "r/LocalLLaMA",
+      "r/Python",
+      "r/SideProject",
+      "MCP Developer Discord"
+    ],
+    "allowed_auto_apis": [
+      "devto",
+      "hashnode",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
+  "marketing": {
+    "devto_title": "Why Flat HTTP 429s Break MCP Agents (And How to Stop FastMCP Retry Loops in 2 Lines)",
+    "devto_tags": [
+      "python",
+      "mcp",
+      "ai",
+      "security"
+    ],
+    "telegram_post": "🛡️ <b>MCPShield Guard v1.0</b> (DevPilot)\nFastMCP Cost-Weighted Limiter, Loop Breaker & VS Code .VSIX Pack • $12+ Launch"
+  }
+}

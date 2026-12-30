@@ -56,7 +56,8 @@ COMMON_GUARDRAILS = [
     "Có thị trường và tệp khách hàng xác định; phân phối đúng nền tảng & đúng nơi họ lui tới (Mệnh lệnh #1).",
     "CẤM sản phẩm chung chung (web máy tính nhẩm, playbook chữ, SOP/checklist ChatGPT làm trong 10 giây). BẮT BUỘC tạo sản phẩm Native Drop-In cài/kéo thả chạy thẳng trong phần mềm nghề nghiệp (.jsx After Effects, .cube LUT, .drfx/.setting DaVinci, 24-bit .wav SFX, 4K .mp4 Overlay, Blender .py Add-on, OBS Widget, Chrome/Figma/VS Code plugin) kèm Demo MP4/GIF Trước–Sau và Read Me cài đặt (Mệnh lệnh #4).",
     "Thu tiền thật qua kênh hệ thống (PayPal, USDT 3 mạng, Ko-fi, Gumroad).",
-    "Không spam, không gian lận, không sao chép sản phẩm người khác, không vi phạm chính sách nền tảng.",
+    "Áp dụng bắt buộc kiến trúc Marketing 3 Tầng Phễu (High Funnel TOFU hút traffic đa chợ/video 9:16/Reddit 80-20 → Middle Funnel MOFU mồi Free $0+ & Email nuôi dưỡng → Low Funnel BOFU tối ưu CRO theo khung PIE, giá xâm nhập & Affiliate) kết hợp chọn lọc 2–3 playbook từ config/marketing_skills/ (kostja94/marketing-skills) và gắn UTM đo GoatCounter.",
+    "Không spam, không gian lận, không sao chép sản phẩm người khác, không bịa review/số liệu (FTC 16 CFR 465), không vi phạm chính sách nền tảng.",
 ]
 
 

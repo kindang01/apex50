@@ -1,0 +1,64 @@
+{
+  "research": {
+    "brand": "ops-foundry",
+    "niche": "Native Figma pre-handoff QA plugin + agency client design sign-off & ROI suite",
+    "product_title": "AgencyGate QA v1.0 — Native Figma Handoff Audit Plugin + Client Sign-Off Suite",
+    "price_usd": 11.0,
+    "kind": "product",
+    "target_buyer": "Small digital/web/product agency owners and design leads (2-20 staff) tired of messy Figma handoffs and endless client revision loops",
+    "pain_point": "Unnamed layers (Frame 402), detached color/text styles, and WCAG contrast misses stall developer handoff and trigger unpaid client rework cycles.",
+    "steps": [
+      {
+        "title": "Import Manifest in Figma Desktop",
+        "description": "Load AgencyGate_QA_Figma_Plugin/manifest.json in 10 seconds with zero build tools."
+      },
+      {
+        "title": "Audit & Batch-Clean Layers",
+        "description": "Scan any page for detached styles, generic layer names, and WCAG contrast fails, then batch-clean in 1 click."
+      },
+      {
+        "title": "Stamp Sign-Off Card & Send .DOCX",
+        "description": "Stamp the live QA score card on canvas and freeze scope using the included Word sign-off & Excel ROI workbook."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I need npm or coding skills to install the Figma plugin?",
+        "a": "No. Just select Plugins -> Development -> Import plugin from manifest.json inside Figma Desktop."
+      },
+      {
+        "q": "What office files are included alongside the Figma plugin?",
+        "a": "Includes a live-formula Excel ROI tracker (.xlsx), editable Word sign-off (.docx), visual PDF guide, and Before/After Demo MP4."
+      }
+    ]
+  },
+  "channel_fit": {
+    "brand": "ops-foundry",
+    "target_platforms": [
+      "LinkedIn",
+      "Gumroad ($11+ Name a fair price)",
+      "Figma Community",
+      "Pinterest Business"
+    ],
+    "exact_communities": [
+      "r/agency",
+      "r/web_design",
+      "r/FigmaDesign",
+      "r/smallbusiness"
+    ],
+    "allowed_auto_apis": [
+      "pinterest",
+      "bluesky",
+      "telegram_channel",
+      "indexnow"
+    ]
+  },
+  "marketing": {
+    "pinterest_pin": {
+      "title": "AgencyGate QA v1.0 — Native Figma Handoff Audit Plugin + Client Sign-Off Suite",
+      "description": "Audit Figma layers, detached styles, and WCAG contrast in 1 click before client handoff. Includes Excel ROI tracker + Word sign-off.",
+      "target_board": "OpsFoundry — Agency Systems"
+    },
+    "telegram_post": "🛠️ <b>AgencyGate QA v1.0</b> (OpsFoundry)\nNative Figma Plugin + Excel ROI + Word Sign-Off + PDF + Demo MP4 • $11+ USD Launch"
+  }
+}

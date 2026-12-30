@@ -1,0 +1,281 @@
+{
+  "source_repo": "https://github.com/kostja94/marketing-skills",
+  "license": "MIT",
+  "installed_core_skills": 17,
+  "skills": [
+    {
+      "slug": "growth-funnel",
+      "source_path": "skills/strategies/launch/growth-funnel/SKILL.md",
+      "local_file": "config/marketing_skills/growth-funnel.md",
+      "bytes": 4142,
+      "description": "When the user wants to plan growth using the AARRR framework, diagnose growth bottlenecks, or map actions across the customer lifecycle. Also use when the user mentions \"growth funnel,\" \"AARRR,\" \"pirate metrics,\" \"acquisition activation retention,\" \"customer lifecycle metrics,\" or \"growth framework.\" For retention tactics, use retention-strategy.",
+      "sections": [
+        "AARRR Framework",
+        "Per-Stage Actions",
+        "Tactics by Stage",
+        "Implementation",
+        "Output Format",
+        "Related Skills"
+      ]
+    },
+    {
+      "slug": "cold-start",
+      "source_path": "skills/strategies/launch/cold-start/SKILL.md",
+      "local_file": "config/marketing_skills/cold-start.md",
+      "bytes": 7487,
+      "description": "When the user wants to plan cold start, get first users, or launch a new product with zero traction. Also use when the user mentions \"cold start,\" \"cold start problem,\" \"first users,\" \"seed users,\" \"finding users,\" \"finding early users,\" \"Fiverr Upwork,\" \"comment outreach,\" \"Twitter search users,\" \"product launch strategy,\" \"0 to 1 growth,\" \"early-stage acquisition,\" \"launch channels,\" \"get first customers,\" \"Product Hunt launch,\" \"AppSumo,\" \"LTD,\" \"indie hacker,\" \"bootstrapping,\" or \"solo founder.\" For directory listing copy and submissions, use directory-submission. For Product Hunt day-of execution, use product-hunt-launch. For GTM motion design, use gtm-strategy.",
+      "sections": [
+        "Initial Assessment",
+        "Cold Start Channels",
+        "Finding Users: Demand-Signal Outreach",
+        "Multi-Channel Launch (6–7 Week)",
+        "Pre-Launch",
+        "What Doesn't Work Early",
+        "Output Format",
+        "Related Skills"
+      ]
+    },
+    {
+      "slug": "conversion",
+      "source_path": "skills/strategies/launch/conversion/SKILL.md",
+      "local_file": "config/marketing_skills/conversion.md",
+      "bytes": 4836,
+      "description": "When the user wants to improve conversion rates, run A/B tests, optimize funnels, or reduce friction. Also use when the user mentions \"CRO,\" \"conversion rate optimization,\" \"A/B test,\" \"split test,\" \"funnel optimization,\" \"checkout optimization,\" \"form optimization,\" or \"conversion funnel.\" For pricing psychology, use pricing-strategy.",
+      "sections": [
+        "Initial Assessment",
+        "CRO Process",
+        "PIE Prioritization Framework",
+        "A/B Testing Best Practices",
+        "Key Testing Areas",
+        "Commercialization Infrastructure",
+        "Foundational Requirements",
+        "Output Format"
+      ]
+    },
+    {
+      "slug": "gtm",
+      "source_path": "skills/strategies/launch/gtm/SKILL.md",
+      "local_file": "config/marketing_skills/gtm.md",
+      "bytes": 7032,
+      "description": "When the user wants to plan go-to-market strategy, GTM framework, or market entry. Also use when the user mentions \"GTM,\" \"go-to-market,\" \"market entry,\" \"new market,\" \"repositioning,\" \"PLG,\" \"sales-led,\" \"product-led,\" \"marketing-led,\" \"ICP,\" \"buyer persona,\" \"GTM motion,\" or \"market expansion.\" For launch checklist, use product-launch.",
+      "sections": [
+        "GTM Scenarios",
+        "GTM Modes",
+        "90-Day Execution Framework",
+        "ICP vs Buyer Persona",
+        "Market Analysis",
+        "Enterprise / High-ACV Challenges",
+        "New Market Entry",
+        "Repositioning"
+      ]
+    },
+    {
+      "slug": "indie-hacker",
+      "source_path": "skills/strategies/launch/indie-hacker/SKILL.md",
+      "local_file": "config/marketing_skills/indie-hacker.md",
+      "bytes": 9001,
+      "description": "When the user wants indie hacker or bootstrapping founder strategy—growth, channels, Build in Public, or solo founder tactics. Also use when the user mentions \"indie hacker,\" \"indie developer,\" \"bootstrapping,\" \"bootstrapped founder,\" \"solo founder,\" \"Build in Public,\" \"scratch your own itch,\" \"Micro-SaaS,\" \"first 100 users,\" or \"solo company.\" For cold start, use cold-start-strategy.",
+      "sections": [
+        "Definition",
+        "Core Concepts",
+        "Pieter Levels Playbook",
+        "First 100 Users (Indie Hacker Tactics)",
+        "Build in Public (Content Framework)",
+        "Growth Channels (Indie Hacker Fit)",
+        "Indie Hackers Platform Tactics",
+        "Product Types & Growth Fit"
+      ]
+    },
+    {
+      "slug": "product-launch",
+      "source_path": "skills/strategies/launch/product-launch/SKILL.md",
+      "local_file": "config/marketing_skills/product-launch.md",
+      "bytes": 3394,
+      "description": "When the user wants to plan a product launch, execute launch channels, or create a launch checklist. Also use when the user mentions \"product launch,\" \"launch strategy,\" \"product announcement,\" \"launch channels,\" or \"market launch.\" For GTM motion and positioning, use gtm-strategy. For cold start and first users, use cold-start-strategy. For Product Hunt day-of, use product-hunt-launch.",
+      "sections": [
+        "Initial Assessment",
+        "Launch Checklist",
+        "Channel Mix",
+        "Critical Success Factors",
+        "Output Format",
+        "Related Skills"
+      ]
+    },
+    {
+      "slug": "pricing-strategy",
+      "source_path": "skills/strategies/commercial/pricing/pricing-strategy/SKILL.md",
+      "local_file": "config/marketing_skills/pricing-strategy.md",
+      "bytes": 3580,
+      "description": "When the user wants to plan, design, or optimize pricing strategy and structure. Also use when the user mentions \"pricing strategy,\" \"pricing model,\" \"pricing tiers,\" \"freemium,\" \"value-based pricing,\" \"anchoring,\" \"price structure,\" or \"monetization strategy.\" For pricing page, use Pagina (pricing-page-generator).",
+      "sections": [
+        "Initial Assessment",
+        "Pricing Models",
+        "Tier Design",
+        "Anchoring & Presentation",
+        "When to Use Discounts",
+        "Output Format",
+        "Related Skills"
+      ]
+    },
+    {
+      "slug": "copywriting",
+      "source_path": "skills/content/copywriting/SKILL.md",
+      "local_file": "config/marketing_skills/copywriting.md",
+      "bytes": 6153,
+      "description": "Writes conversion-focused short-form copy (headlines, value propositions, CTAs, ads, emails) aligned with brand voice and verified proof. Use for persuasive messaging; use article-content for long-form guides or Pagina for page layouts.",
+      "sections": [
+        "Scope and boundaries",
+        "Value Proposition and Above-the-Fold Hierarchy",
+        "Persuasion Frameworks and Proof-Led Objection Handling",
+        "Accessible CTAs and Compliance Guardrails",
+        "Verification and deliverable",
+        "Primary references",
+        "Related Skills"
+      ]
+    },
+    {
+      "slug": "video",
+      "source_path": "skills/content/video/SKILL.md",
+      "local_file": "config/marketing_skills/video.md",
+      "bytes": 6829,
+      "description": "Plans multi-format video content strategy, scripting, short-form hooks, long-to-short repurposing, and caption accessibility. Use youtube-seo for YouTube metadata, tiktok-captions for TikTok SEO, or video-optimization for site embeds.",
+      "sections": [
+        "Scope and boundaries",
+        "Format Strategy: Short-Form Hooks vs. Deep Demos & Webinars",
+        "Narrative Scripting & Long-to-Short Repurposing",
+        "Caption Accessibility & 2025-2026 Disclosure Compliance",
+        "Verification and deliverable",
+        "Primary references",
+        "Related Skills"
+      ]
+    },
+    {
+      "slug": "reddit",
+      "source_path": "skills/platforms/reddit/SKILL.md",
+      "local_file": "config/marketing_skills/reddit.md",
+      "bytes": 6131,
+      "description": "Drafts organic Reddit posts, comments, and launch stories following subreddit rules, affiliation disclosure, and community norms. Use for r/ copy, karma-building, or AMAs. For paid ads use reddit-ads; for non-Reddit forums use community-forum.",
+      "sections": [
+        "Scope and boundaries",
+        "Subreddit vetting and account trust",
+        "Storytelling, copy, and disclosure",
+        "Compliance and platform signals (2025-2026)",
+        "Verification and deliverable",
+        "Primary references",
+        "Related Skills"
+      ]
+    },
+    {
+      "slug": "youtube",
+      "source_path": "skills/platforms/youtube/SKILL.md",
+      "local_file": "config/marketing_skills/youtube.md",
+      "bytes": 6147,
+      "description": "Optimizes YouTube titles, thumbnails, descriptions, chapters, and Shorts funnels for Search and Suggested discovery. Use for channel metadata, CTR packaging, and retention hooks; use video-optimization for site embeds or youtube-ads for paid campaigns.",
+      "sections": [
+        "Scope and boundaries",
+        "CTR packaging and first-30s retention",
+        "Description architecture, chapters, and Search/GEO indexing",
+        "Shorts vs. long-form funnel and 2025-2026 compliance",
+        "Verification and deliverable",
+        "Primary references",
+        "Related Skills"
+      ]
+    },
+    {
+      "slug": "tiktok",
+      "source_path": "skills/platforms/tiktok/SKILL.md",
+      "local_file": "config/marketing_skills/tiktok.md",
+      "bytes": 6168,
+      "description": "Creates TikTok video scripts, SEO captions, 9:16 safe-zone layouts, and organic-to-Spark-Ads hooks when optimizing For You discovery or search intent. For paid campaign budgets and ad bidding, use tiktok-ads.",
+      "sections": [
+        "Scope and boundaries",
+        "For You Signals & Three-Layer TikTok SEO",
+        "3-Second Hooks & 9:16 Safe Zones",
+        "Organic-to-Spark-Ads Testing & Compliance",
+        "Verification and deliverable",
+        "Primary references",
+        "Related Skills"
+      ]
+    },
+    {
+      "slug": "pinterest",
+      "source_path": "skills/platforms/pinterest/SKILL.md",
+      "local_file": "config/marketing_skills/pinterest.md",
+      "bytes": 6703,
+      "description": "Creates and optimizes organic Pinterest Pins, board taxonomy, Rich Pin metadata readiness, and seasonal schedules for visual search. For asset specs use visual-content; for paid Promoted Pins and channel mix use paid-ads-strategy or display-ads.",
+      "sections": [
+        "Scope and boundaries",
+        "Visual search, Pin copy, and board taxonomy",
+        "Creative formats, Rich Pins, and seasonal cadence",
+        "API v5 automation and 2025-2026 compliance",
+        "Verification and deliverable",
+        "Primary references",
+        "Related Skills"
+      ]
+    },
+    {
+      "slug": "email-marketing",
+      "source_path": "skills/channels/owned/email-marketing/SKILL.md",
+      "local_file": "config/marketing_skills/email-marketing.md",
+      "bytes": 6603,
+      "description": "Audits, designs, and implements lifecycle email, newsletters, deliverability (SPF/DKIM/DMARC), and cold-email compliance boundaries. For signup forms use Bricks; for email attribution use Open Analytics.",
+      "sections": [
+        "Scope and boundaries",
+        "Inputs and three-track domain/consent isolation",
+        "Legal compliance and bulk-sender authentication gates",
+        "Lifecycle architecture, list hygiene, and post-MPP measurement",
+        "Pre-send gate and deliverable",
+        "Primary references",
+        "Related Skills"
+      ]
+    },
+    {
+      "slug": "directory-submission",
+      "source_path": "skills/channels/community/directory-submission/SKILL.md",
+      "local_file": "config/marketing_skills/directory-submission.md",
+      "bytes": 5971,
+      "description": "Plans and drafts tailored software, SaaS, and AI directory submissions with canonical consistency and UTM attribution. Use when listing on launch sites, review platforms, or niche catalogs. For Product Hunt launch-day tactics, use product-hunt-launch.",
+      "sections": [
+        "Scope and boundaries",
+        "Directory tiering and platform fit",
+        "Canonical consistency and tailored copy",
+        "Spam policies, review compliance, and attribution",
+        "Verification and deliverable",
+        "Primary references",
+        "Related Skills"
+      ]
+    },
+    {
+      "slug": "distribution-channels",
+      "source_path": "skills/channels/distribution/distribution-channels/SKILL.md",
+      "local_file": "config/marketing_skills/distribution-channels.md",
+      "bytes": 6646,
+      "description": "Triages owned, earned, paid, and marketplace distribution channels by product ACV and buying cycle, and builds repeatable distribution loops. Use when selecting or sequencing channels; use integrated-marketing for cross-channel campaign orchestration.",
+      "sections": [
+        "Scope and boundaries",
+        "Channel Triage by ACV and Buying Cycle",
+        "Owned, Earned, Paid, and Shared Loops",
+        "Attribution, Tagging, and Compliance Guardrails",
+        "Verification and deliverable",
+        "Primary references",
+        "Related Skills"
+      ]
+    },
+    {
+      "slug": "affiliate-marketing",
+      "source_path": "skills/channels/partnerships/affiliate-marketing/SKILL.md",
+      "local_file": "config/marketing_skills/affiliate-marketing.md",
+      "bytes": 6689,
+      "description": "Designs SaaS and ecommerce affiliate programs, covering commissions, S2S tracking, brand-bidding guards, partner activation, and FTC disclosures. Use for paid-on-conversion partner channels; for user referrals, use referral-program.",
+      "sections": [
+        "Scope and boundaries",
+        "Program architecture and attribution",
+        "Partner recruitment and activation",
+        "Fraud, brand-bidding, and compliance",
+        "Verification and deliverable",
+        "Primary references",
+        "Related Skills"
+      ]
+    }
+  ]
+}
