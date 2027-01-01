@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T14:18:09+00:00",
+  "updated_at": "2027-01-01T23:05:06+00:00",
   "version": "v7-evolution-controller-fair-12",
   "current_week": 1,
   "phase0_day": 5,
@@ -12,22 +12,22 @@
   "quota_used": 14,
   "verification_counts": {
     "BUSINESS": {
-      "OK": 480,
+      "OK": 504,
       "UNVERIFIED": 0,
       "MISMATCH": 0
     },
     "TRADING": {
-      "OK": 80,
+      "OK": 84,
       "UNVERIFIED": 0,
       "MISMATCH": 0
     }
   },
   "trading_market_source": "LIVE_BINANCE_VISION",
   "trading_capital_usd": 2600.0,
-  "trading_equity_usd": 2591.4,
-  "trading_realized_pnl_usd": -8.6,
-  "trading_unrealized_pnl_usd": 6.39,
-  "trading_closed_trades": 5,
+  "trading_equity_usd": 2592.42,
+  "trading_realized_pnl_usd": -7.58,
+  "trading_unrealized_pnl_usd": 20.3,
+  "trading_closed_trades": 6,
   "real_gross_usd": 0.0,
   "real_reinvest_70_usd": 0.0,
   "real_owner_30_usd": 0.0,
