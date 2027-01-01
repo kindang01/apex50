@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-31T23:00:19+00:00",
+  "updated_at": "2027-01-01T04:51:40+00:00",
   "version": "v7-evolution-controller-fair-12",
   "current_week": 1,
-  "phase0_day": 4,
+  "phase0_day": 5,
   "active_total": 12,
   "business_agents_active": 8,
   "trading_agents_active": 4,
@@ -12,12 +12,12 @@
   "quota_used": 14,
   "verification_counts": {
     "BUSINESS": {
-      "OK": 432,
+      "OK": 456,
       "UNVERIFIED": 0,
       "MISMATCH": 0
     },
     "TRADING": {
-      "OK": 72,
+      "OK": 76,
       "UNVERIFIED": 0,
       "MISMATCH": 0
     }
@@ -26,13 +26,13 @@
   "trading_capital_usd": 2600.0,
   "trading_equity_usd": 2591.4,
   "trading_realized_pnl_usd": -8.6,
-  "trading_unrealized_pnl_usd": 12.31,
+  "trading_unrealized_pnl_usd": 18.84,
   "trading_closed_trades": 5,
   "real_gross_usd": 0.0,
   "real_reinvest_70_usd": 0.0,
   "real_owner_30_usd": 0.0,
   "phase2_unlock_usd": 150.0,
-  "total_traffic": 2,
+  "total_traffic": 3,
   "total_orders": 0,
   "gumroad_live_products": 0,
   "published_urls": 77,
